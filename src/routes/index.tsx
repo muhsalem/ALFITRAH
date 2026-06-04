@@ -163,7 +163,10 @@ function Index() {
           <p className="mt-6 text-sm md:text-base text-muted-foreground italic" dir="ltr">
             "And I did not create the jinn and mankind except to worship Me."
           </p>
-          <p className="mt-2 text-xs tracking-[0.3em] text-gold font-display">— QURAN 51:56</p>
+          <p className="mt-2 text-xs tracking-[0.3em] text-gold font-display">— QURAN 51:56 (الذاريات)</p>
+          <p className="mt-8 text-xs md:text-sm text-muted-foreground max-w-xl mx-auto" dir="ltr" lang="en">
+            <strong>Note:</strong> "Allah" is simply the Arabic word for God — the same word used by Arab Christians and Jews. It is not a different deity.
+          </p>
         </div>
       </section>
 
