@@ -5,7 +5,30 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "نور — تعرّف على الإسلام | Noor — Discover Islam" },
-      { name: "description", content: "رحلة هادئة لاكتشاف حقيقة الإسلام: من هو الله؟ من هو محمد ﷺ؟ ولماذا الإسلام؟" },
+      { name: "description", content: "رحلة هادئة وصادقة لاكتشاف الإسلام: من هو الله؟ من هو محمد ﷺ؟ ولماذا الإسلام؟ A peaceful, honest invitation to discover Islam — without pressure." },
+      { property: "og:title", content: "نور — Discover Islam" },
+      { property: "og:description", content: "Who is Allah? Who is Muhammad ﷺ? Why Islam? A calm bilingual journey." },
+      { property: "og:image", content: heroBg },
+      { property: "og:url", content: "/" },
+      { name: "twitter:title", content: "Noor — Discover Islam" },
+      { name: "twitter:description", content: "A peaceful invitation to discover Islam." },
+      { name: "twitter:image", content: heroBg },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            { "@type": "Question", name: "Is Islam spread by the sword?", acceptedAnswer: { "@type": "Answer", text: "No. The Qur'an states: ‘There is no compulsion in religion’ (2:256). The two largest Muslim countries — Indonesia and Pakistan — embraced Islam through trade and character, not armies." } },
+            { "@type": "Question", name: "Does Islam oppress women?", acceptedAnswer: { "@type": "Answer", text: "Islam granted women inheritance, work, and property rights 1400 years ago. Cultural injustices in some societies are not from Islam itself." } },
+            { "@type": "Question", name: "How do I become a Muslim?", acceptedAnswer: { "@type": "Answer", text: "Sincerely declare the Shahada: ‘I bear witness that there is no god but Allah, and Muhammad is the Messenger of Allah.’ All previous sins are forgiven and you begin a new life." } },
+            { "@type": "Question", name: "What is the difference between Islam and Muslims?", acceptedAnswer: { "@type": "Answer", text: "Judge Islam by its sources (Qur'an and authentic Sunnah), not by every act of its followers. Muslims are human and make mistakes; Islam is the complete message." } },
+          ],
+        }),
+      },
     ],
   }),
   component: Index,
@@ -140,7 +163,10 @@ function Index() {
           <p className="mt-6 text-sm md:text-base text-muted-foreground italic" dir="ltr">
             "And I did not create the jinn and mankind except to worship Me."
           </p>
-          <p className="mt-2 text-xs tracking-[0.3em] text-gold font-display">— QURAN 51:56</p>
+          <p className="mt-2 text-xs tracking-[0.3em] text-gold font-display">— QURAN 51:56 (الذاريات)</p>
+          <p className="mt-8 text-xs md:text-sm text-muted-foreground max-w-xl mx-auto" dir="ltr" lang="en">
+            <strong>Note:</strong> "Allah" is simply the Arabic word for God — the same word used by Arab Christians and Jews. It is not a different deity.
+          </p>
         </div>
       </section>
 
@@ -166,8 +192,8 @@ function Index() {
           <PillarCard
             num="03"
             q="القريبُ المجيب"
-            a="﴿ وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ﴾ — يسمعك حين تدعوه، بأيّ لغة، في أيّ مكان."
-            en="He is near. He hears you when you call — in any language, in any place."
+            a="﴿ وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ﴾ [البقرة: ١٨٦] — يسمعك حين تدعوه، بأيّ لغة، في أيّ مكان."
+            en="‘When My servants ask you about Me — I am near.’ (Qur'an 2:186). He hears you in any language, anywhere."
           />
         </div>
       </Section>
@@ -317,7 +343,7 @@ function Index() {
             {[
               { name: "Yusuf Estes", from: "🇺🇸 USA · Former Christian Preacher", quote: "بحثتُ ٥٠ عامًا. وجدتُ الإجابةَ في القرآن — كتابٌ يخاطبني أنا." },
               { name: "Lauren Booth", from: "🇬🇧 UK · Journalist", quote: "دخلتُ مسجدًا في إيران، فشعرتُ بسلامٍ لم أعرفه طوال حياتي." },
-              { name: "Malcolm X", from: "🇺🇸 USA · Civil Rights Leader", quote: "في مكّة رأيتُ بشرًا من كلّ لون يصلّون جنبًا إلى جنب. هذا هو الإسلام." },
+              { name: "Malcolm X", from: "🇺🇸 USA · After his Hajj, 1964", quote: "في مكّة رأيتُ بشرًا من كلّ لون يصلّون جنبًا إلى جنب. هذا هو الإسلام." },
             ].map((s) => (
               <article key={s.name} className="bg-background rounded-2xl p-8 border border-border/60 hover:shadow-elegant hover:border-emerald/40 transition-all">
                 <div className="text-5xl text-gold/30 font-display leading-none mb-4">"</div>
@@ -362,11 +388,54 @@ function Index() {
 
           <p className="font-arabic text-lg text-white/85 leading-loose mb-10 max-w-2xl mx-auto">
             هذه الشهادة، إن قُلتَها بقلبٍ صادق، تجعلك مسلمًا. تُغفر لك كلُّ ذنوبك السابقة، وتبدأ صفحةً جديدة — نظيفةً كيوم وُلدت.
+            <span className="block mt-3 text-white/60 text-sm" dir="ltr">
+              (Recommended: take a full bath — ghusl — before pronouncing it, if you can.)
+            </span>
           </p>
 
+          {/* WHAT'S NEXT — 5 Pillars + 6 Articles */}
+          <div className="grid md:grid-cols-2 gap-6 text-right mb-12 max-w-3xl mx-auto">
+            <div className="bg-white/5 backdrop-blur-sm border border-white/15 rounded-2xl p-6">
+              <div className="text-[10px] tracking-[0.3em] text-gold font-display mb-3">FIVE PILLARS</div>
+              <h3 className="font-arabic text-xl font-bold mb-3">أركان الإسلام الخمسة</h3>
+              <ul className="font-arabic text-white/85 leading-loose text-sm space-y-1">
+                <li>١. الشهادتان</li>
+                <li>٢. إقام الصلاة (خمس مرات يوميًا)</li>
+                <li>٣. إيتاء الزكاة</li>
+                <li>٤. صوم رمضان</li>
+                <li>٥. حج البيت لمن استطاع</li>
+              </ul>
+            </div>
+            <div className="bg-white/5 backdrop-blur-sm border border-white/15 rounded-2xl p-6">
+              <div className="text-[10px] tracking-[0.3em] text-gold font-display mb-3">SIX ARTICLES OF FAITH</div>
+              <h3 className="font-arabic text-xl font-bold mb-3">أركان الإيمان الستة</h3>
+              <ul className="font-arabic text-white/85 leading-loose text-sm space-y-1">
+                <li>الإيمان بالله</li>
+                <li>وملائكته</li>
+                <li>وكتبه</li>
+                <li>ورسله</li>
+                <li>واليوم الآخر</li>
+                <li>وبالقدر خيره وشره</li>
+              </ul>
+            </div>
+          </div>
+
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <a href="mailto:hello@noor.example" className="px-8 py-4 rounded-full bg-gold-gradient text-primary font-semibold hover:scale-[1.02] transition-transform shadow-glow">
-              تواصل مع داعية الآن
+            <a
+              href="https://wa.me/?text=I%20want%20to%20learn%20about%20Islam"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-8 py-4 rounded-full bg-gold-gradient text-primary font-semibold hover:scale-[1.02] transition-transform shadow-glow"
+            >
+              تواصل مع داعية عبر واتساب
+            </a>
+            <a
+              href="https://quran.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-8 py-4 rounded-full bg-emerald-gradient text-emerald-foreground font-semibold hover:scale-[1.02] transition-transform"
+            >
+              اقرأ القرآن بلغتك
             </a>
             <a href="#allah" className="px-8 py-4 rounded-full border border-white/30 text-white hover:bg-white/10 transition backdrop-blur-sm">
               أحتاج أن أقرأ أكثر
