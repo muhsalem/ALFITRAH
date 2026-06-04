@@ -1,29 +1,398 @@
 import { createFileRoute } from "@tanstack/react-router";
+import heroBg from "@/assets/hero-bg.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "نور — تعرّف على الإسلام | Noor — Discover Islam" },
+      { name: "description", content: "رحلة هادئة لاكتشاف حقيقة الإسلام: من هو الله؟ من هو محمد ﷺ؟ ولماذا الإسلام؟" },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+type Bilingual = { ar: string; en: string };
+
+function Section({
+  id, eyebrow, title, children,
+}: { id?: string; eyebrow?: string; title: Bilingual; children: React.ReactNode }) {
+  return (
+    <section id={id} className="relative py-24 md:py-32 px-6">
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-14 text-center">
+          {eyebrow && (
+            <div className="inline-block text-xs tracking-[0.4em] font-display text-gold mb-4 uppercase">
+              {eyebrow}
+            </div>
+          )}
+          <h2 className="font-arabic text-4xl md:text-6xl font-bold text-primary mb-3 text-balance leading-tight">
+            {title.ar}
+          </h2>
+          <p className="text-sm md:text-base text-muted-foreground tracking-wide" dir="ltr">
+            {title.en}
+          </p>
+          <div className="mx-auto mt-6 h-px w-24 bg-gold-gradient" />
+        </div>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+function PillarCard({ q, a, en, num }: { q: string; a: string; en: string; num: string }) {
+  return (
+    <article className="group relative bg-card border border-border/60 rounded-2xl p-8 md:p-10 hover:border-gold/50 transition-all duration-500 hover:shadow-elegant overflow-hidden">
+      <div className="absolute top-6 left-6 font-display text-7xl text-gold/10 group-hover:text-gold/20 transition-colors" dir="ltr">
+        {num}
+      </div>
+      <h3 className="font-arabic text-2xl md:text-3xl font-bold text-primary mb-4 relative">{q}</h3>
+      <p className="font-arabic text-lg leading-loose text-foreground/85 mb-4 relative">{a}</p>
+      <p className="text-sm text-muted-foreground leading-relaxed border-t border-border/50 pt-4 mt-4" dir="ltr">{en}</p>
+    </article>
+  );
+}
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="min-h-screen bg-background text-foreground">
+      {/* NAV */}
+      <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-background/70 border-b border-border/40">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <a href="#top" className="flex items-center gap-2">
+            <span className="w-8 h-8 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display text-sm font-bold">ن</span>
+            <span className="font-display text-lg font-semibold text-primary tracking-widest">NOOR</span>
+          </a>
+          <nav className="hidden md:flex items-center gap-8 text-sm font-arabic text-foreground/80">
+            <a href="#allah" className="hover:text-gold transition">الله</a>
+            <a href="#prophet" className="hover:text-gold transition">محمد ﷺ</a>
+            <a href="#why" className="hover:text-gold transition">لماذا الإسلام؟</a>
+            <a href="#doubts" className="hover:text-gold transition">شبهات</a>
+            <a href="#stories" className="hover:text-gold transition">قصص</a>
+            <a href="#shahada" className="hover:text-gold transition">الشهادة</a>
+          </nav>
+          <a href="#shahada" className="hidden md:inline-flex items-center px-5 py-2 rounded-full bg-gold-gradient text-primary text-sm font-semibold hover:shadow-glow transition-shadow">
+            ابدأ الرحلة
+          </a>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <section id="top" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <img
+          src={heroBg}
+          alt=""
+          width={1920}
+          height={1080}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-hero opacity-90" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+
+        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center pt-20">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/30 bg-primary/30 backdrop-blur-sm mb-8 animate-fade-up">
+            <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
+            <span className="text-xs tracking-[0.3em] text-gold font-display uppercase">A Journey of Light</span>
+          </div>
+
+          <h1 className="font-arabic text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.15] mb-6 text-balance animate-fade-up" style={{ animationDelay: "0.1s" }}>
+            ابحث عن <span className="bg-gold-gradient bg-clip-text text-transparent">الحقيقة</span>
+            <br />
+            <span className="text-3xl md:text-5xl lg:text-6xl font-normal text-white/90">قبل أن تحكم</span>
+          </h1>
+
+          <p className="text-base md:text-lg text-white/75 max-w-2xl mx-auto mb-4 leading-relaxed font-arabic animate-fade-up" style={{ animationDelay: "0.2s" }}>
+            رحلة هادئة، صادقة، بلا ضغط — لاكتشاف ما هو الإسلام حقًا.
+            من هو الله؟ من هو محمد ﷺ؟ ولماذا يستحق الأمر أن تفكّر؟
+          </p>
+          <p className="text-sm text-white/55 max-w-xl mx-auto mb-10 tracking-wide animate-fade-up" style={{ animationDelay: "0.3s" }} dir="ltr">
+            A calm, honest invitation to discover Islam — no pressure, just truth.
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-4 animate-fade-up" style={{ animationDelay: "0.4s" }}>
+            <a href="#allah" className="px-7 py-3.5 rounded-full bg-gold-gradient text-primary font-semibold hover:shadow-glow transition-all hover:scale-[1.02]">
+              ابدأ الاكتشاف
+            </a>
+            <a href="#shahada" className="px-7 py-3.5 rounded-full border border-white/30 text-white hover:bg-white/10 transition backdrop-blur-sm">
+              أنا مستعد للشهادة
+            </a>
+          </div>
+
+          <div className="mt-16 flex items-center justify-center gap-8 text-white/40 text-xs tracking-widest font-display animate-fade-up" style={{ animationDelay: "0.5s" }}>
+            <span>1.9B+ MUSLIMS</span>
+            <span className="w-1 h-1 rounded-full bg-white/40" />
+            <span>1 GOD</span>
+            <span className="w-1 h-1 rounded-full bg-white/40" />
+            <span>1 MESSAGE</span>
+          </div>
+        </div>
+
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40 text-xs tracking-[0.4em] animate-float font-display">
+          SCROLL ↓
+        </div>
+      </section>
+
+      {/* AYAH BANNER */}
+      <section className="relative py-20 px-6 arabesque border-y border-border/50">
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="font-arabic text-2xl md:text-4xl lg:text-5xl leading-[1.8] text-primary font-semibold text-balance">
+            ﴿ وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ ﴾
+          </p>
+          <p className="mt-6 text-sm md:text-base text-muted-foreground italic" dir="ltr">
+            "And I did not create the jinn and mankind except to worship Me."
+          </p>
+          <p className="mt-2 text-xs tracking-[0.3em] text-gold font-display">— QURAN 51:56</p>
+        </div>
+      </section>
+
+      {/* WHO IS ALLAH */}
+      <Section
+        id="allah"
+        eyebrow="THE ONE"
+        title={{ ar: "مَن هو اللهُ؟", en: "Who is Allah?" }}
+      >
+        <div className="grid md:grid-cols-3 gap-6">
+          <PillarCard
+            num="01"
+            q="الواحدُ الأحد"
+            a="الله هو الإله الواحد، خالق كلّ شيء، ليس له شريك ولا ولد ولا صورة. هو نفسه إله إبراهيم وموسى وعيسى."
+            en="Allah is the One God — Creator of all, without partner, son, or image. The same God of Abraham, Moses, and Jesus."
+          />
+          <PillarCard
+            num="02"
+            q="الرحمنُ الرحيم"
+            a="رحمتُه سبقت غضبَه. يفتح بابَ التوبة لكلّ إنسان، مهما كان ماضيه. لا حاجة لوسيط بينك وبينه."
+            en="His mercy precedes His wrath. The door of repentance is open to every soul — no intermediary needed."
+          />
+          <PillarCard
+            num="03"
+            q="القريبُ المجيب"
+            a="﴿ وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ﴾ — يسمعك حين تدعوه، بأيّ لغة، في أيّ مكان."
+            en="He is near. He hears you when you call — in any language, in any place."
+          />
+        </div>
+      </Section>
+
+      {/* WHO IS MUHAMMAD */}
+      <section id="prophet" className="relative py-24 md:py-32 px-6 bg-primary text-primary-foreground overflow-hidden">
+        <div className="absolute inset-0 arabesque opacity-30" />
+        <div className="relative max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <div className="inline-block text-xs tracking-[0.4em] font-display text-gold mb-4 uppercase">
+              THE MESSENGER
+            </div>
+            <h2 className="font-arabic text-4xl md:text-6xl font-bold mb-3 text-balance">
+              مَن هو محمدٌ ﷺ؟
+            </h2>
+            <p className="text-sm text-white/60 tracking-wide" dir="ltr">Who is Muhammad ﷺ?</p>
+            <div className="mx-auto mt-6 h-px w-24 bg-gold-gradient" />
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6 font-arabic text-lg leading-loose text-white/90">
+              <p>
+                <span className="text-gold font-bold">رجلٌ من مكة</span>، عاش قبل ١٤٠٠ سنة.
+                عرفه قومُه قبل النبوّة بـ<span className="text-gold">«الصادق الأمين»</span> — حتى أعداؤه.
+              </p>
+              <p>
+                لم يكتب، ولم يقرأ. ومع ذلك جاء بكتابٍ تحدّى به أبلغَ العرب،
+                وأخبرَ عن أمورٍ علميةٍ لم تُعرَف إلا في القرن العشرين.
+              </p>
+              <p>
+                لم يطلب مالًا، ولم يدّعِ ألوهية. قال فقط: <span className="text-gold">«إنّما أنا عبدٌ، فقولوا: عبدُ الله ورسوله»</span>.
+              </p>
+              <p>
+                خاتمُ الأنبياء، يُكمل رسالة موسى وعيسى — رسالة التوحيد.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              {[
+                { ar: "الصادق الأمين", en: "The Truthful, The Trustworthy", tag: "BEFORE PROPHETHOOD" },
+                { ar: "رحمةٌ للعالمين", en: "A Mercy to All Worlds", tag: "QURAN 21:107" },
+                { ar: "خاتمُ النبيين", en: "The Seal of the Prophets", tag: "QURAN 33:40" },
+                { ar: "أُسوةٌ حسنة", en: "An Excellent Example", tag: "QURAN 33:21" },
+              ].map((item) => (
+                <div key={item.en} className="group flex items-center justify-between gap-4 p-5 rounded-xl border border-white/15 hover:border-gold/60 hover:bg-white/5 transition-all">
+                  <div>
+                    <div className="font-arabic text-xl font-semibold text-white">{item.ar}</div>
+                    <div className="text-xs text-white/50 mt-1" dir="ltr">{item.en}</div>
+                  </div>
+                  <div className="text-[10px] tracking-[0.2em] text-gold font-display">{item.tag}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* WHY ISLAM */}
+      <Section
+        id="why"
+        eyebrow="THE INVITATION"
+        title={{ ar: "لماذا الإسلام؟", en: "Why Islam?" }}
+      >
+        <div className="grid md:grid-cols-2 gap-6">
+          {[
+            { ar: "معنىً للحياة", en: "Meaning of life", body: "يجيب على أعمق سؤال: لماذا أنا هنا؟ خُلقتَ لعبادة الله وحده، ولتعيشَ حياةً كريمة بهدف." },
+            { ar: "علاقةٌ مباشرة بالله", en: "Direct relationship with God", body: "بلا كاهن، ولا اعتراف، ولا وسيط. أنت وربّك مباشرة، في أيّ لحظة." },
+            { ar: "عدالةٌ مطلقة", en: "Absolute justice", body: "لا أحد يُظلَم. كلّ ذرّة خيرٍ تُحصى، وكلّ ظلمٍ يُحاسَب — في الدنيا أو الآخرة." },
+            { ar: "سلامٌ داخلي", en: "Inner peace", body: "الإسلام من «السَّلام». التسليم لله الواحد يُريح القلبَ من عبوديّة المال والشهوة والخوف." },
+            { ar: "نظامُ حياةٍ كامل", en: "A complete way of life", body: "ليس مجرّد طقوس. هو أخلاق، ومعاملات، وأسرة، واقتصاد، وعلاقة بالطبيعة." },
+            { ar: "كتابٌ محفوظ", en: "An unaltered scripture", body: "القرآن لم يُغيَّر حرفٌ واحدٌ منه منذ ١٤ قرنًا — نفس النصّ في كلّ مصحفٍ في الأرض." },
+          ].map((c, i) => (
+            <div key={c.en} className="group flex gap-5 p-7 rounded-2xl bg-card border border-border/60 hover:border-emerald/50 hover:shadow-elegant transition-all">
+              <div className="shrink-0 w-12 h-12 rounded-xl bg-emerald-gradient flex items-center justify-center text-emerald-foreground font-display font-bold">
+                {String(i + 1).padStart(2, "0")}
+              </div>
+              <div>
+                <h3 className="font-arabic text-xl font-bold text-primary mb-1">{c.ar}</h3>
+                <p className="text-xs text-muted-foreground mb-3 tracking-wide" dir="ltr">{c.en}</p>
+                <p className="font-arabic leading-loose text-foreground/80">{c.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* DOUBTS */}
+      <Section
+        id="doubts"
+        eyebrow="HONEST ANSWERS"
+        title={{ ar: "شُبهاتٌ شائعة", en: "Common Misconceptions" }}
+      >
+        <div className="space-y-4">
+          {[
+            {
+              q: "الإسلام يُكرَه على الناس بالسيف؟",
+              en: "Is Islam spread by the sword?",
+              a: "﴿ لَا إِكْرَاهَ فِي الدِّينِ ﴾ — لا إكراه في الدين. أكبر دولتين مسلمتين (إندونيسيا وباكستان) لم يدخلهما جيش، بل التجار والأخلاق.",
+            },
+            {
+              q: "الإسلام يظلم المرأة؟",
+              en: "Does Islam oppress women?",
+              a: "الإسلام أعطى المرأةَ حقَّ الميراث والعمل والملكية قبل ١٤٠٠ سنة — حين كانت أوروبا تتجادل: هل للمرأة روح؟ ما تراه من ظلمٍ هو ثقافة، لا دين.",
+            },
+            {
+              q: "ما الفرق بين الإسلام والمسلمين؟",
+              en: "Islam vs. Muslims?",
+              a: "احكم على الدين من مصدره (القرآن والسنّة)، لا من تصرّفات أتباعه. المسلمون بشر، يُخطئون. الإسلام كاملٌ، وهم ليسوا كذلك.",
+            },
+            {
+              q: "الإرهاب والإسلام؟",
+              en: "Terrorism and Islam?",
+              a: "﴿ مَن قَتَلَ نَفْسًا... فَكَأَنَّمَا قَتَلَ النَّاسَ جَمِيعًا ﴾. قتلُ نفسٍ واحدةٍ ظلمًا = قتلُ البشرية كلّها في ميزان الله.",
+            },
+          ].map((d) => (
+            <details key={d.en} className="group rounded-2xl border border-border/60 bg-card hover:border-gold/40 transition-colors overflow-hidden">
+              <summary className="cursor-pointer list-none p-7 flex items-start justify-between gap-6">
+                <div>
+                  <h3 className="font-arabic text-xl md:text-2xl font-bold text-primary">{d.q}</h3>
+                  <p className="text-xs text-muted-foreground mt-1 tracking-wide" dir="ltr">{d.en}</p>
+                </div>
+                <span className="shrink-0 w-9 h-9 rounded-full bg-secondary flex items-center justify-center text-primary group-open:bg-gold-gradient group-open:rotate-45 transition-all">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 5v14M5 12h14" /></svg>
+                </span>
+              </summary>
+              <div className="px-7 pb-7 pt-2 font-arabic text-lg leading-loose text-foreground/85 border-t border-border/40">
+                {d.a}
+              </div>
+            </details>
+          ))}
+        </div>
+      </Section>
+
+      {/* STORIES */}
+      <section id="stories" className="relative py-24 md:py-32 px-6 bg-secondary/40">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <div className="inline-block text-xs tracking-[0.4em] font-display text-gold mb-4 uppercase">REAL JOURNEYS</div>
+            <h2 className="font-arabic text-4xl md:text-6xl font-bold text-primary mb-3 text-balance">
+              قصصُ اعتناقٍ للإسلام
+            </h2>
+            <p className="text-sm text-muted-foreground" dir="ltr">Stories of new Muslims</p>
+            <div className="mx-auto mt-6 h-px w-24 bg-gold-gradient" />
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              { name: "Yusuf Estes", from: "🇺🇸 USA · Former Christian Preacher", quote: "بحثتُ ٥٠ عامًا. وجدتُ الإجابةَ في القرآن — كتابٌ يخاطبني أنا." },
+              { name: "Lauren Booth", from: "🇬🇧 UK · Journalist", quote: "دخلتُ مسجدًا في إيران، فشعرتُ بسلامٍ لم أعرفه طوال حياتي." },
+              { name: "Malcolm X", from: "🇺🇸 USA · Civil Rights Leader", quote: "في مكّة رأيتُ بشرًا من كلّ لون يصلّون جنبًا إلى جنب. هذا هو الإسلام." },
+            ].map((s) => (
+              <article key={s.name} className="bg-background rounded-2xl p-8 border border-border/60 hover:shadow-elegant hover:border-emerald/40 transition-all">
+                <div className="text-5xl text-gold/30 font-display leading-none mb-4">"</div>
+                <p className="font-arabic text-lg leading-loose text-foreground/85 mb-6">{s.quote}</p>
+                <div className="pt-4 border-t border-border/50">
+                  <div className="font-display font-semibold text-primary" dir="ltr">{s.name}</div>
+                  <div className="text-xs text-muted-foreground mt-1" dir="ltr">{s.from}</div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SHAHADA */}
+      <section id="shahada" className="relative py-28 md:py-40 px-6 bg-hero text-white overflow-hidden">
+        <div className="absolute inset-0 arabesque opacity-40" />
+        <div className="relative max-w-3xl mx-auto text-center">
+          <div className="inline-block text-xs tracking-[0.4em] font-display text-gold mb-6 uppercase">
+            THE MOMENT
+          </div>
+          <h2 className="font-arabic text-4xl md:text-6xl font-bold mb-6 text-balance">
+            كيف تُصبح مسلمًا؟
+          </h2>
+          <p className="text-white/70 mb-12 text-sm tracking-wide" dir="ltr">
+            It's simpler than you think. One sincere sentence.
+          </p>
+
+          <div className="relative bg-primary/40 backdrop-blur-md border border-gold/40 rounded-3xl p-10 md:p-14 mb-10 shadow-glow">
+            <div className="absolute -top-px left-1/2 -translate-x-1/2 w-32 h-px bg-gold-gradient" />
+            <p className="font-arabic text-3xl md:text-5xl lg:text-6xl font-bold leading-[1.8] text-balance">
+              أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ
+              <br />
+              <span className="text-gold">وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ</span>
+            </p>
+            <p className="mt-8 text-white/70 italic text-sm md:text-base" dir="ltr">
+              "I bear witness that there is no god but Allah,
+              <br />
+              and that Muhammad is the Messenger of Allah."
+            </p>
+          </div>
+
+          <p className="font-arabic text-lg text-white/85 leading-loose mb-10 max-w-2xl mx-auto">
+            هذه الشهادة، إن قُلتَها بقلبٍ صادق، تجعلك مسلمًا. تُغفر لك كلُّ ذنوبك السابقة، وتبدأ صفحةً جديدة — نظيفةً كيوم وُلدت.
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <a href="mailto:hello@noor.example" className="px-8 py-4 rounded-full bg-gold-gradient text-primary font-semibold hover:scale-[1.02] transition-transform shadow-glow">
+              تواصل مع داعية الآن
+            </a>
+            <a href="#allah" className="px-8 py-4 rounded-full border border-white/30 text-white hover:bg-white/10 transition backdrop-blur-sm">
+              أحتاج أن أقرأ أكثر
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-background border-t border-border/50 py-14 px-6">
+        <div className="max-w-6xl mx-auto text-center">
+          <div className="flex items-center justify-center gap-2 mb-6">
+            <span className="w-8 h-8 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display font-bold">ن</span>
+            <span className="font-display text-lg font-semibold text-primary tracking-widest">NOOR</span>
+          </div>
+          <p className="font-arabic text-foreground/75 max-w-xl mx-auto leading-loose mb-4">
+            هذا الموقعُ صدقةٌ جارية — نسأل الله أن يهديَ به قلوبًا، ويثقّل به موازين.
+          </p>
+          <p className="text-xs text-muted-foreground tracking-wider" dir="ltr">
+            A continuing charity (Sadaqah Jāriyah) · Free to share · Made with love for humanity
+          </p>
+          <p className="mt-8 font-arabic text-sm text-muted-foreground">
+            ﴿ وَمَن أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ ﴾
+          </p>
+        </div>
+      </footer>
+    </main>
   );
 }
