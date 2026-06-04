@@ -77,12 +77,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "نور — تعرّف على الإسلام | Noor — Discover Islam" },
-      { name: "description", content: "رحلة هادئة لاكتشاف حقيقة الإسلام: من هو الله؟ من هو محمد ﷺ؟ ولماذا الإسلام؟ A peaceful journey to discover Islam." },
       { name: "author", content: "Noor" },
-      { property: "og:title", content: "نور — Discover Islam" },
-      { property: "og:description", content: "من هو الله؟ من هو محمد ﷺ؟ ولماذا الإسلام؟" },
+      { name: "theme-color", content: "#14213D" },
+      { property: "og:site_name", content: "Noor — نور" },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "ar_AR" },
+      { property: "og:locale:alternate", content: "en_US" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -90,6 +90,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Noor — نور",
+          alternateName: "Discover Islam",
+          inLanguage: ["ar", "en"],
+          description: "A peaceful invitation to discover Islam — who is Allah, who is Muhammad ﷺ, and why Islam.",
+        }),
+      },
     ],
   }),
   shellComponent: RootShell,
