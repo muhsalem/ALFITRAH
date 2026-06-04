@@ -5,7 +5,30 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "نور — تعرّف على الإسلام | Noor — Discover Islam" },
-      { name: "description", content: "رحلة هادئة لاكتشاف حقيقة الإسلام: من هو الله؟ من هو محمد ﷺ؟ ولماذا الإسلام؟" },
+      { name: "description", content: "رحلة هادئة وصادقة لاكتشاف الإسلام: من هو الله؟ من هو محمد ﷺ؟ ولماذا الإسلام؟ A peaceful, honest invitation to discover Islam — without pressure." },
+      { property: "og:title", content: "نور — Discover Islam" },
+      { property: "og:description", content: "Who is Allah? Who is Muhammad ﷺ? Why Islam? A calm bilingual journey." },
+      { property: "og:image", content: heroBg },
+      { property: "og:url", content: "/" },
+      { name: "twitter:title", content: "Noor — Discover Islam" },
+      { name: "twitter:description", content: "A peaceful invitation to discover Islam." },
+      { name: "twitter:image", content: heroBg },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            { "@type": "Question", name: "Is Islam spread by the sword?", acceptedAnswer: { "@type": "Answer", text: "No. The Qur'an states: ‘There is no compulsion in religion’ (2:256). The two largest Muslim countries — Indonesia and Pakistan — embraced Islam through trade and character, not armies." } },
+            { "@type": "Question", name: "Does Islam oppress women?", acceptedAnswer: { "@type": "Answer", text: "Islam granted women inheritance, work, and property rights 1400 years ago. Cultural injustices in some societies are not from Islam itself." } },
+            { "@type": "Question", name: "How do I become a Muslim?", acceptedAnswer: { "@type": "Answer", text: "Sincerely declare the Shahada: ‘I bear witness that there is no god but Allah, and Muhammad is the Messenger of Allah.’ All previous sins are forgiven and you begin a new life." } },
+            { "@type": "Question", name: "What is the difference between Islam and Muslims?", acceptedAnswer: { "@type": "Answer", text: "Judge Islam by its sources (Qur'an and authentic Sunnah), not by every act of its followers. Muslims are human and make mistakes; Islam is the complete message." } },
+          ],
+        }),
+      },
     ],
   }),
   component: Index,
