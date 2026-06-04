@@ -189,8 +189,8 @@ function Index() {
           <PillarCard
             num="03"
             q="القريبُ المجيب"
-            a="﴿ وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ﴾ — يسمعك حين تدعوه، بأيّ لغة، في أيّ مكان."
-            en="He is near. He hears you when you call — in any language, in any place."
+            a="﴿ وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ﴾ [البقرة: ١٨٦] — يسمعك حين تدعوه، بأيّ لغة، في أيّ مكان."
+            en="‘When My servants ask you about Me — I am near.’ (Qur'an 2:186). He hears you in any language, anywhere."
           />
         </div>
       </Section>
@@ -340,7 +340,7 @@ function Index() {
             {[
               { name: "Yusuf Estes", from: "🇺🇸 USA · Former Christian Preacher", quote: "بحثتُ ٥٠ عامًا. وجدتُ الإجابةَ في القرآن — كتابٌ يخاطبني أنا." },
               { name: "Lauren Booth", from: "🇬🇧 UK · Journalist", quote: "دخلتُ مسجدًا في إيران، فشعرتُ بسلامٍ لم أعرفه طوال حياتي." },
-              { name: "Malcolm X", from: "🇺🇸 USA · Civil Rights Leader", quote: "في مكّة رأيتُ بشرًا من كلّ لون يصلّون جنبًا إلى جنب. هذا هو الإسلام." },
+              { name: "Malcolm X", from: "🇺🇸 USA · After his Hajj, 1964", quote: "في مكّة رأيتُ بشرًا من كلّ لون يصلّون جنبًا إلى جنب. هذا هو الإسلام." },
             ].map((s) => (
               <article key={s.name} className="bg-background rounded-2xl p-8 border border-border/60 hover:shadow-elegant hover:border-emerald/40 transition-all">
                 <div className="text-5xl text-gold/30 font-display leading-none mb-4">"</div>
@@ -385,11 +385,54 @@ function Index() {
 
           <p className="font-arabic text-lg text-white/85 leading-loose mb-10 max-w-2xl mx-auto">
             هذه الشهادة، إن قُلتَها بقلبٍ صادق، تجعلك مسلمًا. تُغفر لك كلُّ ذنوبك السابقة، وتبدأ صفحةً جديدة — نظيفةً كيوم وُلدت.
+            <span className="block mt-3 text-white/60 text-sm" dir="ltr">
+              (Recommended: take a full bath — ghusl — before pronouncing it, if you can.)
+            </span>
           </p>
 
+          {/* WHAT'S NEXT — 5 Pillars + 6 Articles */}
+          <div className="grid md:grid-cols-2 gap-6 text-right mb-12 max-w-3xl mx-auto">
+            <div className="bg-white/5 backdrop-blur-sm border border-white/15 rounded-2xl p-6">
+              <div className="text-[10px] tracking-[0.3em] text-gold font-display mb-3">FIVE PILLARS</div>
+              <h3 className="font-arabic text-xl font-bold mb-3">أركان الإسلام الخمسة</h3>
+              <ul className="font-arabic text-white/85 leading-loose text-sm space-y-1">
+                <li>١. الشهادتان</li>
+                <li>٢. إقام الصلاة (خمس مرات يوميًا)</li>
+                <li>٣. إيتاء الزكاة</li>
+                <li>٤. صوم رمضان</li>
+                <li>٥. حج البيت لمن استطاع</li>
+              </ul>
+            </div>
+            <div className="bg-white/5 backdrop-blur-sm border border-white/15 rounded-2xl p-6">
+              <div className="text-[10px] tracking-[0.3em] text-gold font-display mb-3">SIX ARTICLES OF FAITH</div>
+              <h3 className="font-arabic text-xl font-bold mb-3">أركان الإيمان الستة</h3>
+              <ul className="font-arabic text-white/85 leading-loose text-sm space-y-1">
+                <li>الإيمان بالله</li>
+                <li>وملائكته</li>
+                <li>وكتبه</li>
+                <li>ورسله</li>
+                <li>واليوم الآخر</li>
+                <li>وبالقدر خيره وشره</li>
+              </ul>
+            </div>
+          </div>
+
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <a href="mailto:hello@noor.example" className="px-8 py-4 rounded-full bg-gold-gradient text-primary font-semibold hover:scale-[1.02] transition-transform shadow-glow">
-              تواصل مع داعية الآن
+            <a
+              href="https://wa.me/?text=I%20want%20to%20learn%20about%20Islam"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-8 py-4 rounded-full bg-gold-gradient text-primary font-semibold hover:scale-[1.02] transition-transform shadow-glow"
+            >
+              تواصل مع داعية عبر واتساب
+            </a>
+            <a
+              href="https://quran.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-8 py-4 rounded-full bg-emerald-gradient text-emerald-foreground font-semibold hover:scale-[1.02] transition-transform"
+            >
+              اقرأ القرآن بلغتك
             </a>
             <a href="#allah" className="px-8 py-4 rounded-full border border-white/30 text-white hover:bg-white/10 transition backdrop-blur-sm">
               أحتاج أن أقرأ أكثر
