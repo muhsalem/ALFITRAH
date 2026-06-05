@@ -369,6 +369,12 @@ function Index() {
         </div>
       </section>
 
+      {/* JESUS IN ISLAM — bridge for Christians */}
+      <JesusInIslam lang="ar" />
+
+      {/* QURAN AUDIO PLAYER */}
+      <QuranPlayer lang="ar" />
+
       {/* SHAHADA */}
       <section id="shahada" className="relative py-28 md:py-40 px-6 bg-hero text-white overflow-hidden">
         <div className="absolute inset-0 arabesque opacity-40" />
