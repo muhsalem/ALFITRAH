@@ -319,9 +319,6 @@ function Index() {
               en: "Do I need to learn Arabic?",
               a: "لا. مليارُ مسلمٍ غير عربيّ. تكفي بضع آياتٍ قصيرة للصلاة، والباقي يأتي مع الوقت بمحبّة، لا بإجبار. الله يفهمك بأيّ لغة تدعوه بها.",
             },
-              en: "Terrorism and Islam?",
-              a: "﴿ مَن قَتَلَ نَفْسًا... فَكَأَنَّمَا قَتَلَ النَّاسَ جَمِيعًا ﴾. قتلُ نفسٍ واحدةٍ ظلمًا = قتلُ البشرية كلّها في ميزان الله.",
-            },
           ].map((d) => (
             <details key={d.en} className="group rounded-2xl border border-border/60 bg-card hover:border-gold/40 transition-colors overflow-hidden">
               <summary className="cursor-pointer list-none p-7 flex items-start justify-between gap-6">
