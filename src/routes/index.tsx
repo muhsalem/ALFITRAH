@@ -2,6 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import heroBg from "@/assets/hero-bg.jpg";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ContactForm } from "@/components/site/ContactForm";
+import { QuranPlayer } from "@/components/site/QuranPlayer";
+import { JesusInIslam } from "@/components/site/JesusInIslam";
+import { NextSteps } from "@/components/site/NextSteps";
 
 export const Route = createFileRoute("/")({
   head: () => ({
