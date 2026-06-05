@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import heroBg from "@/assets/hero-bg.jpg";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { ContactForm } from "@/components/site/ContactForm";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -78,26 +80,7 @@ function PillarCard({ q, a, en, num }: { q: string; a: string; en: string; num: 
 function Index() {
   return (
     <main className="min-h-screen bg-background text-foreground">
-      {/* NAV */}
-      <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-background/70 border-b border-border/40">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="#top" className="flex items-center gap-2">
-            <span className="w-8 h-8 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display text-sm font-bold">ن</span>
-            <span className="font-display text-lg font-semibold text-primary tracking-widest">NOOR</span>
-          </a>
-          <nav className="hidden md:flex items-center gap-8 text-sm font-arabic text-foreground/80">
-            <a href="#allah" className="hover:text-gold transition">الله</a>
-            <a href="#prophet" className="hover:text-gold transition">محمد ﷺ</a>
-            <a href="#why" className="hover:text-gold transition">لماذا الإسلام؟</a>
-            <a href="#doubts" className="hover:text-gold transition">شبهات</a>
-            <a href="#stories" className="hover:text-gold transition">قصص</a>
-            <a href="#shahada" className="hover:text-gold transition">الشهادة</a>
-          </nav>
-          <a href="#shahada" className="hidden md:inline-flex items-center px-5 py-2 rounded-full bg-gold-gradient text-primary text-sm font-semibold hover:shadow-glow transition-shadow">
-            ابدأ الرحلة
-          </a>
-        </div>
-      </header>
+      <SiteHeader lang="ar" />
 
       {/* HERO */}
       <section id="top" className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -443,6 +426,9 @@ function Index() {
           </div>
         </div>
       </section>
+
+      {/* CONTACT */}
+      <ContactForm lang="ar" />
 
       {/* FOOTER */}
       <footer className="bg-background border-t border-border/50 py-14 px-6">

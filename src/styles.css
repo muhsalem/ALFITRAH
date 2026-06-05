@@ -79,6 +79,39 @@
   --shadow-elegant: 0 30px 80px -30px oklch(0.24 0.06 264 / 0.5);
 }
 
+.dark {
+  --background: oklch(0.16 0.03 264);
+  --foreground: oklch(0.95 0.01 80);
+
+  --card: oklch(0.21 0.04 264);
+  --card-foreground: oklch(0.95 0.01 80);
+  --popover: oklch(0.21 0.04 264);
+  --popover-foreground: oklch(0.95 0.01 80);
+
+  --primary: oklch(0.92 0.06 85);
+  --primary-foreground: oklch(0.18 0.04 264);
+
+  --secondary: oklch(0.24 0.04 264);
+  --secondary-foreground: oklch(0.95 0.01 80);
+  --muted: oklch(0.24 0.04 264);
+  --muted-foreground: oklch(0.7 0.02 260);
+  --accent: oklch(0.28 0.05 264);
+  --accent-foreground: oklch(0.95 0.01 80);
+
+  --gold: oklch(0.82 0.14 82);
+  --gold-foreground: oklch(0.18 0.04 264);
+
+  --emerald: oklch(0.65 0.14 155);
+  --emerald-foreground: oklch(0.12 0.04 155);
+
+  --border: oklch(0.3 0.03 264);
+  --input: oklch(0.3 0.03 264);
+  --ring: oklch(0.82 0.14 82);
+
+  --gradient-hero: radial-gradient(ellipse at top, oklch(0.28 0.06 264) 0%, oklch(0.14 0.04 264) 60%, oklch(0.1 0.03 264) 100%);
+  --shadow-elegant: 0 30px 80px -30px oklch(0.05 0.02 264 / 0.7);
+}
+
 @layer base {
   * { border-color: var(--color-border); }
   html { scroll-behavior: smooth; }

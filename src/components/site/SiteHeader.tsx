@@ -1,0 +1,99 @@
+import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Moon, Sun } from "lucide-react";
+
+type Lang = "ar" | "en";
+
+const NAV = {
+  ar: [
+    { href: "#allah", label: "الله" },
+    { href: "#prophet", label: "محمد ﷺ" },
+    { href: "#why", label: "لماذا الإسلام؟" },
+    { href: "#doubts", label: "شبهات" },
+    { href: "#shahada", label: "الشهادة" },
+    { href: "#contact", label: "تواصل" },
+  ],
+  en: [
+    { href: "#allah", label: "Allah" },
+    { href: "#prophet", label: "Muhammad ﷺ" },
+    { href: "#why", label: "Why Islam?" },
+    { href: "#doubts", label: "Doubts" },
+    { href: "#shahada", label: "Shahada" },
+    { href: "#contact", label: "Contact" },
+  ],
+};
+
+function ThemeToggle() {
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    setDark(document.documentElement.classList.contains("dark"));
+  }, []);
+  function toggle() {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("noor-theme", next ? "dark" : "light");
+    } catch {}
+  }
+  return (
+    <button
+      onClick={toggle}
+      aria-label="Toggle theme"
+      className="w-9 h-9 rounded-full border border-border/60 flex items-center justify-center hover:border-gold/60 transition"
+    >
+      {dark ? <Sun className="w-4 h-4 text-gold" /> : <Moon className="w-4 h-4 text-primary" />}
+    </button>
+  );
+}
+
+export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
+  const nav = NAV[lang];
+  const ctaHref = "#shahada";
+  const cta = lang === "ar" ? "ابدأ الرحلة" : "Begin the journey";
+  const otherLang: Lang = lang === "ar" ? "en" : "ar";
+  const otherLabel = lang === "ar" ? "EN" : "ع";
+  const otherTo = lang === "ar" ? "/en" : "/";
+
+  return (
+    <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-background/70 border-b border-border/40">
+      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <Link to={lang === "ar" ? "/" : "/en"} className="flex items-center gap-2 shrink-0">
+          <span className="w-8 h-8 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display text-sm font-bold">
+            ن
+          </span>
+          <span className="font-display text-lg font-semibold text-primary tracking-widest">NOOR</span>
+        </Link>
+
+        <nav
+          className={`hidden lg:flex items-center gap-7 text-sm text-foreground/80 ${
+            lang === "ar" ? "font-arabic" : ""
+          }`}
+        >
+          {nav.map((item) => (
+            <a key={item.href} href={item.href} className="hover:text-gold transition">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-3 shrink-0">
+          <Link
+            to={otherTo}
+            aria-label={`Switch to ${otherLang}`}
+            className="text-xs font-display font-bold tracking-widest px-3 h-9 inline-flex items-center rounded-full border border-border/60 hover:border-gold/60 hover:text-gold transition"
+          >
+            {otherLabel}
+          </Link>
+          <ThemeToggle />
+          <a
+            href={ctaHref}
+            className="hidden md:inline-flex items-center px-5 h-9 rounded-full bg-gold-gradient text-primary text-sm font-semibold hover:shadow-glow transition-shadow"
+          >
+            {cta}
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+}
