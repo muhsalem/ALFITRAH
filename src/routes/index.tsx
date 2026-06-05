@@ -453,6 +453,9 @@ function Index() {
         </div>
       </section>
 
+      {/* AFTER SHAHADA — practical 5 steps */}
+      <NextSteps lang="ar" />
+
       {/* CONTACT */}
       <ContactForm lang="ar" />
 
