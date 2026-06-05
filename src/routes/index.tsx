@@ -2,6 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import heroBg from "@/assets/hero-bg.jpg";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ContactForm } from "@/components/site/ContactForm";
+import { QuranPlayer } from "@/components/site/QuranPlayer";
+import { JesusInIslam } from "@/components/site/JesusInIslam";
+import { NextSteps } from "@/components/site/NextSteps";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -291,6 +294,31 @@ function Index() {
               en: "Terrorism and Islam?",
               a: "﴿ مَن قَتَلَ نَفْسًا... فَكَأَنَّمَا قَتَلَ النَّاسَ جَمِيعًا ﴾. قتلُ نفسٍ واحدةٍ ظلمًا = قتلُ البشرية كلّها في ميزان الله.",
             },
+            {
+              q: "لماذا الحجاب؟",
+              en: "Why the hijab?",
+              a: "الحجاب ليس قمعًا، بل تحريرٌ من نظرة الناس. القيمةُ في عقلكِ وروحكِ، لا في جسدكِ المعروض. وهو اختيارٌ بين العبدِ وربّه، لا يُفرض بقوّة أحد.",
+            },
+            {
+              q: "لماذا حُرّمت الخمر؟",
+              en: "Why is alcohol forbidden?",
+              a: "لأنها تُذهب العقل — وأكرمُ ما في الإنسان عقله. كلّ جريمة، حادث، طلاق، اعتداء في حالة سُكر = ثمنٌ يدفعه المجتمع كلُّه. الإسلام يحمي قبل أن يُعالج.",
+            },
+            {
+              q: "موقف الإسلام من المثلية؟",
+              en: "Islam and same-sex relations?",
+              a: "الإسلام يُفرّق بين الميل (لا يُحاسَب عليه) والفعل (يُحاسَب). نفس الموقف لكلّ الأديان السماوية. ليس كرهًا للشخص، بل تنظيمًا للعلاقة بما يحفظ الأسرة والفطرة.",
+            },
+            {
+              q: "لماذا حُرّم الربا (الفوائد البنكية)؟",
+              en: "Why is interest (riba) forbidden?",
+              a: "لأنه يُثري الغنيّ على حساب الفقير دون مخاطرة. الأزمات المالية الكبرى (٢٠٠٨ مثلًا) سببها الربا. الإسلام يقدّم بديلًا: شراكةٌ في الربح والخسارة.",
+            },
+            {
+              q: "هل يجب أن أتعلّم العربية؟",
+              en: "Do I need to learn Arabic?",
+              a: "لا. مليارُ مسلمٍ غير عربيّ. تكفي بضع آياتٍ قصيرة للصلاة، والباقي يأتي مع الوقت بمحبّة، لا بإجبار. الله يفهمك بأيّ لغة تدعوه بها.",
+            },
           ].map((d) => (
             <details key={d.en} className="group rounded-2xl border border-border/60 bg-card hover:border-gold/40 transition-colors overflow-hidden">
               <summary className="cursor-pointer list-none p-7 flex items-start justify-between gap-6">
@@ -340,6 +368,12 @@ function Index() {
           </div>
         </div>
       </section>
+
+      {/* JESUS IN ISLAM — bridge for Christians */}
+      <JesusInIslam lang="ar" />
+
+      {/* QURAN AUDIO PLAYER */}
+      <QuranPlayer lang="ar" />
 
       {/* SHAHADA */}
       <section id="shahada" className="relative py-28 md:py-40 px-6 bg-hero text-white overflow-hidden">
@@ -405,12 +439,10 @@ function Index() {
 
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a
-              href="https://wa.me/?text=I%20want%20to%20learn%20about%20Islam"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#contact"
               className="px-8 py-4 rounded-full bg-gold-gradient text-primary font-semibold hover:scale-[1.02] transition-transform shadow-glow"
             >
-              تواصل مع داعية عبر واتساب
+              تواصل معنا الآن
             </a>
             <a
               href="https://quran.com"
@@ -426,6 +458,9 @@ function Index() {
           </div>
         </div>
       </section>
+
+      {/* AFTER SHAHADA — practical 5 steps */}
+      <NextSteps lang="ar" />
 
       {/* CONTACT */}
       <ContactForm lang="ar" />
