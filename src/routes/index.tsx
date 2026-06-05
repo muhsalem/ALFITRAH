@@ -433,12 +433,10 @@ function Index() {
 
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a
-              href="https://wa.me/?text=I%20want%20to%20learn%20about%20Islam"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#contact"
               className="px-8 py-4 rounded-full bg-gold-gradient text-primary font-semibold hover:scale-[1.02] transition-transform shadow-glow"
             >
-              تواصل مع داعية عبر واتساب
+              تواصل معنا الآن
             </a>
             <a
               href="https://quran.com"
