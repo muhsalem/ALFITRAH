@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/site/ContactForm";
 import { QuranPlayer } from "@/components/site/QuranPlayer";
 import { JesusInIslam } from "@/components/site/JesusInIslam";
 import { NextSteps } from "@/components/site/NextSteps";
+import { Stories } from "@/components/site/Stories";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -338,36 +339,8 @@ function Index() {
         </div>
       </Section>
 
-      {/* STORIES */}
-      <section id="stories" className="relative py-24 md:py-32 px-6 bg-secondary/40">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <div className="inline-block text-xs tracking-[0.4em] font-display text-gold mb-4 uppercase">REAL JOURNEYS</div>
-            <h2 className="font-arabic text-4xl md:text-6xl font-bold text-primary mb-3 text-balance">
-              قصصُ اعتناقٍ للإسلام
-            </h2>
-            <p className="text-sm text-muted-foreground" dir="ltr">Stories of new Muslims</p>
-            <div className="mx-auto mt-6 h-px w-24 bg-gold-gradient" />
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              { name: "Yusuf Estes", from: "🇺🇸 USA · Former Christian Preacher", quote: "بحثتُ ٥٠ عامًا. وجدتُ الإجابةَ في القرآن — كتابٌ يخاطبني أنا." },
-              { name: "Lauren Booth", from: "🇬🇧 UK · Journalist", quote: "دخلتُ مسجدًا في إيران، فشعرتُ بسلامٍ لم أعرفه طوال حياتي." },
-              { name: "Malcolm X", from: "🇺🇸 USA · After his Hajj, 1964", quote: "في مكّة رأيتُ بشرًا من كلّ لون يصلّون جنبًا إلى جنب. هذا هو الإسلام." },
-            ].map((s) => (
-              <article key={s.name} className="bg-background rounded-2xl p-8 border border-border/60 hover:shadow-elegant hover:border-emerald/40 transition-all">
-                <div className="text-5xl text-gold/30 font-display leading-none mb-4">"</div>
-                <p className="font-arabic text-lg leading-loose text-foreground/85 mb-6">{s.quote}</p>
-                <div className="pt-4 border-t border-border/50">
-                  <div className="font-display font-semibold text-primary" dir="ltr">{s.name}</div>
-                  <div className="text-xs text-muted-foreground mt-1" dir="ltr">{s.from}</div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* STORIES — real conversion journeys */}
+      <Stories lang="ar" />
 
       {/* JESUS IN ISLAM — bridge for Christians */}
       <JesusInIslam lang="ar" />
