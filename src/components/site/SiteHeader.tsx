@@ -1,6 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun, Menu } from "lucide-react";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetTitle,
+} from "@/components/ui/sheet";
 
 type Lang = "ar" | "en";
 
@@ -9,6 +15,7 @@ const NAV = {
     { href: "#allah", label: "الله" },
     { href: "#prophet", label: "محمد ﷺ" },
     { href: "#why", label: "لماذا الإسلام؟" },
+    { href: "#stories", label: "قصص" },
     { href: "#doubts", label: "شبهات" },
     { href: "#jesus", label: "عيسى" },
     { href: "#listen", label: "اسمع" },
@@ -19,6 +26,7 @@ const NAV = {
     { href: "#allah", label: "Allah" },
     { href: "#prophet", label: "Muhammad ﷺ" },
     { href: "#why", label: "Why Islam?" },
+    { href: "#stories", label: "Stories" },
     { href: "#doubts", label: "Doubts" },
     { href: "#jesus", label: "Jesus" },
     { href: "#listen", label: "Listen" },
@@ -44,6 +52,7 @@ function ThemeToggle() {
     <button
       onClick={toggle}
       aria-label="Toggle theme"
+      aria-pressed={dark}
       className="w-9 h-9 rounded-full border border-border/60 flex items-center justify-center hover:border-gold/60 transition"
     >
       {dark ? <Sun className="w-4 h-4 text-gold" /> : <Moon className="w-4 h-4 text-primary" />}
@@ -58,6 +67,7 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
   const otherLang: Lang = lang === "ar" ? "en" : "ar";
   const otherLabel = lang === "ar" ? "EN" : "ع";
   const otherTo = lang === "ar" ? "/en" : "/";
+  const [open, setOpen] = useState(false);
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-background/70 border-b border-border/40">
@@ -70,7 +80,7 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
         </Link>
 
         <nav
-          className={`hidden lg:flex items-center gap-7 text-sm text-foreground/80 ${
+          className={`hidden lg:flex items-center gap-6 text-sm text-foreground/80 ${
             lang === "ar" ? "font-arabic" : ""
           }`}
         >
@@ -81,7 +91,7 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <Link
             to={otherTo}
             aria-label={`Switch to ${otherLang}`}
@@ -96,6 +106,48 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
           >
             {cta}
           </a>
+
+          {/* Mobile menu */}
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <button
+                aria-label="Open menu"
+                className="lg:hidden w-9 h-9 rounded-full border border-border/60 flex items-center justify-center hover:border-gold/60 transition"
+              >
+                <Menu className="w-4 h-4" />
+              </button>
+            </SheetTrigger>
+            <SheetContent
+              side={lang === "ar" ? "right" : "left"}
+              className="w-[280px] bg-background"
+            >
+              <SheetTitle className="font-display text-primary tracking-widest text-base">
+                NOOR — نور
+              </SheetTitle>
+              <nav
+                className={`mt-8 flex flex-col gap-1 ${lang === "ar" ? "font-arabic text-right" : ""}`}
+                dir={lang === "ar" ? "rtl" : "ltr"}
+              >
+                {nav.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="px-4 py-3 rounded-xl text-base text-foreground/85 hover:bg-accent hover:text-gold transition"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+                <a
+                  href={ctaHref}
+                  onClick={() => setOpen(false)}
+                  className="mt-6 px-5 py-3 rounded-full bg-gold-gradient text-primary text-sm font-semibold text-center"
+                >
+                  {cta}
+                </a>
+              </nav>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </header>
