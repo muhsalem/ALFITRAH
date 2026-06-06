@@ -58,9 +58,9 @@
   --accent: oklch(0.95 0.02 90);
   --accent-foreground: oklch(0.24 0.06 264);
 
-  /* Gold #D4A017 */
-  --gold: oklch(0.74 0.14 80);
-  --gold-foreground: oklch(0.2 0.04 264);
+  /* Copper Rose #B86F4A — replaces gold: warmer, earthier, less cliché */
+  --gold: oklch(0.62 0.12 40);
+  --gold-foreground: oklch(0.99 0.01 80);
 
   /* Emerald #2E8B57 */
   --emerald: oklch(0.55 0.13 155);
