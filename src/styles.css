@@ -136,7 +136,7 @@
 
 @utility arabesque {
   background-image:
-    radial-gradient(circle at 20% 20%, oklch(0.62 0.12 40 / 0.09) 0, transparent 40%),
+    radial-gradient(circle at 20% 20%, oklch(0.66 0.14 195 / 0.10) 0, transparent 40%),
     radial-gradient(circle at 80% 60%, oklch(0.55 0.13 155 / 0.08) 0, transparent 40%);
 }
 
@@ -145,7 +145,7 @@
   100% { background-position: 200% 0; }
 }
 @utility animate-shimmer {
-  background: linear-gradient(90deg, transparent, oklch(0.62 0.12 40 / 0.3), transparent);
+  background: linear-gradient(90deg, transparent, oklch(0.66 0.14 195 / 0.35), transparent);
   background-size: 200% 100%;
   animation: shimmer 3s linear infinite;
 }
