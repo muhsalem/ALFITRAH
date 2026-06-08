@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/site/ContactForm";
 import { QuranPlayer } from "@/components/site/QuranPlayer";
 import { JesusInIslam } from "@/components/site/JesusInIslam";
 import { NextSteps } from "@/components/site/NextSteps";
+import { MuslimJourney } from "@/components/site/MuslimJourney";
 import { Stories } from "@/components/site/Stories";
 
 export const Route = createFileRoute("/")({
