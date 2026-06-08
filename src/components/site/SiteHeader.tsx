@@ -20,6 +20,7 @@ const NAV = {
     { href: "#jesus", label: "عيسى" },
     { href: "#listen", label: "اسمع" },
     { href: "#shahada", label: "الشهادة" },
+    { href: "#journey", label: "رحلة المسلم" },
     { href: "#contact", label: "تواصل" },
   ],
   en: [
@@ -31,6 +32,7 @@ const NAV = {
     { href: "#jesus", label: "Jesus" },
     { href: "#listen", label: "Listen" },
     { href: "#shahada", label: "Shahada" },
+    { href: "#journey", label: "Journey" },
     { href: "#contact", label: "Contact" },
   ],
 };
