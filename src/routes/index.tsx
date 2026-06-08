@@ -436,6 +436,10 @@ function Index() {
       {/* AFTER SHAHADA — practical 5 steps */}
       <NextSteps lang="ar" />
 
+      {/* MUSLIM JOURNEY — Islam → Iman → Ihsan + essentials */}
+      <MuslimJourney lang="ar" />
+
+
       {/* CONTACT */}
       <ContactForm lang="ar" />
 
