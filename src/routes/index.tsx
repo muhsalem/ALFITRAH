@@ -351,6 +351,9 @@ function Index() {
       {/* QURAN AUDIO PLAYER */}
       <QuranPlayer lang="ar" />
 
+      {/* HADITH — Bukhari & Muslim */}
+      <HadithSection lang="ar" />
+
       {/* SHAHADA */}
       <section id="shahada" className="relative py-28 md:py-40 px-6 bg-hero text-white overflow-hidden">
         <div className="absolute inset-0 arabesque opacity-40" />
