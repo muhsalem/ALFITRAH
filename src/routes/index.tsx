@@ -444,6 +444,9 @@ function Index() {
       {/* MUSLIM JOURNEY — Islam → Iman → Ihsan + essentials */}
       <MuslimJourney lang="ar" />
 
+      {/* NEW MUSLIM STARTER PACK — comprehensive bundle */}
+      <NewMuslimBundle lang="ar" />
+
 
       {/* CONTACT */}
       <ContactForm lang="ar" />
