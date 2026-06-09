@@ -235,6 +235,14 @@ function EnglishPage() {
         </div>
       </section>
 
+      <Stories lang="en" />
+      <JesusInIslam lang="en" />
+      <QuranPlayer lang="en" />
+      <HadithSection lang="en" />
+      <NextSteps lang="en" />
+      <MuslimJourney lang="en" />
+      <NewMuslimBundle lang="en" />
+
       <ContactForm lang="en" />
 
       <footer className="bg-background border-t border-border/50 py-14 px-6">
