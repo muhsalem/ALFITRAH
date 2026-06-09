@@ -1,12 +1,14 @@
 import { useRef, useState } from "react";
-import { Play, Pause } from "lucide-react";
+import { Play, Pause, BookOpen, Headphones, ExternalLink } from "lucide-react";
 
 type Track = {
   id: string;
   arName: string;
   enName: string;
   src: string;
+  arabic: string;
   translation: string;
+  ref: string;
 };
 
 const TRACKS: Track[] = [
@@ -15,6 +17,9 @@ const TRACKS: Track[] = [
     arName: "سورة الفاتحة",
     enName: "Al-Fātiḥa · The Opening",
     src: "https://server8.mp3quran.net/afs/001.mp3",
+    ref: "1 · 7 آيات",
+    arabic:
+      "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
     translation:
       "In the name of Allah, the Most Merciful — All praise is for Allah, Lord of all worlds — The Most Merciful — Master of the Day of Judgment — You alone we worship, You alone we ask for help — Guide us to the straight path — The path of those You have blessed, not of those who earned anger, nor of those who went astray.",
   },
@@ -23,13 +28,61 @@ const TRACKS: Track[] = [
     arName: "سورة الإخلاص",
     enName: "Al-Ikhlāṣ · Pure Sincerity",
     src: "https://server8.mp3quran.net/afs/112.mp3",
+    ref: "112 · 4 آيات",
+    arabic:
+      "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
     translation:
       "Say: He is Allah, the One — Allah, the Eternal Refuge — He neither begets nor is born — And none is comparable to Him.",
+  },
+  {
+    id: "falaq",
+    arName: "سورة الفلق",
+    enName: "Al-Falaq · The Daybreak",
+    src: "https://server8.mp3quran.net/afs/113.mp3",
+    ref: "113 · 5 آيات",
+    arabic:
+      "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+    translation:
+      "Say: I seek refuge in the Lord of the daybreak — from the evil of what He created — from the evil of darkness when it settles — from the evil of those who blow on knots — and from the evil of the envier when he envies.",
+  },
+  {
+    id: "nas",
+    arName: "سورة الناس",
+    enName: "An-Nās · Mankind",
+    src: "https://server8.mp3quran.net/afs/114.mp3",
+    ref: "114 · 6 آيات",
+    arabic:
+      "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
+    translation:
+      "Say: I seek refuge in the Lord of mankind — the King of mankind — the God of mankind — from the evil of the retreating whisperer — who whispers in the breasts of mankind — from jinn and men.",
+  },
+  {
+    id: "kawthar",
+    arName: "سورة الكوثر",
+    enName: "Al-Kawthar · Abundance",
+    src: "https://server8.mp3quran.net/afs/108.mp3",
+    ref: "108 · 3 آيات",
+    arabic:
+      "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ",
+    translation:
+      "Indeed, We have granted you Al-Kawthar (abundance) — So pray to your Lord and sacrifice — Indeed, your enemy is the one cut off.",
+  },
+  {
+    id: "asr",
+    arName: "سورة العصر",
+    enName: "Al-ʿAsr · The Time",
+    src: "https://server8.mp3quran.net/afs/103.mp3",
+    ref: "103 · 3 آيات",
+    arabic:
+      "وَالْعَصْرِ ۝ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ",
+    translation:
+      "By time — Indeed, mankind is in loss — Except for those who believe and do righteous deeds, and advise one another to truth, and advise one another to patience.",
   },
 ];
 
 export function QuranPlayer({ lang = "ar" }: { lang?: "ar" | "en" }) {
   const [active, setActive] = useState<string | null>(null);
+  const [mode, setMode] = useState<"listen" | "read">("listen");
   const audios = useRef<Record<string, HTMLAudioElement | null>>({});
 
   function toggle(t: Track) {
@@ -50,19 +103,18 @@ export function QuranPlayer({ lang = "ar" }: { lang?: "ar" | "en" }) {
     }
   }
 
-  const title =
-    lang === "ar" ? "اسمع كلامَ الله" : "Listen to the Word of God";
+  const title = lang === "ar" ? "كلامُ الله — اسمع واقرأ" : "The Word of God — Listen & Read";
   const sub =
     lang === "ar"
-      ? "بصوت الشيخ مشاري راشد العفاسي — تلاوة هادئة بترجمة معاني"
-      : "Recited by Sh. Mishary Rashid Al-Afasy — with English meaning";
+      ? "بصوت الشيخ مشاري العفاسي · مع النصّ العربي وترجمة المعاني"
+      : "Recited by Sh. Mishary Al-Afasy · with Arabic text and English meaning";
 
   return (
     <section id="listen" className="py-24 md:py-28 px-6 bg-secondary/40">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
+        <div className="text-center mb-10">
           <div className="text-xs tracking-[0.4em] font-display text-gold mb-4 uppercase">
-            LISTEN
+            QURAN
           </div>
           <h2
             className={`text-4xl md:text-5xl font-bold text-primary mb-3 text-balance ${
@@ -75,6 +127,30 @@ export function QuranPlayer({ lang = "ar" }: { lang?: "ar" | "en" }) {
             {sub}
           </p>
           <div className="mx-auto mt-6 h-px w-24 bg-gold-gradient" />
+        </div>
+
+        {/* Mode tabs */}
+        <div className="flex justify-center mb-8">
+          <div className="inline-flex rounded-full border border-border/60 bg-background p-1">
+            <button
+              onClick={() => setMode("listen")}
+              className={`inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm transition ${
+                mode === "listen" ? "bg-gold-gradient text-primary font-semibold" : "text-foreground/70"
+              }`}
+            >
+              <Headphones className="w-4 h-4" />
+              {lang === "ar" ? "استمع" : "Listen"}
+            </button>
+            <button
+              onClick={() => setMode("read")}
+              className={`inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm transition ${
+                mode === "read" ? "bg-gold-gradient text-primary font-semibold" : "text-foreground/70"
+              }`}
+            >
+              <BookOpen className="w-4 h-4" />
+              {lang === "ar" ? "اقرأ" : "Read"}
+            </button>
+          </div>
         </div>
 
         <div className="space-y-4">
@@ -94,20 +170,31 @@ export function QuranPlayer({ lang = "ar" }: { lang?: "ar" | "en" }) {
                     {playing ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
                   </button>
                   <div className="flex-1 min-w-0">
-                    <div className="font-arabic text-2xl font-bold text-primary">
-                      {t.arName}
-                    </div>
-                    <div className="text-xs text-muted-foreground tracking-wide mt-1" dir="ltr">
-                      {t.enName}
+                    <div className="font-arabic text-2xl font-bold text-primary">{t.arName}</div>
+                    <div className="text-xs text-muted-foreground tracking-wide mt-1 flex items-center gap-2" dir="ltr">
+                      <span>{t.enName}</span>
+                      <span className="text-gold">·</span>
+                      <span>{t.ref}</span>
                     </div>
                   </div>
                 </div>
-                <p
-                  className="text-sm md:text-base text-foreground/75 leading-relaxed mt-5 italic border-t border-border/40 pt-4"
-                  dir="ltr"
-                >
-                  {t.translation}
-                </p>
+
+                {mode === "read" && (
+                  <>
+                    <p className="font-arabic text-xl md:text-2xl text-primary leading-[2.4] text-right mt-6 border-t border-border/40 pt-5" dir="rtl">
+                      {t.arabic}
+                    </p>
+                    <p className="text-sm md:text-base text-foreground/70 leading-relaxed mt-4 italic" dir="ltr">
+                      {t.translation}
+                    </p>
+                  </>
+                )}
+                {mode === "listen" && (
+                  <p className="text-sm text-foreground/70 leading-relaxed mt-5 italic border-t border-border/40 pt-4" dir="ltr">
+                    {t.translation}
+                  </p>
+                )}
+
                 <audio
                   ref={(el) => {
                     audios.current[t.id] = el;
@@ -119,6 +206,29 @@ export function QuranPlayer({ lang = "ar" }: { lang?: "ar" | "en" }) {
               </div>
             );
           })}
+        </div>
+
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <a
+            href="https://quran.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-gradient text-emerald-foreground text-sm font-semibold hover:scale-[1.02] transition"
+          >
+            <BookOpen className="w-4 h-4" />
+            {lang === "ar" ? "اقرأ القرآن كاملًا — quran.com" : "Read the full Quran — quran.com"}
+            <ExternalLink className="w-3 h-3" />
+          </a>
+          <a
+            href="https://mp3quran.net"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border text-sm hover:border-gold/60 transition"
+          >
+            <Headphones className="w-4 h-4" />
+            {lang === "ar" ? "اسمع كل القراء — mp3quran.net" : "All reciters — mp3quran.net"}
+            <ExternalLink className="w-3 h-3" />
+          </a>
         </div>
       </div>
     </section>

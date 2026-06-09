@@ -3,9 +3,11 @@ import heroBg from "@/assets/hero-bg.jpg";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ContactForm } from "@/components/site/ContactForm";
 import { QuranPlayer } from "@/components/site/QuranPlayer";
+import { HadithSection } from "@/components/site/HadithSection";
 import { JesusInIslam } from "@/components/site/JesusInIslam";
 import { NextSteps } from "@/components/site/NextSteps";
 import { MuslimJourney } from "@/components/site/MuslimJourney";
+import { NewMuslimBundle } from "@/components/site/NewMuslimBundle";
 import { Stories } from "@/components/site/Stories";
 
 export const Route = createFileRoute("/")({
@@ -349,6 +351,9 @@ function Index() {
       {/* QURAN AUDIO PLAYER */}
       <QuranPlayer lang="ar" />
 
+      {/* HADITH — Bukhari & Muslim */}
+      <HadithSection lang="ar" />
+
       {/* SHAHADA */}
       <section id="shahada" className="relative py-28 md:py-40 px-6 bg-hero text-white overflow-hidden">
         <div className="absolute inset-0 arabesque opacity-40" />
@@ -438,6 +443,9 @@ function Index() {
 
       {/* MUSLIM JOURNEY — Islam → Iman → Ihsan + essentials */}
       <MuslimJourney lang="ar" />
+
+      {/* NEW MUSLIM STARTER PACK — comprehensive bundle */}
+      <NewMuslimBundle lang="ar" />
 
 
       {/* CONTACT */}

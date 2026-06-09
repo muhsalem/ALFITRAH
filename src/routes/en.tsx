@@ -2,6 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import heroBg from "@/assets/hero-bg.jpg";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ContactForm } from "@/components/site/ContactForm";
+import { QuranPlayer } from "@/components/site/QuranPlayer";
+import { HadithSection } from "@/components/site/HadithSection";
+import { JesusInIslam } from "@/components/site/JesusInIslam";
+import { NextSteps } from "@/components/site/NextSteps";
+import { MuslimJourney } from "@/components/site/MuslimJourney";
+import { NewMuslimBundle } from "@/components/site/NewMuslimBundle";
+import { Stories } from "@/components/site/Stories";
 
 export const Route = createFileRoute("/en")({
   head: () => ({
@@ -227,6 +234,14 @@ function EnglishPage() {
           </div>
         </div>
       </section>
+
+      <Stories lang="en" />
+      <JesusInIslam lang="en" />
+      <QuranPlayer lang="en" />
+      <HadithSection lang="en" />
+      <NextSteps lang="en" />
+      <MuslimJourney lang="en" />
+      <NewMuslimBundle lang="en" />
 
       <ContactForm lang="en" />
 
