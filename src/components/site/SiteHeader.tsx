@@ -38,6 +38,7 @@ const NAV = {
     { href: "#prayer", label: "Prayer" },
     { href: "#journey", label: "Journey" },
     { href: "#bundle", label: "Starter Pack" },
+    { href: "#gift", label: "Free Gift" },
     { href: "#contact", label: "Contact" },
   ],
 };
