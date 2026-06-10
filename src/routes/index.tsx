@@ -453,6 +453,9 @@ function Index() {
       {/* NEW MUSLIM STARTER PACK — comprehensive bundle */}
       <NewMuslimBundle lang="ar" />
 
+      {/* GIFT BOX — free physical pack to your door */}
+      <GiftBox lang="ar" />
+
 
       {/* CONTACT */}
       <ContactForm lang="ar" />
