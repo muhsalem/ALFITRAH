@@ -11,6 +11,7 @@ import { NewMuslimBundle } from "@/components/site/NewMuslimBundle";
 import { Stories } from "@/components/site/Stories";
 import { PrayerGuide } from "@/components/site/PrayerGuide";
 import { ConvertNow } from "@/components/site/ConvertNow";
+import { GiftBox } from "@/components/site/GiftBox";
 
 export const Route = createFileRoute("/en")({
   head: () => ({
@@ -245,6 +246,7 @@ function EnglishPage() {
       <PrayerGuide lang="en" />
       <MuslimJourney lang="en" />
       <NewMuslimBundle lang="en" />
+      <GiftBox lang="en" />
 
       <ContactForm lang="en" />
 

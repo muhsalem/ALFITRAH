@@ -23,6 +23,7 @@ const NAV = {
     { href: "#prayer", label: "الصلاة" },
     { href: "#journey", label: "الرحلة" },
     { href: "#bundle", label: "الحقيبة" },
+    { href: "#gift", label: "الهديّة" },
     { href: "#contact", label: "تواصل" },
   ],
   en: [
@@ -37,6 +38,7 @@ const NAV = {
     { href: "#prayer", label: "Prayer" },
     { href: "#journey", label: "Journey" },
     { href: "#bundle", label: "Starter Pack" },
+    { href: "#gift", label: "Free Gift" },
     { href: "#contact", label: "Contact" },
   ],
 };
