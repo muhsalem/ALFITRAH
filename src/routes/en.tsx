@@ -242,10 +242,14 @@ function EnglishPage() {
       <QuranPlayer lang="en" />
       <HadithSection lang="en" />
       <NextSteps lang="en" />
+      <PrayerGuide lang="en" />
       <MuslimJourney lang="en" />
       <NewMuslimBundle lang="en" />
 
       <ContactForm lang="en" />
+
+      <ConvertNow lang="en" />
+
 
       <footer className="bg-background border-t border-border/50 py-14 px-6">
         <div className="max-w-6xl mx-auto text-center">
