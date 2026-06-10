@@ -52,10 +52,17 @@ const T = {
   },
 };
 
+const SHAHADA_AR = "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ";
+const SHAHADA_EN =
+  "I bear witness that there is no god but Allah, and that Muhammad is the Messenger of Allah.";
+
 export function ConvertNow({ lang = "ar" }: { lang?: Lang }) {
   const submit = useServerFn(submitContactMessage);
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
+  const [copied, setCopied] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const utterRef = useRef<SpeechSynthesisUtterance | null>(null);
   const L = T[lang];
   const dir = lang === "ar" ? "rtl" : "ltr";
 
@@ -66,6 +73,46 @@ export function ConvertNow({ lang = "ar" }: { lang?: Lang }) {
     };
   }, [open]);
 
+  useEffect(() => {
+    return () => {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
+  function copyShahada() {
+    const txt = `${SHAHADA_AR}\n${SHAHADA_EN}`;
+    navigator.clipboard?.writeText(txt).then(
+      () => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1800);
+      },
+      () => setCopied(false),
+    );
+  }
+
+  function playAudio() {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (playing) {
+      window.speechSynthesis.cancel();
+      setPlaying(false);
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(SHAHADA_AR);
+    u.lang = "ar-SA";
+    u.rate = 0.78;
+    u.pitch = 1;
+    const voices = window.speechSynthesis.getVoices();
+    const arVoice = voices.find((v) => v.lang?.toLowerCase().startsWith("ar"));
+    if (arVoice) u.voice = arVoice;
+    u.onend = () => setPlaying(false);
+    u.onerror = () => setPlaying(false);
+    utterRef.current = u;
+    window.speechSynthesis.speak(u);
+    setPlaying(true);
+  }
+
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -74,8 +121,9 @@ export function ConvertNow({ lang = "ar" }: { lang?: Lang }) {
     try {
       const name = String(fd.get("name") ?? "");
       const contact = String(fd.get("contact") ?? "");
+      const when = String(fd.get("when") ?? "");
       const note = String(fd.get("note") ?? "");
-      const message = `[SHAHADA INTENT]\nContact: ${contact || "—"}\nNote: ${note || "—"}`;
+      const message = `[SHAHADA INTENT]\nContact: ${contact || "—"}\nBest time: ${when || "—"}\nNote: ${note || "—"}`;
       await submit({
         data: {
           name: name || "New Muslim",
@@ -143,13 +191,49 @@ export function ConvertNow({ lang = "ar" }: { lang?: Lang }) {
                 <div className="mx-auto mt-4 h-px w-20 bg-gold-gradient" />
               </div>
 
-              {/* Shahada banner */}
-              <div className="bg-primary text-primary-foreground rounded-2xl p-5 md:p-7 mb-6 text-center arabesque-bg">
-                <p className="font-arabic text-xl md:text-3xl leading-[1.9] font-semibold">
+              {/* Shahada banner with copy + audio */}
+              <div className="bg-primary text-primary-foreground rounded-2xl p-5 md:p-7 mb-3 text-center arabesque-bg">
+                <p
+                  className="font-arabic text-xl md:text-3xl leading-[1.9] font-semibold select-all"
+                  dir="rtl"
+                >
                   أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ
                   <br />
                   <span className="text-gold">وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ</span>
                 </p>
+                <p className="mt-3 text-xs md:text-sm text-white/70 italic" dir="ltr">
+                  {SHAHADA_EN}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
+                <button
+                  type="button"
+                  onClick={copyShahada}
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs rounded-full border border-border hover:border-gold/60 hover:text-gold transition"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied
+                    ? lang === "ar"
+                      ? "تم النسخ"
+                      : "Copied"
+                    : lang === "ar"
+                      ? "انسخ النص"
+                      : "Copy text"}
+                </button>
+                <button
+                  type="button"
+                  onClick={playAudio}
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs rounded-full border border-border hover:border-gold/60 hover:text-gold transition"
+                >
+                  {playing ? <Square className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                  {playing
+                    ? lang === "ar"
+                      ? "إيقاف"
+                      : "Stop"
+                    : lang === "ar"
+                      ? "تذكير صوتي"
+                      : "Listen"}
+                </button>
               </div>
 
               {status === "ok" ? (
@@ -200,6 +284,15 @@ export function ConvertNow({ lang = "ar" }: { lang?: Lang }) {
                     />
                   </div>
                   <div>
+                    <label className="block text-sm font-semibold text-foreground/80 mb-2">{L.when}</label>
+                    <input
+                      type="datetime-local"
+                      name="when"
+                      dir="ltr"
+                      className="w-full rounded-xl border border-border bg-background px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/60 transition"
+                    />
+                  </div>
+                  <div>
                     <label className="block text-sm font-semibold text-foreground/80 mb-2">{L.note}</label>
                     <textarea
                       name="note"
@@ -230,3 +323,4 @@ export function ConvertNow({ lang = "ar" }: { lang?: Lang }) {
     </>
   );
 }
+
