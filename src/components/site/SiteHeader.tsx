@@ -20,6 +20,7 @@ const NAV = {
     { href: "#listen", label: "القرآن" },
     { href: "#hadith", label: "الحديث" },
     { href: "#shahada", label: "الشهادة" },
+    { href: "#prayer", label: "الصلاة" },
     { href: "#journey", label: "الرحلة" },
     { href: "#bundle", label: "الحقيبة" },
     { href: "#contact", label: "تواصل" },
