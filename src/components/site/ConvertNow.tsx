@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { submitContactMessage } from "@/lib/contact.functions";
-import { Sparkles, X } from "lucide-react";
+import { Sparkles, X, Copy, Check, Volume2, Square } from "lucide-react";
 
 type Lang = "ar" | "en";
 
