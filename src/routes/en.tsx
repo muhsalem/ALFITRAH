@@ -9,6 +9,8 @@ import { NextSteps } from "@/components/site/NextSteps";
 import { MuslimJourney } from "@/components/site/MuslimJourney";
 import { NewMuslimBundle } from "@/components/site/NewMuslimBundle";
 import { Stories } from "@/components/site/Stories";
+import { PrayerGuide } from "@/components/site/PrayerGuide";
+import { ConvertNow } from "@/components/site/ConvertNow";
 
 export const Route = createFileRoute("/en")({
   head: () => ({
@@ -240,10 +242,14 @@ function EnglishPage() {
       <QuranPlayer lang="en" />
       <HadithSection lang="en" />
       <NextSteps lang="en" />
+      <PrayerGuide lang="en" />
       <MuslimJourney lang="en" />
       <NewMuslimBundle lang="en" />
 
       <ContactForm lang="en" />
+
+      <ConvertNow lang="en" />
+
 
       <footer className="bg-background border-t border-border/50 py-14 px-6">
         <div className="max-w-6xl mx-auto text-center">

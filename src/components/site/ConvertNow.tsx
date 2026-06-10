@@ -1,0 +1,230 @@
+import { useEffect, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { submitContactMessage } from "@/lib/contact.functions";
+import { Sparkles, X } from "lucide-react";
+
+type Lang = "ar" | "en";
+
+const T = {
+  ar: {
+    fab: "أريد أن أُسلم الآن",
+    title: "أهلًا بك في رحلة النور",
+    subtitle: "خطوة واحدة صادقة تُغيّر حياتك كلّها. نحن معك.",
+    name: "اسمك (أو كنيتك)",
+    contact: "بريد إلكتروني أو واتساب (اختياري — للمتابعة)",
+    note: "كلمة للداعية (اختياري)",
+    send: "أعلن إسلامي الآن",
+    sending: "جارٍ الإرسال…",
+    success: "مبروك! بدأت حياةً جديدة 🌿",
+    error: "تعذّر الإرسال. حاول مرة أخرى.",
+    nextTitle: "ما الذي يحدث الآن؟",
+    steps: [
+      { t: "انطق الشهادة بصدق", b: "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ." },
+      { t: "اغتسل غُسْلَ الإسلام", b: "غسلٌ كاملٌ للجسد — رمزٌ لبدايةٍ نقيّة." },
+      { t: "تعلّم الوضوء والصلاة", b: "ابدأ بالفاتحة و٥ صلوات يوميًا. سنرسل لك أسهل دليل." },
+      { t: "تواصل مع مسلمين موثوقين", b: "اطلب أقرب مسجد أو مرشد — لا تمشِ وحدك." },
+    ],
+    privacy: "بياناتك سرّية. لن تُعرض ولن تُباع.",
+    close: "إغلاق",
+  },
+  en: {
+    fab: "I want to embrace Islam now",
+    title: "Welcome to the journey of light",
+    subtitle: "One sincere step that changes your whole life. We are with you.",
+    name: "Your name (or nickname)",
+    contact: "Email or WhatsApp (optional — for follow-up)",
+    note: "A note to the mentor (optional)",
+    send: "Declare my Islam now",
+    sending: "Sending…",
+    success: "Congratulations! A new life begins 🌿",
+    error: "Could not send. Please try again.",
+    nextTitle: "What happens now?",
+    steps: [
+      { t: "Say the Shahada sincerely", b: "I bear witness that there is no god but Allah, and Muhammad is the Messenger of Allah." },
+      { t: "Take a full bath (Ghusl)", b: "A full-body wash — a symbol of a pure new beginning." },
+      { t: "Learn Wudu and Prayer", b: "Start with Al-Fātiḥa and 5 daily prayers. We'll send you the simplest guide." },
+      { t: "Connect with trusted Muslims", b: "Ask for the nearest mosque or mentor — don't walk alone." },
+    ],
+    privacy: "Your data is private. Never displayed, never sold.",
+    close: "Close",
+  },
+};
+
+export function ConvertNow({ lang = "ar" }: { lang?: Lang }) {
+  const submit = useServerFn(submitContactMessage);
+  const [open, setOpen] = useState(false);
+  const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
+  const L = T[lang];
+  const dir = lang === "ar" ? "rtl" : "ltr";
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    setStatus("loading");
+    try {
+      const name = String(fd.get("name") ?? "");
+      const contact = String(fd.get("contact") ?? "");
+      const note = String(fd.get("note") ?? "");
+      const message = `[SHAHADA INTENT]\nContact: ${contact || "—"}\nNote: ${note || "—"}`;
+      await submit({
+        data: {
+          name: name || "New Muslim",
+          email: contact.includes("@") ? contact : "",
+          message,
+          website: "",
+          lang,
+        },
+      });
+      setStatus("ok");
+      form.reset();
+    } catch (err) {
+      console.error(err);
+      setStatus("err");
+    }
+  }
+
+  return (
+    <>
+      {/* Floating Action Button */}
+      <button
+        onClick={() => setOpen(true)}
+        aria-label={L.fab}
+        className={`fixed bottom-5 ${lang === "ar" ? "left-5" : "right-5"} z-40 group inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-gold-gradient text-primary font-semibold shadow-glow hover:scale-105 transition-transform ${
+          lang === "ar" ? "font-arabic" : ""
+        }`}
+      >
+        <Sparkles className="w-4 h-4" />
+        <span className="text-sm md:text-base">{L.fab}</span>
+        <span className="absolute inset-0 rounded-full bg-gold/40 animate-ping opacity-40 -z-10" />
+      </button>
+
+      {/* Modal */}
+      {open && (
+        <div
+          className="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-black/60 backdrop-blur-sm animate-fade-in p-0 md:p-6"
+          onClick={() => setOpen(false)}
+          dir={dir}
+        >
+          <div
+            className="relative bg-background w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-3xl md:rounded-3xl border border-gold/30 shadow-glow animate-scale-in"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setOpen(false)}
+              aria-label={L.close}
+              className={`absolute top-4 ${lang === "ar" ? "left-4" : "right-4"} w-9 h-9 rounded-full bg-secondary hover:bg-accent flex items-center justify-center transition`}
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="p-6 md:p-10">
+              <div className="text-center mb-6">
+                <div className="inline-block text-[10px] tracking-[0.4em] font-display text-gold mb-3 uppercase">
+                  THE MOMENT
+                </div>
+                <h2
+                  className={`text-2xl md:text-4xl font-bold text-primary mb-2 text-balance ${
+                    lang === "ar" ? "font-arabic" : "font-display"
+                  }`}
+                >
+                  {L.title}
+                </h2>
+                <p className="text-sm text-muted-foreground">{L.subtitle}</p>
+                <div className="mx-auto mt-4 h-px w-20 bg-gold-gradient" />
+              </div>
+
+              {/* Shahada banner */}
+              <div className="bg-primary text-primary-foreground rounded-2xl p-5 md:p-7 mb-6 text-center arabesque-bg">
+                <p className="font-arabic text-xl md:text-3xl leading-[1.9] font-semibold">
+                  أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ
+                  <br />
+                  <span className="text-gold">وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ</span>
+                </p>
+              </div>
+
+              {status === "ok" ? (
+                <div className="text-center py-8">
+                  <div className="text-5xl mb-4">🌿</div>
+                  <h3
+                    className={`text-2xl font-bold text-emerald mb-3 ${
+                      lang === "ar" ? "font-arabic" : "font-display"
+                    }`}
+                  >
+                    {L.success}
+                  </h3>
+                  <div className={`text-start max-w-md mx-auto ${lang === "ar" ? "font-arabic" : ""}`}>
+                    <h4 className="font-bold text-primary mb-3">{L.nextTitle}</h4>
+                    <ol className="space-y-3">
+                      {L.steps.map((s, i) => (
+                        <li key={i} className="flex gap-3">
+                          <span className="shrink-0 w-7 h-7 rounded-full bg-gold-gradient text-primary text-sm font-bold flex items-center justify-center">
+                            {i + 1}
+                          </span>
+                          <div>
+                            <div className="font-semibold text-primary">{s.t}</div>
+                            <div className="text-sm text-foreground/75 leading-relaxed">{s.b}</div>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={onSubmit} className={`space-y-4 ${lang === "ar" ? "font-arabic" : ""}`}>
+                  <div>
+                    <label className="block text-sm font-semibold text-foreground/80 mb-2">{L.name}</label>
+                    <input
+                      required
+                      name="name"
+                      maxLength={100}
+                      className="w-full rounded-xl border border-border bg-background px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/60 transition"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-foreground/80 mb-2">{L.contact}</label>
+                    <input
+                      name="contact"
+                      maxLength={255}
+                      dir="ltr"
+                      className="w-full rounded-xl border border-border bg-background px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/60 transition"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-foreground/80 mb-2">{L.note}</label>
+                    <textarea
+                      name="note"
+                      rows={3}
+                      maxLength={1000}
+                      className="w-full rounded-xl border border-border bg-background px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/60 transition resize-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={status === "loading"}
+                    className="w-full px-6 py-4 rounded-full bg-gold-gradient text-primary font-bold text-lg hover:shadow-glow transition disabled:opacity-60"
+                  >
+                    {status === "loading" ? L.sending : L.send}
+                  </button>
+
+                  {status === "err" && (
+                    <p className="text-destructive text-sm text-center font-semibold">{L.error}</p>
+                  )}
+                  <p className="text-xs text-muted-foreground text-center">{L.privacy}</p>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
