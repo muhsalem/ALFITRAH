@@ -34,6 +34,7 @@ const T = {
     subtitle: "One sincere step that changes your whole life. We are with you.",
     name: "Your name (or nickname)",
     contact: "Email or WhatsApp (optional — for follow-up)",
+    when: "Best time to contact you (optional)",
     note: "A note to the mentor (optional)",
     send: "Declare my Islam now",
     sending: "Sending…",
