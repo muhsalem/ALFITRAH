@@ -459,10 +459,6 @@ function Index() {
       {/* Floating "I want to embrace Islam now" */}
       <ConvertNow lang="ar" />
 
-
-      {/* CONTACT */}
-      <ContactForm lang="ar" />
-
       {/* FOOTER */}
       <footer className="bg-background border-t border-border/50 py-14 px-6">
         <div className="max-w-6xl mx-auto text-center">
