@@ -246,6 +246,7 @@ function EnglishPage() {
       <PrayerGuide lang="en" />
       <MuslimJourney lang="en" />
       <NewMuslimBundle lang="en" />
+      <GiftBox lang="en" />
 
       <ContactForm lang="en" />
 
