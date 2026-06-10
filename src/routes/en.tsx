@@ -9,6 +9,8 @@ import { NextSteps } from "@/components/site/NextSteps";
 import { MuslimJourney } from "@/components/site/MuslimJourney";
 import { NewMuslimBundle } from "@/components/site/NewMuslimBundle";
 import { Stories } from "@/components/site/Stories";
+import { PrayerGuide } from "@/components/site/PrayerGuide";
+import { ConvertNow } from "@/components/site/ConvertNow";
 
 export const Route = createFileRoute("/en")({
   head: () => ({
