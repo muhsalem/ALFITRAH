@@ -443,11 +443,21 @@ function Index() {
       {/* AFTER SHAHADA — practical 5 steps */}
       <NextSteps lang="ar" />
 
+      {/* PRAYER / WUDU / GHUSL — step-by-step */}
+      <PrayerGuide lang="ar" />
+
       {/* MUSLIM JOURNEY — Islam → Iman → Ihsan + essentials */}
       <MuslimJourney lang="ar" />
 
       {/* NEW MUSLIM STARTER PACK — comprehensive bundle */}
       <NewMuslimBundle lang="ar" />
+
+
+      {/* CONTACT */}
+      <ContactForm lang="ar" />
+
+      {/* Floating "I want to embrace Islam now" */}
+      <ConvertNow lang="ar" />
 
 
       {/* CONTACT */}
