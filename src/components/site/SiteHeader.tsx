@@ -24,6 +24,8 @@ const NAV = {
     { href: "#journey", label: "الرحلة" },
     { href: "#bundle", label: "الحقيبة" },
     { href: "#gift", label: "الهديّة" },
+    { href: "#sects", label: "تحذير" },
+    { href: "#live", label: "داعية" },
     { href: "#contact", label: "تواصل" },
   ],
   en: [
@@ -39,6 +41,8 @@ const NAV = {
     { href: "#journey", label: "Journey" },
     { href: "#bundle", label: "Starter Pack" },
     { href: "#gift", label: "Free Gift" },
+    { href: "#sects", label: "Warning" },
+    { href: "#live", label: "Mentor" },
     { href: "#contact", label: "Contact" },
   ],
 };

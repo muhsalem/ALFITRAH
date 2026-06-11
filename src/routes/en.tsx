@@ -12,6 +12,11 @@ import { Stories } from "@/components/site/Stories";
 import { PrayerGuide } from "@/components/site/PrayerGuide";
 import { ConvertNow } from "@/components/site/ConvertNow";
 import { GiftBox } from "@/components/site/GiftBox";
+import { SafetyBanner } from "@/components/site/SafetyBanner";
+import { DeviantSects } from "@/components/site/DeviantSects";
+import { LiveDawah } from "@/components/site/LiveDawah";
+import { FiqhDisclaimer } from "@/components/site/FiqhDisclaimer";
+import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/en")({
   head: () => ({
@@ -248,8 +253,13 @@ function EnglishPage() {
       <NewMuslimBundle lang="en" />
       <GiftBox lang="en" />
 
+      <DeviantSects lang="en" />
+      <LiveDawah lang="en" />
+      <FiqhDisclaimer lang="en" />
+
       <ContactForm lang="en" />
 
+      <SafetyBanner lang="en" />
       <ConvertNow lang="en" />
 
 
@@ -263,6 +273,13 @@ function EnglishPage() {
             This website is a continuing charity (Sadaqah Jāriyah) — we ask God to guide hearts through it.
           </p>
           <p className="text-xs text-muted-foreground tracking-wider">Free to share · Made with love for humanity</p>
+          <nav className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs">
+            <a href="/privacy?lang=en" className="text-muted-foreground hover:text-gold transition">Privacy Policy</a>
+            <span className="text-border">•</span>
+            <a href="/terms?lang=en" className="text-muted-foreground hover:text-gold transition">Terms of Use</a>
+            <span className="text-border">•</span>
+            <Link to="/" className="text-muted-foreground hover:text-gold transition">العربية</Link>
+          </nav>
         </div>
       </footer>
     </main>
