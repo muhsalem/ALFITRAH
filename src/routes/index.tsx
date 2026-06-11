@@ -12,6 +12,11 @@ import { Stories } from "@/components/site/Stories";
 import { PrayerGuide } from "@/components/site/PrayerGuide";
 import { ConvertNow } from "@/components/site/ConvertNow";
 import { GiftBox } from "@/components/site/GiftBox";
+import { SafetyBanner } from "@/components/site/SafetyBanner";
+import { DeviantSects } from "@/components/site/DeviantSects";
+import { LiveDawah } from "@/components/site/LiveDawah";
+import { FiqhDisclaimer } from "@/components/site/FiqhDisclaimer";
+import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -456,9 +461,20 @@ function Index() {
       {/* GIFT BOX — free physical pack to your door */}
       <GiftBox lang="ar" />
 
+      {/* DEVIANT SECTS WARNING */}
+      <DeviantSects lang="ar" />
+
+      {/* LIVE DA'WAH */}
+      <LiveDawah lang="ar" />
+
+      {/* FIQH DISCLAIMER */}
+      <FiqhDisclaimer lang="ar" />
 
       {/* CONTACT */}
       <ContactForm lang="ar" />
+
+      {/* Safety + cookie banner */}
+      <SafetyBanner lang="ar" />
 
       {/* Floating "I want to embrace Islam now" */}
       <ConvertNow lang="ar" />
@@ -476,6 +492,13 @@ function Index() {
           <p className="text-xs text-muted-foreground tracking-wider" dir="ltr">
             A continuing charity (Sadaqah Jāriyah) · Free to share · Made with love for humanity
           </p>
+          <nav className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs">
+            <Link to="/privacy" className="text-muted-foreground hover:text-gold transition">سياسة الخصوصية</Link>
+            <span className="text-border">•</span>
+            <Link to="/terms" className="text-muted-foreground hover:text-gold transition">شروط الاستخدام</Link>
+            <span className="text-border">•</span>
+            <Link to="/en" className="text-muted-foreground hover:text-gold transition">English</Link>
+          </nav>
           <p className="mt-8 font-arabic text-sm text-muted-foreground">
             ﴿ وَمَن أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ ﴾
           </p>
