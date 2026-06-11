@@ -274,9 +274,9 @@ function EnglishPage() {
           </p>
           <p className="text-xs text-muted-foreground tracking-wider">Free to share · Made with love for humanity</p>
           <nav className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs">
-            <Link to="/privacy" search={{ lang: "en" } as never} className="text-muted-foreground hover:text-gold transition">Privacy Policy</Link>
+            <a href="/privacy?lang=en" className="text-muted-foreground hover:text-gold transition">Privacy Policy</a>
             <span className="text-border">•</span>
-            <Link to="/terms" search={{ lang: "en" } as never} className="text-muted-foreground hover:text-gold transition">Terms of Use</Link>
+            <a href="/terms?lang=en" className="text-muted-foreground hover:text-gold transition">Terms of Use</a>
             <span className="text-border">•</span>
             <Link to="/" className="text-muted-foreground hover:text-gold transition">العربية</Link>
           </nav>
