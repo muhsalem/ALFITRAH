@@ -16,6 +16,9 @@ import { SafetyBanner } from "@/components/site/SafetyBanner";
 import { DeviantSects } from "@/components/site/DeviantSects";
 import { LiveDawah } from "@/components/site/LiveDawah";
 import { FiqhDisclaimer } from "@/components/site/FiqhDisclaimer";
+import { PillarsOfFaith } from "@/components/site/PillarsOfFaith";
+import { DeepDoubts } from "@/components/site/DeepDoubts";
+import { DawahChat } from "@/components/site/DawahChat";
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/en")({
@@ -248,6 +251,8 @@ function EnglishPage() {
       <QuranPlayer lang="en" />
       <HadithSection lang="en" />
       <NextSteps lang="en" />
+      <PillarsOfFaith lang="en" />
+      <DeepDoubts lang="en" />
       <PrayerGuide lang="en" />
       <MuslimJourney lang="en" />
       <NewMuslimBundle lang="en" />
@@ -255,6 +260,7 @@ function EnglishPage() {
 
       <DeviantSects lang="en" />
       <LiveDawah lang="en" />
+      <DawahChat lang="en" />
       <FiqhDisclaimer lang="en" />
 
       <ContactForm lang="en" />
