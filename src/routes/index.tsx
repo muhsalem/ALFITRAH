@@ -16,6 +16,9 @@ import { SafetyBanner } from "@/components/site/SafetyBanner";
 import { DeviantSects } from "@/components/site/DeviantSects";
 import { LiveDawah } from "@/components/site/LiveDawah";
 import { FiqhDisclaimer } from "@/components/site/FiqhDisclaimer";
+import { PillarsOfFaith } from "@/components/site/PillarsOfFaith";
+import { DeepDoubts } from "@/components/site/DeepDoubts";
+import { DawahChat } from "@/components/site/DawahChat";
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
@@ -449,6 +452,12 @@ function Index() {
       {/* AFTER SHAHADA — practical 5 steps */}
       <NextSteps lang="ar" />
 
+      {/* SIX PILLARS OF FAITH + 99 Names */}
+      <PillarsOfFaith lang="ar" />
+
+      {/* DEEP DOUBTS — 10 modern */}
+      <DeepDoubts lang="ar" />
+
       {/* PRAYER / WUDU / GHUSL — step-by-step */}
       <PrayerGuide lang="ar" />
 
@@ -478,6 +487,9 @@ function Index() {
 
       {/* Floating "I want to embrace Islam now" */}
       <ConvertNow lang="ar" />
+
+      {/* AI da'wah chat */}
+      <DawahChat lang="ar" />
 
       {/* FOOTER */}
       <footer className="bg-background border-t border-border/50 py-14 px-6">
