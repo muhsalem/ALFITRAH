@@ -9,14 +9,27 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ZhRouteImport } from './routes/zh'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as RuRouteImport } from './routes/ru'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as PtRouteImport } from './routes/pt'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as JaRouteImport } from './routes/ja'
+import { Route as HiRouteImport } from './routes/hi'
+import { Route as FrRouteImport } from './routes/fr'
+import { Route as EsRouteImport } from './routes/es'
 import { Route as EnRouteImport } from './routes/en'
+import { Route as DeRouteImport } from './routes/de'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 
+const ZhRoute = ZhRouteImport.update({
+  id: '/zh',
+  path: '/zh',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -27,9 +40,19 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RuRoute = RuRouteImport.update({
+  id: '/ru',
+  path: '/ru',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PtRoute = PtRouteImport.update({
+  id: '/pt',
+  path: '/pt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -37,9 +60,34 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JaRoute = JaRouteImport.update({
+  id: '/ja',
+  path: '/ja',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HiRoute = HiRouteImport.update({
+  id: '/hi',
+  path: '/hi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrRoute = FrRouteImport.update({
+  id: '/fr',
+  path: '/fr',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsRoute = EsRouteImport.update({
+  id: '/es',
+  path: '/es',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnRoute = EnRouteImport.update({
   id: '/en',
   path: '/en',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeRoute = DeRouteImport.update({
+  id: '/de',
+  path: '/de',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -55,74 +103,137 @@ const ApiChatRoute = ApiChatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/de': typeof DeRoute
   '/en': typeof EnRoute
+  '/es': typeof EsRoute
+  '/fr': typeof FrRoute
+  '/hi': typeof HiRoute
+  '/ja': typeof JaRoute
   '/privacy': typeof PrivacyRoute
+  '/pt': typeof PtRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/ru': typeof RuRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/de': typeof DeRoute
   '/en': typeof EnRoute
+  '/es': typeof EsRoute
+  '/fr': typeof FrRoute
+  '/hi': typeof HiRoute
+  '/ja': typeof JaRoute
   '/privacy': typeof PrivacyRoute
+  '/pt': typeof PtRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/ru': typeof RuRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/de': typeof DeRoute
   '/en': typeof EnRoute
+  '/es': typeof EsRoute
+  '/fr': typeof FrRoute
+  '/hi': typeof HiRoute
+  '/ja': typeof JaRoute
   '/privacy': typeof PrivacyRoute
+  '/pt': typeof PtRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/ru': typeof RuRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/de'
     | '/en'
+    | '/es'
+    | '/fr'
+    | '/hi'
+    | '/ja'
     | '/privacy'
+    | '/pt'
     | '/robots.txt'
+    | '/ru'
     | '/sitemap.xml'
     | '/terms'
+    | '/zh'
     | '/api/chat'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/de'
     | '/en'
+    | '/es'
+    | '/fr'
+    | '/hi'
+    | '/ja'
     | '/privacy'
+    | '/pt'
     | '/robots.txt'
+    | '/ru'
     | '/sitemap.xml'
     | '/terms'
+    | '/zh'
     | '/api/chat'
   id:
     | '__root__'
     | '/'
+    | '/de'
     | '/en'
+    | '/es'
+    | '/fr'
+    | '/hi'
+    | '/ja'
     | '/privacy'
+    | '/pt'
     | '/robots.txt'
+    | '/ru'
     | '/sitemap.xml'
     | '/terms'
+    | '/zh'
     | '/api/chat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DeRoute: typeof DeRoute
   EnRoute: typeof EnRoute
+  EsRoute: typeof EsRoute
+  FrRoute: typeof FrRoute
+  HiRoute: typeof HiRoute
+  JaRoute: typeof JaRoute
   PrivacyRoute: typeof PrivacyRoute
+  PtRoute: typeof PtRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
+  RuRoute: typeof RuRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  ZhRoute: typeof ZhRoute
   ApiChatRoute: typeof ApiChatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/zh': {
+      id: '/zh'
+      path: '/zh'
+      fullPath: '/zh'
+      preLoaderRoute: typeof ZhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -137,11 +248,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ru': {
+      id: '/ru'
+      path: '/ru'
+      fullPath: '/ru'
+      preLoaderRoute: typeof RuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/robots.txt': {
       id: '/robots.txt'
       path: '/robots.txt'
       fullPath: '/robots.txt'
       preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pt': {
+      id: '/pt'
+      path: '/pt'
+      fullPath: '/pt'
+      preLoaderRoute: typeof PtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -151,11 +276,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ja': {
+      id: '/ja'
+      path: '/ja'
+      fullPath: '/ja'
+      preLoaderRoute: typeof JaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hi': {
+      id: '/hi'
+      path: '/hi'
+      fullPath: '/hi'
+      preLoaderRoute: typeof HiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fr': {
+      id: '/fr'
+      path: '/fr'
+      fullPath: '/fr'
+      preLoaderRoute: typeof FrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es': {
+      id: '/es'
+      path: '/es'
+      fullPath: '/es'
+      preLoaderRoute: typeof EsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en': {
       id: '/en'
       path: '/en'
       fullPath: '/en'
       preLoaderRoute: typeof EnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/de': {
+      id: '/de'
+      path: '/de'
+      fullPath: '/de'
+      preLoaderRoute: typeof DeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -177,11 +337,19 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DeRoute: DeRoute,
   EnRoute: EnRoute,
+  EsRoute: EsRoute,
+  FrRoute: FrRoute,
+  HiRoute: HiRoute,
+  JaRoute: JaRoute,
   PrivacyRoute: PrivacyRoute,
+  PtRoute: PtRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
+  RuRoute: RuRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  ZhRoute: ZhRoute,
   ApiChatRoute: ApiChatRoute,
 }
 export const routeTree = rootRouteImport
