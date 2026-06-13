@@ -73,6 +73,35 @@ function ThemeToggle() {
   );
 }
 
+function LanguageMenu() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="relative">
+      <button
+        onClick={() => setOpen((v) => !v)}
+        aria-label="Choose language"
+        className="w-9 h-9 rounded-full border border-border/60 flex items-center justify-center hover:border-gold/60 transition"
+      >
+        <Globe className="w-4 h-4" />
+      </button>
+      {open && (
+        <div className="absolute end-0 mt-2 w-52 max-h-[70vh] overflow-auto rounded-xl border border-border/60 bg-background/95 backdrop-blur-xl shadow-elegant py-2 z-50">
+          {LANG_LIST.map((l) => (
+            <Link
+              key={l.code}
+              to={l.to}
+              onClick={() => setOpen(false)}
+              className="block px-4 py-2 text-sm hover:bg-accent hover:text-gold transition"
+            >
+              {l.name}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
   const nav = NAV[lang];
   const ctaHref = "#shahada";
