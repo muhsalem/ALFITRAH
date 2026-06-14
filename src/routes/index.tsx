@@ -19,6 +19,9 @@ import { FiqhDisclaimer } from "@/components/site/FiqhDisclaimer";
 import { PillarsOfFaith } from "@/components/site/PillarsOfFaith";
 import { DeepDoubts } from "@/components/site/DeepDoubts";
 import { DawahChat } from "@/components/site/DawahChat";
+import { AfterShahada } from "@/components/site/AfterShahada";
+import { ForYourBackground } from "@/components/site/ForYourBackground";
+import { WeeklyEmail } from "@/components/site/WeeklyEmail";
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
@@ -449,7 +452,11 @@ function Index() {
         </div>
       </section>
 
-      {/* AFTER SHAHADA — practical 5 steps */}
+      {/* FOR YOUR BACKGROUND — Christian / Atheist / Hindu / Jewish */}
+      <ForYourBackground lang="ar" />
+
+      {/* AFTER SHAHADA — real fears & practical 5 steps */}
+      <AfterShahada lang="ar" />
       <NextSteps lang="ar" />
 
       {/* SIX PILLARS OF FAITH + 99 Names */}
@@ -460,6 +467,9 @@ function Index() {
 
       {/* PRAYER / WUDU / GHUSL — step-by-step */}
       <PrayerGuide lang="ar" />
+
+      {/* WEEKLY EMAIL — for the undecided */}
+      <WeeklyEmail lang="ar" />
 
       {/* MUSLIM JOURNEY — Islam → Iman → Ihsan + essentials */}
       <MuslimJourney lang="ar" />

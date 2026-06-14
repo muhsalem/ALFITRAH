@@ -19,6 +19,9 @@ import { FiqhDisclaimer } from "@/components/site/FiqhDisclaimer";
 import { PillarsOfFaith } from "@/components/site/PillarsOfFaith";
 import { DeepDoubts } from "@/components/site/DeepDoubts";
 import { DawahChat } from "@/components/site/DawahChat";
+import { AfterShahada } from "@/components/site/AfterShahada";
+import { ForYourBackground } from "@/components/site/ForYourBackground";
+import { WeeklyEmail } from "@/components/site/WeeklyEmail";
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/en")({
@@ -246,14 +249,17 @@ function EnglishPage() {
         </div>
       </section>
 
+      <ForYourBackground lang="en" />
       <Stories lang="en" />
       <JesusInIslam lang="en" />
       <QuranPlayer lang="en" />
       <HadithSection lang="en" />
+      <AfterShahada lang="en" />
       <NextSteps lang="en" />
       <PillarsOfFaith lang="en" />
       <DeepDoubts lang="en" />
       <PrayerGuide lang="en" />
+      <WeeklyEmail lang="en" />
       <MuslimJourney lang="en" />
       <NewMuslimBundle lang="en" />
       <GiftBox lang="en" />
