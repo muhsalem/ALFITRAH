@@ -22,6 +22,8 @@ import { DawahChat } from "@/components/site/DawahChat";
 import { AfterShahada } from "@/components/site/AfterShahada";
 import { ForYourBackground } from "@/components/site/ForYourBackground";
 import { WeeklyEmail } from "@/components/site/WeeklyEmail";
+import { Proofs } from "@/components/site/Proofs";
+import { Compare } from "@/components/site/Compare";
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
@@ -454,6 +456,12 @@ function Index() {
 
       {/* FOR YOUR BACKGROUND — Christian / Atheist / Hindu / Jewish */}
       <ForYourBackground lang="ar" />
+
+      {/* COMPARE — Islam side-by-side */}
+      <Compare lang="ar" />
+
+      {/* PROOFS — why the Qur'an is not human */}
+      <Proofs lang="ar" />
 
       {/* AFTER SHAHADA — real fears & practical 5 steps */}
       <AfterShahada lang="ar" />
