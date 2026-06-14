@@ -19,6 +19,9 @@ import { FiqhDisclaimer } from "@/components/site/FiqhDisclaimer";
 import { PillarsOfFaith } from "@/components/site/PillarsOfFaith";
 import { DeepDoubts } from "@/components/site/DeepDoubts";
 import { DawahChat } from "@/components/site/DawahChat";
+import { AfterShahada } from "@/components/site/AfterShahada";
+import { ForYourBackground } from "@/components/site/ForYourBackground";
+import { WeeklyEmail } from "@/components/site/WeeklyEmail";
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
