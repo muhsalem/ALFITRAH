@@ -22,6 +22,8 @@ import { DawahChat } from "@/components/site/DawahChat";
 import { AfterShahada } from "@/components/site/AfterShahada";
 import { ForYourBackground } from "@/components/site/ForYourBackground";
 import { WeeklyEmail } from "@/components/site/WeeklyEmail";
+import { Proofs } from "@/components/site/Proofs";
+import { Compare } from "@/components/site/Compare";
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
