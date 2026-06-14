@@ -452,7 +452,11 @@ function Index() {
         </div>
       </section>
 
-      {/* AFTER SHAHADA — practical 5 steps */}
+      {/* FOR YOUR BACKGROUND — Christian / Atheist / Hindu / Jewish */}
+      <ForYourBackground lang="ar" />
+
+      {/* AFTER SHAHADA — real fears & practical 5 steps */}
+      <AfterShahada lang="ar" />
       <NextSteps lang="ar" />
 
       {/* SIX PILLARS OF FAITH + 99 Names */}
@@ -463,6 +467,9 @@ function Index() {
 
       {/* PRAYER / WUDU / GHUSL — step-by-step */}
       <PrayerGuide lang="ar" />
+
+      {/* WEEKLY EMAIL — for the undecided */}
+      <WeeklyEmail lang="ar" />
 
       {/* MUSLIM JOURNEY — Islam → Iman → Ihsan + essentials */}
       <MuslimJourney lang="ar" />
