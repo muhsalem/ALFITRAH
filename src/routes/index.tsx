@@ -457,6 +457,12 @@ function Index() {
       {/* FOR YOUR BACKGROUND — Christian / Atheist / Hindu / Jewish */}
       <ForYourBackground lang="ar" />
 
+      {/* COMPARE — Islam side-by-side */}
+      <Compare lang="ar" />
+
+      {/* PROOFS — why the Qur'an is not human */}
+      <Proofs lang="ar" />
+
       {/* AFTER SHAHADA — real fears & practical 5 steps */}
       <AfterShahada lang="ar" />
       <NextSteps lang="ar" />

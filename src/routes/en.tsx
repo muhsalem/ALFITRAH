@@ -252,6 +252,8 @@ function EnglishPage() {
       </section>
 
       <ForYourBackground lang="en" />
+      <Compare lang="en" />
+      <Proofs lang="en" />
       <Stories lang="en" />
       <JesusInIslam lang="en" />
       <QuranPlayer lang="en" />
