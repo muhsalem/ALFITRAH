@@ -147,7 +147,7 @@ export function ConvertNow({ lang = "ar" }: { lang?: Lang }) {
       <button
         onClick={() => setOpen(true)}
         aria-label={L.fab}
-        className={`fixed bottom-5 ${lang === "ar" ? "left-5" : "right-5"} z-40 group inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-gold-gradient text-primary font-semibold shadow-glow hover:scale-105 transition-transform ${
+        className={`fixed bottom-5 ${lang === "ar" ? "left-5" : "right-5"} z-40 group inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-gold-gradient text-white font-semibold shadow-glow hover:scale-105 transition-transform ${
           lang === "ar" ? "font-arabic" : ""
         }`}
       >
