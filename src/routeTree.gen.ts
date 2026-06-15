@@ -20,6 +20,7 @@ import { Route as JaRouteImport } from './routes/ja'
 import { Route as HiRouteImport } from './routes/hi'
 import { Route as FrRouteImport } from './routes/fr'
 import { Route as ForChristiansRouteImport } from './routes/for-christians'
+import { Route as ForAtheistsRouteImport } from './routes/for-atheists'
 import { Route as EsRouteImport } from './routes/es'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as DeRouteImport } from './routes/de'
@@ -81,6 +82,11 @@ const ForChristiansRoute = ForChristiansRouteImport.update({
   path: '/for-christians',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForAtheistsRoute = ForAtheistsRouteImport.update({
+  id: '/for-atheists',
+  path: '/for-atheists',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EsRoute = EsRouteImport.update({
   id: '/es',
   path: '/es',
@@ -112,6 +118,7 @@ export interface FileRoutesByFullPath {
   '/de': typeof DeRoute
   '/en': typeof EnRoute
   '/es': typeof EsRoute
+  '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRoute
   '/hi': typeof HiRoute
@@ -130,6 +137,7 @@ export interface FileRoutesByTo {
   '/de': typeof DeRoute
   '/en': typeof EnRoute
   '/es': typeof EsRoute
+  '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRoute
   '/hi': typeof HiRoute
@@ -149,6 +157,7 @@ export interface FileRoutesById {
   '/de': typeof DeRoute
   '/en': typeof EnRoute
   '/es': typeof EsRoute
+  '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRoute
   '/hi': typeof HiRoute
@@ -169,6 +178,7 @@ export interface FileRouteTypes {
     | '/de'
     | '/en'
     | '/es'
+    | '/for-atheists'
     | '/for-christians'
     | '/fr'
     | '/hi'
@@ -187,6 +197,7 @@ export interface FileRouteTypes {
     | '/de'
     | '/en'
     | '/es'
+    | '/for-atheists'
     | '/for-christians'
     | '/fr'
     | '/hi'
@@ -205,6 +216,7 @@ export interface FileRouteTypes {
     | '/de'
     | '/en'
     | '/es'
+    | '/for-atheists'
     | '/for-christians'
     | '/fr'
     | '/hi'
@@ -224,6 +236,7 @@ export interface RootRouteChildren {
   DeRoute: typeof DeRoute
   EnRoute: typeof EnRoute
   EsRoute: typeof EsRoute
+  ForAtheistsRoute: typeof ForAtheistsRoute
   ForChristiansRoute: typeof ForChristiansRoute
   FrRoute: typeof FrRoute
   HiRoute: typeof HiRoute
@@ -317,6 +330,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForChristiansRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/for-atheists': {
+      id: '/for-atheists'
+      path: '/for-atheists'
+      fullPath: '/for-atheists'
+      preLoaderRoute: typeof ForAtheistsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/es': {
       id: '/es'
       path: '/es'
@@ -360,6 +380,7 @@ const rootRouteChildren: RootRouteChildren = {
   DeRoute: DeRoute,
   EnRoute: EnRoute,
   EsRoute: EsRoute,
+  ForAtheistsRoute: ForAtheistsRoute,
   ForChristiansRoute: ForChristiansRoute,
   FrRoute: FrRoute,
   HiRoute: HiRoute,
