@@ -184,7 +184,7 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
                 <a
                   href={ctaHref}
                   onClick={() => setOpen(false)}
-                  className="mt-6 px-5 py-3 rounded-full bg-gold-gradient text-primary text-sm font-semibold text-center"
+                  className="mt-6 px-5 py-3 rounded-full bg-gold-gradient text-white text-sm font-semibold text-center"
                 >
                   {cta}
                 </a>
