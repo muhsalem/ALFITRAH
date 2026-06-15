@@ -145,7 +145,7 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
           <ThemeToggle />
           <a
             href={ctaHref}
-            className="hidden md:inline-flex items-center px-5 h-9 rounded-full bg-gold-gradient text-primary text-sm font-semibold hover:shadow-glow transition-shadow"
+            className="hidden md:inline-flex items-center px-5 h-9 rounded-full bg-gold-gradient text-white text-sm font-semibold hover:shadow-glow transition-shadow"
           >
             {cta}
           </a>
