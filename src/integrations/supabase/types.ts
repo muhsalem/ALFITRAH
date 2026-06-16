@@ -41,6 +41,51 @@ export type Database = {
         }
         Relationships: []
       }
+      donations: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          donation_type: string
+          donor_email: string | null
+          donor_name: string
+          id: string
+          lang: string
+          purpose: string | null
+          receipt_number: string
+          receipt_sent_at: string | null
+          status: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          currency?: string
+          donation_type: string
+          donor_email?: string | null
+          donor_name: string
+          id?: string
+          lang?: string
+          purpose?: string | null
+          receipt_number: string
+          receipt_sent_at?: string | null
+          status?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          donation_type?: string
+          donor_email?: string | null
+          donor_name?: string
+          id?: string
+          lang?: string
+          purpose?: string | null
+          receipt_number?: string
+          receipt_sent_at?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
