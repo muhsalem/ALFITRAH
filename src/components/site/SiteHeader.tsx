@@ -27,6 +27,7 @@ const NAV = {
     { href: "#gift", label: "الهديّة" },
     { href: "#sects", label: "تحذير" },
     { href: "#live", label: "داعية" },
+    { href: "/donate", label: "تبرّع" },
     { href: "#contact", label: "تواصل" },
   ],
   en: [
@@ -44,6 +45,7 @@ const NAV = {
     { href: "#gift", label: "Free Gift" },
     { href: "#sects", label: "Warning" },
     { href: "#live", label: "Mentor" },
+    { href: "/donate", label: "Donate" },
     { href: "#contact", label: "Contact" },
   ],
 };
