@@ -42,6 +42,7 @@ const NAV = {
     { href: "#listen", label: "Qur'an" },
     { href: "#hadith", label: "Hadith" },
     { href: "#shahada", label: "Shahada" },
+    { href: "#pre-faq", label: "Before Shahada" },
     { href: "#prayer", label: "Prayer" },
     { href: "#journey", label: "Journey" },
     { href: "#bundle", label: "Starter Pack" },
