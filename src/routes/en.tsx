@@ -269,6 +269,7 @@ function EnglishPage() {
       <HadithSection lang="en" />
       <AfterShahada lang="en" />
       <NextSteps lang="en" />
+      <BeginnerSchedule lang="en" />
       <PillarsOfFaith lang="en" />
       <DeepDoubts lang="en" />
       <PrayerGuide lang="en" />
