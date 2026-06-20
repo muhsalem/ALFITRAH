@@ -33,6 +33,7 @@ const NAV = {
     { href: "#contact", label: "تواصل" },
   ],
   en: [
+    { href: "#explore", label: "Explore" },
     { href: "#allah", label: "Allah" },
     { href: "#prophet", label: "Muhammad ﷺ" },
     { href: "#why", label: "Why Islam?" },
