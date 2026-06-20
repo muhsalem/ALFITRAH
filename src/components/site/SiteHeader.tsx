@@ -13,6 +13,7 @@ type Lang = "ar" | "en";
 
 const NAV = {
   ar: [
+    { href: "#explore", label: "استكشف" },
     { href: "#allah", label: "الله" },
     { href: "#prophet", label: "محمد ﷺ" },
     { href: "#why", label: "لماذا الإسلام؟" },
