@@ -26,6 +26,7 @@ import { Proofs } from "@/components/site/Proofs";
 import { Compare } from "@/components/site/Compare";
 import { ExploreOnly } from "@/components/site/ExploreOnly";
 import { PreConversionFAQ } from "@/components/site/PreConversionFAQ";
+import { BeginnerSchedule } from "@/components/site/BeginnerSchedule";
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/en")({
@@ -268,6 +269,7 @@ function EnglishPage() {
       <HadithSection lang="en" />
       <AfterShahada lang="en" />
       <NextSteps lang="en" />
+      <BeginnerSchedule lang="en" />
       <PillarsOfFaith lang="en" />
       <DeepDoubts lang="en" />
       <PrayerGuide lang="en" />
