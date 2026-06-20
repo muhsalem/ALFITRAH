@@ -24,6 +24,8 @@ import { ForYourBackground } from "@/components/site/ForYourBackground";
 import { WeeklyEmail } from "@/components/site/WeeklyEmail";
 import { Proofs } from "@/components/site/Proofs";
 import { Compare } from "@/components/site/Compare";
+import { ExploreOnly } from "@/components/site/ExploreOnly";
+import { PreConversionFAQ } from "@/components/site/PreConversionFAQ";
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/en")({
