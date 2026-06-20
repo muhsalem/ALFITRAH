@@ -215,6 +215,12 @@ function EnglishPage() {
         </div>
       </section>
 
+      {/* EXPLORE ONLY — no-pressure path */}
+      <ExploreOnly lang="en" />
+
+      {/* PRE-CONVERSION FAQ — real fears */}
+      <PreConversionFAQ lang="en" />
+
       {/* SHAHADA */}
       <section id="shahada" className="relative py-28 md:py-40 px-6 bg-hero text-white overflow-hidden">
         <div className="absolute inset-0 arabesque opacity-40" />
