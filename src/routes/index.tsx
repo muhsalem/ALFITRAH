@@ -178,6 +178,9 @@ function Index() {
         </div>
       </section>
 
+      {/* EXPLORE ONLY — no-pressure path for seekers */}
+      <ExploreOnly lang="ar" />
+
       {/* WHO IS ALLAH */}
       <Section
         id="allah"
