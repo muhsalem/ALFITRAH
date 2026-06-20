@@ -474,6 +474,7 @@ function Index() {
       {/* AFTER SHAHADA — real fears & practical 5 steps */}
       <AfterShahada lang="ar" />
       <NextSteps lang="ar" />
+      <BeginnerSchedule lang="ar" />
 
       {/* SIX PILLARS OF FAITH + 99 Names */}
       <PillarsOfFaith lang="ar" />
