@@ -13,6 +13,7 @@ type Lang = "ar" | "en";
 
 const NAV = {
   ar: [
+    { href: "#explore", label: "استكشف" },
     { href: "#allah", label: "الله" },
     { href: "#prophet", label: "محمد ﷺ" },
     { href: "#why", label: "لماذا الإسلام؟" },
@@ -21,6 +22,7 @@ const NAV = {
     { href: "#listen", label: "القرآن" },
     { href: "#hadith", label: "الحديث" },
     { href: "#shahada", label: "الشهادة" },
+    { href: "#pre-faq", label: "قبل الشهادة" },
     { href: "#prayer", label: "الصلاة" },
     { href: "#journey", label: "الرحلة" },
     { href: "#bundle", label: "الحقيبة" },
@@ -31,6 +33,7 @@ const NAV = {
     { href: "#contact", label: "تواصل" },
   ],
   en: [
+    { href: "#explore", label: "Explore" },
     { href: "#allah", label: "Allah" },
     { href: "#prophet", label: "Muhammad ﷺ" },
     { href: "#why", label: "Why Islam?" },
@@ -39,6 +42,7 @@ const NAV = {
     { href: "#listen", label: "Qur'an" },
     { href: "#hadith", label: "Hadith" },
     { href: "#shahada", label: "Shahada" },
+    { href: "#pre-faq", label: "Before Shahada" },
     { href: "#prayer", label: "Prayer" },
     { href: "#journey", label: "Journey" },
     { href: "#bundle", label: "Starter Pack" },

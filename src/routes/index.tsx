@@ -24,6 +24,8 @@ import { ForYourBackground } from "@/components/site/ForYourBackground";
 import { WeeklyEmail } from "@/components/site/WeeklyEmail";
 import { Proofs } from "@/components/site/Proofs";
 import { Compare } from "@/components/site/Compare";
+import { ExploreOnly } from "@/components/site/ExploreOnly";
+import { PreConversionFAQ } from "@/components/site/PreConversionFAQ";
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
@@ -175,6 +177,9 @@ function Index() {
           </p>
         </div>
       </section>
+
+      {/* EXPLORE ONLY — no-pressure path for seekers */}
+      <ExploreOnly lang="ar" />
 
       {/* WHO IS ALLAH */}
       <Section
@@ -369,6 +374,9 @@ function Index() {
 
       {/* HADITH — Bukhari & Muslim */}
       <HadithSection lang="ar" />
+
+      {/* PRE-CONVERSION FAQ — real fears before the Shahada */}
+      <PreConversionFAQ lang="ar" />
 
       {/* SHAHADA */}
       <section id="shahada" className="relative py-28 md:py-40 px-6 bg-hero text-white overflow-hidden">

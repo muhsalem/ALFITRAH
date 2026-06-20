@@ -24,6 +24,8 @@ import { ForYourBackground } from "@/components/site/ForYourBackground";
 import { WeeklyEmail } from "@/components/site/WeeklyEmail";
 import { Proofs } from "@/components/site/Proofs";
 import { Compare } from "@/components/site/Compare";
+import { ExploreOnly } from "@/components/site/ExploreOnly";
+import { PreConversionFAQ } from "@/components/site/PreConversionFAQ";
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/en")({
@@ -212,6 +214,12 @@ function EnglishPage() {
           </div>
         </div>
       </section>
+
+      {/* EXPLORE ONLY — no-pressure path */}
+      <ExploreOnly lang="en" />
+
+      {/* PRE-CONVERSION FAQ — real fears */}
+      <PreConversionFAQ lang="en" />
 
       {/* SHAHADA */}
       <section id="shahada" className="relative py-28 md:py-40 px-6 bg-hero text-white overflow-hidden">
