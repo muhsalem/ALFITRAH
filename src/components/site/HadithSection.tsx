@@ -189,6 +189,20 @@ export function HadithSection({ lang = "ar" }: { lang?: "ar" | "en" }) {
                 <p className="text-sm md:text-base text-foreground/75 leading-relaxed mt-4 italic border-t border-border/40 pt-4" dir="ltr">
                   “{h.english}”
                 </p>
+                <div className="mt-4 pt-4 border-t border-border/40">
+                  <Citation
+                    type="hadith"
+                    lang={lang}
+                    collectionAr={h.collectionAr}
+                    collectionEn={h.collectionEn}
+                    number={h.number}
+                    gradeAr={h.gradeAr}
+                    gradeEn={h.gradeEn}
+                    narratorAr={h.narratorAr}
+                    narratorEn={h.narratorEn}
+                    url={h.sunnahUrl}
+                  />
+                </div>
                 {h.audio && (
                   <audio
                     ref={(el) => {
