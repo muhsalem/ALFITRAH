@@ -2,6 +2,23 @@ import { CitationRow, type CitationProps } from "@/components/site/Citation";
 
 type Lang = "ar" | "en";
 
+const PROOF_CITATIONS: CitationProps[][] = [
+  [
+    { type: "quran", surahNumber: 53, surahAr: "النجم", surahEn: "An-Najm", ayah: "45-46" },
+    { type: "quran", surahNumber: 51, surahAr: "الذاريات", surahEn: "Adh-Dhariyat", ayah: "47" },
+    { type: "quran", surahNumber: 55, surahAr: "الرحمن", surahEn: "Ar-Rahman", ayah: "19-20" },
+    { type: "quran", surahNumber: 41, surahAr: "فصلت", surahEn: "Fussilat", ayah: "11" },
+  ],
+  [
+    { type: "quran", surahNumber: 30, surahAr: "الروم", surahEn: "Ar-Rum", ayah: "2-4" },
+    { type: "quran", surahNumber: 15, surahAr: "الحجر", surahEn: "Al-Hijr", ayah: "9" },
+  ],
+  [],
+  [
+    { type: "quran", surahNumber: 2, surahAr: "البقرة", surahEn: "Al-Baqarah", ayah: "23" },
+  ],
+];
+
 const CONTENT = {
   ar: {
     eyebrow: "البراهين",
