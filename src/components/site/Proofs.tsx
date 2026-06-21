@@ -99,7 +99,7 @@ export function Proofs({ lang = "ar" }: { lang?: Lang }) {
         </div>
 
         <div className="grid md:grid-cols-2 gap-5">
-          {c.cards.map((card) => (
+          {c.cards.map((card, idx) => (
             <article
               key={card.title}
               className="bg-card border border-border/60 rounded-2xl p-7 hover:border-gold/50 hover:shadow-elegant transition-all"
@@ -111,9 +111,13 @@ export function Proofs({ lang = "ar" }: { lang?: Lang }) {
               <p className={`text-foreground/85 leading-loose mb-4 ${isAr ? "font-arabic" : ""}`}>
                 {card.body}
               </p>
-              <p className="text-xs text-gold tracking-wide" dir="ltr">
-                {card.ref}
-              </p>
+              {PROOF_CITATIONS[idx]?.length ? (
+                <CitationRow items={PROOF_CITATIONS[idx]} lang={lang} />
+              ) : (
+                <p className="text-xs text-muted-foreground tracking-wide mt-3" dir={isAr ? "rtl" : "ltr"}>
+                  {card.ref}
+                </p>
+              )}
             </article>
           ))}
         </div>
