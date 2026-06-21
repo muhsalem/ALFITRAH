@@ -1,4 +1,23 @@
+import { CitationRow, type CitationProps } from "@/components/site/Citation";
+
 type Lang = "ar" | "en";
+
+const PROOF_CITATIONS: CitationProps[][] = [
+  [
+    { type: "quran", surahNumber: 53, surahAr: "النجم", surahEn: "An-Najm", ayah: "45-46" },
+    { type: "quran", surahNumber: 51, surahAr: "الذاريات", surahEn: "Adh-Dhariyat", ayah: "47" },
+    { type: "quran", surahNumber: 55, surahAr: "الرحمن", surahEn: "Ar-Rahman", ayah: "19-20" },
+    { type: "quran", surahNumber: 41, surahAr: "فصلت", surahEn: "Fussilat", ayah: "11" },
+  ],
+  [
+    { type: "quran", surahNumber: 30, surahAr: "الروم", surahEn: "Ar-Rum", ayah: "2-4" },
+    { type: "quran", surahNumber: 15, surahAr: "الحجر", surahEn: "Al-Hijr", ayah: "9" },
+  ],
+  [],
+  [
+    { type: "quran", surahNumber: 2, surahAr: "البقرة", surahEn: "Al-Baqarah", ayah: "23" },
+  ],
+];
 
 const CONTENT = {
   ar: {
@@ -97,7 +116,7 @@ export function Proofs({ lang = "ar" }: { lang?: Lang }) {
         </div>
 
         <div className="grid md:grid-cols-2 gap-5">
-          {c.cards.map((card) => (
+          {c.cards.map((card, idx) => (
             <article
               key={card.title}
               className="bg-card border border-border/60 rounded-2xl p-7 hover:border-gold/50 hover:shadow-elegant transition-all"
@@ -109,9 +128,13 @@ export function Proofs({ lang = "ar" }: { lang?: Lang }) {
               <p className={`text-foreground/85 leading-loose mb-4 ${isAr ? "font-arabic" : ""}`}>
                 {card.body}
               </p>
-              <p className="text-xs text-gold tracking-wide" dir="ltr">
-                {card.ref}
-              </p>
+              {PROOF_CITATIONS[idx]?.length ? (
+                <CitationRow items={PROOF_CITATIONS[idx]} lang={lang} />
+              ) : (
+                <p className="text-xs text-muted-foreground tracking-wide mt-3" dir={isAr ? "rtl" : "ltr"}>
+                  {card.ref}
+                </p>
+              )}
             </article>
           ))}
         </div>
