@@ -1,3 +1,5 @@
+import { CitationRow, type CitationProps } from "@/components/site/Citation";
+
 type Lang = "ar" | "en";
 
 const CONTENT = {
