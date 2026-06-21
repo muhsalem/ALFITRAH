@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Play, Pause, BookOpen, ExternalLink, ShieldCheck } from "lucide-react";
+import { Citation } from "@/components/site/Citation";
 
 type Hadith = {
   id: string;
@@ -11,6 +12,15 @@ type Hadith = {
   audio?: string;
   topicAr: string;
   topicEn: string;
+  // Documentation
+  collectionAr: string;
+  collectionEn: string;
+  number: string;
+  gradeAr: string;
+  gradeEn: string;
+  narratorAr: string;
+  narratorEn: string;
+  sunnahUrl: string;
 };
 
 const HADITHS: Hadith[] = [
