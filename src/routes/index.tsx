@@ -110,8 +110,12 @@ function PillarCard({ q, a, en, num }: { q: string; a: string; en: string; num: 
 
 function Index() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <SiteHeader lang="ar" />
+    <PersonaProvider lang="ar">
+      <main className="min-h-screen bg-background text-foreground">
+        <SiteHeader lang="ar" />
+        <PersonaSwitcher lang="ar" />
+
+
 
       {/* HERO */}
       <section id="top" className="relative min-h-screen flex items-center justify-center overflow-hidden">
