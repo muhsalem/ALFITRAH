@@ -27,6 +27,11 @@ import { Compare } from "@/components/site/Compare";
 import { ExploreOnly } from "@/components/site/ExploreOnly";
 import { PreConversionFAQ } from "@/components/site/PreConversionFAQ";
 import { BeginnerSchedule } from "@/components/site/BeginnerSchedule";
+import {
+  PersonaProvider,
+  PersonaOnly,
+  PersonaSwitcher,
+} from "@/components/site/PersonaGate";
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
