@@ -189,7 +189,9 @@ function Index() {
       </section>
 
       {/* EXPLORE ONLY — no-pressure path for seekers */}
-      <ExploreOnly lang="ar" />
+      <PersonaOnly show={["curious", "seeker", "doubts"]}>
+        <ExploreOnly lang="ar" />
+      </PersonaOnly>
 
       {/* WHO IS ALLAH */}
       <Section
