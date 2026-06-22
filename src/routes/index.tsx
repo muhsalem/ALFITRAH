@@ -553,6 +553,7 @@ function Index() {
           </p>
         </div>
       </footer>
-    </main>
+      </main>
+    </PersonaProvider>
   );
 }
