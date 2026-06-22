@@ -304,6 +304,7 @@ function Index() {
       </Section>
 
       {/* DOUBTS */}
+      <PersonaOnly show={["curious", "seeker", "doubts", "convinced"]}>
       <Section
         id="doubts"
         eyebrow="HONEST ANSWERS"
@@ -374,12 +375,15 @@ function Index() {
           ))}
         </div>
       </Section>
+      </PersonaOnly>
 
       {/* STORIES — real conversion journeys */}
       <Stories lang="ar" />
 
       {/* JESUS IN ISLAM — bridge for Christians */}
-      <JesusInIslam lang="ar" />
+      <PersonaOnly show={["curious", "seeker", "doubts", "convinced"]}>
+        <JesusInIslam lang="ar" />
+      </PersonaOnly>
 
       {/* QURAN AUDIO PLAYER */}
       <QuranPlayer lang="ar" />
@@ -388,9 +392,12 @@ function Index() {
       <HadithSection lang="ar" />
 
       {/* PRE-CONVERSION FAQ — real fears before the Shahada */}
-      <PreConversionFAQ lang="ar" />
+      <PersonaOnly show={["convinced", "doubts"]}>
+        <PreConversionFAQ lang="ar" />
+      </PersonaOnly>
 
       {/* SHAHADA */}
+      <PersonaOnly show={["seeker", "doubts", "convinced", "new-muslim"]}>
       <section id="shahada" className="relative py-28 md:py-40 px-6 bg-hero text-white overflow-hidden">
         <div className="absolute inset-0 arabesque opacity-40" />
         <div className="relative max-w-3xl mx-auto text-center">
@@ -473,44 +480,67 @@ function Index() {
           </div>
         </div>
       </section>
+      </PersonaOnly>
 
       {/* FOR YOUR BACKGROUND — Christian / Atheist / Hindu / Jewish */}
-      <ForYourBackground lang="ar" />
+      <PersonaOnly show={["curious", "seeker", "doubts"]}>
+        <ForYourBackground lang="ar" />
+      </PersonaOnly>
 
       {/* COMPARE — Islam side-by-side */}
-      <Compare lang="ar" />
+      <PersonaOnly show={["curious", "seeker", "doubts"]}>
+        <Compare lang="ar" />
+      </PersonaOnly>
 
       {/* PROOFS — why the Qur'an is not human */}
-      <Proofs lang="ar" />
+      <PersonaOnly show={["curious", "seeker", "doubts", "convinced"]}>
+        <Proofs lang="ar" />
+      </PersonaOnly>
 
       {/* AFTER SHAHADA — real fears & practical 5 steps */}
-      <AfterShahada lang="ar" />
-      <NextSteps lang="ar" />
-      <BeginnerSchedule lang="ar" />
+      <PersonaOnly show={["new-muslim", "convinced"]}>
+        <AfterShahada lang="ar" />
+        <NextSteps lang="ar" />
+        <BeginnerSchedule lang="ar" />
+      </PersonaOnly>
 
       {/* SIX PILLARS OF FAITH + 99 Names */}
-      <PillarsOfFaith lang="ar" />
+      <PersonaOnly show={["new-muslim", "convinced", "seeker"]}>
+        <PillarsOfFaith lang="ar" />
+      </PersonaOnly>
 
       {/* DEEP DOUBTS — 10 modern */}
-      <DeepDoubts lang="ar" />
+      <PersonaOnly show={["seeker", "doubts", "curious"]}>
+        <DeepDoubts lang="ar" />
+      </PersonaOnly>
 
       {/* PRAYER / WUDU / GHUSL — step-by-step */}
-      <PrayerGuide lang="ar" />
+      <PersonaOnly show={["new-muslim", "convinced"]}>
+        <PrayerGuide lang="ar" />
+      </PersonaOnly>
 
       {/* WEEKLY EMAIL — for the undecided */}
       <WeeklyEmail lang="ar" />
 
       {/* MUSLIM JOURNEY — Islam → Iman → Ihsan + essentials */}
-      <MuslimJourney lang="ar" />
+      <PersonaOnly show={["new-muslim"]}>
+        <MuslimJourney lang="ar" />
+      </PersonaOnly>
 
       {/* NEW MUSLIM STARTER PACK — comprehensive bundle */}
-      <NewMuslimBundle lang="ar" />
+      <PersonaOnly show={["new-muslim"]}>
+        <NewMuslimBundle lang="ar" />
+      </PersonaOnly>
 
       {/* GIFT BOX — free physical pack to your door */}
-      <GiftBox lang="ar" />
+      <PersonaOnly show={["new-muslim", "convinced"]}>
+        <GiftBox lang="ar" />
+      </PersonaOnly>
 
       {/* DEVIANT SECTS WARNING */}
-      <DeviantSects lang="ar" />
+      <PersonaOnly show={["new-muslim"]}>
+        <DeviantSects lang="ar" />
+      </PersonaOnly>
 
       {/* LIVE DA'WAH */}
       <LiveDawah lang="ar" />
