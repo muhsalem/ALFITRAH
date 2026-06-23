@@ -26,10 +26,7 @@ ${urls
     <loc>${u.loc}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>${u.loc.endsWith("/") ? "1.0" : "0.9"}</priority>
-    <xhtml:link rel="alternate" hreflang="ar" href="${origin}/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="${origin}/en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${origin}/"/>
+    <priority>${u.priority}</priority>
   </url>`,
   )
   .join("\n")}
