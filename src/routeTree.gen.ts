@@ -10,12 +10,15 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ZhRouteImport } from './routes/zh'
+import { Route as WomenRouteImport } from './routes/women'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ShariaMythsRouteImport } from './routes/sharia-myths'
 import { Route as RuRouteImport } from './routes/ru'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as PtRouteImport } from './routes/pt'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as JihadRouteImport } from './routes/jihad'
 import { Route as JaRouteImport } from './routes/ja'
 import { Route as HiRouteImport } from './routes/hi'
 import { Route as FrRouteImport } from './routes/fr'
@@ -35,6 +38,11 @@ const ZhRoute = ZhRouteImport.update({
   path: '/zh',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WomenRoute = WomenRouteImport.update({
+  id: '/women',
+  path: '/women',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -43,6 +51,11 @@ const TermsRoute = TermsRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShariaMythsRoute = ShariaMythsRouteImport.update({
+  id: '/sharia-myths',
+  path: '/sharia-myths',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RuRoute = RuRouteImport.update({
@@ -63,6 +76,11 @@ const PtRoute = PtRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JihadRoute = JihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JaRoute = JaRouteImport.update({
@@ -144,12 +162,15 @@ export interface FileRoutesByFullPath {
   '/fr': typeof FrRoute
   '/hi': typeof HiRoute
   '/ja': typeof JaRoute
+  '/jihad': typeof JihadRoute
   '/privacy': typeof PrivacyRoute
   '/pt': typeof PtRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRoute
+  '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/women': typeof WomenRoute
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
 }
@@ -166,12 +187,15 @@ export interface FileRoutesByTo {
   '/fr': typeof FrRoute
   '/hi': typeof HiRoute
   '/ja': typeof JaRoute
+  '/jihad': typeof JihadRoute
   '/privacy': typeof PrivacyRoute
   '/pt': typeof PtRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRoute
+  '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/women': typeof WomenRoute
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
 }
@@ -189,12 +213,15 @@ export interface FileRoutesById {
   '/fr': typeof FrRoute
   '/hi': typeof HiRoute
   '/ja': typeof JaRoute
+  '/jihad': typeof JihadRoute
   '/privacy': typeof PrivacyRoute
   '/pt': typeof PtRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRoute
+  '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/women': typeof WomenRoute
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
 }
@@ -213,12 +240,15 @@ export interface FileRouteTypes {
     | '/fr'
     | '/hi'
     | '/ja'
+    | '/jihad'
     | '/privacy'
     | '/pt'
     | '/robots.txt'
     | '/ru'
+    | '/sharia-myths'
     | '/sitemap.xml'
     | '/terms'
+    | '/women'
     | '/zh'
     | '/api/chat'
   fileRoutesByTo: FileRoutesByTo
@@ -235,12 +265,15 @@ export interface FileRouteTypes {
     | '/fr'
     | '/hi'
     | '/ja'
+    | '/jihad'
     | '/privacy'
     | '/pt'
     | '/robots.txt'
     | '/ru'
+    | '/sharia-myths'
     | '/sitemap.xml'
     | '/terms'
+    | '/women'
     | '/zh'
     | '/api/chat'
   id:
@@ -257,12 +290,15 @@ export interface FileRouteTypes {
     | '/fr'
     | '/hi'
     | '/ja'
+    | '/jihad'
     | '/privacy'
     | '/pt'
     | '/robots.txt'
     | '/ru'
+    | '/sharia-myths'
     | '/sitemap.xml'
     | '/terms'
+    | '/women'
     | '/zh'
     | '/api/chat'
   fileRoutesById: FileRoutesById
@@ -280,12 +316,15 @@ export interface RootRouteChildren {
   FrRoute: typeof FrRoute
   HiRoute: typeof HiRoute
   JaRoute: typeof JaRoute
+  JihadRoute: typeof JihadRoute
   PrivacyRoute: typeof PrivacyRoute
   PtRoute: typeof PtRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   RuRoute: typeof RuRoute
+  ShariaMythsRoute: typeof ShariaMythsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  WomenRoute: typeof WomenRoute
   ZhRoute: typeof ZhRoute
   ApiChatRoute: typeof ApiChatRoute
 }
@@ -297,6 +336,13 @@ declare module '@tanstack/react-router' {
       path: '/zh'
       fullPath: '/zh'
       preLoaderRoute: typeof ZhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/women': {
+      id: '/women'
+      path: '/women'
+      fullPath: '/women'
+      preLoaderRoute: typeof WomenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -311,6 +357,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sharia-myths': {
+      id: '/sharia-myths'
+      path: '/sharia-myths'
+      fullPath: '/sharia-myths'
+      preLoaderRoute: typeof ShariaMythsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ru': {
@@ -339,6 +392,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jihad': {
+      id: '/jihad'
+      path: '/jihad'
+      fullPath: '/jihad'
+      preLoaderRoute: typeof JihadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ja': {
@@ -448,12 +508,15 @@ const rootRouteChildren: RootRouteChildren = {
   FrRoute: FrRoute,
   HiRoute: HiRoute,
   JaRoute: JaRoute,
+  JihadRoute: JihadRoute,
   PrivacyRoute: PrivacyRoute,
   PtRoute: PtRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   RuRoute: RuRoute,
+  ShariaMythsRoute: ShariaMythsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  WomenRoute: WomenRoute,
   ZhRoute: ZhRoute,
   ApiChatRoute: ApiChatRoute,
 }
