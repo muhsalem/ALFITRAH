@@ -8,8 +8,15 @@ export const Route = createFileRoute("/sitemap.xml")({
         const origin = `${url.protocol}//${url.host}`;
         const lastmod = new Date().toISOString().split("T")[0];
         const urls = [
-          { loc: `${origin}/`, hreflang: "ar" },
-          { loc: `${origin}/en`, hreflang: "en" },
+          { loc: `${origin}/`, priority: "1.0" },
+          { loc: `${origin}/en`, priority: "0.9" },
+          { loc: `${origin}/about`, priority: "0.7" },
+          { loc: `${origin}/contact`, priority: "0.6" },
+          { loc: `${origin}/for-christians`, priority: "0.7" },
+          { loc: `${origin}/for-atheists`, priority: "0.7" },
+          { loc: `${origin}/donate`, priority: "0.5" },
+          { loc: `${origin}/privacy`, priority: "0.3" },
+          { loc: `${origin}/terms`, priority: "0.3" },
         ];
         const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
