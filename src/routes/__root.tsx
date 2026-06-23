@@ -101,11 +101,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "Noor — نور",
-          alternateName: "Discover Islam",
-          inLanguage: ["ar", "en"],
-          description: "A peaceful invitation to discover Islam — who is Allah, who is Muhammad ﷺ, and why Islam.",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "/#website",
+              name: "Noor — نور",
+              alternateName: "Discover Islam",
+              inLanguage: ["ar", "en"],
+              description:
+                "A peaceful invitation to discover Islam — who is Allah, who is Muhammad ﷺ, and why Islam.",
+            },
+            {
+              "@type": "Organization",
+              "@id": "/#org",
+              name: "Noor — نور",
+              url: "/",
+              logo: "/favicon.svg",
+            },
+          ],
         }),
       },
     ],
