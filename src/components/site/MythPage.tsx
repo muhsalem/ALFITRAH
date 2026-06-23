@@ -1,0 +1,110 @@
+import type { ReactNode } from "react";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { CitationRow, type CitationProps } from "@/components/site/Citation";
+import { AlertTriangle, Check, Link as LinkIcon } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+
+export type MythBlock = {
+  myth: string;
+  reality: string;
+  body: string[]; // paragraphs
+  citations?: CitationProps[];
+};
+
+export function MythPage({
+  eyebrow,
+  title,
+  intro,
+  blocks,
+  closing,
+}: {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  blocks: MythBlock[];
+  closing?: ReactNode;
+}) {
+  return (
+    <div dir="rtl" className="min-h-screen bg-background">
+      <SiteHeader lang="ar" />
+      <main className="pt-28 pb-24 px-6">
+        <section className="max-w-3xl mx-auto text-center mb-16">
+          <div className="text-[10px] tracking-[0.4em] text-gold font-display uppercase mb-4">
+            {eyebrow}
+          </div>
+          <h1 className="font-arabic text-4xl md:text-6xl font-bold text-primary mb-6 text-balance leading-tight">
+            {title}
+          </h1>
+          <p className="font-arabic text-lg text-foreground/75 leading-loose">
+            {intro}
+          </p>
+          <div className="mx-auto mt-8 h-px w-24 bg-gold-gradient" />
+        </section>
+
+        <section className="max-w-3xl mx-auto space-y-6">
+          {blocks.map((b, i) => (
+            <article
+              key={i}
+              className="rounded-3xl border border-border/60 bg-card overflow-hidden shadow-elegant"
+            >
+              <header className="px-6 md:px-8 pt-6 pb-4 bg-destructive/5 border-b border-destructive/15">
+                <div className="flex items-start gap-3">
+                  <span className="shrink-0 w-9 h-9 rounded-xl bg-destructive/15 text-destructive flex items-center justify-center">
+                    <AlertTriangle className="w-4 h-4" />
+                  </span>
+                  <div>
+                    <div className="text-[10px] tracking-[0.3em] font-display text-destructive uppercase mb-1">
+                      الشُّبهة
+                    </div>
+                    <p className="font-arabic text-base md:text-lg text-foreground/85 leading-relaxed">
+                      {b.myth}
+                    </p>
+                  </div>
+                </div>
+              </header>
+              <div className="px-6 md:px-8 py-6">
+                <div className="flex items-start gap-3 mb-4">
+                  <span className="shrink-0 w-9 h-9 rounded-xl bg-emerald/15 text-emerald flex items-center justify-center">
+                    <Check className="w-4 h-4" />
+                  </span>
+                  <div>
+                    <div className="text-[10px] tracking-[0.3em] font-display text-emerald uppercase mb-1">
+                      الحقيقة
+                    </div>
+                    <p className="font-arabic text-base md:text-lg font-semibold text-primary leading-relaxed">
+                      {b.reality}
+                    </p>
+                  </div>
+                </div>
+                <div className="font-arabic text-foreground/75 leading-loose space-y-3 ps-12">
+                  {b.body.map((p, j) => (
+                    <p key={j}>{p}</p>
+                  ))}
+                </div>
+                {b.citations && b.citations.length > 0 && (
+                  <div className="ps-12">
+                    <CitationRow items={b.citations} lang="ar" />
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </section>
+
+        {closing && (
+          <section className="max-w-3xl mx-auto mt-12">{closing}</section>
+        )}
+
+        <section className="max-w-3xl mx-auto mt-12 text-center">
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gold/40 text-gold hover:bg-gold/10 font-arabic font-semibold transition"
+          >
+            <LinkIcon className="w-4 h-4" />
+            عندك سؤال لم يُجَب؟ تواصل معنا
+          </Link>
+        </section>
+      </main>
+    </div>
+  );
+}
