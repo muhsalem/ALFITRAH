@@ -254,29 +254,93 @@ function saveProgress(p: ProgressMap) {
 }
 
 function JourneyPage() {
+  const navigate = useNavigate();
   const [progress, setProgress] = useState<ProgressMap>({});
   const [hydrated, setHydrated] = useState(false);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+  const [syncing, setSyncing] = useState(false);
 
+  const fetchProgress = useServerFn(getJourneyProgress);
+  const toggleRemote = useServerFn(toggleJourneyStep);
+  const mergeRemote = useServerFn(syncJourneyProgress);
+  const resetRemote = useServerFn(resetJourneyProgress);
+
+  // Initial load: local first, then merge with cloud if signed in
   useEffect(() => {
-    setProgress(loadProgress());
+    const local = loadProgress();
+    setProgress(local);
     setHydrated(true);
-  }, []);
 
-  const toggle = (stepId: string) => {
+    (async () => {
+      const { data } = await supabase.auth.getSession();
+      const session = data.session;
+      if (!session) return;
+      setUserEmail(session.user.email ?? null);
+      setSyncing(true);
+      try {
+        // Push local-only steps up, then pull authoritative cloud list
+        const localIds = Object.keys(local);
+        if (localIds.length > 0) {
+          await mergeRemote({ data: { stepIds: localIds } });
+        }
+        const cloudIds = await fetchProgress();
+        const merged: ProgressMap = {};
+        cloudIds.forEach((id) => (merged[id] = true));
+        setProgress(merged);
+        saveProgress(merged);
+      } catch (e) {
+        console.error("journey sync failed", e);
+      } finally {
+        setSyncing(false);
+      }
+    })();
+
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT") setUserEmail(null);
+      if (event === "SIGNED_IN") setUserEmail(session?.user.email ?? null);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, [fetchProgress, mergeRemote]);
+
+  const toggle = async (stepId: string) => {
+    const wasDone = !!progress[stepId];
+    const nextDone = !wasDone;
     setProgress((prev) => {
       const next = { ...prev };
-      if (next[stepId]) delete next[stepId];
-      else next[stepId] = true;
+      if (nextDone) next[stepId] = true;
+      else delete next[stepId];
       saveProgress(next);
       return next;
     });
+    if (userEmail) {
+      try {
+        await toggleRemote({ data: { stepId, done: nextDone } });
+      } catch (e) {
+        console.error(e);
+        toast.error("تعذّر حفظ التقدّم في السحابة");
+      }
+    }
   };
 
-  const reset = () => {
+  const reset = async () => {
     if (!confirm("هل تريد إعادة ضبط تقدّمك بالكامل؟")) return;
     saveProgress({});
     setProgress({});
+    if (userEmail) {
+      try {
+        await resetRemote();
+      } catch {
+        toast.error("تعذّر إعادة ضبط السحابة");
+      }
+    }
   };
+
+  const signOut = async () => {
+    await supabase.auth.signOut();
+    setUserEmail(null);
+    toast.success("تم تسجيل الخروج — التقدّم لا يزال محفوظًا محليًّا");
+  };
+
 
   const totals = useMemo(() => {
     const total = TRACKS.reduce((a, t) => a + t.steps.length, 0);
