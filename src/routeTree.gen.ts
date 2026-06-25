@@ -19,6 +19,7 @@ import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as PtRouteImport } from './routes/pt'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as JourneyRouteImport } from './routes/journey'
 import { Route as JihadRouteImport } from './routes/jihad'
 import { Route as JaRouteImport } from './routes/ja'
@@ -84,6 +85,11 @@ const PtRoute = PtRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderStatusRoute = OrderStatusRouteImport.update({
+  id: '/order-status',
+  path: '/order-status',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JourneyRoute = JourneyRouteImport.update({
@@ -183,6 +189,7 @@ export interface FileRoutesByFullPath {
   '/ja': typeof JaRoute
   '/jihad': typeof JihadRoute
   '/journey': typeof JourneyRoute
+  '/order-status': typeof OrderStatusRoute
   '/privacy': typeof PrivacyRoute
   '/pt': typeof PtRoute
   '/resources': typeof ResourcesRoute
@@ -211,6 +218,7 @@ export interface FileRoutesByTo {
   '/ja': typeof JaRoute
   '/jihad': typeof JihadRoute
   '/journey': typeof JourneyRoute
+  '/order-status': typeof OrderStatusRoute
   '/privacy': typeof PrivacyRoute
   '/pt': typeof PtRoute
   '/resources': typeof ResourcesRoute
@@ -240,6 +248,7 @@ export interface FileRoutesById {
   '/ja': typeof JaRoute
   '/jihad': typeof JihadRoute
   '/journey': typeof JourneyRoute
+  '/order-status': typeof OrderStatusRoute
   '/privacy': typeof PrivacyRoute
   '/pt': typeof PtRoute
   '/resources': typeof ResourcesRoute
@@ -270,6 +279,7 @@ export interface FileRouteTypes {
     | '/ja'
     | '/jihad'
     | '/journey'
+    | '/order-status'
     | '/privacy'
     | '/pt'
     | '/resources'
@@ -298,6 +308,7 @@ export interface FileRouteTypes {
     | '/ja'
     | '/jihad'
     | '/journey'
+    | '/order-status'
     | '/privacy'
     | '/pt'
     | '/resources'
@@ -326,6 +337,7 @@ export interface FileRouteTypes {
     | '/ja'
     | '/jihad'
     | '/journey'
+    | '/order-status'
     | '/privacy'
     | '/pt'
     | '/resources'
@@ -355,6 +367,7 @@ export interface RootRouteChildren {
   JaRoute: typeof JaRoute
   JihadRoute: typeof JihadRoute
   JourneyRoute: typeof JourneyRoute
+  OrderStatusRoute: typeof OrderStatusRoute
   PrivacyRoute: typeof PrivacyRoute
   PtRoute: typeof PtRoute
   ResourcesRoute: typeof ResourcesRoute
@@ -438,6 +451,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-status': {
+      id: '/order-status'
+      path: '/order-status'
+      fullPath: '/order-status'
+      preLoaderRoute: typeof OrderStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journey': {
@@ -571,6 +591,7 @@ const rootRouteChildren: RootRouteChildren = {
   JaRoute: JaRoute,
   JihadRoute: JihadRoute,
   JourneyRoute: JourneyRoute,
+  OrderStatusRoute: OrderStatusRoute,
   PrivacyRoute: PrivacyRoute,
   PtRoute: PtRoute,
   ResourcesRoute: ResourcesRoute,
