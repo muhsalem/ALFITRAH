@@ -544,6 +544,12 @@ function Index() {
         <GiftBox lang="ar" />
       </PersonaOnly>
 
+      {/* INSTANT DOWNLOADS + DA'WAH FLASH REQUEST */}
+      <PersonaOnly show={["new-muslim", "convinced", "seeker", "curious"]}>
+        <NewMuslimDownloads lang="ar" />
+      </PersonaOnly>
+
+
       {/* DEVIANT SECTS WARNING */}
       <PersonaOnly show={["new-muslim"]}>
         <DeviantSects lang="ar" />
