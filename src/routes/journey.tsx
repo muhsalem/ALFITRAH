@@ -389,18 +389,54 @@ function JourneyPage() {
               </div>
             </div>
             <Progress value={hydrated ? totals.percent : 0} className="h-3" />
-            <div className="flex items-center justify-between mt-4 text-xs text-muted-foreground">
-              <span className="font-arabic">
-                التقدّم محفوظ محليًّا على متصفّحك — لا يحتاج تسجيل.
-              </span>
-              <button
-                onClick={reset}
-                className="inline-flex items-center gap-1.5 hover:text-destructive transition"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span className="font-arabic">إعادة الضبط</span>
-              </button>
+            <div className="flex items-center justify-between mt-4 text-xs text-muted-foreground gap-3 flex-wrap">
+              <div className="flex items-center gap-2 font-arabic">
+                {userEmail ? (
+                  <>
+                    <Cloud className="w-3.5 h-3.5 text-emerald" />
+                    <span>
+                      مزامنة سحابية مفعّلة —{" "}
+                      <span dir="ltr" className="font-display text-foreground/80">
+                        {userEmail}
+                      </span>
+                      {syncing && " (يتم التحديث…)"}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <CloudOff className="w-3.5 h-3.5" />
+                    <span>محفوظ محليًّا فقط على هذا الجهاز.</span>
+                  </>
+                )}
+              </div>
+              <div className="flex items-center gap-3">
+                {userEmail ? (
+                  <button
+                    onClick={signOut}
+                    className="inline-flex items-center gap-1.5 hover:text-foreground transition"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span className="font-arabic">خروج</span>
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => navigate({ to: "/auth" })}
+                    className="inline-flex items-center gap-1.5 text-gold hover:underline"
+                  >
+                    <LogIn className="w-3.5 h-3.5" />
+                    <span className="font-arabic">سجّل دخولك للمزامنة</span>
+                  </button>
+                )}
+                <button
+                  onClick={reset}
+                  className="inline-flex items-center gap-1.5 hover:text-destructive transition"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span className="font-arabic">إعادة الضبط</span>
+                </button>
+              </div>
             </div>
+
           </div>
 
           {/* Tracks */}
