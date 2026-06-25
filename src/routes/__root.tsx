@@ -77,9 +77,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "author", content: "Noor" },
+      { name: "author", content: "Al-Bayyinah" },
       { name: "theme-color", content: "#14213D" },
-      { property: "og:site_name", content: "Noor — نور" },
+      { property: "og:site_name", content: "Al-Bayyinah — البيّنة" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "ar_AR" },
       { property: "og:locale:alternate", content: "en_US" },
@@ -106,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             {
               "@type": "WebSite",
               "@id": "/#website",
-              name: "Noor — نور",
+              name: "Al-Bayyinah — البيّنة",
               alternateName: "Discover Islam",
               inLanguage: ["ar", "en"],
               description:
@@ -115,7 +115,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             {
               "@type": "Organization",
               "@id": "/#org",
-              name: "Noor — نور",
+              name: "Al-Bayyinah — البيّنة",
               url: "/",
               logo: "/favicon.svg",
             },

@@ -4,13 +4,13 @@ import { MythPage, type MythBlock } from "@/components/site/MythPage";
 export const Route = createFileRoute("/jihad")({
   head: () => ({
     meta: [
-      { title: "الجهاد في الإسلام — المعنى الحقيقيّ | نور" },
+      { title: "الجهاد في الإسلام — المعنى الحقيقيّ | البيّنة" },
       {
         name: "description",
         content:
           "هل الجهاد إرهاب؟ تعرّف على المعنى الحقيقيّ للجهاد في القرآن والسنّة، وضوابطه الصارمة التي تمنع الظلم والاعتداء.",
       },
-      { property: "og:title", content: "الجهاد في الإسلام — نور" },
+      { property: "og:title", content: "الجهاد في الإسلام — البيّنة" },
       {
         property: "og:description",
         content: "المعنى الحقيقيّ للجهاد وضوابطه في الإسلام.",

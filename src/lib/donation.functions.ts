@@ -15,7 +15,7 @@ const schema = z.object({
 function makeReceipt() {
   const t = Date.now().toString(36).toUpperCase();
   const r = Math.random().toString(36).slice(2, 6).toUpperCase();
-  return `NOOR-${t}-${r}`;
+  return `AL-BAYYINAH-${t}-${r}`;
 }
 
 export const submitDonation = createServerFn({ method: "POST" })

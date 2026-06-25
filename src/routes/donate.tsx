@@ -12,7 +12,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/donate")({
   head: () => ({
     meta: [
-      { title: "تبرّع وقف وصدقة جارية — نور | Donate Waqf & Sadaqah Jariyah" },
+      { title: "تبرّع وقف وصدقة جارية — البيّنة | Donate Waqf & Sadaqah Jariyah" },
       { name: "description", content: "ساهم في دعم الدعوة إلى الإسلام عبر وقف دائم أو صدقة جارية. إيصال فوري وتأكيد بالبريد الإلكتروني." },
       { property: "og:title", content: "تبرّع — وقف وصدقة جارية" },
       { property: "og:description", content: "وقف دائم وصدقة جارية لدعم دعوة الإسلام." },

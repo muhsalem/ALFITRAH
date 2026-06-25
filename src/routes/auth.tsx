@@ -13,7 +13,7 @@ export const Route = createFileRoute("/auth")({
   component: AuthPage,
   head: () => ({
     meta: [
-      { title: "تسجيل الدخول — مزامنة تقدّمك | NOOR" },
+      { title: "تسجيل الدخول — مزامنة تقدّمك | AL-BAYYINAH" },
       {
         name: "description",
         content:
