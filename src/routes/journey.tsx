@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
   BookOpen,
@@ -10,10 +10,23 @@ import {
   ExternalLink,
   RotateCcw,
   Trophy,
+  Cloud,
+  CloudOff,
+  LogIn,
+  LogOut,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
+import { useServerFn } from "@tanstack/react-start";
+import { supabase } from "@/integrations/supabase/client";
+import {
+  getJourneyProgress,
+  toggleJourneyStep,
+  syncJourneyProgress,
+  resetJourneyProgress,
+} from "@/lib/journey.functions";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/journey")({
   component: JourneyPage,
