@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -86,10 +87,40 @@ function AuthPage() {
             </p>
           </div>
 
-          <form
-            onSubmit={submit}
-            className="rounded-2xl border border-border/60 bg-card p-6 space-y-4"
-          >
+          <div className="rounded-2xl border border-border/60 bg-card p-6 space-y-4">
+            <Button
+              type="button"
+              variant="outline"
+              disabled={loading}
+              onClick={async () => {
+                setLoading(true);
+                try {
+                  const result = await lovable.auth.signInWithOAuth("google", {
+                    redirect_uri: window.location.origin + "/auth",
+                  });
+                  if (result.error) throw result.error;
+                  if (result.redirected) return;
+                  navigate({ to: "/journey" });
+                } catch (err: unknown) {
+                  const msg = err instanceof Error ? err.message : "تعذّر الدخول بجوجل";
+                  toast.error(msg);
+                } finally {
+                  setLoading(false);
+                }
+              }}
+              className="w-full"
+            >
+              <svg className="w-4 h-4 ml-2" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.4-1.7 4-5.5 4-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.6 14.6 2.7 12 2.7 6.9 2.7 2.7 6.9 2.7 12s4.2 9.3 9.3 9.3c5.4 0 8.9-3.8 8.9-9.1 0-.6-.1-1.1-.1-1.5H12z"/>
+              </svg>
+              متابعة باستخدام جوجل
+            </Button>
+            <div className="flex items-center gap-3 text-xs text-muted-foreground">
+              <div className="flex-1 h-px bg-border" />
+              <span>أو</span>
+              <div className="flex-1 h-px bg-border" />
+            </div>
+            <form onSubmit={submit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">البريد الإلكتروني</Label>
               <Input
@@ -153,7 +184,8 @@ function AuthPage() {
                 </>
               )}
             </div>
-          </form>
+            </form>
+          </div>
 
           <p className="mt-6 text-center text-xs text-muted-foreground">
             بالاستمرار فأنت توافق على{" "}

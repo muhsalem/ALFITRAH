@@ -1,0 +1,16 @@
+{
+  "name": "Noor — نور | Discover Islam",
+  "short_name": "Noor",
+  "description": "A peaceful invitation to discover Islam — guided journeys, prayer, and reading paths.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1220",
+  "theme_color": "#14213D",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
