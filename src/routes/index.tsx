@@ -12,6 +12,7 @@ import { Stories } from "@/components/site/Stories";
 import { PrayerGuide } from "@/components/site/PrayerGuide";
 import { ConvertNow } from "@/components/site/ConvertNow";
 import { GiftBox } from "@/components/site/GiftBox";
+import { NewMuslimDownloads } from "@/components/site/NewMuslimDownloads";
 import { SafetyBanner } from "@/components/site/SafetyBanner";
 import { DeviantSects } from "@/components/site/DeviantSects";
 import { LiveDawah } from "@/components/site/LiveDawah";
