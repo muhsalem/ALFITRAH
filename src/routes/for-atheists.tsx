@@ -17,7 +17,7 @@ export const Route = createFileRoute("/for-atheists")({
         content: "Honest arguments for God's existence, written for thinking skeptics.",
       },
     ],
-    links: [{ rel: "canonical", href: "https://noor.lovable.app/for-atheists" }],
+    links: [{ rel: "canonical", href: "/for-atheists" }],
   }),
   component: ForAtheistsPage,
 });

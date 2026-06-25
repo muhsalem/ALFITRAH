@@ -18,7 +18,7 @@ export const Route = createFileRoute("/for-christians")({
           "Jesus, the Trinity, the Crucifixion, and scripture — addressed honestly from both the Bible and the Qur'an.",
       },
     ],
-    links: [{ rel: "canonical", href: "https://noor.lovable.app/for-christians" }],
+    links: [{ rel: "canonical", href: "/for-christians" }],
   }),
   component: ForChristiansPage,
 });
