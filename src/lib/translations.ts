@@ -59,7 +59,7 @@ export const LANGS: Record<string, LangContent> = {
       "Si lo dices con corazón sincero, te conviertes en musulmán. Todos tus pecados anteriores son perdonados — empiezas una página nueva, tan limpia como el día que naciste.",
     ctaWhatsApp: "Hablar con alguien por WhatsApp",
     ctaQuran: "Leer el Corán en tu idioma",
-    ctaChat: "Pregúntale a Noor (IA)",
+    ctaChat: "Pregúntale a Al-Bayyinah (IA)",
     footer: "Esta web es una caridad continua. Pedimos a Dios que guíe los corazones a través de ella.",
   },
   fr: {
@@ -95,7 +95,7 @@ export const LANGS: Record<string, LangContent> = {
       "Si vous la dites d'un cœur sincère, vous devenez musulman. Tous vos péchés passés sont pardonnés — vous commencez une page nouvelle, aussi pure que le jour de votre naissance.",
     ctaWhatsApp: "Parler à quelqu'un sur WhatsApp",
     ctaQuran: "Lire le Coran dans votre langue",
-    ctaChat: "Poser une question à Noor (IA)",
+    ctaChat: "Poser une question à Al-Bayyinah (IA)",
     footer: "Ce site est une œuvre de charité continue. Nous demandons à Dieu de guider les cœurs par elle.",
   },
   pt: {
@@ -131,7 +131,7 @@ export const LANGS: Record<string, LangContent> = {
       "Se disser isso com coração sincero, você se torna muçulmano. Todos os seus pecados são perdoados — você começa uma página nova, tão limpa como o dia em que nasceu.",
     ctaWhatsApp: "Falar com alguém pelo WhatsApp",
     ctaQuran: "Ler o Alcorão no seu idioma",
-    ctaChat: "Perguntar à Noor (IA)",
+    ctaChat: "Perguntar à Al-Bayyinah (IA)",
     footer: "Este site é uma caridade contínua. Pedimos a Deus que guie corações através dele.",
   },
   de: {
@@ -167,7 +167,7 @@ export const LANGS: Record<string, LangContent> = {
       "Wenn du dies aufrichtigen Herzens sprichst, wirst du Muslim. Alle früheren Sünden werden vergeben — du beginnst eine neue Seite, so rein wie am Tag deiner Geburt.",
     ctaWhatsApp: "Mit jemandem auf WhatsApp sprechen",
     ctaQuran: "Den Koran in deiner Sprache lesen",
-    ctaChat: "Frag Noor (KI)",
+    ctaChat: "Frag Al-Bayyinah (KI)",
     footer: "Diese Website ist eine fortwährende Wohltätigkeit. Wir bitten Gott, dass Er Herzen durch sie führt.",
   },
   ru: {
@@ -275,7 +275,7 @@ export const LANGS: Record<string, LangContent> = {
       "若你以真诚的心说出,你便成为穆斯林。一切过去的罪皆被赦免——你开启全新的一页,如初生婴儿般洁净。",
     ctaWhatsApp: "在 WhatsApp 上与人交谈",
     ctaQuran: "用你的语言阅读《古兰经》",
-    ctaChat: "向 Noor(AI)提问",
+    ctaChat: "向 Al-Bayyinah(AI)提问",
     footer: "本网站是一份持续的施舍。我们祈求真主借此引导众心。",
   },
   ja: {

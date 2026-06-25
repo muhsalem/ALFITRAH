@@ -18,8 +18,8 @@ export function DawahChat({ lang }: { lang: "ar" | "en" }) {
         {
           type: "text",
           text: isAr
-            ? "السلام عليكم 🌙\nأنا «نور» — مساعدٌ هادئ للإجابة على أسئلتك حول الإسلام بصدق ومن مصادر موثوقة (القرآن والسنّة الصحيحة). اسألني أيّ شيء، بأيّ لغة."
-            : "Peace be upon you 🌙\nI'm Noor — a calm assistant answering honest questions about Islam from authentic sources (Qur'an & Sahih Hadith). Ask me anything, in any language.",
+            ? "السلام عليكم 🌙\nأنا «البيّنة» — مساعدٌ هادئ للإجابة على أسئلتك حول الإسلام بصدق ومن مصادر موثوقة (القرآن والسنّة الصحيحة). اسألني أيّ شيء، بأيّ لغة."
+            : "Peace be upon you 🌙\nI'm Al-Bayyinah — a calm assistant answering honest questions about Islam from authentic sources (Qur'an & Sahih Hadith). Ask me anything, in any language.",
         },
       ],
     },
@@ -54,8 +54,8 @@ export function DawahChat({ lang }: { lang: "ar" | "en" }) {
       <button
         onClick={() => setOpen(true)}
         className={`fixed bottom-24 ${isAr ? "left-5" : "right-5"} z-40 w-14 h-14 rounded-full bg-emerald-gradient text-emerald-foreground shadow-glow hover:scale-110 transition-transform flex items-center justify-center`}
-        aria-label={isAr ? "اسأل نور" : "Ask Noor"}
-        title={isAr ? "اسأل نور (دردشة)" : "Ask Noor (chat)"}
+        aria-label={isAr ? "اسأل البيّنة" : "Ask Al-Bayyinah"}
+        title={isAr ? "اسأل البيّنة (دردشة)" : "Ask Al-Bayyinah (chat)"}
       >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
@@ -73,7 +73,7 @@ export function DawahChat({ lang }: { lang: "ar" | "en" }) {
               <div className="flex items-center gap-3">
                 <span className="w-9 h-9 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display font-bold">ن</span>
                 <div>
-                  <div className="font-display font-semibold">{isAr ? "نور — مساعد إسلامي" : "Noor — Islamic Companion"}</div>
+                  <div className="font-display font-semibold">{isAr ? "نور — مساعد إسلامي" : "Al-Bayyinah — Islamic Companion"}</div>
                   <div className="text-xs text-white/60">{isAr ? "مدعوم بالذكاء الاصطناعي • من القرآن والسنّة" : "AI assistant • Qur'an & Sunnah grounded"}</div>
                 </div>
               </div>

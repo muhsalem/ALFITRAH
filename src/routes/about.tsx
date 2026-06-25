@@ -5,13 +5,13 @@ import { Heart, BookOpen, Globe, ShieldCheck, Users, Sparkles } from "lucide-rea
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "من نحن — نور | منصّة دعويّة عالميّة" },
+      { title: "من نحن — البيّنة | منصّة دعويّة عالميّة" },
       {
         name: "description",
         content:
           "نور: منصّة دعويّة هادئة تُعرّف غير المسلمين بالإسلام وترافق المسلمين الجدد في رحلتهم — بالقرآن والسنّة، بلا ضغط ولا أحكام.",
       },
-      { property: "og:title", content: "من نحن — نور" },
+      { property: "og:title", content: "من نحن — البيّنة" },
       {
         property: "og:description",
         content: "منصّة دعويّة عالميّة هادئة، تُعرّف بالإسلام بأسلوب علميّ موثّق.",
@@ -26,9 +26,9 @@ export const Route = createFileRoute("/about")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "AboutPage",
-          name: "من نحن — نور",
+          name: "من نحن — البيّنة",
           inLanguage: "ar",
-          isPartOf: { "@type": "WebSite", name: "Noor — نور" },
+          isPartOf: { "@type": "WebSite", name: "Al-Bayyinah — البيّنة" },
         }),
       },
     ],
@@ -76,13 +76,13 @@ function AboutPage() {
       <main className="pt-28 pb-24 px-6">
         <section className="max-w-3xl mx-auto text-center mb-20">
           <div className="text-[10px] tracking-[0.4em] text-gold font-display uppercase mb-4">
-            NOOR · نور
+            AL-BAYYINAH · البيّنة
           </div>
           <h1 className="font-arabic text-4xl md:text-6xl font-bold text-primary mb-6 text-balance leading-tight">
             دعوةٌ هادئة إلى أعظم سؤال في حياتك
           </h1>
           <p className="font-arabic text-lg text-foreground/75 leading-loose">
-            «نور» منصّة دعويّة عالميّة، تُقدّم الإسلام بصورته الصافية من القرآن
+            «البيّنة» منصّة دعويّة عالميّة، تُقدّم الإسلام بصورته الصافية من القرآن
             والسنّة الصحيحة. نُخاطب العقل قبل العاطفة، ونحترم رحلتك مهما طالت.
             هدفنا أن تصل إلى الحقيقة — بهدوء، ووضوح، وكرامة.
           </p>

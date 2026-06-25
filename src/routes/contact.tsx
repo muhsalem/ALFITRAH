@@ -5,13 +5,13 @@ import { ContactForm } from "@/components/site/ContactForm";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "تواصل معنا — نور" },
+      { title: "تواصل معنا — البيّنة" },
       {
         name: "description",
         content:
-          "اكتب سؤالك بسرّيّة تامّة — فريق «نور» سيردّ عليك بهدوءٍ وبدون أحكام، مستندًا إلى القرآن والسنّة.",
+          "اكتب سؤالك بسرّيّة تامّة — فريق «البيّنة» سيردّ عليك بهدوءٍ وبدون أحكام، مستندًا إلى القرآن والسنّة.",
       },
-      { property: "og:title", content: "تواصل معنا — نور" },
+      { property: "og:title", content: "تواصل معنا — البيّنة" },
       {
         property: "og:description",
         content: "اكتب سؤالك بسرّيّة. لا ضغط ولا أحكام.",
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/contact")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          name: "تواصل معنا — نور",
+          name: "تواصل معنا — البيّنة",
           inLanguage: "ar",
         }),
       },

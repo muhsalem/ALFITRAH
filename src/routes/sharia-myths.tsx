@@ -10,7 +10,7 @@ export const Route = createFileRoute("/sharia-myths")({
         content:
           "ما هي الشريعة حقًّا؟ تعرّف على معناها ومقاصدها الخمسة، بعيدًا عن الصور النمطيّة والممارسات الخاطئة لبعض الحكومات.",
       },
-      { property: "og:title", content: "الشريعة الإسلاميّة — نور" },
+      { property: "og:title", content: "الشريعة الإسلاميّة — البيّنة" },
       {
         property: "og:description",
         content: "حقائق موثّقة عن الشريعة ومقاصدها.",

@@ -10,7 +10,7 @@ export const Route = createFileRoute("/jihad")({
         content:
           "هل الجهاد إرهاب؟ تعرّف على المعنى الحقيقيّ للجهاد في القرآن والسنّة، وضوابطه الصارمة التي تمنع الظلم والاعتداء.",
       },
-      { property: "og:title", content: "الجهاد في الإسلام — نور" },
+      { property: "og:title", content: "الجهاد في الإسلام — البيّنة" },
       {
         property: "og:description",
         content: "المعنى الحقيقيّ للجهاد وضوابطه في الإسلام.",

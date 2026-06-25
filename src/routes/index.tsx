@@ -38,13 +38,13 @@ import { Link } from "@tanstack/react-router";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "نور — تعرّف على الإسلام | Noor — Discover Islam" },
+      { title: "نور — تعرّف على الإسلام | Al-Bayyinah — Discover Islam" },
       { name: "description", content: "رحلة هادئة وصادقة لاكتشاف الإسلام: من هو الله؟ من هو محمد ﷺ؟ ولماذا الإسلام؟ A peaceful, honest invitation to discover Islam — without pressure." },
       { property: "og:title", content: "نور — Discover Islam" },
       { property: "og:description", content: "Who is Allah? Who is Muhammad ﷺ? Why Islam? A calm bilingual journey." },
       { property: "og:image", content: heroBg },
       { property: "og:url", content: "/" },
-      { name: "twitter:title", content: "Noor — Discover Islam" },
+      { name: "twitter:title", content: "Al-Bayyinah — Discover Islam" },
       { name: "twitter:description", content: "A peaceful invitation to discover Islam." },
       { name: "twitter:image", content: heroBg },
     ],
@@ -571,7 +571,7 @@ function Index() {
         <div className="max-w-6xl mx-auto text-center">
           <div className="flex items-center justify-center gap-2 mb-6">
             <span className="w-8 h-8 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display font-bold">ن</span>
-            <span className="font-display text-lg font-semibold text-primary tracking-widest">NOOR</span>
+            <span className="font-display text-lg font-semibold text-primary tracking-widest">AL-BAYYINAH</span>
           </div>
           <p className="font-arabic text-foreground/75 max-w-xl mx-auto leading-loose mb-4">
             هذا الموقعُ صدقةٌ جارية — نسأل الله أن يهديَ به قلوبًا، ويثقّل به موازين.

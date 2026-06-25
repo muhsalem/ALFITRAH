@@ -10,7 +10,7 @@ export const Route = createFileRoute("/women")({
         content:
           "هل ظلم الإسلامُ المرأة؟ تعرّف على مكانة المرأة الحقيقيّة في القرآن والسنّة، بعيدًا عن العادات والشائعات.",
       },
-      { property: "og:title", content: "المرأة في الإسلام — نور" },
+      { property: "og:title", content: "المرأة في الإسلام — البيّنة" },
       {
         property: "og:description",
         content: "حقائق موثّقة عن مكانة المرأة في الإسلام.",

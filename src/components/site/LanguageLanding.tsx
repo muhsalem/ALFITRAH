@@ -21,7 +21,7 @@ export function LanguageLanding({ code }: { code: keyof typeof LANGS }) {
               ن
             </span>
             <span className="font-display text-lg font-semibold text-primary tracking-widest">
-              NOOR
+              AL-BAYYINAH
             </span>
           </Link>
 

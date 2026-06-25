@@ -13,13 +13,13 @@ export const Route = createFileRoute("/resources")({
   component: ResourcesPage,
   head: () => ({
     meta: [
-      { title: "المصادر الموثّقة — كتب، قرآن، تفسير، مقارنة | NOOR" },
+      { title: "المصادر الموثّقة — كتب، قرآن، تفسير، مقارنة | AL-BAYYINAH" },
       {
         name: "description",
         content:
           "مكتبة موثّقة لكل مرحلة: تعريف مبسّط لغير المسلمين، الوحي (القرآن والسنة)، الفهم (التفسير والسيرة)، الحوار (مقارنة الأديان والشبهات).",
       },
-      { property: "og:title", content: "المصادر الموثّقة — NOOR" },
+      { property: "og:title", content: "المصادر الموثّقة — AL-BAYYINAH" },
       {
         property: "og:description",
         content:
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/resources")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "المصادر الموثّقة — NOOR",
+          name: "المصادر الموثّقة — AL-BAYYINAH",
           inLanguage: "ar",
           description:
             "أربعة أبواب موثّقة: التعريف، الوحي، الفهم، الحوار.",

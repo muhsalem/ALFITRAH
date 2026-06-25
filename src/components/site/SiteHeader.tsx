@@ -128,7 +128,7 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
           <span className="w-8 h-8 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display text-sm font-bold">
             ن
           </span>
-          <span className="font-display text-lg font-semibold text-primary tracking-widest">NOOR</span>
+          <span className="font-display text-lg font-semibold text-primary tracking-widest">AL-BAYYINAH</span>
         </Link>
 
         <nav
@@ -175,7 +175,7 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
               className="w-[280px] bg-background"
             >
               <SheetTitle className="font-display text-primary tracking-widest text-base">
-                NOOR — نور
+                AL-BAYYINAH — البيّنة
               </SheetTitle>
               <nav
                 className={`mt-8 flex flex-col gap-1 ${lang === "ar" ? "font-arabic text-right" : ""}`}

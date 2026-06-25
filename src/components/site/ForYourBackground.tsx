@@ -44,8 +44,8 @@ const CONTENT = {
       {
         tag: "🤝",
         title: "غير ذلك",
-        body: "أيًّا كانت خلفيّتك — لاديني، روحاني، مهتمّ بالفلسفة، أو فقط فضولي — اسأل «نور» (المساعد الذكي) في أيّ وقت، بأيّ لغة.",
-        cta: "اسأل نور",
+        body: "أيًّا كانت خلفيّتك — لاديني، روحاني، مهتمّ بالفلسفة، أو فقط فضولي — اسأل «البيّنة» (المساعد الذكي) في أيّ وقت، بأيّ لغة.",
+        cta: "اسأل البيّنة",
         href: "#chat",
       },
     ],
@@ -93,8 +93,8 @@ const CONTENT = {
       {
         tag: "🤝",
         title: "Other / Just curious",
-        body: "Whatever your background — secular, spiritual, philosophical, or simply curious — ask Noor (our AI companion) any time, in any language.",
-        cta: "Ask Noor",
+        body: "Whatever your background — secular, spiritual, philosophical, or simply curious — ask Al-Bayyinah (our AI companion) any time, in any language.",
+        cta: "Ask Al-Bayyinah",
         href: "#chat",
       },
     ],

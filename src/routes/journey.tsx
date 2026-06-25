@@ -32,13 +32,13 @@ export const Route = createFileRoute("/journey")({
   component: JourneyPage,
   head: () => ({
     meta: [
-      { title: "مسار القراءة — التعريف، الوحي، الفهم، الحوار | NOOR" },
+      { title: "مسار القراءة — التعريف، الوحي، الفهم، الحوار | AL-BAYYINAH" },
       {
         name: "description",
         content:
           "رحلة قراءة من ٤ مسارات متدرّجة: التعريف بالإسلام، الوحي (قرآن وسنة)، الفهم (تفسير وسيرة)، الحوار (مقارنة وشبهات) — مع حفظ تقدّمك تلقائيًا.",
       },
-      { property: "og:title", content: "مسار القراءة الموجَّه — NOOR" },
+      { property: "og:title", content: "مسار القراءة الموجَّه — AL-BAYYINAH" },
       {
         property: "og:description",
         content: "٤ مسارات متدرّجة لفهم الإسلام، مع تتبّع تقدّمك وحفظه.",
