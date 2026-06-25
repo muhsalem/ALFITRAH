@@ -27,6 +27,7 @@ import { Compare } from "@/components/site/Compare";
 import { ExploreOnly } from "@/components/site/ExploreOnly";
 import { PreConversionFAQ } from "@/components/site/PreConversionFAQ";
 import { BeginnerSchedule } from "@/components/site/BeginnerSchedule";
+import { VideoStories } from "@/components/site/VideoStories";
 import {
   PersonaProvider,
   PersonaOnly,
@@ -495,6 +496,11 @@ function Index() {
       {/* PROOFS — why the Qur'an is not human */}
       <PersonaOnly show={["curious", "seeker", "doubts", "convinced"]}>
         <Proofs lang="ar" />
+      </PersonaOnly>
+
+      {/* VIDEO TESTIMONIES — real converts on YouTube */}
+      <PersonaOnly show={["curious", "seeker", "doubts", "convinced"]}>
+        <VideoStories lang="ar" />
       </PersonaOnly>
 
       {/* AFTER SHAHADA — real fears & practical 5 steps */}
