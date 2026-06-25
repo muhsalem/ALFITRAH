@@ -16,6 +16,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShariaMythsRouteImport } from './routes/sharia-myths'
 import { Route as RuRouteImport } from './routes/ru'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as PtRouteImport } from './routes/pt'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as JihadRouteImport } from './routes/jihad'
@@ -66,6 +67,11 @@ const RuRoute = RuRouteImport.update({
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PtRoute = PtRouteImport.update({
@@ -165,6 +171,7 @@ export interface FileRoutesByFullPath {
   '/jihad': typeof JihadRoute
   '/privacy': typeof PrivacyRoute
   '/pt': typeof PtRoute
+  '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRoute
   '/sharia-myths': typeof ShariaMythsRoute
@@ -190,6 +197,7 @@ export interface FileRoutesByTo {
   '/jihad': typeof JihadRoute
   '/privacy': typeof PrivacyRoute
   '/pt': typeof PtRoute
+  '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRoute
   '/sharia-myths': typeof ShariaMythsRoute
@@ -216,6 +224,7 @@ export interface FileRoutesById {
   '/jihad': typeof JihadRoute
   '/privacy': typeof PrivacyRoute
   '/pt': typeof PtRoute
+  '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRoute
   '/sharia-myths': typeof ShariaMythsRoute
@@ -243,6 +252,7 @@ export interface FileRouteTypes {
     | '/jihad'
     | '/privacy'
     | '/pt'
+    | '/resources'
     | '/robots.txt'
     | '/ru'
     | '/sharia-myths'
@@ -268,6 +278,7 @@ export interface FileRouteTypes {
     | '/jihad'
     | '/privacy'
     | '/pt'
+    | '/resources'
     | '/robots.txt'
     | '/ru'
     | '/sharia-myths'
@@ -293,6 +304,7 @@ export interface FileRouteTypes {
     | '/jihad'
     | '/privacy'
     | '/pt'
+    | '/resources'
     | '/robots.txt'
     | '/ru'
     | '/sharia-myths'
@@ -319,6 +331,7 @@ export interface RootRouteChildren {
   JihadRoute: typeof JihadRoute
   PrivacyRoute: typeof PrivacyRoute
   PtRoute: typeof PtRoute
+  ResourcesRoute: typeof ResourcesRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   RuRoute: typeof RuRoute
   ShariaMythsRoute: typeof ShariaMythsRoute
@@ -378,6 +391,13 @@ declare module '@tanstack/react-router' {
       path: '/robots.txt'
       fullPath: '/robots.txt'
       preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pt': {
@@ -511,6 +531,7 @@ const rootRouteChildren: RootRouteChildren = {
   JihadRoute: JihadRoute,
   PrivacyRoute: PrivacyRoute,
   PtRoute: PtRoute,
+  ResourcesRoute: ResourcesRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   RuRoute: RuRoute,
   ShariaMythsRoute: ShariaMythsRoute,
