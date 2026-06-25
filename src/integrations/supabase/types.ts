@@ -86,6 +86,63 @@ export type Database = {
         }
         Relationships: []
       }
+      gift_requests: {
+        Row: {
+          address: string | null
+          country: string | null
+          created_at: string
+          email: string | null
+          id: string
+          lang: string
+          language: string | null
+          name: string
+          note: string | null
+          phone: string | null
+          reference_number: string
+          request_type: string
+          size: string | null
+          status: string
+          status_note: string | null
+          updated_at: string
+        }
+        Insert: {
+          address?: string | null
+          country?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          lang?: string
+          language?: string | null
+          name: string
+          note?: string | null
+          phone?: string | null
+          reference_number: string
+          request_type: string
+          size?: string | null
+          status?: string
+          status_note?: string | null
+          updated_at?: string
+        }
+        Update: {
+          address?: string | null
+          country?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          lang?: string
+          language?: string | null
+          name?: string
+          note?: string | null
+          phone?: string | null
+          reference_number?: string
+          request_type?: string
+          size?: string | null
+          status?: string
+          status_note?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       journey_progress: {
         Row: {
           completed_at: string

@@ -32,6 +32,8 @@ const NAV = {
     { href: "/journey", label: "المسار" },
     { href: "/resources", label: "المصادر" },
     { href: "/donate", label: "تبرّع" },
+    { href: "/#downloads", label: "تنزيلات" },
+    { href: "/order-status", label: "تتبّع الطلب" },
     { href: "#contact", label: "تواصل" },
   ],
   en: [
@@ -54,6 +56,8 @@ const NAV = {
     { href: "/journey", label: "Journey" },
     { href: "/resources", label: "Resources" },
     { href: "/donate", label: "Donate" },
+    { href: "/#downloads", label: "Downloads" },
+    { href: "/order-status", label: "Track Order" },
     { href: "#contact", label: "Contact" },
   ],
 };
