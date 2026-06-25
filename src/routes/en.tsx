@@ -292,7 +292,7 @@ function EnglishPage() {
       <footer className="bg-background border-t border-border/50 py-14 px-6">
         <div className="max-w-6xl mx-auto text-center">
           <div className="flex items-center justify-center gap-2 mb-6">
-            <span className="w-8 h-8 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display font-bold">ن</span>
+            <span className="w-8 h-8 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display font-bold">ب</span>
             <span className="font-display text-lg font-semibold text-primary tracking-widest">AL-BAYYINAH</span>
           </div>
           <p className="text-foreground/75 max-w-xl mx-auto leading-relaxed mb-4">
