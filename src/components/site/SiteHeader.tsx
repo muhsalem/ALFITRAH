@@ -126,7 +126,7 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
         <Link to={lang === "ar" ? "/" : "/en"} className="flex items-center gap-2 shrink-0">
           <span className="w-8 h-8 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display text-sm font-bold">
-            ن
+            ب
           </span>
           <span className="font-display text-lg font-semibold text-primary tracking-widest">AL-BAYYINAH</span>
         </Link>
