@@ -11,6 +11,8 @@ import {
   Gift,
   Truck,
   Check,
+  Usb,
+  Heart,
 } from "lucide-react";
 
 type Lang = "ar" | "en";
@@ -45,6 +47,11 @@ const ITEMS = [
     icon: Leaf,
     ar: "سواك طبيعي + سجادة صلاة + سُبحة",
     en: "Natural siwak + prayer mat + tasbih",
+  },
+  {
+    icon: Usb,
+    ar: "فلاشة «البيّنة» الدعويّة — مصحفٌ مرتّل، تفسير، محاضرات، وأدلّة بلغتك",
+    en: "Al-Bayyinah Da'wah USB Flash — recited Qur'an, tafsir, lectures & guides in your language",
   },
   {
     icon: Package,
@@ -111,7 +118,7 @@ export function GiftBox({ lang = "ar" }: { lang?: Lang }) {
               isAr ? "font-arabic" : "font-display"
             }`}
           >
-            {isAr ? "هديّة المسلم الجديد" : "The New Muslim Gift Box"}
+            {isAr ? "هديّة «البيّنة» للمسلم الجديد" : "The Al-Bayyinah New-Muslim Gift Box"}
           </h2>
           <p
             className={`text-base md:text-lg text-white/80 max-w-2xl mx-auto leading-relaxed ${
@@ -120,8 +127,8 @@ export function GiftBox({ lang = "ar" }: { lang?: Lang }) {
             dir={isAr ? "rtl" : "ltr"}
           >
             {isAr
-              ? "بوكسٌ هديّةٌ مجاني، يصلك إلى بيتك أينما كنت — مصحفٌ بترجمتك، كتب السنّة، الأذكار، لباسٌ شرعي، سواكٌ، وكلّ ما يبدأ به المسلم رحلته."
-              : "A free gift box delivered to your door anywhere — a Mushaf in your language, hadith books, daily duas, modest garment, siwak, and everything a new Muslim needs to start the journey."}
+              ? "بوكسٌ هديّةٌ مجاني من «البيّنة» يصلك إلى بيتك أينما كنت — مصحفٌ بترجمتك، كتب السنّة، الأذكار، لباسٌ شرعي، سواكٌ، وفلاشة دعويّة شاملة لتبدأ بها رحلتك."
+              : "A free gift box from Al-Bayyinah, delivered to your door anywhere — a Mushaf in your language, hadith books, daily duas, modest garment, siwak, and a complete da'wah USB flash drive to begin your journey."}
           </p>
           <div className="mx-auto mt-6 h-px w-24 bg-gold-gradient" />
         </div>
