@@ -38,13 +38,21 @@ export const Route = createFileRoute("/api/chat")({
 
         const gateway = createLovableAiGatewayProvider(key);
         const model = gateway("google/gemini-2.5-flash");
+
+        const msgs = body.messages as UIMessage[];
+        const lastUser = [...msgs].reverse().find((m) => m.role === "user");
+        const lastText = lastUser?.parts
+          ?.map((p) => (p.type === "text" ? p.text : ""))
+          .join(" ") ?? "";
+        const grounding = selectRagContext(lastText);
+
         const result = streamText({
           model,
-          system: SYSTEM_PROMPT,
-          messages: await convertToModelMessages(body.messages as UIMessage[]),
+          system: SYSTEM_PROMPT + grounding,
+          messages: await convertToModelMessages(msgs),
         });
         return result.toUIMessageStreamResponse({
-          originalMessages: body.messages as UIMessage[],
+          originalMessages: msgs,
         });
       },
     },
