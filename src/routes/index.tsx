@@ -573,11 +573,13 @@ function Index() {
             <span className="w-8 h-8 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display font-bold">ب</span>
             <span className="font-display text-lg font-semibold text-primary tracking-widest">AL-BAYYINAH</span>
           </div>
-          <p className="font-arabic text-foreground/75 max-w-xl mx-auto leading-loose mb-4">
-            هذا الموقعُ صدقةٌ جارية — نسأل الله أن يهديَ به قلوبًا، ويثقّل به موازين.
+          <p className="font-arabic text-foreground/85 max-w-2xl mx-auto leading-loose mb-4 text-balance">
+            هذا الموقعُ صُنِعَ بحبٍّ ورعايةٍ واهتمام — رجاءَ أن يكون سببًا في هداية قلبٍ، ورحمةً وشفقةً بالعالمين.
+            <br />
+            لا أبتغي به أجرًا ولا شكرًا ولا ثناءً من أحد، وأرجو أن يبقى من بعد موتي صدقةً جارية وسببًا للهداية.
           </p>
           <p className="text-xs text-muted-foreground tracking-wider" dir="ltr">
-            A continuing charity (Sadaqah Jāriyah) · Free to share · Made with love for humanity
+            Made with love, mercy, and the sincere hope it guides one heart · Sadaqah Jāriyah · Free to share
           </p>
           <nav className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs">
             <Link to="/privacy" className="text-muted-foreground hover:text-gold transition">سياسة الخصوصية</Link>
