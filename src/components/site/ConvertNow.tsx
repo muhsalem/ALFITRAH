@@ -8,7 +8,7 @@ type Lang = "ar" | "en";
 const T = {
   ar: {
     fab: "أريد أن أُسلم الآن",
-    title: "أهلًا بك في رحلة النور",
+    title: "أهلًا بك في «البيّنة» — رحلتك تبدأ الآن",
     subtitle: "خطوة واحدة صادقة تُغيّر حياتك كلّها. نحن معك.",
     name: "اسمك (أو كنيتك)",
     contact: "بريد إلكتروني أو واتساب (اختياري — للمتابعة)",
@@ -30,7 +30,7 @@ const T = {
   },
   en: {
     fab: "I want to embrace Islam now",
-    title: "Welcome to the journey of light",
+    title: "Welcome to Al-Bayyinah — your journey begins now",
     subtitle: "One sincere step that changes your whole life. We are with you.",
     name: "Your name (or nickname)",
     contact: "Email or WhatsApp (optional — for follow-up)",
