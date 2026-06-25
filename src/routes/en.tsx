@@ -278,6 +278,8 @@ function EnglishPage() {
       <MuslimJourney lang="en" />
       <NewMuslimBundle lang="en" />
       <GiftBox lang="en" />
+      <NewMuslimDownloads lang="en" />
+
 
       <DeviantSects lang="en" />
       <LiveDawah lang="en" />
