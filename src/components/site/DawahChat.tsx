@@ -73,7 +73,7 @@ export function DawahChat({ lang }: { lang: "ar" | "en" }) {
               <div className="flex items-center gap-3">
                 <span className="w-9 h-9 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display font-bold">ن</span>
                 <div>
-                  <div className="font-display font-semibold">{isAr ? "نور — مساعد إسلامي" : "Al-Bayyinah — Islamic Companion"}</div>
+                  <div className="font-display font-semibold">{isAr ? "البيّنة — مساعد إسلامي" : "Al-Bayyinah — Islamic Companion"}</div>
                   <div className="text-xs text-white/60">{isAr ? "مدعوم بالذكاء الاصطناعي • من القرآن والسنّة" : "AI assistant • Qur'an & Sunnah grounded"}</div>
                 </div>
               </div>

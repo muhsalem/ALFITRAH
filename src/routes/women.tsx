@@ -4,7 +4,7 @@ import { MythPage, type MythBlock } from "@/components/site/MythPage";
 export const Route = createFileRoute("/women")({
   head: () => ({
     meta: [
-      { title: "المرأة في الإسلام — حقائق لا شائعات | نور" },
+      { title: "المرأة في الإسلام — حقائق لا شائعات | البيّنة" },
       {
         name: "description",
         content:

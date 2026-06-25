@@ -4,7 +4,7 @@ import { MythPage, type MythBlock } from "@/components/site/MythPage";
 export const Route = createFileRoute("/sharia-myths")({
   head: () => ({
     meta: [
-      { title: "الشريعة الإسلاميّة — شائعات وحقائق | نور" },
+      { title: "الشريعة الإسلاميّة — شائعات وحقائق | البيّنة" },
       {
         name: "description",
         content:

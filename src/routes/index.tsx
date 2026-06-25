@@ -38,9 +38,9 @@ import { Link } from "@tanstack/react-router";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "نور — تعرّف على الإسلام | Al-Bayyinah — Discover Islam" },
+      { title: "البيّنة — تعرّف على الإسلام | Al-Bayyinah — Discover Islam" },
       { name: "description", content: "رحلة هادئة وصادقة لاكتشاف الإسلام: من هو الله؟ من هو محمد ﷺ؟ ولماذا الإسلام؟ A peaceful, honest invitation to discover Islam — without pressure." },
-      { property: "og:title", content: "نور — Discover Islam" },
+      { property: "og:title", content: "البيّنة — Discover Islam" },
       { property: "og:description", content: "Who is Allah? Who is Muhammad ﷺ? Why Islam? A calm bilingual journey." },
       { property: "og:image", content: heroBg },
       { property: "og:url", content: "/" },

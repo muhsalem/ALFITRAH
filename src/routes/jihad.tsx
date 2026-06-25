@@ -4,7 +4,7 @@ import { MythPage, type MythBlock } from "@/components/site/MythPage";
 export const Route = createFileRoute("/jihad")({
   head: () => ({
     meta: [
-      { title: "الجهاد في الإسلام — المعنى الحقيقيّ | نور" },
+      { title: "الجهاد في الإسلام — المعنى الحقيقيّ | البيّنة" },
       {
         name: "description",
         content:
