@@ -17,6 +17,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { loc: `${origin}/women`, priority: "0.8" },
           { loc: `${origin}/jihad`, priority: "0.8" },
           { loc: `${origin}/sharia-myths`, priority: "0.8" },
+          { loc: `${origin}/resources`, priority: "0.8" },
           { loc: `${origin}/donate`, priority: "0.5" },
           { loc: `${origin}/privacy`, priority: "0.3" },
           { loc: `${origin}/terms`, priority: "0.3" },
