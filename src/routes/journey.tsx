@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import {
   BookOpen,
@@ -10,10 +10,23 @@ import {
   ExternalLink,
   RotateCcw,
   Trophy,
+  Cloud,
+  CloudOff,
+  LogIn,
+  LogOut,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
+import { useServerFn } from "@tanstack/react-start";
+import { supabase } from "@/integrations/supabase/client";
+import {
+  getJourneyProgress,
+  toggleJourneyStep,
+  syncJourneyProgress,
+  resetJourneyProgress,
+} from "@/lib/journey.functions";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/journey")({
   component: JourneyPage,
@@ -241,29 +254,93 @@ function saveProgress(p: ProgressMap) {
 }
 
 function JourneyPage() {
+  const navigate = useNavigate();
   const [progress, setProgress] = useState<ProgressMap>({});
   const [hydrated, setHydrated] = useState(false);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+  const [syncing, setSyncing] = useState(false);
 
+  const fetchProgress = useServerFn(getJourneyProgress);
+  const toggleRemote = useServerFn(toggleJourneyStep);
+  const mergeRemote = useServerFn(syncJourneyProgress);
+  const resetRemote = useServerFn(resetJourneyProgress);
+
+  // Initial load: local first, then merge with cloud if signed in
   useEffect(() => {
-    setProgress(loadProgress());
+    const local = loadProgress();
+    setProgress(local);
     setHydrated(true);
-  }, []);
 
-  const toggle = (stepId: string) => {
+    (async () => {
+      const { data } = await supabase.auth.getSession();
+      const session = data.session;
+      if (!session) return;
+      setUserEmail(session.user.email ?? null);
+      setSyncing(true);
+      try {
+        // Push local-only steps up, then pull authoritative cloud list
+        const localIds = Object.keys(local);
+        if (localIds.length > 0) {
+          await mergeRemote({ data: { stepIds: localIds } });
+        }
+        const cloudIds = await fetchProgress();
+        const merged: ProgressMap = {};
+        cloudIds.forEach((id) => (merged[id] = true));
+        setProgress(merged);
+        saveProgress(merged);
+      } catch (e) {
+        console.error("journey sync failed", e);
+      } finally {
+        setSyncing(false);
+      }
+    })();
+
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT") setUserEmail(null);
+      if (event === "SIGNED_IN") setUserEmail(session?.user.email ?? null);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, [fetchProgress, mergeRemote]);
+
+  const toggle = async (stepId: string) => {
+    const wasDone = !!progress[stepId];
+    const nextDone = !wasDone;
     setProgress((prev) => {
       const next = { ...prev };
-      if (next[stepId]) delete next[stepId];
-      else next[stepId] = true;
+      if (nextDone) next[stepId] = true;
+      else delete next[stepId];
       saveProgress(next);
       return next;
     });
+    if (userEmail) {
+      try {
+        await toggleRemote({ data: { stepId, done: nextDone } });
+      } catch (e) {
+        console.error(e);
+        toast.error("تعذّر حفظ التقدّم في السحابة");
+      }
+    }
   };
 
-  const reset = () => {
+  const reset = async () => {
     if (!confirm("هل تريد إعادة ضبط تقدّمك بالكامل؟")) return;
     saveProgress({});
     setProgress({});
+    if (userEmail) {
+      try {
+        await resetRemote();
+      } catch {
+        toast.error("تعذّر إعادة ضبط السحابة");
+      }
+    }
   };
+
+  const signOut = async () => {
+    await supabase.auth.signOut();
+    setUserEmail(null);
+    toast.success("تم تسجيل الخروج — التقدّم لا يزال محفوظًا محليًّا");
+  };
+
 
   const totals = useMemo(() => {
     const total = TRACKS.reduce((a, t) => a + t.steps.length, 0);
@@ -312,18 +389,54 @@ function JourneyPage() {
               </div>
             </div>
             <Progress value={hydrated ? totals.percent : 0} className="h-3" />
-            <div className="flex items-center justify-between mt-4 text-xs text-muted-foreground">
-              <span className="font-arabic">
-                التقدّم محفوظ محليًّا على متصفّحك — لا يحتاج تسجيل.
-              </span>
-              <button
-                onClick={reset}
-                className="inline-flex items-center gap-1.5 hover:text-destructive transition"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span className="font-arabic">إعادة الضبط</span>
-              </button>
+            <div className="flex items-center justify-between mt-4 text-xs text-muted-foreground gap-3 flex-wrap">
+              <div className="flex items-center gap-2 font-arabic">
+                {userEmail ? (
+                  <>
+                    <Cloud className="w-3.5 h-3.5 text-emerald" />
+                    <span>
+                      مزامنة سحابية مفعّلة —{" "}
+                      <span dir="ltr" className="font-display text-foreground/80">
+                        {userEmail}
+                      </span>
+                      {syncing && " (يتم التحديث…)"}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <CloudOff className="w-3.5 h-3.5" />
+                    <span>محفوظ محليًّا فقط على هذا الجهاز.</span>
+                  </>
+                )}
+              </div>
+              <div className="flex items-center gap-3">
+                {userEmail ? (
+                  <button
+                    onClick={signOut}
+                    className="inline-flex items-center gap-1.5 hover:text-foreground transition"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span className="font-arabic">خروج</span>
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => navigate({ to: "/auth" })}
+                    className="inline-flex items-center gap-1.5 text-gold hover:underline"
+                  >
+                    <LogIn className="w-3.5 h-3.5" />
+                    <span className="font-arabic">سجّل دخولك للمزامنة</span>
+                  </button>
+                )}
+                <button
+                  onClick={reset}
+                  className="inline-flex items-center gap-1.5 hover:text-destructive transition"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span className="font-arabic">إعادة الضبط</span>
+                </button>
+              </div>
             </div>
+
           </div>
 
           {/* Tracks */}
