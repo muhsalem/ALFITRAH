@@ -12,7 +12,7 @@ export function LiveDawah({ lang = "ar" }: { lang?: Lang }) {
       : "Peace be upon you — I have a question about Islam.",
   );
   const waLink = `https://wa.me/${waNumber}?text=${waText}`;
-  const mail = "noor@example.com";
+  const mail = "mentor@al-bayyinah.org";
 
   return (
     <section

@@ -295,8 +295,12 @@ function EnglishPage() {
             <span className="w-8 h-8 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display font-bold">ب</span>
             <span className="font-display text-lg font-semibold text-primary tracking-widest">AL-BAYYINAH</span>
           </div>
-          <p className="text-foreground/75 max-w-xl mx-auto leading-relaxed mb-4">
-            This website is a continuing charity (Sadaqah Jāriyah) — we ask God to guide hearts through it.
+          <p className="text-foreground/85 max-w-2xl mx-auto leading-relaxed mb-4 text-balance">
+            This site was made with love, care, and tenderness — in the hope it becomes a reason
+            for one heart to find guidance, and a mercy for all who visit.
+            <br />
+            No reward, thanks, or praise is sought; may it remain after my death a continuing
+            charity (Sadaqah Jāriyah) and a cause of guidance.
           </p>
           <p className="text-xs text-muted-foreground tracking-wider">Free to share · Made with love for humanity</p>
           <nav className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs">

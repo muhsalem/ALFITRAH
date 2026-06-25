@@ -48,7 +48,7 @@ function PrivacyPage() {
                 <li>حذفها كاملةً ("حقّ النسيان").</li>
                 <li>سحب الموافقة في أيّ وقت.</li>
               </ul>
-              <p className="mt-2">لطلب أيٍّ من هذه الحقوق، أرسل بريدًا إلى <a href="mailto:privacy@noor.example" className="text-gold">privacy@noor.example</a>.</p>
+              <p className="mt-2">لطلب أيٍّ من هذه الحقوق، أرسل بريدًا إلى <a href="mailto:privacy@al-bayyinah.org" className="text-gold">privacy@al-bayyinah.org</a>.</p>
             </section>
             <section>
               <h2 className="text-xl font-bold text-primary mb-2">٥. تحذيرٌ أمنيّ مهمّ</h2>
@@ -85,7 +85,7 @@ function PrivacyPage() {
                 <li>Delete it entirely (“Right to be forgotten”).</li>
                 <li>Withdraw consent at any time.</li>
               </ul>
-              <p className="mt-2">To exercise any right, email <a href="mailto:privacy@noor.example" className="text-gold">privacy@noor.example</a>.</p>
+              <p className="mt-2">To exercise any right, email <a href="mailto:privacy@al-bayyinah.org" className="text-gold">privacy@al-bayyinah.org</a>.</p>
             </section>
             <section>
               <h2 className="text-xl font-bold text-primary mb-2">5. Important safety warning</h2>
