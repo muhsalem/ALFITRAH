@@ -56,6 +56,8 @@ const NAV = {
     { href: "/journey", label: "Journey" },
     { href: "/resources", label: "Resources" },
     { href: "/donate", label: "Donate" },
+    { href: "/#downloads", label: "Downloads" },
+    { href: "/order-status", label: "Track Order" },
     { href: "#contact", label: "Contact" },
   ],
 };
