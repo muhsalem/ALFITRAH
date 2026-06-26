@@ -21,6 +21,7 @@ export const Route = createFileRoute("/order-status")({
           "تتبّع حالة طلب هديّة المسلم الجديد أو فلاشة البيّنة الدعويّة برقم الطلب. Track your New-Muslim gift or Al-Bayyinah Da'wah USB request.",
       },
       { property: "og:title", content: "Track your request — Al-Bayyinah" },
+      { name: "robots", content: "noindex, nofollow" },
     ],
     links: [{ rel: "canonical", href: "/order-status" }],
   }),
