@@ -19,6 +19,7 @@ export const Route = createFileRoute("/auth")({
         content:
           "سجّل دخولك لتزامن تقدّم مسار قراءتك عبر جميع أجهزتك تلقائيًا.",
       },
+      { name: "robots", content: "noindex, nofollow" },
     ],
     links: [{ rel: "canonical", href: "/auth" }],
   }),
