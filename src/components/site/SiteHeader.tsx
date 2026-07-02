@@ -62,6 +62,18 @@ const NAV = {
   ],
 };
 
+// Curated primary items shown inline on desktop; rest live in the menu sheet.
+const PRIMARY_HREFS = new Set([
+  "#shahada",
+  "#why",
+  "#doubts",
+  "#prayer",
+  "/journey",
+  "/resources",
+  "/donate",
+  "/#downloads",
+]);
+
 function ThemeToggle() {
   const [dark, setDark] = useState(false);
   useEffect(() => {
@@ -136,12 +148,12 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
         </Link>
 
         <nav
-          className={`hidden lg:flex items-center gap-6 text-sm text-foreground/80 ${
+          className={`hidden lg:flex items-center gap-5 text-sm text-foreground/80 ${
             lang === "ar" ? "font-arabic" : ""
           }`}
         >
-          {nav.map((item) => (
-            <a key={item.href} href={item.href} className="hover:text-gold transition">
+          {nav.filter((i) => PRIMARY_HREFS.has(i.href)).map((item) => (
+            <a key={item.href} href={item.href} className="hover:text-gold transition whitespace-nowrap">
               {item.label}
             </a>
           ))}
@@ -164,19 +176,19 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
             {cta}
           </a>
 
-          {/* Mobile menu */}
+          {/* Menu (all screens — hosts full navigation) */}
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <button
                 aria-label="Open menu"
-                className="lg:hidden w-9 h-9 rounded-full border border-border/60 flex items-center justify-center hover:border-gold/60 transition"
+                className="w-9 h-9 rounded-full border border-border/60 flex items-center justify-center hover:border-gold/60 transition"
               >
                 <Menu className="w-4 h-4" />
               </button>
             </SheetTrigger>
             <SheetContent
               side={lang === "ar" ? "right" : "left"}
-              className="w-[280px] bg-background"
+              className="w-[300px] bg-background overflow-y-auto"
             >
               <SheetTitle className="font-display text-primary tracking-widest text-base">
                 AL-BAYYINAH — البيّنة
