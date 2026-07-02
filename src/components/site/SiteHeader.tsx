@@ -62,6 +62,18 @@ const NAV = {
   ],
 };
 
+// Curated primary items shown inline on desktop; rest live in the menu sheet.
+const PRIMARY_HREFS = new Set([
+  "#shahada",
+  "#why",
+  "#doubts",
+  "#prayer",
+  "/journey",
+  "/resources",
+  "/donate",
+  "/#downloads",
+]);
+
 function ThemeToggle() {
   const [dark, setDark] = useState(false);
   useEffect(() => {
