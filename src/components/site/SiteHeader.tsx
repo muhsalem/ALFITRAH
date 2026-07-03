@@ -75,31 +75,6 @@ const NAV = {
     { href: "#contact", label: "Contact" },
   ],
 };
-  en: [
-    { href: "#explore", label: "Explore" },
-    { href: "#allah", label: "Allah" },
-    { href: "#prophet", label: "Muhammad ﷺ" },
-    { href: "#why", label: "Why Islam?" },
-    { href: "#doubts", label: "Doubts" },
-    { href: "#jesus", label: "Jesus" },
-    { href: "#listen", label: "Qur'an" },
-    { href: "#hadith", label: "Hadith" },
-    { href: "#shahada", label: "Shahada" },
-    { href: "#pre-faq", label: "Before Shahada" },
-    { href: "#prayer", label: "Prayer" },
-    { href: "#journey", label: "Journey" },
-    { href: "#bundle", label: "Starter Pack" },
-    { href: "#gift", label: "Free Gift" },
-    { href: "#sects", label: "Warning" },
-    { href: "#live", label: "Mentor" },
-    { href: "/journey", label: "Journey" },
-    { href: "/resources", label: "Resources" },
-    { href: "/donate", label: "Donate" },
-    { href: "/#downloads", label: "Downloads" },
-    { href: "/order-status", label: "Track Order" },
-    { href: "#contact", label: "Contact" },
-  ],
-};
 
 // Curated primary items shown inline on desktop; rest live in the menu sheet.
 const PRIMARY_HREFS = new Set([
