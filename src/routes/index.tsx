@@ -16,6 +16,7 @@ import { NewMuslimDownloads } from "@/components/site/NewMuslimDownloads";
 import { SafetyBanner } from "@/components/site/SafetyBanner";
 import { DeviantSects } from "@/components/site/DeviantSects";
 import { LiveDawah } from "@/components/site/LiveDawah";
+import { TrustedSources } from "@/components/site/TrustedSources";
 import { FiqhDisclaimer } from "@/components/site/FiqhDisclaimer";
 import { PillarsOfFaith } from "@/components/site/PillarsOfFaith";
 import { DeepDoubts } from "@/components/site/DeepDoubts";
@@ -554,6 +555,9 @@ function Index() {
       <PersonaOnly show={["new-muslim"]}>
         <DeviantSects lang="ar" />
       </PersonaOnly>
+
+      {/* TRUSTED DAWAH PARTNERS */}
+      <TrustedSources lang="ar" />
 
       {/* LIVE DA'WAH */}
       <LiveDawah lang="ar" />

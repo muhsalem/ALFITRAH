@@ -10,10 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ZhRouteImport } from './routes/zh'
+import { Route as WomenInIslamRouteImport } from './routes/women-in-islam'
 import { Route as WomenRouteImport } from './routes/women'
+import { Route as TrustedSourcesRouteImport } from './routes/trusted-sources'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as SlaveryIslamRouteImport } from './routes/slavery-islam'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShariaMythsRouteImport } from './routes/sharia-myths'
+import { Route as ScienceQuranRouteImport } from './routes/science-quran'
 import { Route as RuRouteImport } from './routes/ru'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ResourcesRouteImport } from './routes/resources'
@@ -33,6 +37,7 @@ import { Route as DonateRouteImport } from './routes/donate'
 import { Route as DeRouteImport } from './routes/de'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ApostasyFreedomRouteImport } from './routes/apostasy-freedom'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
@@ -42,14 +47,29 @@ const ZhRoute = ZhRouteImport.update({
   path: '/zh',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WomenInIslamRoute = WomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WomenRoute = WomenRouteImport.update({
   id: '/women',
   path: '/women',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrustedSourcesRoute = TrustedSourcesRouteImport.update({
+  id: '/trusted-sources',
+  path: '/trusted-sources',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SlaveryIslamRoute = SlaveryIslamRouteImport.update({
+  id: '/slavery-islam',
+  path: '/slavery-islam',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -60,6 +80,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const ShariaMythsRoute = ShariaMythsRouteImport.update({
   id: '/sharia-myths',
   path: '/sharia-myths',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScienceQuranRoute = ScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RuRoute = RuRouteImport.update({
@@ -157,6 +182,11 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApostasyFreedomRoute = ApostasyFreedomRouteImport.update({
+  id: '/apostasy-freedom',
+  path: '/apostasy-freedom',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -176,6 +206,7 @@ const ApiChatRoute = ApiChatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/apostasy-freedom': typeof ApostasyFreedomRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/de': typeof DeRoute
@@ -195,16 +226,21 @@ export interface FileRoutesByFullPath {
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRoute
+  '/science-quran': typeof ScienceQuranRoute
   '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/slavery-islam': typeof SlaveryIslamRoute
   '/terms': typeof TermsRoute
+  '/trusted-sources': typeof TrustedSourcesRoute
   '/women': typeof WomenRoute
+  '/women-in-islam': typeof WomenInIslamRoute
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/apostasy-freedom': typeof ApostasyFreedomRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/de': typeof DeRoute
@@ -224,10 +260,14 @@ export interface FileRoutesByTo {
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRoute
+  '/science-quran': typeof ScienceQuranRoute
   '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/slavery-islam': typeof SlaveryIslamRoute
   '/terms': typeof TermsRoute
+  '/trusted-sources': typeof TrustedSourcesRoute
   '/women': typeof WomenRoute
+  '/women-in-islam': typeof WomenInIslamRoute
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
 }
@@ -235,6 +275,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/apostasy-freedom': typeof ApostasyFreedomRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/de': typeof DeRoute
@@ -254,10 +295,14 @@ export interface FileRoutesById {
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRoute
+  '/science-quran': typeof ScienceQuranRoute
   '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/slavery-islam': typeof SlaveryIslamRoute
   '/terms': typeof TermsRoute
+  '/trusted-sources': typeof TrustedSourcesRoute
   '/women': typeof WomenRoute
+  '/women-in-islam': typeof WomenInIslamRoute
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
 }
@@ -266,6 +311,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/apostasy-freedom'
     | '/auth'
     | '/contact'
     | '/de'
@@ -285,16 +331,21 @@ export interface FileRouteTypes {
     | '/resources'
     | '/robots.txt'
     | '/ru'
+    | '/science-quran'
     | '/sharia-myths'
     | '/sitemap.xml'
+    | '/slavery-islam'
     | '/terms'
+    | '/trusted-sources'
     | '/women'
+    | '/women-in-islam'
     | '/zh'
     | '/api/chat'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/apostasy-freedom'
     | '/auth'
     | '/contact'
     | '/de'
@@ -314,16 +365,21 @@ export interface FileRouteTypes {
     | '/resources'
     | '/robots.txt'
     | '/ru'
+    | '/science-quran'
     | '/sharia-myths'
     | '/sitemap.xml'
+    | '/slavery-islam'
     | '/terms'
+    | '/trusted-sources'
     | '/women'
+    | '/women-in-islam'
     | '/zh'
     | '/api/chat'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/apostasy-freedom'
     | '/auth'
     | '/contact'
     | '/de'
@@ -343,10 +399,14 @@ export interface FileRouteTypes {
     | '/resources'
     | '/robots.txt'
     | '/ru'
+    | '/science-quran'
     | '/sharia-myths'
     | '/sitemap.xml'
+    | '/slavery-islam'
     | '/terms'
+    | '/trusted-sources'
     | '/women'
+    | '/women-in-islam'
     | '/zh'
     | '/api/chat'
   fileRoutesById: FileRoutesById
@@ -354,6 +414,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  ApostasyFreedomRoute: typeof ApostasyFreedomRoute
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   DeRoute: typeof DeRoute
@@ -373,10 +434,14 @@ export interface RootRouteChildren {
   ResourcesRoute: typeof ResourcesRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   RuRoute: typeof RuRoute
+  ScienceQuranRoute: typeof ScienceQuranRoute
   ShariaMythsRoute: typeof ShariaMythsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SlaveryIslamRoute: typeof SlaveryIslamRoute
   TermsRoute: typeof TermsRoute
+  TrustedSourcesRoute: typeof TrustedSourcesRoute
   WomenRoute: typeof WomenRoute
+  WomenInIslamRoute: typeof WomenInIslamRoute
   ZhRoute: typeof ZhRoute
   ApiChatRoute: typeof ApiChatRoute
 }
@@ -390,6 +455,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ZhRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/women-in-islam': {
+      id: '/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/women-in-islam'
+      preLoaderRoute: typeof WomenInIslamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/women': {
       id: '/women'
       path: '/women'
@@ -397,11 +469,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WomenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/trusted-sources': {
+      id: '/trusted-sources'
+      path: '/trusted-sources'
+      fullPath: '/trusted-sources'
+      preLoaderRoute: typeof TrustedSourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/slavery-islam': {
+      id: '/slavery-islam'
+      path: '/slavery-islam'
+      fullPath: '/slavery-islam'
+      preLoaderRoute: typeof SlaveryIslamRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -416,6 +502,13 @@ declare module '@tanstack/react-router' {
       path: '/sharia-myths'
       fullPath: '/sharia-myths'
       preLoaderRoute: typeof ShariaMythsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/science-quran': {
+      id: '/science-quran'
+      path: '/science-quran'
+      fullPath: '/science-quran'
+      preLoaderRoute: typeof ScienceQuranRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ru': {
@@ -551,6 +644,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/apostasy-freedom': {
+      id: '/apostasy-freedom'
+      path: '/apostasy-freedom'
+      fullPath: '/apostasy-freedom'
+      preLoaderRoute: typeof ApostasyFreedomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -578,6 +678,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  ApostasyFreedomRoute: ApostasyFreedomRoute,
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   DeRoute: DeRoute,
@@ -597,23 +698,17 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesRoute: ResourcesRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   RuRoute: RuRoute,
+  ScienceQuranRoute: ScienceQuranRoute,
   ShariaMythsRoute: ShariaMythsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SlaveryIslamRoute: SlaveryIslamRoute,
   TermsRoute: TermsRoute,
+  TrustedSourcesRoute: TrustedSourcesRoute,
   WomenRoute: WomenRoute,
+  WomenInIslamRoute: WomenInIslamRoute,
   ZhRoute: ZhRoute,
   ApiChatRoute: ApiChatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
