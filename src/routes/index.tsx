@@ -555,6 +555,9 @@ function Index() {
         <DeviantSects lang="ar" />
       </PersonaOnly>
 
+      {/* TRUSTED DAWAH PARTNERS */}
+      <TrustedSources lang="ar" />
+
       {/* LIVE DA'WAH */}
       <LiveDawah lang="ar" />
 
