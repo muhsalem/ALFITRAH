@@ -41,6 +41,7 @@ import { Route as ApostasyFreedomRouteImport } from './routes/apostasy-freedom'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as NewMuslimPlanRouteImport } from './routes/new-muslim.plan'
+import { Route as NewMuslimManageRouteImport } from './routes/new-muslim.manage'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as NewMuslimDayDayRouteImport } from './routes/new-muslim.day.$day'
 
@@ -204,6 +205,11 @@ const NewMuslimPlanRoute = NewMuslimPlanRouteImport.update({
   path: '/new-muslim/plan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewMuslimManageRoute = NewMuslimManageRouteImport.update({
+  id: '/new-muslim/manage',
+  path: '/new-muslim/manage',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
@@ -248,6 +254,7 @@ export interface FileRoutesByFullPath {
   '/women-in-islam': typeof WomenInIslamRoute
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
+  '/new-muslim/manage': typeof NewMuslimManageRoute
   '/new-muslim/plan': typeof NewMuslimPlanRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
 }
@@ -284,6 +291,7 @@ export interface FileRoutesByTo {
   '/women-in-islam': typeof WomenInIslamRoute
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
+  '/new-muslim/manage': typeof NewMuslimManageRoute
   '/new-muslim/plan': typeof NewMuslimPlanRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
 }
@@ -321,6 +329,7 @@ export interface FileRoutesById {
   '/women-in-islam': typeof WomenInIslamRoute
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
+  '/new-muslim/manage': typeof NewMuslimManageRoute
   '/new-muslim/plan': typeof NewMuslimPlanRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
 }
@@ -359,6 +368,7 @@ export interface FileRouteTypes {
     | '/women-in-islam'
     | '/zh'
     | '/api/chat'
+    | '/new-muslim/manage'
     | '/new-muslim/plan'
     | '/new-muslim/day/$day'
   fileRoutesByTo: FileRoutesByTo
@@ -395,6 +405,7 @@ export interface FileRouteTypes {
     | '/women-in-islam'
     | '/zh'
     | '/api/chat'
+    | '/new-muslim/manage'
     | '/new-muslim/plan'
     | '/new-muslim/day/$day'
   id:
@@ -431,6 +442,7 @@ export interface FileRouteTypes {
     | '/women-in-islam'
     | '/zh'
     | '/api/chat'
+    | '/new-muslim/manage'
     | '/new-muslim/plan'
     | '/new-muslim/day/$day'
   fileRoutesById: FileRoutesById
@@ -468,6 +480,7 @@ export interface RootRouteChildren {
   WomenInIslamRoute: typeof WomenInIslamRoute
   ZhRoute: typeof ZhRoute
   ApiChatRoute: typeof ApiChatRoute
+  NewMuslimManageRoute: typeof NewMuslimManageRoute
   NewMuslimPlanRoute: typeof NewMuslimPlanRoute
   NewMuslimDayDayRoute: typeof NewMuslimDayDayRoute
 }
@@ -698,6 +711,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewMuslimPlanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/new-muslim/manage': {
+      id: '/new-muslim/manage'
+      path: '/new-muslim/manage'
+      fullPath: '/new-muslim/manage'
+      preLoaderRoute: typeof NewMuslimManageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/chat': {
       id: '/api/chat'
       path: '/api/chat'
@@ -748,6 +768,7 @@ const rootRouteChildren: RootRouteChildren = {
   WomenInIslamRoute: WomenInIslamRoute,
   ZhRoute: ZhRoute,
   ApiChatRoute: ApiChatRoute,
+  NewMuslimManageRoute: NewMuslimManageRoute,
   NewMuslimPlanRoute: NewMuslimPlanRoute,
   NewMuslimDayDayRoute: NewMuslimDayDayRoute,
 }
