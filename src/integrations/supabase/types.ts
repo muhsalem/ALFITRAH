@@ -86,6 +86,54 @@ export type Database = {
         }
         Relationships: []
       }
+      follow_up_subscribers: {
+        Row: {
+          created_at: string
+          current_day: number
+          email: string
+          id: string
+          lang: string
+          last_sent_at: string | null
+          last_sent_day: number | null
+          name: string | null
+          started_at: string
+          status: string
+          status_note: string | null
+          unsubscribe_token: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          current_day?: number
+          email: string
+          id?: string
+          lang?: string
+          last_sent_at?: string | null
+          last_sent_day?: number | null
+          name?: string | null
+          started_at?: string
+          status?: string
+          status_note?: string | null
+          unsubscribe_token?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          current_day?: number
+          email?: string
+          id?: string
+          lang?: string
+          last_sent_at?: string | null
+          last_sent_day?: number | null
+          name?: string | null
+          started_at?: string
+          status?: string
+          status_note?: string | null
+          unsubscribe_token?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       gift_requests: {
         Row: {
           address: string | null
