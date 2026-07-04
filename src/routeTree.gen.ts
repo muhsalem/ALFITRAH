@@ -42,6 +42,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as NewMuslimPlanRouteImport } from './routes/new-muslim.plan'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as NewMuslimDayDayRouteImport } from './routes/new-muslim.day.$day'
 
 const ZhRoute = ZhRouteImport.update({
   id: '/zh',
@@ -208,6 +209,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewMuslimDayDayRoute = NewMuslimDayDayRouteImport.update({
+  id: '/new-muslim/day/$day',
+  path: '/new-muslim/day/$day',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -243,6 +249,7 @@ export interface FileRoutesByFullPath {
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
   '/new-muslim/plan': typeof NewMuslimPlanRoute
+  '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -278,6 +285,7 @@ export interface FileRoutesByTo {
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
   '/new-muslim/plan': typeof NewMuslimPlanRoute
+  '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -314,6 +322,7 @@ export interface FileRoutesById {
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
   '/new-muslim/plan': typeof NewMuslimPlanRoute
+  '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -351,6 +360,7 @@ export interface FileRouteTypes {
     | '/zh'
     | '/api/chat'
     | '/new-muslim/plan'
+    | '/new-muslim/day/$day'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -386,6 +396,7 @@ export interface FileRouteTypes {
     | '/zh'
     | '/api/chat'
     | '/new-muslim/plan'
+    | '/new-muslim/day/$day'
   id:
     | '__root__'
     | '/'
@@ -421,6 +432,7 @@ export interface FileRouteTypes {
     | '/zh'
     | '/api/chat'
     | '/new-muslim/plan'
+    | '/new-muslim/day/$day'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -457,6 +469,7 @@ export interface RootRouteChildren {
   ZhRoute: typeof ZhRoute
   ApiChatRoute: typeof ApiChatRoute
   NewMuslimPlanRoute: typeof NewMuslimPlanRoute
+  NewMuslimDayDayRoute: typeof NewMuslimDayDayRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -692,6 +705,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/new-muslim/day/$day': {
+      id: '/new-muslim/day/$day'
+      path: '/new-muslim/day/$day'
+      fullPath: '/new-muslim/day/$day'
+      preLoaderRoute: typeof NewMuslimDayDayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -729,6 +749,7 @@ const rootRouteChildren: RootRouteChildren = {
   ZhRoute: ZhRoute,
   ApiChatRoute: ApiChatRoute,
   NewMuslimPlanRoute: NewMuslimPlanRoute,
+  NewMuslimDayDayRoute: NewMuslimDayDayRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
