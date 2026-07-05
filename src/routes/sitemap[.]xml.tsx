@@ -21,6 +21,10 @@ export const Route = createFileRoute("/sitemap.xml")({
           { loc: `${origin}/science-quran`, priority: "0.9" },
           { loc: `${origin}/slavery-islam`, priority: "0.8" },
           { loc: `${origin}/apostasy-freedom`, priority: "0.8" },
+          { loc: `${origin}/hereafter`, priority: "0.9" },
+          { loc: `${origin}/qadar`, priority: "0.8" },
+          { loc: `${origin}/hadith-authority`, priority: "0.8" },
+          { loc: `${origin}/terrorism-islam`, priority: "0.9" },
           { loc: `${origin}/trusted-sources`, priority: "0.7" },
           { loc: `${origin}/new-muslim/plan`, priority: "0.9" },
           ...Array.from({ length: 40 }, (_, i) => ({

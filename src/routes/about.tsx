@@ -116,6 +116,45 @@ function AboutPage() {
           </div>
         </section>
 
+        {/* Editorial standards & sources — trust builder */}
+        <section className="max-w-4xl mx-auto mb-20">
+          <div className="rounded-3xl border border-gold/25 bg-card p-8 md:p-12">
+            <div className="text-[10px] tracking-[0.4em] text-gold font-display uppercase mb-4 text-center">
+              معيار المحتوى
+            </div>
+            <h2 className="font-arabic text-2xl md:text-3xl font-bold text-primary text-center mb-6">
+              كيف نضمن صحّة ما نُقدّم؟
+            </h2>
+            <ul className="font-arabic space-y-4 text-foreground/80 leading-loose">
+              <li className="flex gap-3">
+                <span className="text-gold shrink-0">◆</span>
+                <span>كلّ آيةٍ قرآنيّة مع اسم السورة ورقمها، مطابقة لمصحف المدينة النبويّة.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-gold shrink-0">◆</span>
+                <span>كلّ حديثٍ مع راويه (البخاري/مسلم/غيرهما) ودرجة صحّته وفق منهج المحدّثين.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-gold shrink-0">◆</span>
+                <span>نتبنّى منهج أهل السنّة والجماعة الوسطيّ، ونرفض غلوّ الفرق المنحرفة (تفصيل في صفحة <a href="/#sects" className="text-gold underline">تحذير</a>).</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-gold shrink-0">◆</span>
+                <span>في الشبهات الحديثة نعتمد على المؤسّسات الدعويّة الكبرى — <a href="/trusted-sources" className="text-gold underline">شركاؤنا الموثوقون</a>.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-gold shrink-0">◆</span>
+                <span>الأسئلة الفقهيّة التفصيليّة نُحيلها دائمًا إلى العلماء المتخصّصين — لا نُصدر فتاوى.</span>
+              </li>
+            </ul>
+            <div className="mt-8 p-5 rounded-2xl bg-muted/40 border border-border/50">
+              <p className="font-arabic text-sm text-foreground/70 leading-loose">
+                <span className="font-bold text-primary">ملاحظة صريحة:</span> «البيّنة» ليست جهةً إفتائيّة رسميّة. نحن منصّة تعريف وتيسير. في المسائل الشرعيّة الحسّاسة، استشر عالمًا موثوقًا في بلدك أو راسل <a href="/contact" className="text-gold underline">فريقنا</a> لنُحيلك.
+              </p>
+            </div>
+          </div>
+        </section>
+
         <section className="max-w-3xl mx-auto bg-card border border-gold/30 rounded-3xl p-8 md:p-12 text-center shadow-elegant">
           <h2 className="font-arabic text-2xl md:text-3xl font-bold text-primary mb-4">
             عندك سؤال؟

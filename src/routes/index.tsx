@@ -22,6 +22,7 @@ import { PillarsOfFaith } from "@/components/site/PillarsOfFaith";
 import { DeepDoubts } from "@/components/site/DeepDoubts";
 import { DawahChat } from "@/components/site/DawahChat";
 import { AfterShahada } from "@/components/site/AfterShahada";
+import { Community } from "@/components/site/Community";
 import { ForYourBackground } from "@/components/site/ForYourBackground";
 import { WeeklyEmail } from "@/components/site/WeeklyEmail";
 import { Proofs } from "@/components/site/Proofs";
@@ -508,6 +509,29 @@ function Index() {
       {/* AFTER SHAHADA — real fears & practical 5 steps */}
       <PersonaOnly show={["new-muslim", "convinced"]}>
         <AfterShahada lang="ar" />
+
+        {/* Post-Shahada primary CTA: 40-day plan */}
+        <section className="py-16 px-6 bg-gold-gradient/10 border-y border-gold/30">
+          <div className="max-w-3xl mx-auto text-center">
+            <div className="text-[10px] tracking-[0.4em] font-display text-gold uppercase mb-4">
+              الخطوة التالية
+            </div>
+            <h3 className="font-arabic text-3xl md:text-4xl font-bold text-primary mb-4">
+              سجّل في برنامج 40 يومًا — نُرافقك كلّ يوم
+            </h3>
+            <p className="font-arabic text-foreground/75 leading-loose mb-8">
+              درسٌ قصير كلّ يوم، عملٌ واحد، وآية أو حديث. بلا ضغط، بلا إعلانات.
+            </p>
+            <Link
+              to="/new-muslim/plan"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gold-gradient text-white font-arabic font-bold text-lg hover:shadow-glow transition"
+            >
+              ابدأ الرحلة الآن ←
+            </Link>
+          </div>
+        </section>
+
+        <Community lang="ar" />
         <NextSteps lang="ar" />
         <BeginnerSchedule lang="ar" />
       </PersonaOnly>
