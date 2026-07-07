@@ -2,12 +2,13 @@ import { MessageCircle, Send, Users2 } from "lucide-react";
 
 type Lang = "ar" | "en";
 
-// TODO: استبدل بروابط قنوات/مجموعات حقيقيّة عندما تنشئها.
+// Configurable via environment variables. When unset, the card shows a
+// "coming soon" state instead of a dead link.
 const CHANNELS = {
-  telegramAr: "https://t.me/",
-  telegramEn: "https://t.me/",
-  whatsapp: "https://chat.whatsapp.com/",
-  discord: "https://discord.gg/",
+  telegramAr: import.meta.env.VITE_COMMUNITY_TELEGRAM_AR as string | undefined,
+  telegramEn: import.meta.env.VITE_COMMUNITY_TELEGRAM_EN as string | undefined,
+  whatsapp: import.meta.env.VITE_COMMUNITY_WHATSAPP as string | undefined,
+  discord: import.meta.env.VITE_COMMUNITY_DISCORD as string | undefined,
 };
 
 const T = {
@@ -20,6 +21,7 @@ const T = {
     whatsapp: "مجموعة واتساب للمسلمين الجدد",
     discord: "خادم Discord — نقاش مباشر",
     note: "الانضمام مجّانيّ. لا نطلب اسمك الحقيقيّ ولا صورتك.",
+    soon: "قريبًا",
   },
   en: {
     eyebrow: "A community that holds you",
@@ -30,6 +32,7 @@ const T = {
     whatsapp: "WhatsApp group for new Muslims",
     discord: "Discord server — live discussion",
     note: "Joining is free. We never ask for your real name or photo.",
+    soon: "Coming soon",
   },
 } as const;
 
@@ -65,22 +68,43 @@ export function Community({ lang = "ar" }: { lang?: Lang }) {
         <div className="grid gap-4 sm:grid-cols-2">
           {links.map((l) => {
             const Icon = l.icon;
-            return (
-              <a
-                key={l.label}
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-4 p-5 rounded-2xl border border-border/60 bg-card hover:border-gold/50 hover:shadow-elegant transition"
-              >
-                <span className={`w-12 h-12 rounded-xl bg-secondary flex items-center justify-center ${l.color} group-hover:scale-110 transition`}>
+            const isLive = Boolean(l.href);
+            const commonInner = (
+              <>
+                <span className={`w-12 h-12 rounded-xl bg-secondary flex items-center justify-center ${l.color} ${isLive ? "group-hover:scale-110" : ""} transition`}>
                   <Icon className="w-5 h-5" />
                 </span>
                 <span className={`font-semibold text-primary flex-1 ${isAr ? "font-arabic" : ""}`}>
                   {l.label}
                 </span>
-                <span className="text-gold opacity-0 group-hover:opacity-100 transition">→</span>
+                {isLive ? (
+                  <span className="text-gold opacity-0 group-hover:opacity-100 transition">→</span>
+                ) : (
+                  <span className={`text-[10px] px-2 py-1 rounded-full bg-secondary text-foreground/60 ${isAr ? "font-arabic" : ""}`}>
+                    {t.soon}
+                  </span>
+                )}
+              </>
+            );
+
+            return isLive ? (
+              <a
+                key={l.label}
+                href={l.href!}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 p-5 rounded-2xl border border-border/60 bg-card hover:border-gold/50 hover:shadow-elegant transition"
+              >
+                {commonInner}
               </a>
+            ) : (
+              <div
+                key={l.label}
+                aria-disabled="true"
+                className="flex items-center gap-4 p-5 rounded-2xl border border-border/60 bg-card/60 opacity-70"
+              >
+                {commonInner}
+              </div>
             );
           })}
         </div>
