@@ -14,6 +14,57 @@ export type Database = {
   }
   public: {
     Tables: {
+      buddy_requests: {
+        Row: {
+          age_range: string | null
+          country: string | null
+          created_at: string
+          email: string | null
+          gender: string | null
+          id: string
+          lang: string
+          name: string
+          notes: string | null
+          reference_number: string
+          status: string
+          status_note: string | null
+          timezone: string | null
+          updated_at: string
+        }
+        Insert: {
+          age_range?: string | null
+          country?: string | null
+          created_at?: string
+          email?: string | null
+          gender?: string | null
+          id?: string
+          lang?: string
+          name: string
+          notes?: string | null
+          reference_number: string
+          status?: string
+          status_note?: string | null
+          timezone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          age_range?: string | null
+          country?: string | null
+          created_at?: string
+          email?: string | null
+          gender?: string | null
+          id?: string
+          lang?: string
+          name?: string
+          notes?: string | null
+          reference_number?: string
+          status?: string
+          status_note?: string | null
+          timezone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       contact_messages: {
         Row: {
           created_at: string
