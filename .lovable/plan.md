@@ -1,48 +1,65 @@
-# خطّة التنفيذ — أولويّات «البيّنة»
+## المرحلة ١ — الحزمة التقنية العاجلة
 
-## ١. ربط مصادر دعويّة موثوقة (Trusted Sources Hub)
-إنشاء صفحة `/trusted-sources` + قسم بارز في الرئيسية يربط بـ:
-- **IslamHouse.com** — أكبر مكتبة دعويّة بأكثر من 100 لغة (كتب، صوتيّات، فيديو، مقالات).
-- **Byenah.com** — منصّة البيّنة الكويتيّة (تعريف بالإسلام).
-- **EDC.org.kw** — لجنة التعريف بالإسلام (الكويت).
-- روابط عميقة حسب اللغة (AR/EN/FR/ES/DE/RU/ZH/HI/JA/PT) عبر روابط IslamHouse المتعدّدة اللغات.
+### أ. Cloudflare Turnstile Captcha على النماذج العامّة
+- إضافة widget Turnstile إلى: `ContactForm`, `GiftBox`, `Donation`, `WeeklyEmail` (المتابعة).
+- التحقّق من `cf-turnstile-response` داخل كلّ server fn قبل الكتابة.
+- يتطلّب: `VITE_TURNSTILE_SITE_KEY` (عامّ) + `TURNSTILE_SECRET_KEY` (سرّي) — سأطلبهما.
+- fallback هادئ: لو المفاتيح غير مضبوطة، النماذج تعمل بدون Captcha (لا تتعطّل التجربة أثناء الإعداد).
 
-## ٢. صفحات شبهات حديثة (Modern Doubts Pages) — مسار أحمر
-إضافة صفحات مفصّلة (تستخدم مكوّن `MythPage` الموجود):
-- `/women-in-islam` — حقوق المرأة، الحجاب، الميراث، تعدّد الزوجات.
-- `/science-quran` — الإعجاز العلميّ بمنهج معتدل (بدون مبالغة).
-- `/slavery-islam` — موقف الإسلام من الرقّ تاريخيًّا.
-- `/apostasy-freedom` — حرّيّة الاعتقاد وحكم الردّة.
-- تحديث `/jihad` و `/sharia-myths` بروابط متبادلة.
+### ب. Sentry — رصد الأخطاء
+- تثبيت `@sentry/react` + `@sentry/tanstackstart-react`.
+- تهيئة في `src/routes/__root.tsx` + wrapper للـ error boundary.
+- يتطلّب: `VITE_SENTRY_DSN` (سأطلبه).
+- fallback: لو DSN غير مضبوط، Sentry معطّل بصمت.
 
-## ٣. احتضان المسلم الجديد بعد الشهادة (Post-Shahada Follow-up)
-- صفحة `/new-muslim/day-1` … `/new-muslim/day-30` (خطّة 30 يومًا).
-- نموذج تسجيل «تابعني لمدّة 30 يومًا» — يخزّن في جدول `follow_up_subscribers` جديد.
-- تحسين قسم `AfterShahada` بروابط مباشرة للخطّة.
+### ج. تحليلات
+- استخدام تحليلات Lovable المدمجة (متوفّرة تلقائيًّا بعد النشر عبر `analytics--read_project_analytics`).
+- لا حاجة لكود إضافي.
 
-## ٤. SEO + Discoverability
-- تحديث `sitemap.xml` بالصفحات الجديدة.
-- إضافة JSON-LD `FAQPage` لصفحات الشبهات و `Article` للأدلّة.
-- تحسين `og:image` لكلّ صفحة رئيسيّة (توليد صور مشاركة مخصّصة).
-- تحسين `robots.txt` والتأكّد من الفهرسة.
+### د. النشر
+- `preview_ui--publish` بعد فحص أمنيّ.
 
-## ٥. تحسينات واجهة
-- بطاقة «مصادر موثوقة» في الرئيسية (Hero بعد قسم الترحيب).
-- Footer: إضافة قسم «شركاء دعويّون» بشعارات/روابط.
-- بطاقة تحويل لغة ذكيّة في صفحة `/trusted-sources` تفتح رابط IslamHouse بلغة الزائر.
+---
+
+## المرحلة ٢ — صفحات شبهات جديدة (نمط `MythPage`)
+- `/judaism-islam` — علاقة اليهودية والإسلام، الرد على شبهات محدّدة.
+- `/hinduism-islam` — التوحيد مقابل التعدّد، جسور الحوار.
+- `/buddhism-islam` — الغاية والمعنى، لا إله في البوذيّة.
+- `/atheism-response` — الردّ على اللاأدرية والإلحاد الجديد.
+- `/old-testament-violence` — مقارنة عادلة بين نصوص العهد القديم والقرآن.
+- تحديث `sitemap.xml` + قوائم `SiteHeader.tsx` (قسم «شبهات» ينمو).
+
+## المرحلة ٣ — مجتمع ومرشد للمسلم الجديد
+- **Convert Buddy Match**: صفحة `/buddy-match` — نموذج بسيط (اللغة، البلد، الجنس، العمر التقريبيّ) → تخزين في جدول `buddy_requests` (RLS deny-all + server fn) → إشعار إداريّ.
+- **صفحة «مجلس استشاريّ» عامّ**: `/advisory-board` — قائمة علماء/دعاة موثوقين مع سيرة موجزة ورابط للمرجع.
+- **تقرير ماليّ شفاف**: `/transparency` — كيف تُصرف التبرّعات (تقرير ربع سنويّ يدويّ في البداية).
+- **قنوات المجتمع**: تحديث `Community.tsx` بروابط قابلة للتخصيص عبر متغيّرات بيئة (لو غير مضبوطة، تظهر رسالة «قريبًا»).
 
 ---
 
 ## تفاصيل تقنيّة
-- **مسار جديد**: `src/routes/trusted-sources.tsx` — قائمة موثّقة بروابط خارجيّة `rel="noopener"`.
-- **مكوّن جديد**: `src/components/site/TrustedSources.tsx` — بطاقات مع شعار ووصف لكلّ مصدر.
-- **صفحات الشبهات**: نستخدم `MythPage` القائم (نفس النمط).
-- **جدول متابعة**: migration جديدة `follow_up_subscribers` (email, name, lang, started_at, current_day, status) — RLS deny-all، server-fn كتابة فقط (نفس نمط `gift_requests`).
-- **server fn**: `src/lib/follow-up.functions.ts` — honeypot + zod، `service_role` insert.
-- **cron يوميّ** (اختياريّ لاحقًا): `pg_cron` يستدعي `/api/public/hooks/follow-up-daily` لإرسال درس اليوم عبر Lovable Emails (يتطلّب `setup_email_infra` — سأسأل قبل تفعيله).
-- **JSON-LD**: أضيف داخل `head()` لكلّ صفحة شبهات.
 
-## نطاق هذه الجلسة
-سأنفّذ ١ + ٢ + ٤ الآن (الأعلى أثرًا وأقلّ اعتمادًا على أنظمة). أمّا ٣ (المتابعة اليوميّة عبر البريد) فتحتاج تفعيل بنية البريد التحتيّة — سأعدّ الصفحات والنموذج والجدول، وأنبّهك قبل تفعيل الإرسال التلقائيّ.
+- **Turnstile**: مكوّن مشترك `src/components/site/TurnstileWidget.tsx` يقرأ `import.meta.env.VITE_TURNSTILE_SITE_KEY`. التحقّق في السيرفر عبر `POST https://challenges.cloudflare.com/turnstile/v0/siteverify`.
+- **Sentry**: init في boundary باستخدام `Sentry.init({ dsn, environment, tracesSampleRate: 0.1 })`.
+- **buddy_requests**: هجرة جديدة (id, name, email, lang, country, gender, age_range, notes, created_at, status). GRANT + RLS deny-all + server fn.
+- **زر السلامة**: كلّ نموذج جديد يحتفظ بـ honeypot `website` + zod validation.
+
+---
+
+## أسرار مطلوبة (سأطلبها في الدور القادم)
+1. `VITE_TURNSTILE_SITE_KEY` — من Cloudflare Turnstile (لوحة تحكّم مجانيّة).
+2. `TURNSTILE_SECRET_KEY` — من نفس اللوحة.
+3. `VITE_SENTRY_DSN` — من Sentry.io (خطّة Developer مجانيّة).
+
+لو لم تكن جاهزًا لهذه الأسرار الآن، سأنفّذ الكود مع fallback، وسنضيفها لاحقًا دون كسر.
+
+---
+
+## الترتيب داخل هذه الجلسة
+1. طلب الأسرار الثلاثة (add_secret).
+2. تنفيذ المرحلة ١ (Turnstile + Sentry) — ملفات: `TurnstileWidget.tsx`, تحديث ٤ نماذج + ٤ server fn, تحديث `__root.tsx`.
+3. تنفيذ المرحلة ٢ (٥ صفحات شبهات + sitemap + header).
+4. تنفيذ المرحلة ٣ (هجرة + `buddy-match`, `advisory-board`, `transparency`, تحديث `Community`).
+5. فحص أمنيّ ثمّ النشر.
 
 هل أبدأ؟
