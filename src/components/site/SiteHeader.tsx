@@ -11,96 +11,169 @@ import { LANG_LIST } from "@/lib/translations";
 
 type Lang = "ar" | "en";
 
-const NAV = {
+type NavItem = { href: string; label: string };
+type NavGroup = { title: string; items: NavItem[] };
+
+const GROUPS: Record<Lang, NavGroup[]> = {
   ar: [
-    { href: "#explore", label: "استكشف" },
-    { href: "#allah", label: "الله" },
-    { href: "#prophet", label: "محمد ﷺ" },
-    { href: "#why", label: "لماذا الإسلام؟" },
-    { href: "#doubts", label: "شبهات" },
-    { href: "#jesus", label: "عيسى" },
-    { href: "#listen", label: "القرآن" },
-    { href: "#hadith", label: "الحديث" },
-    { href: "#shahada", label: "الشهادة" },
-    { href: "#pre-faq", label: "قبل الشهادة" },
-    { href: "#prayer", label: "الصلاة" },
-    { href: "#journey", label: "الرحلة" },
-    { href: "#bundle", label: "الحقيبة" },
-    { href: "#gift", label: "الهديّة" },
-    { href: "#sects", label: "تحذير" },
-    { href: "#live", label: "داعية" },
-    { href: "/journey", label: "المسار" },
-    { href: "/resources", label: "المصادر" },
-    { href: "/trusted-sources", label: "شركاء موثوقون" },
-    { href: "/advisory-board", label: "المجلس الاستشاريّ" },
-    { href: "/buddy-match", label: "طلب مرشد" },
-    { href: "/hereafter", label: "الآخرة" },
-    { href: "/qadar", label: "القدر" },
-    { href: "/hadith-authority", label: "حجّيّة السنّة" },
-    { href: "/terrorism-islam", label: "الإرهاب" },
-    { href: "/women-in-islam", label: "المرأة" },
-    { href: "/science-quran", label: "العلم والقرآن" },
-    { href: "/slavery-islam", label: "الرقّ" },
-    { href: "/apostasy-freedom", label: "حرّيّة الاعتقاد" },
-    { href: "/judaism-islam", label: "اليهوديّة" },
-    { href: "/hinduism-islam", label: "الهندوسيّة" },
-    { href: "/buddhism-islam", label: "البوذيّة" },
-    { href: "/atheism-response", label: "الردّ على الإلحاد" },
-    { href: "/old-testament-violence", label: "العنف في الكتب" },
-    { href: "/jihad", label: "الجهاد" },
-    { href: "/sharia-myths", label: "الشريعة" },
-    { href: "/donate", label: "تبرّع" },
-    { href: "/transparency", label: "الشفافيّة" },
-    { href: "/#downloads", label: "تنزيلات" },
-    { href: "/order-status", label: "تتبّع الطلب" },
-    { href: "#contact", label: "تواصل" },
+    {
+      title: "ابدأ من هنا",
+      items: [
+        { href: "#explore", label: "استكشف" },
+        { href: "#why", label: "لماذا الإسلام؟" },
+        { href: "#shahada", label: "الشهادة" },
+        { href: "#pre-faq", label: "قبل الشهادة" },
+        { href: "/journey", label: "المسار" },
+      ],
+    },
+    {
+      title: "أركان الإيمان",
+      items: [
+        { href: "#allah", label: "الله" },
+        { href: "#prophet", label: "محمد ﷺ" },
+        { href: "#jesus", label: "عيسى" },
+        { href: "#listen", label: "القرآن" },
+        { href: "#hadith", label: "الحديث" },
+        { href: "/hereafter", label: "الآخرة" },
+        { href: "/qadar", label: "القدر" },
+        { href: "/hadith-authority", label: "حجّيّة السنّة" },
+      ],
+    },
+    {
+      title: "شبهات وردود",
+      items: [
+        { href: "#doubts", label: "شبهات عامّة" },
+        { href: "/atheism-response", label: "الردّ على الإلحاد" },
+        { href: "/science-quran", label: "العلم والقرآن" },
+        { href: "/terrorism-islam", label: "الإرهاب" },
+        { href: "/jihad", label: "الجهاد" },
+        { href: "/sharia-myths", label: "الشريعة" },
+        { href: "/women-in-islam", label: "المرأة" },
+        { href: "/slavery-islam", label: "الرقّ" },
+        { href: "/apostasy-freedom", label: "حرّيّة الاعتقاد" },
+        { href: "/old-testament-violence", label: "العنف في الكتب" },
+      ],
+    },
+    {
+      title: "مقارنة الأديان",
+      items: [
+        { href: "/judaism-islam", label: "اليهوديّة" },
+        { href: "/hinduism-islam", label: "الهندوسيّة" },
+        { href: "/buddhism-islam", label: "البوذيّة" },
+      ],
+    },
+    {
+      title: "بعد الشهادة",
+      items: [
+        { href: "#prayer", label: "الصلاة" },
+        { href: "#bundle", label: "الحقيبة" },
+        { href: "#gift", label: "الهديّة" },
+        { href: "#sects", label: "تحذير من الفرق" },
+        { href: "#live", label: "دردشة مع داعية" },
+        { href: "/buddy-match", label: "طلب مرشد" },
+      ],
+    },
+    {
+      title: "الموارد والمجتمع",
+      items: [
+        { href: "/resources", label: "المصادر" },
+        { href: "/trusted-sources", label: "شركاء موثوقون" },
+        { href: "/advisory-board", label: "المجلس الاستشاريّ" },
+        { href: "/#downloads", label: "تنزيلات" },
+        { href: "/order-status", label: "تتبّع الطلب" },
+      ],
+    },
+    {
+      title: "ادعم واتّصل",
+      items: [
+        { href: "/donate", label: "تبرّع" },
+        { href: "/transparency", label: "الشفافيّة" },
+        { href: "#contact", label: "تواصل" },
+      ],
+    },
   ],
   en: [
-    { href: "#explore", label: "Explore" },
-    { href: "#allah", label: "Allah" },
-    { href: "#prophet", label: "Muhammad ﷺ" },
-    { href: "#why", label: "Why Islam?" },
-    { href: "#doubts", label: "Doubts" },
-    { href: "#jesus", label: "Jesus" },
-    { href: "#listen", label: "Qur'an" },
-    { href: "#hadith", label: "Hadith" },
-    { href: "#shahada", label: "Shahada" },
-    { href: "#pre-faq", label: "Before Shahada" },
-    { href: "#prayer", label: "Prayer" },
-    { href: "#journey", label: "Journey" },
-    { href: "#bundle", label: "Starter Pack" },
-    { href: "#gift", label: "Free Gift" },
-    { href: "#sects", label: "Warning" },
-    { href: "#live", label: "Mentor" },
-    { href: "/journey", label: "Journey" },
-    { href: "/resources", label: "Resources" },
-    { href: "/trusted-sources", label: "Trusted Partners" },
-    { href: "/advisory-board", label: "Advisory Board" },
-    { href: "/buddy-match", label: "Request Buddy" },
-    { href: "/hereafter", label: "Hereafter" },
-    { href: "/qadar", label: "Divine Decree" },
-    { href: "/hadith-authority", label: "Sunnah" },
-    { href: "/terrorism-islam", label: "Terrorism?" },
-    { href: "/women-in-islam", label: "Women" },
-    { href: "/science-quran", label: "Science & Qur'an" },
-    { href: "/slavery-islam", label: "Slavery" },
-    { href: "/apostasy-freedom", label: "Freedom of Faith" },
-    { href: "/judaism-islam", label: "Judaism" },
-    { href: "/hinduism-islam", label: "Hinduism" },
-    { href: "/buddhism-islam", label: "Buddhism" },
-    { href: "/atheism-response", label: "Atheism" },
-    { href: "/old-testament-violence", label: "OT vs Qur'an" },
-    { href: "/jihad", label: "Jihad" },
-    { href: "/sharia-myths", label: "Sharia" },
-    { href: "/donate", label: "Donate" },
-    { href: "/transparency", label: "Transparency" },
-    { href: "/#downloads", label: "Downloads" },
-    { href: "/order-status", label: "Track Order" },
-    { href: "#contact", label: "Contact" },
+    {
+      title: "Start here",
+      items: [
+        { href: "#explore", label: "Explore" },
+        { href: "#why", label: "Why Islam?" },
+        { href: "#shahada", label: "Shahada" },
+        { href: "#pre-faq", label: "Before Shahada" },
+        { href: "/journey", label: "Journey" },
+      ],
+    },
+    {
+      title: "Pillars of Faith",
+      items: [
+        { href: "#allah", label: "Allah" },
+        { href: "#prophet", label: "Muhammad ﷺ" },
+        { href: "#jesus", label: "Jesus" },
+        { href: "#listen", label: "Qur'an" },
+        { href: "#hadith", label: "Hadith" },
+        { href: "/hereafter", label: "Hereafter" },
+        { href: "/qadar", label: "Divine Decree" },
+        { href: "/hadith-authority", label: "Sunnah" },
+      ],
+    },
+    {
+      title: "Doubts & Answers",
+      items: [
+        { href: "#doubts", label: "Common Doubts" },
+        { href: "/en/atheism-response", label: "Atheism" },
+        { href: "/for-atheists", label: "Is there a God?" },
+        { href: "/science-quran", label: "Science & Qur'an" },
+        { href: "/terrorism-islam", label: "Terrorism?" },
+        { href: "/jihad", label: "Jihad" },
+        { href: "/sharia-myths", label: "Sharia" },
+        { href: "/women-in-islam", label: "Women" },
+        { href: "/slavery-islam", label: "Slavery" },
+        { href: "/apostasy-freedom", label: "Freedom of Faith" },
+        { href: "/en/old-testament-violence", label: "OT vs Qur'an" },
+      ],
+    },
+    {
+      title: "Comparative Religion",
+      items: [
+        { href: "/for-christians", label: "For Christians" },
+        { href: "/en/judaism-islam", label: "Judaism" },
+        { href: "/en/hinduism-islam", label: "Hinduism" },
+        { href: "/en/buddhism-islam", label: "Buddhism" },
+      ],
+    },
+    {
+      title: "After Shahada",
+      items: [
+        { href: "#prayer", label: "Prayer" },
+        { href: "#bundle", label: "Starter Pack" },
+        { href: "#gift", label: "Free Gift" },
+        { href: "#sects", label: "Sect Warning" },
+        { href: "#live", label: "Chat with a Mentor" },
+        { href: "/en/buddy-match", label: "Request Buddy" },
+      ],
+    },
+    {
+      title: "Resources & Community",
+      items: [
+        { href: "/resources", label: "Resources" },
+        { href: "/trusted-sources", label: "Trusted Partners" },
+        { href: "/en/advisory-board", label: "Advisory Board" },
+        { href: "/#downloads", label: "Downloads" },
+        { href: "/order-status", label: "Track Order" },
+      ],
+    },
+    {
+      title: "Support & Contact",
+      items: [
+        { href: "/donate", label: "Donate" },
+        { href: "/en/transparency", label: "Transparency" },
+        { href: "#contact", label: "Contact" },
+      ],
+    },
   ],
 };
 
-// Curated primary items shown inline on desktop; rest live in the menu sheet.
+// Curated primary items shown inline on desktop.
 const PRIMARY_HREFS = new Set([
   "#shahada",
   "#why",
@@ -109,7 +182,6 @@ const PRIMARY_HREFS = new Set([
   "/journey",
   "/resources",
   "/donate",
-  "/#downloads",
 ]);
 
 function ThemeToggle() {
@@ -166,19 +238,58 @@ function LanguageMenu() {
   );
 }
 
+// Map an AR path to its EN counterpart (and vice versa) so the toggle stays on the same page.
+const BILINGUAL_ROUTES = [
+  "judaism-islam",
+  "hinduism-islam",
+  "buddhism-islam",
+  "atheism-response",
+  "old-testament-violence",
+  "buddy-match",
+  "advisory-board",
+  "transparency",
+];
+
+function counterpartHref(currentPath: string | undefined, target: Lang): string {
+  if (!currentPath) return target === "en" ? "/en" : "/";
+  const stripped = currentPath.replace(/\/$/, "");
+  if (target === "en") {
+    for (const slug of BILINGUAL_ROUTES) {
+      if (stripped === `/${slug}`) return `/en/${slug}`;
+    }
+    return "/en";
+  }
+  // target ar
+  for (const slug of BILINGUAL_ROUTES) {
+    if (stripped === `/en/${slug}`) return `/${slug}`;
+  }
+  return "/";
+}
+
 export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
-  const nav = NAV[lang];
+  const groups = GROUPS[lang];
+  const isAr = lang === "ar";
   const ctaHref = "#shahada";
-  const cta = lang === "ar" ? "ابدأ الرحلة" : "Begin the journey";
-  const otherLang: Lang = lang === "ar" ? "en" : "ar";
-  const otherLabel = lang === "ar" ? "EN" : "ع";
-  const otherTo = lang === "ar" ? "/en" : "/";
+  const cta = isAr ? "ابدأ الرحلة" : "Begin the journey";
+  const otherLang: Lang = isAr ? "en" : "ar";
+  const otherLabel = isAr ? "EN" : "ع";
   const [open, setOpen] = useState(false);
+  const [otherTo, setOtherTo] = useState<string>(isAr ? "/en" : "/");
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setOtherTo(counterpartHref(window.location.pathname, otherLang));
+    }
+  }, [otherLang]);
+
+  const inlineNav = groups
+    .flatMap((g) => g.items)
+    .filter((i) => PRIMARY_HREFS.has(i.href));
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-background/70 border-b border-border/40">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
-        <Link to={lang === "ar" ? "/" : "/en"} className="flex items-center gap-2 shrink-0">
+        <Link to={isAr ? "/" : "/en"} className="flex items-center gap-2 shrink-0">
           <span className="w-8 h-8 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display text-sm font-bold">
             ب
           </span>
@@ -186,11 +297,9 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
         </Link>
 
         <nav
-          className={`hidden lg:flex items-center gap-5 text-sm text-foreground/80 ${
-            lang === "ar" ? "font-arabic" : ""
-          }`}
+          className={`hidden lg:flex items-center gap-5 text-sm text-foreground/80 ${isAr ? "font-arabic" : ""}`}
         >
-          {nav.filter((i) => PRIMARY_HREFS.has(i.href)).map((item) => (
+          {inlineNav.map((item) => (
             <a key={item.href} href={item.href} className="hover:text-gold transition whitespace-nowrap">
               {item.label}
             </a>
@@ -199,13 +308,13 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
 
         <div className="flex items-center gap-2 shrink-0">
           <LanguageMenu />
-          <Link
-            to={otherTo}
+          <a
+            href={otherTo}
             aria-label={`Switch to ${otherLang}`}
             className="text-xs font-display font-bold tracking-widest px-3 h-9 inline-flex items-center rounded-full border border-border/60 hover:border-gold/60 hover:text-gold transition"
           >
             {otherLabel}
-          </Link>
+          </a>
           <ThemeToggle />
           <a
             href={ctaHref}
@@ -214,7 +323,6 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
             {cta}
           </a>
 
-          {/* Menu (all screens — hosts full navigation) */}
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <button
@@ -225,30 +333,39 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
               </button>
             </SheetTrigger>
             <SheetContent
-              side={lang === "ar" ? "right" : "left"}
-              className="w-[300px] bg-background overflow-y-auto"
+              side={isAr ? "right" : "left"}
+              className="w-[320px] bg-background overflow-y-auto"
             >
               <SheetTitle className="font-display text-primary tracking-widest text-base">
                 AL-BAYYINAH — البيّنة
               </SheetTitle>
               <nav
-                className={`mt-8 flex flex-col gap-1 ${lang === "ar" ? "font-arabic text-right" : ""}`}
-                dir={lang === "ar" ? "rtl" : "ltr"}
+                className={`mt-6 flex flex-col gap-6 ${isAr ? "font-arabic text-right" : ""}`}
+                dir={isAr ? "rtl" : "ltr"}
               >
-                {nav.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className="px-4 py-3 rounded-xl text-base text-foreground/85 hover:bg-accent hover:text-gold transition"
-                  >
-                    {item.label}
-                  </a>
+                {groups.map((group) => (
+                  <div key={group.title}>
+                    <h3 className="px-2 mb-2 text-[10px] tracking-[0.3em] uppercase font-display text-gold/80">
+                      {group.title}
+                    </h3>
+                    <div className="flex flex-col gap-0.5">
+                      {group.items.map((item) => (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          className="px-3 py-2 rounded-lg text-sm text-foreground/85 hover:bg-accent hover:text-gold transition"
+                        >
+                          {item.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
                 ))}
                 <a
                   href={ctaHref}
                   onClick={() => setOpen(false)}
-                  className="mt-6 px-5 py-3 rounded-full bg-gold-gradient text-white text-sm font-semibold text-center"
+                  className="mt-2 px-5 py-3 rounded-full bg-gold-gradient text-white text-sm font-semibold text-center"
                 >
                   {cta}
                 </a>
