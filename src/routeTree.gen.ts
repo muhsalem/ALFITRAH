@@ -54,11 +54,14 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as NewMuslimPlanRouteImport } from './routes/new-muslim.plan'
 import { Route as NewMuslimManageRouteImport } from './routes/new-muslim.manage'
+import { Route as EnTransparencyRouteImport } from './routes/en.transparency'
 import { Route as EnOldTestamentViolenceRouteImport } from './routes/en.old-testament-violence'
 import { Route as EnJudaismIslamRouteImport } from './routes/en.judaism-islam'
 import { Route as EnHinduismIslamRouteImport } from './routes/en.hinduism-islam'
+import { Route as EnBuddyMatchRouteImport } from './routes/en.buddy-match'
 import { Route as EnBuddhismIslamRouteImport } from './routes/en.buddhism-islam'
 import { Route as EnAtheismResponseRouteImport } from './routes/en.atheism-response'
+import { Route as EnAdvisoryBoardRouteImport } from './routes/en.advisory-board'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as NewMuslimDayDayRouteImport } from './routes/new-muslim.day.$day'
 
@@ -287,6 +290,11 @@ const NewMuslimManageRoute = NewMuslimManageRouteImport.update({
   path: '/new-muslim/manage',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnTransparencyRoute = EnTransparencyRouteImport.update({
+  id: '/transparency',
+  path: '/transparency',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnOldTestamentViolenceRoute = EnOldTestamentViolenceRouteImport.update({
   id: '/old-testament-violence',
   path: '/old-testament-violence',
@@ -302,6 +310,11 @@ const EnHinduismIslamRoute = EnHinduismIslamRouteImport.update({
   path: '/hinduism-islam',
   getParentRoute: () => EnRoute,
 } as any)
+const EnBuddyMatchRoute = EnBuddyMatchRouteImport.update({
+  id: '/buddy-match',
+  path: '/buddy-match',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnBuddhismIslamRoute = EnBuddhismIslamRouteImport.update({
   id: '/buddhism-islam',
   path: '/buddhism-islam',
@@ -310,6 +323,11 @@ const EnBuddhismIslamRoute = EnBuddhismIslamRouteImport.update({
 const EnAtheismResponseRoute = EnAtheismResponseRouteImport.update({
   id: '/atheism-response',
   path: '/atheism-response',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnAdvisoryBoardRoute = EnAdvisoryBoardRouteImport.update({
+  id: '/advisory-board',
+  path: '/advisory-board',
   getParentRoute: () => EnRoute,
 } as any)
 const ApiChatRoute = ApiChatRouteImport.update({
@@ -368,11 +386,14 @@ export interface FileRoutesByFullPath {
   '/women-in-islam': typeof WomenInIslamRoute
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
+  '/en/advisory-board': typeof EnAdvisoryBoardRoute
   '/en/atheism-response': typeof EnAtheismResponseRoute
   '/en/buddhism-islam': typeof EnBuddhismIslamRoute
+  '/en/buddy-match': typeof EnBuddyMatchRoute
   '/en/hinduism-islam': typeof EnHinduismIslamRoute
   '/en/judaism-islam': typeof EnJudaismIslamRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
+  '/en/transparency': typeof EnTransparencyRoute
   '/new-muslim/manage': typeof NewMuslimManageRoute
   '/new-muslim/plan': typeof NewMuslimPlanRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
@@ -422,11 +443,14 @@ export interface FileRoutesByTo {
   '/women-in-islam': typeof WomenInIslamRoute
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
+  '/en/advisory-board': typeof EnAdvisoryBoardRoute
   '/en/atheism-response': typeof EnAtheismResponseRoute
   '/en/buddhism-islam': typeof EnBuddhismIslamRoute
+  '/en/buddy-match': typeof EnBuddyMatchRoute
   '/en/hinduism-islam': typeof EnHinduismIslamRoute
   '/en/judaism-islam': typeof EnJudaismIslamRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
+  '/en/transparency': typeof EnTransparencyRoute
   '/new-muslim/manage': typeof NewMuslimManageRoute
   '/new-muslim/plan': typeof NewMuslimPlanRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
@@ -477,11 +501,14 @@ export interface FileRoutesById {
   '/women-in-islam': typeof WomenInIslamRoute
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
+  '/en/advisory-board': typeof EnAdvisoryBoardRoute
   '/en/atheism-response': typeof EnAtheismResponseRoute
   '/en/buddhism-islam': typeof EnBuddhismIslamRoute
+  '/en/buddy-match': typeof EnBuddyMatchRoute
   '/en/hinduism-islam': typeof EnHinduismIslamRoute
   '/en/judaism-islam': typeof EnJudaismIslamRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
+  '/en/transparency': typeof EnTransparencyRoute
   '/new-muslim/manage': typeof NewMuslimManageRoute
   '/new-muslim/plan': typeof NewMuslimPlanRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
@@ -533,11 +560,14 @@ export interface FileRouteTypes {
     | '/women-in-islam'
     | '/zh'
     | '/api/chat'
+    | '/en/advisory-board'
     | '/en/atheism-response'
     | '/en/buddhism-islam'
+    | '/en/buddy-match'
     | '/en/hinduism-islam'
     | '/en/judaism-islam'
     | '/en/old-testament-violence'
+    | '/en/transparency'
     | '/new-muslim/manage'
     | '/new-muslim/plan'
     | '/new-muslim/day/$day'
@@ -587,11 +617,14 @@ export interface FileRouteTypes {
     | '/women-in-islam'
     | '/zh'
     | '/api/chat'
+    | '/en/advisory-board'
     | '/en/atheism-response'
     | '/en/buddhism-islam'
+    | '/en/buddy-match'
     | '/en/hinduism-islam'
     | '/en/judaism-islam'
     | '/en/old-testament-violence'
+    | '/en/transparency'
     | '/new-muslim/manage'
     | '/new-muslim/plan'
     | '/new-muslim/day/$day'
@@ -641,11 +674,14 @@ export interface FileRouteTypes {
     | '/women-in-islam'
     | '/zh'
     | '/api/chat'
+    | '/en/advisory-board'
     | '/en/atheism-response'
     | '/en/buddhism-islam'
+    | '/en/buddy-match'
     | '/en/hinduism-islam'
     | '/en/judaism-islam'
     | '/en/old-testament-violence'
+    | '/en/transparency'
     | '/new-muslim/manage'
     | '/new-muslim/plan'
     | '/new-muslim/day/$day'
@@ -1018,6 +1054,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewMuslimManageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/transparency': {
+      id: '/en/transparency'
+      path: '/transparency'
+      fullPath: '/en/transparency'
+      preLoaderRoute: typeof EnTransparencyRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/old-testament-violence': {
       id: '/en/old-testament-violence'
       path: '/old-testament-violence'
@@ -1039,6 +1082,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnHinduismIslamRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/buddy-match': {
+      id: '/en/buddy-match'
+      path: '/buddy-match'
+      fullPath: '/en/buddy-match'
+      preLoaderRoute: typeof EnBuddyMatchRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/buddhism-islam': {
       id: '/en/buddhism-islam'
       path: '/buddhism-islam'
@@ -1051,6 +1101,13 @@ declare module '@tanstack/react-router' {
       path: '/atheism-response'
       fullPath: '/en/atheism-response'
       preLoaderRoute: typeof EnAtheismResponseRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/advisory-board': {
+      id: '/en/advisory-board'
+      path: '/advisory-board'
+      fullPath: '/en/advisory-board'
+      preLoaderRoute: typeof EnAdvisoryBoardRouteImport
       parentRoute: typeof EnRoute
     }
     '/api/chat': {
@@ -1071,19 +1128,25 @@ declare module '@tanstack/react-router' {
 }
 
 interface EnRouteChildren {
+  EnAdvisoryBoardRoute: typeof EnAdvisoryBoardRoute
   EnAtheismResponseRoute: typeof EnAtheismResponseRoute
   EnBuddhismIslamRoute: typeof EnBuddhismIslamRoute
+  EnBuddyMatchRoute: typeof EnBuddyMatchRoute
   EnHinduismIslamRoute: typeof EnHinduismIslamRoute
   EnJudaismIslamRoute: typeof EnJudaismIslamRoute
   EnOldTestamentViolenceRoute: typeof EnOldTestamentViolenceRoute
+  EnTransparencyRoute: typeof EnTransparencyRoute
 }
 
 const EnRouteChildren: EnRouteChildren = {
+  EnAdvisoryBoardRoute: EnAdvisoryBoardRoute,
   EnAtheismResponseRoute: EnAtheismResponseRoute,
   EnBuddhismIslamRoute: EnBuddhismIslamRoute,
+  EnBuddyMatchRoute: EnBuddyMatchRoute,
   EnHinduismIslamRoute: EnHinduismIslamRoute,
   EnJudaismIslamRoute: EnJudaismIslamRoute,
   EnOldTestamentViolenceRoute: EnOldTestamentViolenceRoute,
+  EnTransparencyRoute: EnTransparencyRoute,
 }
 
 const EnRouteWithChildren = EnRoute._addFileChildren(EnRouteChildren)

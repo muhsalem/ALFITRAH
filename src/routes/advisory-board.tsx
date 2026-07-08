@@ -12,7 +12,11 @@ export const Route = createFileRoute("/advisory-board")({
       { property: "og:url", content: "/advisory-board" },
       { property: "og:type", content: "website" },
     ],
-    links: [{ rel: "canonical", href: "/advisory-board" }],
+    links: [
+      { rel: "canonical", href: "/advisory-board" },
+      { rel: "alternate", hrefLang: "ar", href: "/advisory-board" },
+      { rel: "alternate", hrefLang: "en", href: "/en/advisory-board" },
+    ],
   }),
   component: AdvisoryBoardPage,
 });

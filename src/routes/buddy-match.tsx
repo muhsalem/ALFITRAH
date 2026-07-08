@@ -15,7 +15,11 @@ export const Route = createFileRoute("/buddy-match")({
       { property: "og:url", content: "/buddy-match" },
       { property: "og:type", content: "website" },
     ],
-    links: [{ rel: "canonical", href: "/buddy-match" }],
+    links: [
+      { rel: "canonical", href: "/buddy-match" },
+      { rel: "alternate", hrefLang: "ar", href: "/buddy-match" },
+      { rel: "alternate", hrefLang: "en", href: "/en/buddy-match" },
+    ],
   }),
   component: BuddyMatchPage,
 });
