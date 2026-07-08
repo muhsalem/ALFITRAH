@@ -71,7 +71,11 @@ export const Route = createFileRoute("/atheism-response")({
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/atheism-response" },
     ],
-    links: [{ rel: "canonical", href: "/atheism-response" }],
+    links: [
+      { rel: "canonical", href: "/atheism-response" },
+      { rel: "alternate", hrefLang: "ar", href: "/atheism-response" },
+      { rel: "alternate", hrefLang: "en", href: "/en/atheism-response" },
+    ],
     scripts: [
       {
         type: "application/ld+json",

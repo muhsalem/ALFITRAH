@@ -11,31 +11,52 @@ export type MythBlock = {
   citations?: CitationProps[];
 };
 
+type Lang = "ar" | "en";
+
+const LABELS = {
+  ar: {
+    myth: "الشُّبهة",
+    reality: "الحقيقة",
+    cta: "عندك سؤال لم يُجَب؟ تواصل معنا",
+  },
+  en: {
+    myth: "THE CLAIM",
+    reality: "THE REALITY",
+    cta: "Have an unanswered question? Contact us",
+  },
+};
+
 export function MythPage({
   eyebrow,
   title,
   intro,
   blocks,
   closing,
+  lang = "ar",
 }: {
   eyebrow: string;
   title: string;
   intro: string;
   blocks: MythBlock[];
   closing?: ReactNode;
+  lang?: Lang;
 }) {
+  const isAr = lang === "ar";
+  const t = LABELS[lang];
+  const font = isAr ? "font-arabic" : "font-display";
+
   return (
-    <div dir="rtl" className="min-h-screen bg-background">
-      <SiteHeader lang="ar" />
+    <div dir={isAr ? "rtl" : "ltr"} className="min-h-screen bg-background">
+      <SiteHeader lang={lang} />
       <main className="pt-28 pb-24 px-6">
         <section className="max-w-3xl mx-auto text-center mb-16">
           <div className="text-[10px] tracking-[0.4em] text-gold font-display uppercase mb-4">
             {eyebrow}
           </div>
-          <h1 className="font-arabic text-4xl md:text-6xl font-bold text-primary mb-6 text-balance leading-tight">
+          <h1 className={`${font} text-4xl md:text-6xl font-bold text-primary mb-6 text-balance leading-tight`}>
             {title}
           </h1>
-          <p className="font-arabic text-lg text-foreground/75 leading-loose">
+          <p className={`${font} text-lg text-foreground/75 leading-loose`}>
             {intro}
           </p>
           <div className="mx-auto mt-8 h-px w-24 bg-gold-gradient" />
@@ -54,9 +75,9 @@ export function MythPage({
                   </span>
                   <div>
                     <div className="text-[10px] tracking-[0.3em] font-display text-destructive uppercase mb-1">
-                      الشُّبهة
+                      {t.myth}
                     </div>
-                    <p className="font-arabic text-base md:text-lg text-foreground/85 leading-relaxed">
+                    <p className={`${font} text-base md:text-lg text-foreground/85 leading-relaxed`}>
                       {b.myth}
                     </p>
                   </div>
@@ -69,21 +90,21 @@ export function MythPage({
                   </span>
                   <div>
                     <div className="text-[10px] tracking-[0.3em] font-display text-emerald uppercase mb-1">
-                      الحقيقة
+                      {t.reality}
                     </div>
-                    <p className="font-arabic text-base md:text-lg font-semibold text-primary leading-relaxed">
+                    <p className={`${font} text-base md:text-lg font-semibold text-primary leading-relaxed`}>
                       {b.reality}
                     </p>
                   </div>
                 </div>
-                <div className="font-arabic text-foreground/75 leading-loose space-y-3 ps-12">
+                <div className={`${font} text-foreground/75 leading-loose space-y-3 ps-12`}>
                   {b.body.map((p, j) => (
                     <p key={j}>{p}</p>
                   ))}
                 </div>
                 {b.citations && b.citations.length > 0 && (
                   <div className="ps-12">
-                    <CitationRow items={b.citations} lang="ar" />
+                    <CitationRow items={b.citations} lang={lang} />
                   </div>
                 )}
               </div>
@@ -98,10 +119,10 @@ export function MythPage({
         <section className="max-w-3xl mx-auto mt-12 text-center">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gold/40 text-gold hover:bg-gold/10 font-arabic font-semibold transition"
+            className={`inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gold/40 text-gold hover:bg-gold/10 ${font} font-semibold transition`}
           >
             <LinkIcon className="w-4 h-4" />
-            عندك سؤال لم يُجَب؟ تواصل معنا
+            {t.cta}
           </Link>
         </section>
       </main>

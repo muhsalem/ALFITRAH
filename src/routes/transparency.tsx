@@ -13,7 +13,11 @@ export const Route = createFileRoute("/transparency")({
       { property: "og:url", content: "/transparency" },
       { property: "og:type", content: "website" },
     ],
-    links: [{ rel: "canonical", href: "/transparency" }],
+    links: [
+      { rel: "canonical", href: "/transparency" },
+      { rel: "alternate", hrefLang: "ar", href: "/transparency" },
+      { rel: "alternate", hrefLang: "en", href: "/en/transparency" },
+    ],
   }),
   component: TransparencyPage,
 });

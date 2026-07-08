@@ -71,7 +71,11 @@ export const Route = createFileRoute("/old-testament-violence")({
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/old-testament-violence" },
     ],
-    links: [{ rel: "canonical", href: "/old-testament-violence" }],
+    links: [
+      { rel: "canonical", href: "/old-testament-violence" },
+      { rel: "alternate", hrefLang: "ar", href: "/old-testament-violence" },
+      { rel: "alternate", hrefLang: "en", href: "/en/old-testament-violence" },
+    ],
     scripts: [
       {
         type: "application/ld+json",
