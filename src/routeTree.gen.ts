@@ -68,6 +68,7 @@ import { Route as EnHereafterRouteImport } from './routes/en.hereafter'
 import { Route as EnBuddyMatchRouteImport } from './routes/en.buddy-match'
 import { Route as EnBuddhismIslamRouteImport } from './routes/en.buddhism-islam'
 import { Route as EnAtheismResponseRouteImport } from './routes/en.atheism-response'
+import { Route as EnApostasyFreedomRouteImport } from './routes/en.apostasy-freedom'
 import { Route as EnAdvisoryBoardRouteImport } from './routes/en.advisory-board'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as NewMuslimDayDayRouteImport } from './routes/new-muslim.day.$day'
@@ -367,6 +368,11 @@ const EnAtheismResponseRoute = EnAtheismResponseRouteImport.update({
   path: '/atheism-response',
   getParentRoute: () => EnRoute,
 } as any)
+const EnApostasyFreedomRoute = EnApostasyFreedomRouteImport.update({
+  id: '/apostasy-freedom',
+  path: '/apostasy-freedom',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnAdvisoryBoardRoute = EnAdvisoryBoardRouteImport.update({
   id: '/advisory-board',
   path: '/advisory-board',
@@ -429,6 +435,7 @@ export interface FileRoutesByFullPath {
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
   '/en/advisory-board': typeof EnAdvisoryBoardRoute
+  '/en/apostasy-freedom': typeof EnApostasyFreedomRoute
   '/en/atheism-response': typeof EnAtheismResponseRoute
   '/en/buddhism-islam': typeof EnBuddhismIslamRoute
   '/en/buddy-match': typeof EnBuddyMatchRoute
@@ -493,6 +500,7 @@ export interface FileRoutesByTo {
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
   '/en/advisory-board': typeof EnAdvisoryBoardRoute
+  '/en/apostasy-freedom': typeof EnApostasyFreedomRoute
   '/en/atheism-response': typeof EnAtheismResponseRoute
   '/en/buddhism-islam': typeof EnBuddhismIslamRoute
   '/en/buddy-match': typeof EnBuddyMatchRoute
@@ -558,6 +566,7 @@ export interface FileRoutesById {
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
   '/en/advisory-board': typeof EnAdvisoryBoardRoute
+  '/en/apostasy-freedom': typeof EnApostasyFreedomRoute
   '/en/atheism-response': typeof EnAtheismResponseRoute
   '/en/buddhism-islam': typeof EnBuddhismIslamRoute
   '/en/buddy-match': typeof EnBuddyMatchRoute
@@ -624,6 +633,7 @@ export interface FileRouteTypes {
     | '/zh'
     | '/api/chat'
     | '/en/advisory-board'
+    | '/en/apostasy-freedom'
     | '/en/atheism-response'
     | '/en/buddhism-islam'
     | '/en/buddy-match'
@@ -688,6 +698,7 @@ export interface FileRouteTypes {
     | '/zh'
     | '/api/chat'
     | '/en/advisory-board'
+    | '/en/apostasy-freedom'
     | '/en/atheism-response'
     | '/en/buddhism-islam'
     | '/en/buddy-match'
@@ -752,6 +763,7 @@ export interface FileRouteTypes {
     | '/zh'
     | '/api/chat'
     | '/en/advisory-board'
+    | '/en/apostasy-freedom'
     | '/en/atheism-response'
     | '/en/buddhism-islam'
     | '/en/buddy-match'
@@ -1236,6 +1248,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnAtheismResponseRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/apostasy-freedom': {
+      id: '/en/apostasy-freedom'
+      path: '/apostasy-freedom'
+      fullPath: '/en/apostasy-freedom'
+      preLoaderRoute: typeof EnApostasyFreedomRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/advisory-board': {
       id: '/en/advisory-board'
       path: '/advisory-board'
@@ -1262,6 +1281,7 @@ declare module '@tanstack/react-router' {
 
 interface EnRouteChildren {
   EnAdvisoryBoardRoute: typeof EnAdvisoryBoardRoute
+  EnApostasyFreedomRoute: typeof EnApostasyFreedomRoute
   EnAtheismResponseRoute: typeof EnAtheismResponseRoute
   EnBuddhismIslamRoute: typeof EnBuddhismIslamRoute
   EnBuddyMatchRoute: typeof EnBuddyMatchRoute
@@ -1280,6 +1300,7 @@ interface EnRouteChildren {
 
 const EnRouteChildren: EnRouteChildren = {
   EnAdvisoryBoardRoute: EnAdvisoryBoardRoute,
+  EnApostasyFreedomRoute: EnApostasyFreedomRoute,
   EnAtheismResponseRoute: EnAtheismResponseRoute,
   EnBuddhismIslamRoute: EnBuddhismIslamRoute,
   EnBuddyMatchRoute: EnBuddyMatchRoute,
