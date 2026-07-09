@@ -57,6 +57,7 @@ import { Route as NewMuslimManageRouteImport } from './routes/new-muslim.manage'
 import { Route as EnWomenInIslamRouteImport } from './routes/en.women-in-islam'
 import { Route as EnTransparencyRouteImport } from './routes/en.transparency'
 import { Route as EnTerrorismIslamRouteImport } from './routes/en.terrorism-islam'
+import { Route as EnShariaMythsRouteImport } from './routes/en.sharia-myths'
 import { Route as EnScienceQuranRouteImport } from './routes/en.science-quran'
 import { Route as EnOldTestamentViolenceRouteImport } from './routes/en.old-testament-violence'
 import { Route as EnJudaismIslamRouteImport } from './routes/en.judaism-islam'
@@ -309,6 +310,11 @@ const EnTerrorismIslamRoute = EnTerrorismIslamRouteImport.update({
   path: '/terrorism-islam',
   getParentRoute: () => EnRoute,
 } as any)
+const EnShariaMythsRoute = EnShariaMythsRouteImport.update({
+  id: '/sharia-myths',
+  path: '/sharia-myths',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnScienceQuranRoute = EnScienceQuranRouteImport.update({
   id: '/science-quran',
   path: '/science-quran',
@@ -419,6 +425,7 @@ export interface FileRoutesByFullPath {
   '/en/judaism-islam': typeof EnJudaismIslamRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
   '/en/science-quran': typeof EnScienceQuranRoute
+  '/en/sharia-myths': typeof EnShariaMythsRoute
   '/en/terrorism-islam': typeof EnTerrorismIslamRoute
   '/en/transparency': typeof EnTransparencyRoute
   '/en/women-in-islam': typeof EnWomenInIslamRoute
@@ -480,6 +487,7 @@ export interface FileRoutesByTo {
   '/en/judaism-islam': typeof EnJudaismIslamRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
   '/en/science-quran': typeof EnScienceQuranRoute
+  '/en/sharia-myths': typeof EnShariaMythsRoute
   '/en/terrorism-islam': typeof EnTerrorismIslamRoute
   '/en/transparency': typeof EnTransparencyRoute
   '/en/women-in-islam': typeof EnWomenInIslamRoute
@@ -542,6 +550,7 @@ export interface FileRoutesById {
   '/en/judaism-islam': typeof EnJudaismIslamRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
   '/en/science-quran': typeof EnScienceQuranRoute
+  '/en/sharia-myths': typeof EnShariaMythsRoute
   '/en/terrorism-islam': typeof EnTerrorismIslamRoute
   '/en/transparency': typeof EnTransparencyRoute
   '/en/women-in-islam': typeof EnWomenInIslamRoute
@@ -605,6 +614,7 @@ export interface FileRouteTypes {
     | '/en/judaism-islam'
     | '/en/old-testament-violence'
     | '/en/science-quran'
+    | '/en/sharia-myths'
     | '/en/terrorism-islam'
     | '/en/transparency'
     | '/en/women-in-islam'
@@ -666,6 +676,7 @@ export interface FileRouteTypes {
     | '/en/judaism-islam'
     | '/en/old-testament-violence'
     | '/en/science-quran'
+    | '/en/sharia-myths'
     | '/en/terrorism-islam'
     | '/en/transparency'
     | '/en/women-in-islam'
@@ -727,6 +738,7 @@ export interface FileRouteTypes {
     | '/en/judaism-islam'
     | '/en/old-testament-violence'
     | '/en/science-quran'
+    | '/en/sharia-myths'
     | '/en/terrorism-islam'
     | '/en/transparency'
     | '/en/women-in-islam'
@@ -1123,6 +1135,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnTerrorismIslamRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/sharia-myths': {
+      id: '/en/sharia-myths'
+      path: '/sharia-myths'
+      fullPath: '/en/sharia-myths'
+      preLoaderRoute: typeof EnShariaMythsRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/science-quran': {
       id: '/en/science-quran'
       path: '/science-quran'
@@ -1213,6 +1232,7 @@ interface EnRouteChildren {
   EnJudaismIslamRoute: typeof EnJudaismIslamRoute
   EnOldTestamentViolenceRoute: typeof EnOldTestamentViolenceRoute
   EnScienceQuranRoute: typeof EnScienceQuranRoute
+  EnShariaMythsRoute: typeof EnShariaMythsRoute
   EnTerrorismIslamRoute: typeof EnTerrorismIslamRoute
   EnTransparencyRoute: typeof EnTransparencyRoute
   EnWomenInIslamRoute: typeof EnWomenInIslamRoute
@@ -1228,6 +1248,7 @@ const EnRouteChildren: EnRouteChildren = {
   EnJudaismIslamRoute: EnJudaismIslamRoute,
   EnOldTestamentViolenceRoute: EnOldTestamentViolenceRoute,
   EnScienceQuranRoute: EnScienceQuranRoute,
+  EnShariaMythsRoute: EnShariaMythsRoute,
   EnTerrorismIslamRoute: EnTerrorismIslamRoute,
   EnTransparencyRoute: EnTransparencyRoute,
   EnWomenInIslamRoute: EnWomenInIslamRoute,
