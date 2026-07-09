@@ -54,6 +54,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as NewMuslimPlanRouteImport } from './routes/new-muslim.plan'
 import { Route as NewMuslimManageRouteImport } from './routes/new-muslim.manage'
+import { Route as EnWomenInIslamRouteImport } from './routes/en.women-in-islam'
 import { Route as EnTransparencyRouteImport } from './routes/en.transparency'
 import { Route as EnTerrorismIslamRouteImport } from './routes/en.terrorism-islam'
 import { Route as EnScienceQuranRouteImport } from './routes/en.science-quran'
@@ -292,6 +293,11 @@ const NewMuslimManageRoute = NewMuslimManageRouteImport.update({
   path: '/new-muslim/manage',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnWomenInIslamRoute = EnWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnTransparencyRoute = EnTransparencyRouteImport.update({
   id: '/transparency',
   path: '/transparency',
@@ -408,6 +414,7 @@ export interface FileRoutesByFullPath {
   '/en/science-quran': typeof EnScienceQuranRoute
   '/en/terrorism-islam': typeof EnTerrorismIslamRoute
   '/en/transparency': typeof EnTransparencyRoute
+  '/en/women-in-islam': typeof EnWomenInIslamRoute
   '/new-muslim/manage': typeof NewMuslimManageRoute
   '/new-muslim/plan': typeof NewMuslimPlanRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
@@ -467,6 +474,7 @@ export interface FileRoutesByTo {
   '/en/science-quran': typeof EnScienceQuranRoute
   '/en/terrorism-islam': typeof EnTerrorismIslamRoute
   '/en/transparency': typeof EnTransparencyRoute
+  '/en/women-in-islam': typeof EnWomenInIslamRoute
   '/new-muslim/manage': typeof NewMuslimManageRoute
   '/new-muslim/plan': typeof NewMuslimPlanRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
@@ -527,6 +535,7 @@ export interface FileRoutesById {
   '/en/science-quran': typeof EnScienceQuranRoute
   '/en/terrorism-islam': typeof EnTerrorismIslamRoute
   '/en/transparency': typeof EnTransparencyRoute
+  '/en/women-in-islam': typeof EnWomenInIslamRoute
   '/new-muslim/manage': typeof NewMuslimManageRoute
   '/new-muslim/plan': typeof NewMuslimPlanRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
@@ -588,6 +597,7 @@ export interface FileRouteTypes {
     | '/en/science-quran'
     | '/en/terrorism-islam'
     | '/en/transparency'
+    | '/en/women-in-islam'
     | '/new-muslim/manage'
     | '/new-muslim/plan'
     | '/new-muslim/day/$day'
@@ -647,6 +657,7 @@ export interface FileRouteTypes {
     | '/en/science-quran'
     | '/en/terrorism-islam'
     | '/en/transparency'
+    | '/en/women-in-islam'
     | '/new-muslim/manage'
     | '/new-muslim/plan'
     | '/new-muslim/day/$day'
@@ -706,6 +717,7 @@ export interface FileRouteTypes {
     | '/en/science-quran'
     | '/en/terrorism-islam'
     | '/en/transparency'
+    | '/en/women-in-islam'
     | '/new-muslim/manage'
     | '/new-muslim/plan'
     | '/new-muslim/day/$day'
@@ -1078,6 +1090,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewMuslimManageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/women-in-islam': {
+      id: '/en/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/en/women-in-islam'
+      preLoaderRoute: typeof EnWomenInIslamRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/transparency': {
       id: '/en/transparency'
       path: '/transparency'
@@ -1176,6 +1195,7 @@ interface EnRouteChildren {
   EnScienceQuranRoute: typeof EnScienceQuranRoute
   EnTerrorismIslamRoute: typeof EnTerrorismIslamRoute
   EnTransparencyRoute: typeof EnTransparencyRoute
+  EnWomenInIslamRoute: typeof EnWomenInIslamRoute
 }
 
 const EnRouteChildren: EnRouteChildren = {
@@ -1189,6 +1209,7 @@ const EnRouteChildren: EnRouteChildren = {
   EnScienceQuranRoute: EnScienceQuranRoute,
   EnTerrorismIslamRoute: EnTerrorismIslamRoute,
   EnTransparencyRoute: EnTransparencyRoute,
+  EnWomenInIslamRoute: EnWomenInIslamRoute,
 }
 
 const EnRouteWithChildren = EnRoute._addFileChildren(EnRouteChildren)
