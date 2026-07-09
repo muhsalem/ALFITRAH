@@ -60,6 +60,7 @@ import { Route as EnTerrorismIslamRouteImport } from './routes/en.terrorism-isla
 import { Route as EnScienceQuranRouteImport } from './routes/en.science-quran'
 import { Route as EnOldTestamentViolenceRouteImport } from './routes/en.old-testament-violence'
 import { Route as EnJudaismIslamRouteImport } from './routes/en.judaism-islam'
+import { Route as EnJihadRouteImport } from './routes/en.jihad'
 import { Route as EnHinduismIslamRouteImport } from './routes/en.hinduism-islam'
 import { Route as EnBuddyMatchRouteImport } from './routes/en.buddy-match'
 import { Route as EnBuddhismIslamRouteImport } from './routes/en.buddhism-islam'
@@ -323,6 +324,11 @@ const EnJudaismIslamRoute = EnJudaismIslamRouteImport.update({
   path: '/judaism-islam',
   getParentRoute: () => EnRoute,
 } as any)
+const EnJihadRoute = EnJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnHinduismIslamRoute = EnHinduismIslamRouteImport.update({
   id: '/hinduism-islam',
   path: '/hinduism-islam',
@@ -409,6 +415,7 @@ export interface FileRoutesByFullPath {
   '/en/buddhism-islam': typeof EnBuddhismIslamRoute
   '/en/buddy-match': typeof EnBuddyMatchRoute
   '/en/hinduism-islam': typeof EnHinduismIslamRoute
+  '/en/jihad': typeof EnJihadRoute
   '/en/judaism-islam': typeof EnJudaismIslamRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
   '/en/science-quran': typeof EnScienceQuranRoute
@@ -469,6 +476,7 @@ export interface FileRoutesByTo {
   '/en/buddhism-islam': typeof EnBuddhismIslamRoute
   '/en/buddy-match': typeof EnBuddyMatchRoute
   '/en/hinduism-islam': typeof EnHinduismIslamRoute
+  '/en/jihad': typeof EnJihadRoute
   '/en/judaism-islam': typeof EnJudaismIslamRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
   '/en/science-quran': typeof EnScienceQuranRoute
@@ -530,6 +538,7 @@ export interface FileRoutesById {
   '/en/buddhism-islam': typeof EnBuddhismIslamRoute
   '/en/buddy-match': typeof EnBuddyMatchRoute
   '/en/hinduism-islam': typeof EnHinduismIslamRoute
+  '/en/jihad': typeof EnJihadRoute
   '/en/judaism-islam': typeof EnJudaismIslamRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
   '/en/science-quran': typeof EnScienceQuranRoute
@@ -592,6 +601,7 @@ export interface FileRouteTypes {
     | '/en/buddhism-islam'
     | '/en/buddy-match'
     | '/en/hinduism-islam'
+    | '/en/jihad'
     | '/en/judaism-islam'
     | '/en/old-testament-violence'
     | '/en/science-quran'
@@ -652,6 +662,7 @@ export interface FileRouteTypes {
     | '/en/buddhism-islam'
     | '/en/buddy-match'
     | '/en/hinduism-islam'
+    | '/en/jihad'
     | '/en/judaism-islam'
     | '/en/old-testament-violence'
     | '/en/science-quran'
@@ -712,6 +723,7 @@ export interface FileRouteTypes {
     | '/en/buddhism-islam'
     | '/en/buddy-match'
     | '/en/hinduism-islam'
+    | '/en/jihad'
     | '/en/judaism-islam'
     | '/en/old-testament-violence'
     | '/en/science-quran'
@@ -1132,6 +1144,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnJudaismIslamRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/jihad': {
+      id: '/en/jihad'
+      path: '/jihad'
+      fullPath: '/en/jihad'
+      preLoaderRoute: typeof EnJihadRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/hinduism-islam': {
       id: '/en/hinduism-islam'
       path: '/hinduism-islam'
@@ -1190,6 +1209,7 @@ interface EnRouteChildren {
   EnBuddhismIslamRoute: typeof EnBuddhismIslamRoute
   EnBuddyMatchRoute: typeof EnBuddyMatchRoute
   EnHinduismIslamRoute: typeof EnHinduismIslamRoute
+  EnJihadRoute: typeof EnJihadRoute
   EnJudaismIslamRoute: typeof EnJudaismIslamRoute
   EnOldTestamentViolenceRoute: typeof EnOldTestamentViolenceRoute
   EnScienceQuranRoute: typeof EnScienceQuranRoute
@@ -1204,6 +1224,7 @@ const EnRouteChildren: EnRouteChildren = {
   EnBuddhismIslamRoute: EnBuddhismIslamRoute,
   EnBuddyMatchRoute: EnBuddyMatchRoute,
   EnHinduismIslamRoute: EnHinduismIslamRoute,
+  EnJihadRoute: EnJihadRoute,
   EnJudaismIslamRoute: EnJudaismIslamRoute,
   EnOldTestamentViolenceRoute: EnOldTestamentViolenceRoute,
   EnScienceQuranRoute: EnScienceQuranRoute,
