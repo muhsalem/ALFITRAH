@@ -13,6 +13,7 @@ const submitSchema = z.object({
   note: z.string().trim().max(500).optional().or(z.literal("")),
   lang: z.enum(["ar", "en"]).default("ar"),
   website: z.string().max(0).optional().or(z.literal("")), // honeypot
+  turnstileToken: z.string().optional(),
 });
 
 const lookupSchema = z.object({
@@ -30,6 +31,7 @@ export const submitGiftRequest = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => submitSchema.parse(data))
   .handler(async ({ data }) => {
     if (data.website) return { ok: true, reference_number: "BOT", skipped: true };
+    { const { verifyTurnstile } = await import("./turnstile.server"); if (!(await verifyTurnstile(data.turnstileToken))) throw new Error("Verification failed. Please retry."); }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const prefix = data.request_type === "gift_box" ? "GIFT" : "FLASH";
     const reference_number = makeRef(prefix);

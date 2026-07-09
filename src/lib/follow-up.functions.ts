@@ -6,6 +6,7 @@ const subscribeSchema = z.object({
   name: z.string().trim().max(120).optional().or(z.literal("")),
   lang: z.enum(["ar", "en"]).default("ar"),
   website: z.string().max(0).optional().or(z.literal("")), // honeypot
+  turnstileToken: z.string().optional(),
 });
 
 const tokenSchema = z.object({
@@ -17,6 +18,7 @@ export const subscribeFollowUp = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => subscribeSchema.parse(data))
   .handler(async ({ data }) => {
     if (data.website) return { ok: true, skipped: true as const };
+    { const { verifyTurnstile } = await import("./turnstile.server"); if (!(await verifyTurnstile(data.turnstileToken))) throw new Error("Verification failed. Please retry."); }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const email = data.email.toLowerCase();
     // upsert by email: if exists, reactivate; else insert.
