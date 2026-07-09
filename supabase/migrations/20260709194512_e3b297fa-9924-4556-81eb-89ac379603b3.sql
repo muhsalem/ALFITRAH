@@ -1,0 +1,1 @@
+CREATE POLICY "Deny all public access to contact_messages" ON public.contact_messages AS RESTRICTIVE FOR ALL TO anon, authenticated USING (false) WITH CHECK (false);
