@@ -347,7 +347,7 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
               className="w-[320px] bg-background overflow-y-auto"
             >
               <SheetTitle className="font-display text-primary tracking-widest text-base">
-                AL-BAYYINAH — البيّنة
+                {isAr ? "البيّنة" : "AL-BAYYINAH — البيّنة"}
               </SheetTitle>
               <nav
                 className={`mt-6 flex flex-col gap-6 ${isAr ? "font-arabic text-right" : ""}`}
