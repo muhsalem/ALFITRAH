@@ -60,6 +60,7 @@ import { Route as EnTerrorismIslamRouteImport } from './routes/en.terrorism-isla
 import { Route as EnSlaveryIslamRouteImport } from './routes/en.slavery-islam'
 import { Route as EnShariaMythsRouteImport } from './routes/en.sharia-myths'
 import { Route as EnScienceQuranRouteImport } from './routes/en.science-quran'
+import { Route as EnQadarRouteImport } from './routes/en.qadar'
 import { Route as EnOldTestamentViolenceRouteImport } from './routes/en.old-testament-violence'
 import { Route as EnJudaismIslamRouteImport } from './routes/en.judaism-islam'
 import { Route as EnJihadRouteImport } from './routes/en.jihad'
@@ -328,6 +329,11 @@ const EnScienceQuranRoute = EnScienceQuranRouteImport.update({
   path: '/science-quran',
   getParentRoute: () => EnRoute,
 } as any)
+const EnQadarRoute = EnQadarRouteImport.update({
+  id: '/qadar',
+  path: '/qadar',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnOldTestamentViolenceRoute = EnOldTestamentViolenceRouteImport.update({
   id: '/old-testament-violence',
   path: '/old-testament-violence',
@@ -444,6 +450,7 @@ export interface FileRoutesByFullPath {
   '/en/jihad': typeof EnJihadRoute
   '/en/judaism-islam': typeof EnJudaismIslamRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
+  '/en/qadar': typeof EnQadarRoute
   '/en/science-quran': typeof EnScienceQuranRoute
   '/en/sharia-myths': typeof EnShariaMythsRoute
   '/en/slavery-islam': typeof EnSlaveryIslamRoute
@@ -509,6 +516,7 @@ export interface FileRoutesByTo {
   '/en/jihad': typeof EnJihadRoute
   '/en/judaism-islam': typeof EnJudaismIslamRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
+  '/en/qadar': typeof EnQadarRoute
   '/en/science-quran': typeof EnScienceQuranRoute
   '/en/sharia-myths': typeof EnShariaMythsRoute
   '/en/slavery-islam': typeof EnSlaveryIslamRoute
@@ -575,6 +583,7 @@ export interface FileRoutesById {
   '/en/jihad': typeof EnJihadRoute
   '/en/judaism-islam': typeof EnJudaismIslamRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
+  '/en/qadar': typeof EnQadarRoute
   '/en/science-quran': typeof EnScienceQuranRoute
   '/en/sharia-myths': typeof EnShariaMythsRoute
   '/en/slavery-islam': typeof EnSlaveryIslamRoute
@@ -642,6 +651,7 @@ export interface FileRouteTypes {
     | '/en/jihad'
     | '/en/judaism-islam'
     | '/en/old-testament-violence'
+    | '/en/qadar'
     | '/en/science-quran'
     | '/en/sharia-myths'
     | '/en/slavery-islam'
@@ -707,6 +717,7 @@ export interface FileRouteTypes {
     | '/en/jihad'
     | '/en/judaism-islam'
     | '/en/old-testament-violence'
+    | '/en/qadar'
     | '/en/science-quran'
     | '/en/sharia-myths'
     | '/en/slavery-islam'
@@ -772,6 +783,7 @@ export interface FileRouteTypes {
     | '/en/jihad'
     | '/en/judaism-islam'
     | '/en/old-testament-violence'
+    | '/en/qadar'
     | '/en/science-quran'
     | '/en/sharia-myths'
     | '/en/slavery-islam'
@@ -1192,6 +1204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnScienceQuranRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/qadar': {
+      id: '/en/qadar'
+      path: '/qadar'
+      fullPath: '/en/qadar'
+      preLoaderRoute: typeof EnQadarRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/old-testament-violence': {
       id: '/en/old-testament-violence'
       path: '/old-testament-violence'
@@ -1290,6 +1309,7 @@ interface EnRouteChildren {
   EnJihadRoute: typeof EnJihadRoute
   EnJudaismIslamRoute: typeof EnJudaismIslamRoute
   EnOldTestamentViolenceRoute: typeof EnOldTestamentViolenceRoute
+  EnQadarRoute: typeof EnQadarRoute
   EnScienceQuranRoute: typeof EnScienceQuranRoute
   EnShariaMythsRoute: typeof EnShariaMythsRoute
   EnSlaveryIslamRoute: typeof EnSlaveryIslamRoute
@@ -1309,6 +1329,7 @@ const EnRouteChildren: EnRouteChildren = {
   EnJihadRoute: EnJihadRoute,
   EnJudaismIslamRoute: EnJudaismIslamRoute,
   EnOldTestamentViolenceRoute: EnOldTestamentViolenceRoute,
+  EnQadarRoute: EnQadarRoute,
   EnScienceQuranRoute: EnScienceQuranRoute,
   EnShariaMythsRoute: EnShariaMythsRoute,
   EnSlaveryIslamRoute: EnSlaveryIslamRoute,
