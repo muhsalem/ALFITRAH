@@ -66,6 +66,7 @@ import { Route as EnJudaismIslamRouteImport } from './routes/en.judaism-islam'
 import { Route as EnJihadRouteImport } from './routes/en.jihad'
 import { Route as EnHinduismIslamRouteImport } from './routes/en.hinduism-islam'
 import { Route as EnHereafterRouteImport } from './routes/en.hereafter'
+import { Route as EnHadithAuthorityRouteImport } from './routes/en.hadith-authority'
 import { Route as EnBuddyMatchRouteImport } from './routes/en.buddy-match'
 import { Route as EnBuddhismIslamRouteImport } from './routes/en.buddhism-islam'
 import { Route as EnAtheismResponseRouteImport } from './routes/en.atheism-response'
@@ -359,6 +360,11 @@ const EnHereafterRoute = EnHereafterRouteImport.update({
   path: '/hereafter',
   getParentRoute: () => EnRoute,
 } as any)
+const EnHadithAuthorityRoute = EnHadithAuthorityRouteImport.update({
+  id: '/hadith-authority',
+  path: '/hadith-authority',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnBuddyMatchRoute = EnBuddyMatchRouteImport.update({
   id: '/buddy-match',
   path: '/buddy-match',
@@ -445,6 +451,7 @@ export interface FileRoutesByFullPath {
   '/en/atheism-response': typeof EnAtheismResponseRoute
   '/en/buddhism-islam': typeof EnBuddhismIslamRoute
   '/en/buddy-match': typeof EnBuddyMatchRoute
+  '/en/hadith-authority': typeof EnHadithAuthorityRoute
   '/en/hereafter': typeof EnHereafterRoute
   '/en/hinduism-islam': typeof EnHinduismIslamRoute
   '/en/jihad': typeof EnJihadRoute
@@ -511,6 +518,7 @@ export interface FileRoutesByTo {
   '/en/atheism-response': typeof EnAtheismResponseRoute
   '/en/buddhism-islam': typeof EnBuddhismIslamRoute
   '/en/buddy-match': typeof EnBuddyMatchRoute
+  '/en/hadith-authority': typeof EnHadithAuthorityRoute
   '/en/hereafter': typeof EnHereafterRoute
   '/en/hinduism-islam': typeof EnHinduismIslamRoute
   '/en/jihad': typeof EnJihadRoute
@@ -578,6 +586,7 @@ export interface FileRoutesById {
   '/en/atheism-response': typeof EnAtheismResponseRoute
   '/en/buddhism-islam': typeof EnBuddhismIslamRoute
   '/en/buddy-match': typeof EnBuddyMatchRoute
+  '/en/hadith-authority': typeof EnHadithAuthorityRoute
   '/en/hereafter': typeof EnHereafterRoute
   '/en/hinduism-islam': typeof EnHinduismIslamRoute
   '/en/jihad': typeof EnJihadRoute
@@ -646,6 +655,7 @@ export interface FileRouteTypes {
     | '/en/atheism-response'
     | '/en/buddhism-islam'
     | '/en/buddy-match'
+    | '/en/hadith-authority'
     | '/en/hereafter'
     | '/en/hinduism-islam'
     | '/en/jihad'
@@ -712,6 +722,7 @@ export interface FileRouteTypes {
     | '/en/atheism-response'
     | '/en/buddhism-islam'
     | '/en/buddy-match'
+    | '/en/hadith-authority'
     | '/en/hereafter'
     | '/en/hinduism-islam'
     | '/en/jihad'
@@ -778,6 +789,7 @@ export interface FileRouteTypes {
     | '/en/atheism-response'
     | '/en/buddhism-islam'
     | '/en/buddy-match'
+    | '/en/hadith-authority'
     | '/en/hereafter'
     | '/en/hinduism-islam'
     | '/en/jihad'
@@ -1246,6 +1258,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnHereafterRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/hadith-authority': {
+      id: '/en/hadith-authority'
+      path: '/hadith-authority'
+      fullPath: '/en/hadith-authority'
+      preLoaderRoute: typeof EnHadithAuthorityRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/buddy-match': {
       id: '/en/buddy-match'
       path: '/buddy-match'
@@ -1304,6 +1323,7 @@ interface EnRouteChildren {
   EnAtheismResponseRoute: typeof EnAtheismResponseRoute
   EnBuddhismIslamRoute: typeof EnBuddhismIslamRoute
   EnBuddyMatchRoute: typeof EnBuddyMatchRoute
+  EnHadithAuthorityRoute: typeof EnHadithAuthorityRoute
   EnHereafterRoute: typeof EnHereafterRoute
   EnHinduismIslamRoute: typeof EnHinduismIslamRoute
   EnJihadRoute: typeof EnJihadRoute
@@ -1324,6 +1344,7 @@ const EnRouteChildren: EnRouteChildren = {
   EnAtheismResponseRoute: EnAtheismResponseRoute,
   EnBuddhismIslamRoute: EnBuddhismIslamRoute,
   EnBuddyMatchRoute: EnBuddyMatchRoute,
+  EnHadithAuthorityRoute: EnHadithAuthorityRoute,
   EnHereafterRoute: EnHereafterRoute,
   EnHinduismIslamRoute: EnHinduismIslamRoute,
   EnJihadRoute: EnJihadRoute,

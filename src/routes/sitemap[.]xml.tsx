@@ -52,6 +52,16 @@ export const Route = createFileRoute("/sitemap.xml")({
           { loc: `${origin}/en/buddy-match`, priority: "0.8" },
           { loc: `${origin}/en/advisory-board`, priority: "0.7" },
           { loc: `${origin}/en/transparency`, priority: "0.6" },
+          { loc: `${origin}/en/science-quran`, priority: "0.9" },
+          { loc: `${origin}/en/terrorism-islam`, priority: "0.9" },
+          { loc: `${origin}/en/women-in-islam`, priority: "0.9" },
+          { loc: `${origin}/en/jihad`, priority: "0.8" },
+          { loc: `${origin}/en/sharia-myths`, priority: "0.8" },
+          { loc: `${origin}/en/hereafter`, priority: "0.9" },
+          { loc: `${origin}/en/qadar`, priority: "0.8" },
+          { loc: `${origin}/en/hadith-authority`, priority: "0.8" },
+          { loc: `${origin}/en/slavery-islam`, priority: "0.8" },
+          { loc: `${origin}/en/apostasy-freedom`, priority: "0.8" },
         ];
         const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
