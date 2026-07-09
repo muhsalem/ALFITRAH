@@ -54,13 +54,23 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as NewMuslimPlanRouteImport } from './routes/new-muslim.plan'
 import { Route as NewMuslimManageRouteImport } from './routes/new-muslim.manage'
+import { Route as EnWomenInIslamRouteImport } from './routes/en.women-in-islam'
 import { Route as EnTransparencyRouteImport } from './routes/en.transparency'
+import { Route as EnTerrorismIslamRouteImport } from './routes/en.terrorism-islam'
+import { Route as EnSlaveryIslamRouteImport } from './routes/en.slavery-islam'
+import { Route as EnShariaMythsRouteImport } from './routes/en.sharia-myths'
+import { Route as EnScienceQuranRouteImport } from './routes/en.science-quran'
+import { Route as EnQadarRouteImport } from './routes/en.qadar'
 import { Route as EnOldTestamentViolenceRouteImport } from './routes/en.old-testament-violence'
 import { Route as EnJudaismIslamRouteImport } from './routes/en.judaism-islam'
+import { Route as EnJihadRouteImport } from './routes/en.jihad'
 import { Route as EnHinduismIslamRouteImport } from './routes/en.hinduism-islam'
+import { Route as EnHereafterRouteImport } from './routes/en.hereafter'
+import { Route as EnHadithAuthorityRouteImport } from './routes/en.hadith-authority'
 import { Route as EnBuddyMatchRouteImport } from './routes/en.buddy-match'
 import { Route as EnBuddhismIslamRouteImport } from './routes/en.buddhism-islam'
 import { Route as EnAtheismResponseRouteImport } from './routes/en.atheism-response'
+import { Route as EnApostasyFreedomRouteImport } from './routes/en.apostasy-freedom'
 import { Route as EnAdvisoryBoardRouteImport } from './routes/en.advisory-board'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as NewMuslimDayDayRouteImport } from './routes/new-muslim.day.$day'
@@ -290,9 +300,39 @@ const NewMuslimManageRoute = NewMuslimManageRouteImport.update({
   path: '/new-muslim/manage',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnWomenInIslamRoute = EnWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnTransparencyRoute = EnTransparencyRouteImport.update({
   id: '/transparency',
   path: '/transparency',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnTerrorismIslamRoute = EnTerrorismIslamRouteImport.update({
+  id: '/terrorism-islam',
+  path: '/terrorism-islam',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnSlaveryIslamRoute = EnSlaveryIslamRouteImport.update({
+  id: '/slavery-islam',
+  path: '/slavery-islam',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnShariaMythsRoute = EnShariaMythsRouteImport.update({
+  id: '/sharia-myths',
+  path: '/sharia-myths',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnScienceQuranRoute = EnScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnQadarRoute = EnQadarRouteImport.update({
+  id: '/qadar',
+  path: '/qadar',
   getParentRoute: () => EnRoute,
 } as any)
 const EnOldTestamentViolenceRoute = EnOldTestamentViolenceRouteImport.update({
@@ -305,9 +345,24 @@ const EnJudaismIslamRoute = EnJudaismIslamRouteImport.update({
   path: '/judaism-islam',
   getParentRoute: () => EnRoute,
 } as any)
+const EnJihadRoute = EnJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnHinduismIslamRoute = EnHinduismIslamRouteImport.update({
   id: '/hinduism-islam',
   path: '/hinduism-islam',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnHereafterRoute = EnHereafterRouteImport.update({
+  id: '/hereafter',
+  path: '/hereafter',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnHadithAuthorityRoute = EnHadithAuthorityRouteImport.update({
+  id: '/hadith-authority',
+  path: '/hadith-authority',
   getParentRoute: () => EnRoute,
 } as any)
 const EnBuddyMatchRoute = EnBuddyMatchRouteImport.update({
@@ -323,6 +378,11 @@ const EnBuddhismIslamRoute = EnBuddhismIslamRouteImport.update({
 const EnAtheismResponseRoute = EnAtheismResponseRouteImport.update({
   id: '/atheism-response',
   path: '/atheism-response',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnApostasyFreedomRoute = EnApostasyFreedomRouteImport.update({
+  id: '/apostasy-freedom',
+  path: '/apostasy-freedom',
   getParentRoute: () => EnRoute,
 } as any)
 const EnAdvisoryBoardRoute = EnAdvisoryBoardRouteImport.update({
@@ -387,13 +447,23 @@ export interface FileRoutesByFullPath {
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
   '/en/advisory-board': typeof EnAdvisoryBoardRoute
+  '/en/apostasy-freedom': typeof EnApostasyFreedomRoute
   '/en/atheism-response': typeof EnAtheismResponseRoute
   '/en/buddhism-islam': typeof EnBuddhismIslamRoute
   '/en/buddy-match': typeof EnBuddyMatchRoute
+  '/en/hadith-authority': typeof EnHadithAuthorityRoute
+  '/en/hereafter': typeof EnHereafterRoute
   '/en/hinduism-islam': typeof EnHinduismIslamRoute
+  '/en/jihad': typeof EnJihadRoute
   '/en/judaism-islam': typeof EnJudaismIslamRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
+  '/en/qadar': typeof EnQadarRoute
+  '/en/science-quran': typeof EnScienceQuranRoute
+  '/en/sharia-myths': typeof EnShariaMythsRoute
+  '/en/slavery-islam': typeof EnSlaveryIslamRoute
+  '/en/terrorism-islam': typeof EnTerrorismIslamRoute
   '/en/transparency': typeof EnTransparencyRoute
+  '/en/women-in-islam': typeof EnWomenInIslamRoute
   '/new-muslim/manage': typeof NewMuslimManageRoute
   '/new-muslim/plan': typeof NewMuslimPlanRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
@@ -444,13 +514,23 @@ export interface FileRoutesByTo {
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
   '/en/advisory-board': typeof EnAdvisoryBoardRoute
+  '/en/apostasy-freedom': typeof EnApostasyFreedomRoute
   '/en/atheism-response': typeof EnAtheismResponseRoute
   '/en/buddhism-islam': typeof EnBuddhismIslamRoute
   '/en/buddy-match': typeof EnBuddyMatchRoute
+  '/en/hadith-authority': typeof EnHadithAuthorityRoute
+  '/en/hereafter': typeof EnHereafterRoute
   '/en/hinduism-islam': typeof EnHinduismIslamRoute
+  '/en/jihad': typeof EnJihadRoute
   '/en/judaism-islam': typeof EnJudaismIslamRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
+  '/en/qadar': typeof EnQadarRoute
+  '/en/science-quran': typeof EnScienceQuranRoute
+  '/en/sharia-myths': typeof EnShariaMythsRoute
+  '/en/slavery-islam': typeof EnSlaveryIslamRoute
+  '/en/terrorism-islam': typeof EnTerrorismIslamRoute
   '/en/transparency': typeof EnTransparencyRoute
+  '/en/women-in-islam': typeof EnWomenInIslamRoute
   '/new-muslim/manage': typeof NewMuslimManageRoute
   '/new-muslim/plan': typeof NewMuslimPlanRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
@@ -502,13 +582,23 @@ export interface FileRoutesById {
   '/zh': typeof ZhRoute
   '/api/chat': typeof ApiChatRoute
   '/en/advisory-board': typeof EnAdvisoryBoardRoute
+  '/en/apostasy-freedom': typeof EnApostasyFreedomRoute
   '/en/atheism-response': typeof EnAtheismResponseRoute
   '/en/buddhism-islam': typeof EnBuddhismIslamRoute
   '/en/buddy-match': typeof EnBuddyMatchRoute
+  '/en/hadith-authority': typeof EnHadithAuthorityRoute
+  '/en/hereafter': typeof EnHereafterRoute
   '/en/hinduism-islam': typeof EnHinduismIslamRoute
+  '/en/jihad': typeof EnJihadRoute
   '/en/judaism-islam': typeof EnJudaismIslamRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
+  '/en/qadar': typeof EnQadarRoute
+  '/en/science-quran': typeof EnScienceQuranRoute
+  '/en/sharia-myths': typeof EnShariaMythsRoute
+  '/en/slavery-islam': typeof EnSlaveryIslamRoute
+  '/en/terrorism-islam': typeof EnTerrorismIslamRoute
   '/en/transparency': typeof EnTransparencyRoute
+  '/en/women-in-islam': typeof EnWomenInIslamRoute
   '/new-muslim/manage': typeof NewMuslimManageRoute
   '/new-muslim/plan': typeof NewMuslimPlanRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
@@ -561,13 +651,23 @@ export interface FileRouteTypes {
     | '/zh'
     | '/api/chat'
     | '/en/advisory-board'
+    | '/en/apostasy-freedom'
     | '/en/atheism-response'
     | '/en/buddhism-islam'
     | '/en/buddy-match'
+    | '/en/hadith-authority'
+    | '/en/hereafter'
     | '/en/hinduism-islam'
+    | '/en/jihad'
     | '/en/judaism-islam'
     | '/en/old-testament-violence'
+    | '/en/qadar'
+    | '/en/science-quran'
+    | '/en/sharia-myths'
+    | '/en/slavery-islam'
+    | '/en/terrorism-islam'
     | '/en/transparency'
+    | '/en/women-in-islam'
     | '/new-muslim/manage'
     | '/new-muslim/plan'
     | '/new-muslim/day/$day'
@@ -618,13 +718,23 @@ export interface FileRouteTypes {
     | '/zh'
     | '/api/chat'
     | '/en/advisory-board'
+    | '/en/apostasy-freedom'
     | '/en/atheism-response'
     | '/en/buddhism-islam'
     | '/en/buddy-match'
+    | '/en/hadith-authority'
+    | '/en/hereafter'
     | '/en/hinduism-islam'
+    | '/en/jihad'
     | '/en/judaism-islam'
     | '/en/old-testament-violence'
+    | '/en/qadar'
+    | '/en/science-quran'
+    | '/en/sharia-myths'
+    | '/en/slavery-islam'
+    | '/en/terrorism-islam'
     | '/en/transparency'
+    | '/en/women-in-islam'
     | '/new-muslim/manage'
     | '/new-muslim/plan'
     | '/new-muslim/day/$day'
@@ -675,13 +785,23 @@ export interface FileRouteTypes {
     | '/zh'
     | '/api/chat'
     | '/en/advisory-board'
+    | '/en/apostasy-freedom'
     | '/en/atheism-response'
     | '/en/buddhism-islam'
     | '/en/buddy-match'
+    | '/en/hadith-authority'
+    | '/en/hereafter'
     | '/en/hinduism-islam'
+    | '/en/jihad'
     | '/en/judaism-islam'
     | '/en/old-testament-violence'
+    | '/en/qadar'
+    | '/en/science-quran'
+    | '/en/sharia-myths'
+    | '/en/slavery-islam'
+    | '/en/terrorism-islam'
     | '/en/transparency'
+    | '/en/women-in-islam'
     | '/new-muslim/manage'
     | '/new-muslim/plan'
     | '/new-muslim/day/$day'
@@ -1054,11 +1174,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewMuslimManageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/women-in-islam': {
+      id: '/en/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/en/women-in-islam'
+      preLoaderRoute: typeof EnWomenInIslamRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/transparency': {
       id: '/en/transparency'
       path: '/transparency'
       fullPath: '/en/transparency'
       preLoaderRoute: typeof EnTransparencyRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/terrorism-islam': {
+      id: '/en/terrorism-islam'
+      path: '/terrorism-islam'
+      fullPath: '/en/terrorism-islam'
+      preLoaderRoute: typeof EnTerrorismIslamRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/slavery-islam': {
+      id: '/en/slavery-islam'
+      path: '/slavery-islam'
+      fullPath: '/en/slavery-islam'
+      preLoaderRoute: typeof EnSlaveryIslamRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/sharia-myths': {
+      id: '/en/sharia-myths'
+      path: '/sharia-myths'
+      fullPath: '/en/sharia-myths'
+      preLoaderRoute: typeof EnShariaMythsRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/science-quran': {
+      id: '/en/science-quran'
+      path: '/science-quran'
+      fullPath: '/en/science-quran'
+      preLoaderRoute: typeof EnScienceQuranRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/qadar': {
+      id: '/en/qadar'
+      path: '/qadar'
+      fullPath: '/en/qadar'
+      preLoaderRoute: typeof EnQadarRouteImport
       parentRoute: typeof EnRoute
     }
     '/en/old-testament-violence': {
@@ -1075,11 +1237,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnJudaismIslamRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/jihad': {
+      id: '/en/jihad'
+      path: '/jihad'
+      fullPath: '/en/jihad'
+      preLoaderRoute: typeof EnJihadRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/hinduism-islam': {
       id: '/en/hinduism-islam'
       path: '/hinduism-islam'
       fullPath: '/en/hinduism-islam'
       preLoaderRoute: typeof EnHinduismIslamRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/hereafter': {
+      id: '/en/hereafter'
+      path: '/hereafter'
+      fullPath: '/en/hereafter'
+      preLoaderRoute: typeof EnHereafterRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/hadith-authority': {
+      id: '/en/hadith-authority'
+      path: '/hadith-authority'
+      fullPath: '/en/hadith-authority'
+      preLoaderRoute: typeof EnHadithAuthorityRouteImport
       parentRoute: typeof EnRoute
     }
     '/en/buddy-match': {
@@ -1101,6 +1284,13 @@ declare module '@tanstack/react-router' {
       path: '/atheism-response'
       fullPath: '/en/atheism-response'
       preLoaderRoute: typeof EnAtheismResponseRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/apostasy-freedom': {
+      id: '/en/apostasy-freedom'
+      path: '/apostasy-freedom'
+      fullPath: '/en/apostasy-freedom'
+      preLoaderRoute: typeof EnApostasyFreedomRouteImport
       parentRoute: typeof EnRoute
     }
     '/en/advisory-board': {
@@ -1129,24 +1319,44 @@ declare module '@tanstack/react-router' {
 
 interface EnRouteChildren {
   EnAdvisoryBoardRoute: typeof EnAdvisoryBoardRoute
+  EnApostasyFreedomRoute: typeof EnApostasyFreedomRoute
   EnAtheismResponseRoute: typeof EnAtheismResponseRoute
   EnBuddhismIslamRoute: typeof EnBuddhismIslamRoute
   EnBuddyMatchRoute: typeof EnBuddyMatchRoute
+  EnHadithAuthorityRoute: typeof EnHadithAuthorityRoute
+  EnHereafterRoute: typeof EnHereafterRoute
   EnHinduismIslamRoute: typeof EnHinduismIslamRoute
+  EnJihadRoute: typeof EnJihadRoute
   EnJudaismIslamRoute: typeof EnJudaismIslamRoute
   EnOldTestamentViolenceRoute: typeof EnOldTestamentViolenceRoute
+  EnQadarRoute: typeof EnQadarRoute
+  EnScienceQuranRoute: typeof EnScienceQuranRoute
+  EnShariaMythsRoute: typeof EnShariaMythsRoute
+  EnSlaveryIslamRoute: typeof EnSlaveryIslamRoute
+  EnTerrorismIslamRoute: typeof EnTerrorismIslamRoute
   EnTransparencyRoute: typeof EnTransparencyRoute
+  EnWomenInIslamRoute: typeof EnWomenInIslamRoute
 }
 
 const EnRouteChildren: EnRouteChildren = {
   EnAdvisoryBoardRoute: EnAdvisoryBoardRoute,
+  EnApostasyFreedomRoute: EnApostasyFreedomRoute,
   EnAtheismResponseRoute: EnAtheismResponseRoute,
   EnBuddhismIslamRoute: EnBuddhismIslamRoute,
   EnBuddyMatchRoute: EnBuddyMatchRoute,
+  EnHadithAuthorityRoute: EnHadithAuthorityRoute,
+  EnHereafterRoute: EnHereafterRoute,
   EnHinduismIslamRoute: EnHinduismIslamRoute,
+  EnJihadRoute: EnJihadRoute,
   EnJudaismIslamRoute: EnJudaismIslamRoute,
   EnOldTestamentViolenceRoute: EnOldTestamentViolenceRoute,
+  EnQadarRoute: EnQadarRoute,
+  EnScienceQuranRoute: EnScienceQuranRoute,
+  EnShariaMythsRoute: EnShariaMythsRoute,
+  EnSlaveryIslamRoute: EnSlaveryIslamRoute,
+  EnTerrorismIslamRoute: EnTerrorismIslamRoute,
   EnTransparencyRoute: EnTransparencyRoute,
+  EnWomenInIslamRoute: EnWomenInIslamRoute,
 }
 
 const EnRouteWithChildren = EnRoute._addFileChildren(EnRouteChildren)
@@ -1203,13 +1413,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
