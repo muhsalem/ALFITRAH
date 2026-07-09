@@ -248,6 +248,16 @@ const BILINGUAL_ROUTES = [
   "buddy-match",
   "advisory-board",
   "transparency",
+  "science-quran",
+  "terrorism-islam",
+  "women-in-islam",
+  "jihad",
+  "sharia-myths",
+  "hereafter",
+  "qadar",
+  "hadith-authority",
+  "slavery-islam",
+  "apostasy-freedom",
 ];
 
 function counterpartHref(currentPath: string | undefined, target: Lang): string {
