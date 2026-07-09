@@ -55,6 +55,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as NewMuslimPlanRouteImport } from './routes/new-muslim.plan'
 import { Route as NewMuslimManageRouteImport } from './routes/new-muslim.manage'
 import { Route as EnTransparencyRouteImport } from './routes/en.transparency'
+import { Route as EnScienceQuranRouteImport } from './routes/en.science-quran'
 import { Route as EnOldTestamentViolenceRouteImport } from './routes/en.old-testament-violence'
 import { Route as EnJudaismIslamRouteImport } from './routes/en.judaism-islam'
 import { Route as EnHinduismIslamRouteImport } from './routes/en.hinduism-islam'
@@ -295,6 +296,11 @@ const EnTransparencyRoute = EnTransparencyRouteImport.update({
   path: '/transparency',
   getParentRoute: () => EnRoute,
 } as any)
+const EnScienceQuranRoute = EnScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnOldTestamentViolenceRoute = EnOldTestamentViolenceRouteImport.update({
   id: '/old-testament-violence',
   path: '/old-testament-violence',
@@ -393,6 +399,7 @@ export interface FileRoutesByFullPath {
   '/en/hinduism-islam': typeof EnHinduismIslamRoute
   '/en/judaism-islam': typeof EnJudaismIslamRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
+  '/en/science-quran': typeof EnScienceQuranRoute
   '/en/transparency': typeof EnTransparencyRoute
   '/new-muslim/manage': typeof NewMuslimManageRoute
   '/new-muslim/plan': typeof NewMuslimPlanRoute
@@ -450,6 +457,7 @@ export interface FileRoutesByTo {
   '/en/hinduism-islam': typeof EnHinduismIslamRoute
   '/en/judaism-islam': typeof EnJudaismIslamRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
+  '/en/science-quran': typeof EnScienceQuranRoute
   '/en/transparency': typeof EnTransparencyRoute
   '/new-muslim/manage': typeof NewMuslimManageRoute
   '/new-muslim/plan': typeof NewMuslimPlanRoute
@@ -508,6 +516,7 @@ export interface FileRoutesById {
   '/en/hinduism-islam': typeof EnHinduismIslamRoute
   '/en/judaism-islam': typeof EnJudaismIslamRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
+  '/en/science-quran': typeof EnScienceQuranRoute
   '/en/transparency': typeof EnTransparencyRoute
   '/new-muslim/manage': typeof NewMuslimManageRoute
   '/new-muslim/plan': typeof NewMuslimPlanRoute
@@ -567,6 +576,7 @@ export interface FileRouteTypes {
     | '/en/hinduism-islam'
     | '/en/judaism-islam'
     | '/en/old-testament-violence'
+    | '/en/science-quran'
     | '/en/transparency'
     | '/new-muslim/manage'
     | '/new-muslim/plan'
@@ -624,6 +634,7 @@ export interface FileRouteTypes {
     | '/en/hinduism-islam'
     | '/en/judaism-islam'
     | '/en/old-testament-violence'
+    | '/en/science-quran'
     | '/en/transparency'
     | '/new-muslim/manage'
     | '/new-muslim/plan'
@@ -681,6 +692,7 @@ export interface FileRouteTypes {
     | '/en/hinduism-islam'
     | '/en/judaism-islam'
     | '/en/old-testament-violence'
+    | '/en/science-quran'
     | '/en/transparency'
     | '/new-muslim/manage'
     | '/new-muslim/plan'
@@ -1061,6 +1073,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnTransparencyRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/science-quran': {
+      id: '/en/science-quran'
+      path: '/science-quran'
+      fullPath: '/en/science-quran'
+      preLoaderRoute: typeof EnScienceQuranRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/old-testament-violence': {
       id: '/en/old-testament-violence'
       path: '/old-testament-violence'
@@ -1135,6 +1154,7 @@ interface EnRouteChildren {
   EnHinduismIslamRoute: typeof EnHinduismIslamRoute
   EnJudaismIslamRoute: typeof EnJudaismIslamRoute
   EnOldTestamentViolenceRoute: typeof EnOldTestamentViolenceRoute
+  EnScienceQuranRoute: typeof EnScienceQuranRoute
   EnTransparencyRoute: typeof EnTransparencyRoute
 }
 
@@ -1146,6 +1166,7 @@ const EnRouteChildren: EnRouteChildren = {
   EnHinduismIslamRoute: EnHinduismIslamRoute,
   EnJudaismIslamRoute: EnJudaismIslamRoute,
   EnOldTestamentViolenceRoute: EnOldTestamentViolenceRoute,
+  EnScienceQuranRoute: EnScienceQuranRoute,
   EnTransparencyRoute: EnTransparencyRoute,
 }
 
@@ -1203,13 +1224,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
