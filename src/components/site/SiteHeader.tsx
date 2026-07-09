@@ -303,7 +303,7 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
           <span className="w-8 h-8 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display text-sm font-bold">
             ب
           </span>
-          <span className="font-display text-lg font-semibold text-primary tracking-widest">AL-BAYYINAH</span>
+          <span className={`font-display text-lg font-semibold text-primary tracking-widest ${isAr ? "font-arabic" : ""}`}>{isAr ? "البيّنة" : "AL-BAYYINAH"}</span>
         </Link>
 
         <nav
@@ -347,7 +347,7 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
               className="w-[320px] bg-background overflow-y-auto"
             >
               <SheetTitle className="font-display text-primary tracking-widest text-base">
-                AL-BAYYINAH — البيّنة
+                {isAr ? "البيّنة" : "AL-BAYYINAH — البيّنة"}
               </SheetTitle>
               <nav
                 className={`mt-6 flex flex-col gap-6 ${isAr ? "font-arabic text-right" : ""}`}
