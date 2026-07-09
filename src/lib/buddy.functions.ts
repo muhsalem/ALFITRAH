@@ -11,6 +11,7 @@ const schema = z.object({
   timezone: z.string().trim().max(80).optional().or(z.literal("")),
   notes: z.string().trim().max(1000).optional().or(z.literal("")),
   website: z.string().max(0).optional().or(z.literal("")), // honeypot
+  turnstileToken: z.string().optional(),
 });
 
 function makeRef() {
@@ -23,6 +24,7 @@ export const submitBuddyRequest = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => schema.parse(data))
   .handler(async ({ data }) => {
     if (data.website) return { ok: true, reference_number: "BOT", skipped: true };
+    { const { verifyTurnstile } = await import("./turnstile.server"); if (!(await verifyTurnstile(data.turnstileToken))) throw new Error("Verification failed. Please retry."); }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const reference_number = makeRef();
     const { error } = await supabaseAdmin.from("buddy_requests").insert({

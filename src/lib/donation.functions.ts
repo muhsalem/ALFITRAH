@@ -10,6 +10,7 @@ const schema = z.object({
   purpose: z.string().trim().max(500).optional().or(z.literal("")),
   lang: z.enum(["ar", "en"]).default("ar"),
   website: z.string().max(0).optional().or(z.literal("")), // honeypot
+  turnstileToken: z.string().optional(),
 });
 
 function makeReceipt() {
@@ -22,6 +23,7 @@ export const submitDonation = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => schema.parse(data))
   .handler(async ({ data }) => {
     if (data.website) return { ok: true, receipt_number: "BOT", skipped: true };
+    { const { verifyTurnstile } = await import("./turnstile.server"); if (!(await verifyTurnstile(data.turnstileToken))) throw new Error("Verification failed. Please retry."); }
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const receipt_number = makeReceipt();
