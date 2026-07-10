@@ -11,12 +11,13 @@ export const Route = createFileRoute("/new-muslim/day/$day")({
     if (!lesson) throw notFound();
     return { lesson };
   },
-  head: ({ loaderData }) => {
+  head: ({ params, loaderData }) => {
     const l = loaderData?.lesson;
     const title = l
       ? `اليوم ${l.day}: ${l.ar.title} | خطة ٤٠ يومًا — البيّنة`
       : `اليوم — البيّنة`;
-    const desc = l ? l.ar.body : "خطة متابعة المسلم الجديد لمدة ٤٠ يومًا.";
+    const desc = l ? l.ar.body.slice(0, 180) : "خطة متابعة المسلم الجديد لمدة ٤٠ يومًا.";
+    const url = `/new-muslim/day/${params.day}`;
     return {
       meta: [
         { title },
@@ -24,7 +25,35 @@ export const Route = createFileRoute("/new-muslim/day/$day")({
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
         { property: "og:type", content: "article" },
+        { property: "og:url", content: url },
+        { property: "og:locale", content: "ar_AR" },
+        { property: "og:image", content: "/og-image.jpg" },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { property: "og:image:alt", content: l ? `اليوم ${l.day} — ${l.ar.title}` : "البيّنة — خطة ٤٠ يومًا" },
+        { property: "article:section", content: "خطة المسلم الجديد" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: desc },
+        { name: "twitter:image", content: "/og-image.jpg" },
       ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: l
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Article",
+                headline: l.ar.title,
+                description: desc,
+                inLanguage: "ar",
+                articleSection: "خطة المسلم الجديد",
+                isPartOf: { "@type": "Course", name: "خطة 40 يومًا للمسلم الجديد" },
+              }),
+            },
+          ]
+        : [],
     };
   },
   errorComponent: ({ error, reset }) => (
