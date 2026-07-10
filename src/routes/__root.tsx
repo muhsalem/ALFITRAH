@@ -156,7 +156,7 @@ function RootComponent() {
 
   useEffect(() => {
     // Quiet fallback: no-op unless VITE_SENTRY_DSN is set.
-    import("../lib/sentry.client").then((m) => m.initSentry()).catch(() => {});
+    import("../lib/sentry").then((m) => m.initSentry()).catch(() => {});
   }, []);
 
   return (
