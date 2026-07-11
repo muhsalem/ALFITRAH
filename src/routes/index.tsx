@@ -596,7 +596,7 @@ function Index() {
       <ContactForm lang="ar" />
 
       {/* Safety + cookie banner */}
-      <SafetyBanner lang="ar" />
+      
 
       {/* Floating "I want to embrace Islam now" */}
       <ConvertNow lang="ar" />

@@ -288,7 +288,7 @@ function EnglishPage() {
 
       <ContactForm lang="en" />
 
-      <SafetyBanner lang="en" />
+      
       <ConvertNow lang="en" />
 
 
