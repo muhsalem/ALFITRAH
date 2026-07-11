@@ -17,6 +17,8 @@ export const Route = createFileRoute("/new-muslim/day/$day")({
       ? `اليوم ${l.day}: ${l.ar.title} | خطة ٤٠ يومًا — البيّنة`
       : `اليوم — البيّنة`;
     const desc = l ? l.ar.body.slice(0, 180) : "خطة متابعة المسلم الجديد لمدة ٤٠ يومًا.";
+    const phase = l ? Math.min(4, Math.ceil(l.day / 10)) : 1;
+    const ogImage = `/og/day-phase-${phase}.jpg`;
     const url = `/new-muslim/day/${params.day}`;
     return {
       meta: [
