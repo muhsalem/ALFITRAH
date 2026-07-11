@@ -29,7 +29,7 @@ export const Route = createFileRoute("/new-muslim/day/$day")({
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
         { property: "og:locale", content: "ar_AR" },
-        { property: "og:image", content: "${ogImage}" },
+        { property: "og:image", content: ogImage },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
         { property: "og:image:alt", content: l ? `اليوم ${l.day} — ${l.ar.title}` : "البيّنة — خطة ٤٠ يومًا" },
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/new-muslim/day/$day")({
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: desc },
-        { name: "twitter:image", content: "${ogImage}" },
+        { name: "twitter:image", content: ogImage },
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: l
