@@ -1,0 +1,102 @@
+import { logAbEvent } from "./ab.functions";
+
+const VISITOR_KEY = "ab_visitor_id_v1";
+const VARIANT_KEY_PREFIX = "ab_variant_v1:";
+const IMPRESSION_ONCE_PREFIX = "ab_impressed_v1:";
+
+export const FIRST_IMPRESSION_EXPERIMENT = "first_impression_v1";
+export type AbVariant = "A" | "B";
+
+function safeStorage(): Storage | null {
+  try {
+    return typeof window !== "undefined" ? window.localStorage : null;
+  } catch {
+    return null;
+  }
+}
+
+function makeId(): string {
+  try {
+    if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+      return crypto.randomUUID();
+    }
+  } catch {}
+  return `v_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+}
+
+export function getVisitorId(): string {
+  const s = safeStorage();
+  if (!s) return "anon";
+  let id = s.getItem(VISITOR_KEY);
+  if (!id) {
+    id = makeId();
+    try {
+      s.setItem(VISITOR_KEY, id);
+    } catch {}
+  }
+  return id;
+}
+
+export function getVariant(experiment: string): AbVariant {
+  const s = safeStorage();
+  const key = VARIANT_KEY_PREFIX + experiment;
+  if (s) {
+    const stored = s.getItem(key);
+    if (stored === "A" || stored === "B") return stored;
+  }
+  const v: AbVariant = Math.random() < 0.5 ? "A" : "B";
+  if (s) {
+    try {
+      s.setItem(key, v);
+    } catch {}
+  }
+  // Log the assignment once (fire-and-forget)
+  void trackAb(experiment, v, "assigned");
+  return v;
+}
+
+export function getStoredVariant(experiment: string): AbVariant | null {
+  const s = safeStorage();
+  if (!s) return null;
+  const v = s.getItem(VARIANT_KEY_PREFIX + experiment);
+  return v === "A" || v === "B" ? v : null;
+}
+
+export function trackAb(
+  experiment: string,
+  variant: AbVariant,
+  event: string,
+  meta?: Record<string, unknown>,
+) {
+  try {
+    void logAbEvent({
+      data: {
+        visitorId: getVisitorId(),
+        experiment,
+        variant,
+        event: event as never,
+        meta,
+      },
+    }).catch(() => {});
+  } catch {
+    // never break UX
+  }
+}
+
+/** Fire an event only once per browser per (experiment, event). */
+export function trackAbOnce(
+  experiment: string,
+  variant: AbVariant,
+  event: string,
+  meta?: Record<string, unknown>,
+) {
+  const s = safeStorage();
+  const key = IMPRESSION_ONCE_PREFIX + experiment + ":" + event;
+  if (s) {
+    if (s.getItem(key)) return;
+    try {
+      s.setItem(key, "1");
+    } catch {}
+  }
+  trackAb(experiment, variant, event, meta);
+}
