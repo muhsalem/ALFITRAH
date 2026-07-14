@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { LANGS, LANG_LIST, type LangContent } from "@/lib/translations";
+import { LocalizedQuranPlayer } from "@/components/site/LocalizedQuranPlayer";
 import heroBg from "@/assets/hero-bg.jpg";
 
 export function LanguageLanding({ code }: { code: keyof typeof LANGS }) {
@@ -132,6 +133,11 @@ export function LanguageLanding({ code }: { code: keyof typeof LANGS }) {
           </p>
         </div>
       </section>
+
+      {/* Localized Qur'an listener — first-visit audio + translation */}
+      <LocalizedQuranPlayer lang={c.code as Parameters<typeof LocalizedQuranPlayer>[0]["lang"]} />
+
+
 
       {/* Why */}
       <section className="py-24 px-6">
