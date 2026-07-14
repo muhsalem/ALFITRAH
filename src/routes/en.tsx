@@ -115,8 +115,12 @@ function EnglishPage() {
         </div>
       </section>
 
+      {/* FIRST IMPRESSION — convert quote + Al-Fatiha listener */}
+      <FirstImpression lang="en" />
+
       {/* WHO IS ALLAH */}
       <section id="allah" className="py-24 md:py-32 px-6">
+
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
             <div className="text-xs tracking-[0.4em] font-display text-gold mb-4 uppercase">THE ONE</div>
