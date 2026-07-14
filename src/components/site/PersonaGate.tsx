@@ -302,24 +302,24 @@ export function PersonaSwitcher({ lang = "ar" }: { lang?: Lang }) {
 
   return (
     <div
-      className="sticky top-16 z-30 backdrop-blur-xl bg-background/80 border-b border-border/40"
+      className="sticky top-16 z-30 border-b border-gold/30 bg-gradient-to-r from-gold/15 via-background/90 to-gold/15 backdrop-blur-xl shadow-sm"
       dir={isAr ? "rtl" : "ltr"}
     >
-      <div className="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
+      <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
         <div
-          className={`text-xs text-muted-foreground truncate ${
+          className={`flex items-center gap-2 text-sm min-w-0 ${
             isAr ? "font-arabic" : ""
           }`}
         >
-          <span className="text-gold font-semibold">●</span>{" "}
-          <span className="hidden sm:inline">
-            {isAr ? "مسارك الحاليّ:" : "Your path:"}
-          </span>{" "}
-          <span className="text-primary font-semibold">{current}</span>
+          <span className="inline-flex w-2.5 h-2.5 rounded-full bg-gold animate-pulse shrink-0" />
+          <span className="text-muted-foreground hidden sm:inline">
+            {isAr ? "المحتوى المعروض لك:" : "Showing content for:"}
+          </span>
+          <span className="text-primary font-bold truncate">{current}</span>
         </div>
         <button
           onClick={openGate}
-          className={`shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full border border-border/60 hover:border-gold/60 hover:text-gold transition ${
+          className={`shrink-0 text-sm font-bold px-4 py-2 rounded-full bg-gold-gradient text-white shadow-glow hover:shadow-elegant transition ${
             isAr ? "font-arabic" : ""
           }`}
         >
