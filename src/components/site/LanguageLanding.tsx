@@ -134,6 +134,11 @@ export function LanguageLanding({ code }: { code: keyof typeof LANGS }) {
         </div>
       </section>
 
+      {/* Localized Qur'an listener — first-visit audio + translation */}
+      <LocalizedQuranPlayer lang={c.code as Parameters<typeof LocalizedQuranPlayer>[0]["lang"]} />
+
+
+
       {/* Why */}
       <section className="py-24 px-6">
         <div className="max-w-5xl mx-auto">
