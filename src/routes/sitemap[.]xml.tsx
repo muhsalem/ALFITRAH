@@ -63,6 +63,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           { loc: `${origin}/en/slavery-islam`, priority: "0.8" },
           { loc: `${origin}/en/apostasy-freedom`, priority: "0.8" },
         ];
+        // Deep translations: 4 topics × 8 languages
+        for (const lang of ["es","fr","de","pt","ru","hi","zh","ja"]) {
+          for (const topic of ["women-in-islam","jihad","science-quran","atheism-response"]) {
+            urls.push({ loc: `${origin}/${lang}/${topic}`, priority: "0.7" });
+          }
+        }
         const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls
