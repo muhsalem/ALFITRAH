@@ -291,6 +291,38 @@ export function LanguageLanding({ code }: { code: keyof typeof LANGS }) {
         </div>
       </section>
 
+      {/* Next steps after Shahada */}
+      <section className="py-24 px-6">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="font-display text-3xl md:text-5xl font-bold text-primary text-center mb-3">
+            {c.nextH}
+          </h2>
+          <div className="mx-auto mt-4 h-px w-24 bg-gold-gradient mb-6" />
+          <p className="text-center text-foreground/70 max-w-2xl mx-auto mb-12">
+            {c.nextIntro}
+          </p>
+          <ol className="space-y-4">
+            {c.next.map((s, i) => (
+              <li
+                key={i}
+                className="flex gap-5 p-6 rounded-2xl bg-card border border-border/60 hover:border-gold/50 transition"
+              >
+                <div className="shrink-0 w-11 h-11 rounded-full bg-gold-gradient text-primary font-display font-bold flex items-center justify-center">
+                  {i + 1}
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-display text-lg font-semibold text-foreground mb-2">
+                    {s.t}
+                  </h3>
+                  <p className="text-foreground/75 leading-relaxed">{s.b}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+
       <footer className="bg-background border-t border-border/50 py-10 px-6">
         <div className="max-w-6xl mx-auto text-center">
           <p className="text-foreground/75 max-w-xl mx-auto leading-relaxed mb-3">
