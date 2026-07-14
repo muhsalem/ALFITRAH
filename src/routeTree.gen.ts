@@ -36,6 +36,7 @@ import { Route as HinduismIslamRouteImport } from './routes/hinduism-islam'
 import { Route as HiRouteImport } from './routes/hi'
 import { Route as HereafterRouteImport } from './routes/hereafter'
 import { Route as HadithAuthorityRouteImport } from './routes/hadith-authority'
+import { Route as GiftSendRouteImport } from './routes/gift-send'
 import { Route as FrRouteImport } from './routes/fr'
 import { Route as ForChristiansRouteImport } from './routes/for-christians'
 import { Route as ForAtheistsRouteImport } from './routes/for-atheists'
@@ -241,6 +242,11 @@ const HereafterRoute = HereafterRouteImport.update({
 const HadithAuthorityRoute = HadithAuthorityRouteImport.update({
   id: '/hadith-authority',
   path: '/hadith-authority',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GiftSendRoute = GiftSendRouteImport.update({
+  id: '/gift-send',
+  path: '/gift-send',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FrRoute = FrRouteImport.update({
@@ -617,6 +623,7 @@ export interface FileRoutesByFullPath {
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
+  '/gift-send': typeof GiftSendRoute
   '/hadith-authority': typeof HadithAuthorityRoute
   '/hereafter': typeof HereafterRoute
   '/hi': typeof HiRouteWithChildren
@@ -717,6 +724,7 @@ export interface FileRoutesByTo {
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
+  '/gift-send': typeof GiftSendRoute
   '/hadith-authority': typeof HadithAuthorityRoute
   '/hereafter': typeof HereafterRoute
   '/hi': typeof HiRouteWithChildren
@@ -818,6 +826,7 @@ export interface FileRoutesById {
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
+  '/gift-send': typeof GiftSendRoute
   '/hadith-authority': typeof HadithAuthorityRoute
   '/hereafter': typeof HereafterRoute
   '/hi': typeof HiRouteWithChildren
@@ -920,6 +929,7 @@ export interface FileRouteTypes {
     | '/for-atheists'
     | '/for-christians'
     | '/fr'
+    | '/gift-send'
     | '/hadith-authority'
     | '/hereafter'
     | '/hi'
@@ -1020,6 +1030,7 @@ export interface FileRouteTypes {
     | '/for-atheists'
     | '/for-christians'
     | '/fr'
+    | '/gift-send'
     | '/hadith-authority'
     | '/hereafter'
     | '/hi'
@@ -1120,6 +1131,7 @@ export interface FileRouteTypes {
     | '/for-atheists'
     | '/for-christians'
     | '/fr'
+    | '/gift-send'
     | '/hadith-authority'
     | '/hereafter'
     | '/hi'
@@ -1221,6 +1233,7 @@ export interface RootRouteChildren {
   ForAtheistsRoute: typeof ForAtheistsRoute
   ForChristiansRoute: typeof ForChristiansRoute
   FrRoute: typeof FrRouteWithChildren
+  GiftSendRoute: typeof GiftSendRoute
   HadithAuthorityRoute: typeof HadithAuthorityRoute
   HereafterRoute: typeof HereafterRoute
   HiRoute: typeof HiRouteWithChildren
@@ -1443,6 +1456,13 @@ declare module '@tanstack/react-router' {
       path: '/hadith-authority'
       fullPath: '/hadith-authority'
       preLoaderRoute: typeof HadithAuthorityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gift-send': {
+      id: '/gift-send'
+      path: '/gift-send'
+      fullPath: '/gift-send'
+      preLoaderRoute: typeof GiftSendRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fr': {
@@ -2135,6 +2155,7 @@ const rootRouteChildren: RootRouteChildren = {
   ForAtheistsRoute: ForAtheistsRoute,
   ForChristiansRoute: ForChristiansRoute,
   FrRoute: FrRouteWithChildren,
+  GiftSendRoute: GiftSendRoute,
   HadithAuthorityRoute: HadithAuthorityRoute,
   HereafterRoute: HereafterRoute,
   HiRoute: HiRouteWithChildren,
