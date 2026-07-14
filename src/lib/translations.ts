@@ -1,24 +1,45 @@
-// Simplified invitation content in the most-needed languages for non-Muslim seekers.
-// Numbers reflect global search demand & non-Muslim populations exploring Islam.
+// Core invitation content translated into the most-needed languages
+// for non-Muslim seekers (numbers reflect global search demand + non-Muslim
+// populations exploring Islam). Extended beyond a landing page to include
+// misconceptions, pre-conversion fears, and after-Shahada next steps.
+
+export type QA = { q: string; a: string };
+export type Step = { t: string; b: string };
 
 export type LangContent = {
   code: string;
-  name: string;          // native name
+  name: string;
   dir: "ltr" | "rtl";
   badge: string;
-  title: string;         // hero h1
+  title: string;
   subtitle: string;
   intro: string;
   allahH: string;
-  allah: string[];       // 3 short points
+  allah: string[];
   prophetH: string;
   prophet: string;
   whyH: string;
-  why: string[];         // 4 short reasons
+  why: string[];
+  // Misconceptions FAQ
+  mythsH: string;
+  myths: QA[];
+  // Pre-conversion fears
+  fearsH: string;
+  fearsIntro: string;
+  fears: QA[];
+  // Shahada
   shahadaH: string;
   shahadaIntro: string;
   shahadaTranslation: string;
   shahadaAfter: string;
+  // After Shahada — practical next steps
+  nextH: string;
+  nextIntro: string;
+  next: Step[];
+  // Six pillars of faith (brief)
+  pillarsH: string;
+  pillars: string[];
+  // CTAs & footer
   ctaWhatsApp: string;
   ctaQuran: string;
   ctaChat: string;
@@ -33,8 +54,7 @@ export const LANGS: Record<string, LangContent> = {
     badge: "UN VIAJE DE LUZ",
     title: "Busca la verdad antes de juzgar.",
     subtitle: "Una invitación serena a descubrir el Islam — sin presión, solo verdad.",
-    intro:
-      "¿Quién es Dios? ¿Quién fue Muhammad ﷺ? ¿Por qué el Islam? Aquí hallarás respuestas claras y honestas, en tu idioma.",
+    intro: "¿Quién es Dios? ¿Quién fue Muhammad ﷺ? ¿Por qué el Islam? Aquí hallarás respuestas claras y honestas, en tu idioma.",
     allahH: "¿Quién es Allah?",
     allah: [
       "Allah es simplemente la palabra árabe para Dios — el mismo Dios de Abraham, Moisés y Jesús.",
@@ -42,8 +62,7 @@ export const LANGS: Record<string, LangContent> = {
       "Su misericordia precede a Su ira. La puerta del arrepentimiento está abierta para toda alma.",
     ],
     prophetH: "¿Quién es Muhammad ﷺ?",
-    prophet:
-      "Un hombre de La Meca, llamado «el Veraz, el Digno de Confianza» incluso por sus enemigos. No sabía leer ni escribir, pero trajo un Libro que desafió a los poetas más elocuentes y describió realidades científicas no comprendidas hasta el siglo XX. No pidió riqueza ni reclamó divinidad: «Yo no soy más que un siervo de Allah y Su Mensajero».",
+    prophet: "Un hombre de La Meca, llamado «el Veraz, el Digno de Confianza» incluso por sus enemigos. No sabía leer ni escribir, pero trajo un Libro que desafió a los poetas más elocuentes y describió realidades científicas no comprendidas hasta el siglo XX. No pidió riqueza ni reclamó divinidad: «Yo no soy más que un siervo de Allah y Su Mensajero».",
     whyH: "¿Por qué el Islam?",
     why: [
       "Un sentido para la vida: fuiste creado para adorar al Único Dios.",
@@ -51,17 +70,48 @@ export const LANGS: Record<string, LangContent> = {
       "Justicia absoluta: ni un átomo de bien ni de mal se pierde.",
       "Paz interior: «Islam» viene de salām — paz.",
     ],
+    mythsH: "Ideas equivocadas comunes",
+    myths: [
+      { q: "¿El Islam se difundió por la espada?", a: "«No hay coacción en la religión» (Corán 2:256). Los dos países musulmanes más grandes — Indonesia y Pakistán — abrazaron el Islam por comercio y carácter, no por ejércitos." },
+      { q: "¿El Islam oprime a la mujer?", a: "El Islam concedió a la mujer el derecho a heredar, trabajar y poseer bienes hace 1.400 años — cuando Europa aún discutía si tenía alma. Las injusticias culturales no vienen de la religión." },
+      { q: "¿Islam y terrorismo?", a: "«Quien mata a un alma… es como si matara a toda la humanidad» (Corán 5:32). El Islam prohíbe absolutamente matar inocentes." },
+      { q: "¿Cuál es la diferencia entre el Islam y los musulmanes?", a: "Juzga al Islam por sus fuentes (Corán y Sunnah auténtica), no por cada acto de sus seguidores. Los musulmanes son humanos y cometen errores." },
+    ],
+    fearsH: "¿Y si tengo miedo?",
+    fearsIntro: "Los seres humanos temen antes de decidir. Estas son las tres preguntas más frecuentes — y sus respuestas honestas.",
+    fears: [
+      { q: "¿Y mi familia? ¿Debo decírselo hoy?", a: "No. Tómate tu tiempo. Reza por ellos y sé mejor hijo/a — tu carácter hablará antes que tus palabras. Dilo cuando estés listo/a." },
+      { q: "¿Y mis errores del pasado?", a: "El Profeta ﷺ dijo: «El Islam borra lo anterior». En el momento en que dices la Shahada con sinceridad, empiezas limpio/a como un recién nacido." },
+      { q: "¿Y si no soy capaz de cambiar tan rápido?", a: "Nadie te lo pide. Empieza por lo mínimo (una oración al día, una página del Corán) y crece a tu ritmo. Dios ama la constancia, no la prisa." },
+    ],
     shahadaH: "¿Cómo me hago musulmán?",
     shahadaIntro: "Es más sencillo de lo que crees. Una sola frase sincera:",
-    shahadaTranslation:
-      "«Atestiguo que no hay más dios que Allah, y atestiguo que Muhammad es el Mensajero de Allah.»",
-    shahadaAfter:
-      "Si lo dices con corazón sincero, te conviertes en musulmán. Todos tus pecados anteriores son perdonados — empiezas una página nueva, tan limpia como el día que naciste.",
+    shahadaTranslation: "«Atestiguo que no hay más dios que Allah, y atestiguo que Muhammad es el Mensajero de Allah.»",
+    shahadaAfter: "Si lo dices con corazón sincero, te conviertes en musulmán. Todos tus pecados anteriores son perdonados — empiezas una página nueva, tan limpia como el día que naciste.",
+    nextH: "Tu camino empieza ahora",
+    nextIntro: "Cinco pasos simples y prácticos. Sin prisas.",
+    next: [
+      { t: "Toma un baño completo (Ghusl)", b: "Un baño de cuerpo entero simboliza tu nuevo comienzo." },
+      { t: "Aprende la oración", b: "Cinco oraciones diarias te conectan directamente con tu Señor. Empieza con un tutorial de 15 min en YouTube." },
+      { t: "Memoriza Al-Fātiḥa", b: "El capítulo corto que se recita en cada oración. Se aprende en un día." },
+      { t: "Busca una mezquita", b: "La mezquita más cercana es tu nueva familia. Te recibirán con los brazos abiertos." },
+      { t: "Ten paciencia con tu familia", b: "No tienes que decírselo hoy. Reza por ellos y sé mejor en tu trato — tu carácter hablará por ti." },
+    ],
+    pillarsH: "Los seis pilares de la fe",
+    pillars: [
+      "Creer en Allah, el Único Dios.",
+      "Creer en Sus ángeles.",
+      "Creer en Sus Libros revelados (Torá, Evangelio, Corán…).",
+      "Creer en Sus Profetas (Abraham, Moisés, Jesús, Muhammad ﷺ, y todos los demás).",
+      "Creer en el Día del Juicio.",
+      "Creer en el Decreto Divino — el bien y el mal vienen con Su sabiduría.",
+    ],
     ctaWhatsApp: "Hablar con alguien por WhatsApp",
     ctaQuran: "Leer el Corán en tu idioma",
     ctaChat: "Pregúntale a Al-Bayyinah (IA)",
     footer: "Esta web es una caridad continua. Pedimos a Dios que guíe los corazones a través de ella.",
   },
+
   fr: {
     code: "fr",
     name: "Français",
@@ -69,8 +119,7 @@ export const LANGS: Record<string, LangContent> = {
     badge: "UN VOYAGE DE LUMIÈRE",
     title: "Cherche la vérité avant de juger.",
     subtitle: "Une invitation paisible à découvrir l'Islam — sans pression, juste la vérité.",
-    intro:
-      "Qui est Dieu ? Qui était Muhammad ﷺ ? Pourquoi l'Islam ? Vous trouverez ici des réponses claires et honnêtes, dans votre langue.",
+    intro: "Qui est Dieu ? Qui était Muhammad ﷺ ? Pourquoi l'Islam ? Vous trouverez ici des réponses claires et honnêtes, dans votre langue.",
     allahH: "Qui est Allah ?",
     allah: [
       "Allah est simplement le mot arabe pour Dieu — le même Dieu d'Abraham, Moïse et Jésus.",
@@ -78,8 +127,7 @@ export const LANGS: Record<string, LangContent> = {
       "Sa miséricorde précède Sa colère. La porte du repentir est ouverte à toute âme.",
     ],
     prophetH: "Qui est Muhammad ﷺ ?",
-    prophet:
-      "Un homme de La Mecque, appelé « le Véridique, le Digne de confiance » même par ses ennemis. Il ne savait ni lire ni écrire, et pourtant il apporta un Livre qui défia les plus grands poètes et décrivit des réalités scientifiques inconnues jusqu'au XXᵉ siècle. Il ne demanda aucune richesse, ne se prétendit aucune divinité : « Je ne suis qu'un serviteur d'Allah et Son Messager ».",
+    prophet: "Un homme de La Mecque, appelé « le Véridique, le Digne de confiance » même par ses ennemis. Il ne savait ni lire ni écrire, et pourtant il apporta un Livre qui défia les plus grands poètes et décrivit des réalités scientifiques inconnues jusqu'au XXᵉ siècle. Il ne demanda aucune richesse, ne se prétendit aucune divinité : « Je ne suis qu'un serviteur d'Allah et Son Messager ».",
     whyH: "Pourquoi l'Islam ?",
     why: [
       "Un sens à la vie : vous avez été créé pour adorer le Dieu Unique.",
@@ -87,17 +135,48 @@ export const LANGS: Record<string, LangContent> = {
       "Justice absolue : pas un atome de bien ou de mal ne se perd.",
       "Paix intérieure : « Islam » vient de salām — paix.",
     ],
+    mythsH: "Idées reçues courantes",
+    myths: [
+      { q: "L'Islam s'est-il répandu par l'épée ?", a: "« Nulle contrainte en religion » (Coran 2:256). Les deux plus grands pays musulmans — Indonésie et Pakistan — ont embrassé l'Islam par le commerce et le caractère, non par les armes." },
+      { q: "L'Islam opprime-t-il les femmes ?", a: "L'Islam a accordé aux femmes le droit à l'héritage, au travail et à la propriété il y a 1400 ans, alors que l'Europe débattait encore de leur âme. Les injustices culturelles ne viennent pas de la religion." },
+      { q: "Islam et terrorisme ?", a: "« Quiconque tue une âme… c'est comme s'il avait tué toute l'humanité » (Coran 5:32). L'Islam interdit absolument de tuer un innocent." },
+      { q: "Quelle différence entre l'Islam et les musulmans ?", a: "Jugez l'Islam à ses sources (Coran et Sunnah authentique), non à chaque acte de ses fidèles. Les musulmans sont humains et se trompent." },
+    ],
+    fearsH: "Et si j'ai peur ?",
+    fearsIntro: "Il est humain de craindre avant de choisir. Voici les trois questions les plus fréquentes — avec des réponses honnêtes.",
+    fears: [
+      { q: "Et ma famille ? Dois-je le leur dire aujourd'hui ?", a: "Non. Prenez votre temps. Priez pour eux et soyez meilleur/e envers eux — votre caractère parlera avant vos mots. Vous leur direz quand vous serez prêt/e." },
+      { q: "Et mes péchés passés ?", a: "Le Prophète ﷺ a dit : « L'Islam efface ce qui l'a précédé. » Dès l'instant où vous prononcez la Shahada sincèrement, vous repartez purifié/e comme un nouveau-né." },
+      { q: "Et si je n'arrive pas à tout changer d'un coup ?", a: "Personne ne l'exige. Commencez par le minimum (une prière par jour, une page du Coran) et progressez à votre rythme. Dieu aime la constance, pas la précipitation." },
+    ],
     shahadaH: "Comment devenir musulman ?",
     shahadaIntro: "C'est plus simple que vous ne le pensez. Une seule phrase sincère :",
-    shahadaTranslation:
-      "« J'atteste qu'il n'y a de dieu qu'Allah, et j'atteste que Muhammad est le Messager d'Allah. »",
-    shahadaAfter:
-      "Si vous la dites d'un cœur sincère, vous devenez musulman. Tous vos péchés passés sont pardonnés — vous commencez une page nouvelle, aussi pure que le jour de votre naissance.",
+    shahadaTranslation: "« J'atteste qu'il n'y a de dieu qu'Allah, et j'atteste que Muhammad est le Messager d'Allah. »",
+    shahadaAfter: "Si vous la dites d'un cœur sincère, vous devenez musulman. Tous vos péchés passés sont pardonnés — vous commencez une page nouvelle, aussi pure que le jour de votre naissance.",
+    nextH: "Votre chemin commence maintenant",
+    nextIntro: "Cinq étapes simples et pratiques. Sans précipitation.",
+    next: [
+      { t: "Prenez un bain complet (Ghusl)", b: "Un lavage du corps entier symbolise votre nouveau départ." },
+      { t: "Apprenez la prière", b: "Cinq prières quotidiennes vous relient directement à votre Seigneur. Commencez par un tutoriel YouTube de 15 min." },
+      { t: "Mémorisez Al-Fātiḥa", b: "Le court chapitre récité à chaque prière. Il s'apprend en une journée." },
+      { t: "Trouvez une mosquée", b: "La mosquée la plus proche est votre nouvelle famille. Vous y serez accueilli/e chaleureusement." },
+      { t: "Soyez patient/e avec votre famille", b: "Vous n'êtes pas obligé/e de leur dire aujourd'hui. Priez pour eux et soyez meilleur/e — votre caractère parlera pour vous." },
+    ],
+    pillarsH: "Les six piliers de la foi",
+    pillars: [
+      "Croire en Allah, le Dieu Unique.",
+      "Croire en Ses anges.",
+      "Croire en Ses Livres révélés (Torah, Évangile, Coran…).",
+      "Croire en Ses Prophètes (Abraham, Moïse, Jésus, Muhammad ﷺ, et tous les autres).",
+      "Croire au Jour du Jugement.",
+      "Croire au Destin — le bien et le mal viennent avec Sa sagesse.",
+    ],
     ctaWhatsApp: "Parler à quelqu'un sur WhatsApp",
     ctaQuran: "Lire le Coran dans votre langue",
     ctaChat: "Poser une question à Al-Bayyinah (IA)",
     footer: "Ce site est une œuvre de charité continue. Nous demandons à Dieu de guider les cœurs par elle.",
   },
+
   pt: {
     code: "pt",
     name: "Português",
@@ -105,8 +184,7 @@ export const LANGS: Record<string, LangContent> = {
     badge: "UMA JORNADA DE LUZ",
     title: "Busque a verdade antes de julgar.",
     subtitle: "Um convite sereno para descobrir o Islã — sem pressão, apenas verdade.",
-    intro:
-      "Quem é Deus? Quem foi Muhammad ﷺ? Por que o Islã? Aqui você encontra respostas claras e honestas, no seu idioma.",
+    intro: "Quem é Deus? Quem foi Muhammad ﷺ? Por que o Islã? Aqui você encontra respostas claras e honestas, no seu idioma.",
     allahH: "Quem é Allah?",
     allah: [
       "Allah é simplesmente a palavra árabe para Deus — o mesmo Deus de Abraão, Moisés e Jesus.",
@@ -114,8 +192,7 @@ export const LANGS: Record<string, LangContent> = {
       "Sua misericórdia precede Sua ira. A porta do arrependimento está aberta a toda alma.",
     ],
     prophetH: "Quem é Muhammad ﷺ?",
-    prophet:
-      "Um homem de Meca, chamado «o Verdadeiro, o Digno de Confiança» até por seus inimigos. Não sabia ler nem escrever, mas trouxe um Livro que desafiou os maiores poetas e descreveu realidades científicas só compreendidas no século XX. Não pediu riqueza nem reclamou divindade: «Sou apenas um servo de Allah e Seu Mensageiro».",
+    prophet: "Um homem de Meca, chamado «o Verdadeiro, o Digno de Confiança» até por seus inimigos. Não sabia ler nem escrever, mas trouxe um Livro que desafiou os maiores poetas e descreveu realidades científicas só compreendidas no século XX. Não pediu riqueza nem reclamou divindade: «Sou apenas um servo de Allah e Seu Mensageiro».",
     whyH: "Por que o Islã?",
     why: [
       "Um sentido para a vida: você foi criado para adorar o Único Deus.",
@@ -123,17 +200,48 @@ export const LANGS: Record<string, LangContent> = {
       "Justiça absoluta: nem um átomo de bem ou de mal se perde.",
       "Paz interior: «Islã» vem de salām — paz.",
     ],
+    mythsH: "Ideias erradas comuns",
+    myths: [
+      { q: "O Islã foi espalhado pela espada?", a: "«Não há coação em religião» (Alcorão 2:256). Os dois maiores países muçulmanos — Indonésia e Paquistão — abraçaram o Islã pelo comércio e pelo caráter, não por exércitos." },
+      { q: "O Islã oprime as mulheres?", a: "O Islã concedeu à mulher o direito à herança, ao trabalho e à propriedade há 1400 anos — enquanto a Europa ainda debatia se ela tinha alma. Injustiças culturais não vêm da religião." },
+      { q: "Islã e terrorismo?", a: "«Quem mata uma alma… é como se matasse toda a humanidade» (Alcorão 5:32). O Islã proíbe absolutamente matar inocentes." },
+      { q: "Qual a diferença entre o Islã e os muçulmanos?", a: "Julgue o Islã pelas suas fontes (Alcorão e Sunnah autêntica), não por cada ato dos seguidores. Muçulmanos são humanos e erram." },
+    ],
+    fearsH: "E se eu tiver medo?",
+    fearsIntro: "É humano temer antes de decidir. Aqui estão as três perguntas mais frequentes — com respostas honestas.",
+    fears: [
+      { q: "E minha família? Preciso contar hoje?", a: "Não. Leve seu tempo. Reze por eles e seja melhor filho/a — seu caráter falará antes das palavras. Conte quando estiver pronto/a." },
+      { q: "E meus pecados do passado?", a: "O Profeta ﷺ disse: «O Islã apaga o que veio antes». No instante em que diz a Shahada com sinceridade, você recomeça limpo/a como um recém-nascido." },
+      { q: "E se eu não conseguir mudar tudo de uma vez?", a: "Ninguém exige isso. Comece pelo mínimo (uma oração ao dia, uma página do Alcorão) e cresça no seu ritmo. Deus ama a constância, não a pressa." },
+    ],
     shahadaH: "Como me tornar muçulmano?",
     shahadaIntro: "É mais simples do que você imagina. Uma única frase sincera:",
-    shahadaTranslation:
-      "«Testemunho que não há deus senão Allah, e testemunho que Muhammad é o Mensageiro de Allah.»",
-    shahadaAfter:
-      "Se disser isso com coração sincero, você se torna muçulmano. Todos os seus pecados são perdoados — você começa uma página nova, tão limpa como o dia em que nasceu.",
+    shahadaTranslation: "«Testemunho que não há deus senão Allah, e testemunho que Muhammad é o Mensageiro de Allah.»",
+    shahadaAfter: "Se disser isso com coração sincero, você se torna muçulmano. Todos os seus pecados são perdoados — você começa uma página nova, tão limpa como o dia em que nasceu.",
+    nextH: "Sua jornada começa agora",
+    nextIntro: "Cinco passos simples e práticos. Sem pressa.",
+    next: [
+      { t: "Tome um banho completo (Ghusl)", b: "Um banho de corpo inteiro simboliza seu novo começo puro." },
+      { t: "Aprenda a oração", b: "Cinco orações diárias conectam você diretamente com seu Senhor. Comece com um tutorial de 15 min no YouTube." },
+      { t: "Memorize Al-Fātiḥa", b: "O capítulo curto recitado em cada oração. Aprende-se em um dia." },
+      { t: "Encontre uma mesquita", b: "A mesquita mais próxima é sua nova família. Você será recebido/a de braços abertos." },
+      { t: "Tenha paciência com a família", b: "Não precisa contar hoje. Reze por eles e seja melhor no trato — seu caráter falará por você." },
+    ],
+    pillarsH: "Os seis pilares da fé",
+    pillars: [
+      "Crer em Allah, o Único Deus.",
+      "Crer em Seus anjos.",
+      "Crer em Seus Livros revelados (Torá, Evangelho, Alcorão…).",
+      "Crer em Seus Profetas (Abraão, Moisés, Jesus, Muhammad ﷺ, e todos os outros).",
+      "Crer no Dia do Juízo.",
+      "Crer no Decreto Divino — o bem e o mal vêm com Sua sabedoria.",
+    ],
     ctaWhatsApp: "Falar com alguém pelo WhatsApp",
     ctaQuran: "Ler o Alcorão no seu idioma",
     ctaChat: "Perguntar à Al-Bayyinah (IA)",
     footer: "Este site é uma caridade contínua. Pedimos a Deus que guie corações através dele.",
   },
+
   de: {
     code: "de",
     name: "Deutsch",
@@ -141,8 +249,7 @@ export const LANGS: Record<string, LangContent> = {
     badge: "EINE REISE DES LICHTS",
     title: "Suche die Wahrheit, bevor du urteilst.",
     subtitle: "Eine ruhige Einladung, den Islam zu entdecken — ohne Druck, nur Wahrheit.",
-    intro:
-      "Wer ist Gott? Wer war Muhammad ﷺ? Warum der Islam? Hier findest du klare, ehrliche Antworten in deiner Sprache.",
+    intro: "Wer ist Gott? Wer war Muhammad ﷺ? Warum der Islam? Hier findest du klare, ehrliche Antworten in deiner Sprache.",
     allahH: "Wer ist Allah?",
     allah: [
       "Allah ist einfach das arabische Wort für Gott — derselbe Gott Abrahams, Moses und Jesu.",
@@ -150,26 +257,56 @@ export const LANGS: Record<string, LangContent> = {
       "Seine Barmherzigkeit geht Seinem Zorn voraus. Die Tür der Reue steht jeder Seele offen.",
     ],
     prophetH: "Wer ist Muhammad ﷺ?",
-    prophet:
-      "Ein Mann aus Mekka, den selbst seine Feinde „den Wahrhaftigen, den Vertrauenswürdigen“ nannten. Er konnte weder lesen noch schreiben, doch er brachte ein Buch, das die größten Dichter herausforderte und wissenschaftliche Tatsachen beschrieb, die erst im 20. Jahrhundert verstanden wurden. Er verlangte keinen Reichtum und beanspruchte keine Göttlichkeit: „Ich bin nur ein Diener Allahs und Sein Gesandter.“",
+    prophet: "Ein Mann aus Mekka, den selbst seine Feinde «den Wahrhaftigen, den Vertrauenswürdigen» nannten. Er konnte weder lesen noch schreiben, doch er brachte ein Buch, das die größten Dichter herausforderte und wissenschaftliche Tatsachen beschrieb, die erst im 20. Jahrhundert verstanden wurden. Er verlangte keinen Reichtum und beanspruchte keine Göttlichkeit: «Ich bin nur ein Diener Allahs und Sein Gesandter.»",
     whyH: "Warum der Islam?",
     why: [
       "Ein Sinn für das Leben: Du wurdest erschaffen, um den Einen Gott anzubeten.",
       "Direkte Beziehung zu Gott — ohne Priester, ohne Vermittler.",
       "Absolute Gerechtigkeit: Kein Atom des Guten oder Bösen geht verloren.",
-      "Innerer Frieden: „Islam“ kommt von salām — Frieden.",
+      "Innerer Frieden: «Islam» kommt von salām — Frieden.",
+    ],
+    mythsH: "Häufige Missverständnisse",
+    myths: [
+      { q: "Wurde der Islam mit dem Schwert verbreitet?", a: "«Kein Zwang in der Religion» (Koran 2:256). Die zwei größten muslimischen Länder — Indonesien und Pakistan — nahmen den Islam durch Handel und Charakter an, nicht durch Armeen." },
+      { q: "Unterdrückt der Islam Frauen?", a: "Der Islam gewährte Frauen Erbrecht, Arbeitsrecht und Eigentum vor 1400 Jahren — als Europa noch debattierte, ob Frauen eine Seele haben. Kulturelle Ungerechtigkeiten stammen nicht aus der Religion." },
+      { q: "Islam und Terrorismus?", a: "«Wer einen Menschen tötet… es ist, als hätte er die ganze Menschheit getötet» (Koran 5:32). Der Islam verbietet absolut, Unschuldige zu töten." },
+      { q: "Was ist der Unterschied zwischen dem Islam und Muslimen?", a: "Beurteile den Islam nach seinen Quellen (Koran und authentische Sunnah), nicht nach jeder Tat seiner Anhänger. Muslime sind Menschen und machen Fehler." },
+    ],
+    fearsH: "Und wenn ich Angst habe?",
+    fearsIntro: "Es ist menschlich, vor einer Entscheidung zu zögern. Hier sind die drei häufigsten Fragen — mit ehrlichen Antworten.",
+    fears: [
+      { q: "Und meine Familie? Muss ich es heute sagen?", a: "Nein. Nimm dir Zeit. Bete für sie und sei ein besserer Sohn / eine bessere Tochter — dein Charakter spricht vor deinen Worten. Sag es, wenn du bereit bist." },
+      { q: "Und meine früheren Sünden?", a: "Der Prophet ﷺ sagte: «Der Islam löscht aus, was vor ihm war.» In dem Moment, in dem du die Shahada aufrichtig sprichst, beginnst du rein wie ein Neugeborenes." },
+      { q: "Was, wenn ich nicht alles auf einmal ändern kann?", a: "Niemand verlangt das. Beginne mit dem Minimum (ein Gebet am Tag, eine Seite aus dem Koran) und wachse in deinem Tempo. Gott liebt Beständigkeit, nicht Eile." },
     ],
     shahadaH: "Wie werde ich Muslim?",
     shahadaIntro: "Es ist einfacher, als du denkst. Ein einziger aufrichtiger Satz:",
-    shahadaTranslation:
-      "„Ich bezeuge, dass es keinen Gott gibt außer Allah, und ich bezeuge, dass Muhammad der Gesandte Allahs ist.“",
-    shahadaAfter:
-      "Wenn du dies aufrichtigen Herzens sprichst, wirst du Muslim. Alle früheren Sünden werden vergeben — du beginnst eine neue Seite, so rein wie am Tag deiner Geburt.",
+    shahadaTranslation: "«Ich bezeuge, dass es keinen Gott gibt außer Allah, und ich bezeuge, dass Muhammad der Gesandte Allahs ist.»",
+    shahadaAfter: "Wenn du dies aufrichtigen Herzens sprichst, wirst du Muslim. Alle früheren Sünden werden vergeben — du beginnst eine neue Seite, so rein wie am Tag deiner Geburt.",
+    nextH: "Dein Weg beginnt jetzt",
+    nextIntro: "Fünf einfache, praktische Schritte. Ohne Hast.",
+    next: [
+      { t: "Vollbad nehmen (Ghusl)", b: "Ein Ganzkörperbad symbolisiert deinen reinen Neuanfang." },
+      { t: "Das Gebet lernen", b: "Fünf tägliche Gebete verbinden dich direkt mit deinem Herrn. Beginne mit einem 15-Min-Tutorial auf YouTube." },
+      { t: "Al-Fātiḥa auswendig lernen", b: "Das kurze Kapitel, das in jedem Gebet rezitiert wird. In einem Tag lernbar." },
+      { t: "Eine Moschee finden", b: "Die nächste Moschee ist deine neue Familie. Du wirst herzlich empfangen." },
+      { t: "Geduldig mit der Familie sein", b: "Du musst es heute nicht sagen. Bete für sie und sei besser im Umgang — dein Charakter spricht für dich." },
+    ],
+    pillarsH: "Die sechs Säulen des Glaubens",
+    pillars: [
+      "Glaube an Allah, den Einen Gott.",
+      "Glaube an Seine Engel.",
+      "Glaube an Seine offenbarten Bücher (Tora, Evangelium, Koran…).",
+      "Glaube an Seine Propheten (Abraham, Moses, Jesus, Muhammad ﷺ, und alle anderen).",
+      "Glaube an den Tag des Gerichts.",
+      "Glaube an die göttliche Vorherbestimmung — Gutes und Schlechtes kommen mit Seiner Weisheit.",
+    ],
     ctaWhatsApp: "Mit jemandem auf WhatsApp sprechen",
     ctaQuran: "Den Koran in deiner Sprache lesen",
     ctaChat: "Frag Al-Bayyinah (KI)",
     footer: "Diese Website ist eine fortwährende Wohltätigkeit. Wir bitten Gott, dass Er Herzen durch sie führt.",
   },
+
   ru: {
     code: "ru",
     name: "Русский",
@@ -177,8 +314,7 @@ export const LANGS: Record<string, LangContent> = {
     badge: "ПУТЬ СВЕТА",
     title: "Ищи истину, прежде чем судить.",
     subtitle: "Спокойное приглашение узнать ислам — без давления, только правда.",
-    intro:
-      "Кто такой Бог? Кем был Мухаммад ﷺ? Почему ислам? Здесь — ясные и честные ответы на твоём языке.",
+    intro: "Кто такой Бог? Кем был Мухаммад ﷺ? Почему ислам? Здесь — ясные и честные ответы на твоём языке.",
     allahH: "Кто такой Аллах?",
     allah: [
       "Аллах — это просто арабское слово «Бог». Тот же Бог Авраама, Моисея и Иисуса.",
@@ -186,8 +322,7 @@ export const LANGS: Record<string, LangContent> = {
       "Его милость опережает Его гнев. Дверь покаяния открыта для каждой души.",
     ],
     prophetH: "Кто такой Мухаммад ﷺ?",
-    prophet:
-      "Человек из Мекки, которого даже враги называли «Правдивым и Надёжным». Он не умел ни читать, ни писать, но принёс Книгу, бросившую вызов величайшим поэтам и описавшую научные истины, понятые лишь в XX веке. Он не просил богатства и не претендовал на божественность: «Я лишь раб Аллаха и Его посланник».",
+    prophet: "Человек из Мекки, которого даже враги называли «Правдивым и Надёжным». Он не умел ни читать, ни писать, но принёс Книгу, бросившую вызов величайшим поэтам и описавшую научные истины, понятые лишь в XX веке. Он не просил богатства и не претендовал на божественность: «Я лишь раб Аллаха и Его посланник».",
     whyH: "Почему ислам?",
     why: [
       "Смысл жизни: ты создан, чтобы поклоняться Единому Богу.",
@@ -195,17 +330,48 @@ export const LANGS: Record<string, LangContent> = {
       "Абсолютная справедливость: ни одно добро или зло не теряется.",
       "Внутренний мир: «ислам» от салям — мир.",
     ],
+    mythsH: "Распространённые заблуждения",
+    myths: [
+      { q: "Ислам распространялся мечом?", a: "«Нет принуждения в религии» (Коран 2:256). Две крупнейшие мусульманские страны — Индонезия и Пакистан — приняли ислам через торговлю и нрав, а не через армии." },
+      { q: "Ислам угнетает женщин?", a: "Ислам дал женщине право на наследство, работу и собственность 1400 лет назад — когда в Европе ещё спорили, есть ли у неё душа. Культурная несправедливость — не от религии." },
+      { q: "Ислам и терроризм?", a: "«Кто убил душу… как будто убил всё человечество» (Коран 5:32). Ислам категорически запрещает убийство невинных." },
+      { q: "В чём разница между исламом и мусульманами?", a: "Судите об исламе по его источникам (Коран и достоверная Сунна), а не по каждому поступку последователей. Мусульмане — люди и ошибаются." },
+    ],
+    fearsH: "А если я боюсь?",
+    fearsIntro: "Человеку свойственно бояться перед решением. Вот три самых частых вопроса — с честными ответами.",
+    fears: [
+      { q: "А моя семья? Нужно ли говорить сегодня?", a: "Нет. Не спеши. Молись за них и будь лучшим сыном/дочерью — твой нрав скажет раньше слов. Скажи, когда будешь готов/а." },
+      { q: "А мои прошлые грехи?", a: "Пророк ﷺ сказал: «Ислам стирает то, что было до него». В момент, когда ты искренне произносишь Шахаду, ты становишься чист, как новорождённый." },
+      { q: "А если я не могу сразу всё изменить?", a: "Этого никто не требует. Начни с малого (одна молитва в день, одна страница Корана) и расти в своём темпе. Бог любит постоянство, а не спешку." },
+    ],
     shahadaH: "Как стать мусульманином?",
     shahadaIntro: "Это проще, чем кажется. Одна искренняя фраза:",
-    shahadaTranslation:
-      "«Свидетельствую, что нет божества, кроме Аллаха, и свидетельствую, что Мухаммад — посланник Аллаха».",
-    shahadaAfter:
-      "Если ты произнесёшь это искренне, ты становишься мусульманином. Все прежние грехи прощены — ты начинаешь чистую страницу, как в день своего рождения.",
+    shahadaTranslation: "«Свидетельствую, что нет божества, кроме Аллаха, и свидетельствую, что Мухаммад — посланник Аллаха».",
+    shahadaAfter: "Если ты произнесёшь это искренне, ты становишься мусульманином. Все прежние грехи прощены — ты начинаешь чистую страницу, как в день своего рождения.",
+    nextH: "Твой путь начинается сейчас",
+    nextIntro: "Пять простых практических шагов. Без спешки.",
+    next: [
+      { t: "Полное омовение (Гусль)", b: "Омовение всего тела символизирует чистое начало." },
+      { t: "Изучи молитву", b: "Пять ежедневных молитв связывают тебя напрямую с Господом. Начни с 15-минутного урока на YouTube." },
+      { t: "Выучи суру аль-Фатиха", b: "Короткая сура, которую читают в каждой молитве. Учится за день." },
+      { t: "Найди мечеть", b: "Ближайшая мечеть — твоя новая семья. Тебя примут тепло." },
+      { t: "Будь терпелив с семьёй", b: "Не обязательно говорить сегодня. Молись за них и будь лучше — твой нрав скажет за тебя." },
+    ],
+    pillarsH: "Шесть столпов веры",
+    pillars: [
+      "Вера в Аллаха, Единого Бога.",
+      "Вера в Его ангелов.",
+      "Вера в Его ниспосланные Книги (Тора, Евангелие, Коран…).",
+      "Вера в Его Пророков (Авраам, Моисей, Иисус, Мухаммад ﷺ и все другие).",
+      "Вера в Судный День.",
+      "Вера в предопределение — добро и зло приходят с Его мудростью.",
+    ],
     ctaWhatsApp: "Поговорить с кем-то в WhatsApp",
     ctaQuran: "Читать Коран на твоём языке",
-    ctaChat: "Спроси Нур (ИИ)",
+    ctaChat: "Спросить Al-Bayyinah (ИИ)",
     footer: "Этот сайт — непрерывная милостыня. Просим Бога вести через него сердца.",
   },
+
   hi: {
     code: "hi",
     name: "हिन्दी",
@@ -213,35 +379,64 @@ export const LANGS: Record<string, LangContent> = {
     badge: "प्रकाश की यात्रा",
     title: "निर्णय से पहले सत्य खोजो।",
     subtitle: "इस्लाम को जानने का एक शांत निमंत्रण — कोई दबाव नहीं, केवल सत्य।",
-    intro:
-      "ईश्वर कौन है? मुहम्मद ﷺ कौन थे? इस्लाम क्यों? यहाँ आपकी भाषा में स्पष्ट और ईमानदार उत्तर हैं।",
+    intro: "ईश्वर कौन है? मुहम्मद ﷺ कौन थे? इस्लाम क्यों? यहाँ आपकी भाषा में स्पष्ट और ईमानदार उत्तर हैं।",
     allahH: "अल्लाह कौन है?",
     allah: [
-      "‘अल्लाह’ अरबी में ईश्वर का नाम है — वही ईश्वर जो इब्राहीम, मूसा और ईसा का था।",
+      "'अल्लाह' अरबी में ईश्वर का नाम है — वही ईश्वर जो इब्राहीम, मूसा और ईसा का था।",
       "एक ही ईश्वर — कोई साथी नहीं, कोई पुत्र नहीं, कोई रूप नहीं। सबका रचयिता।",
       "उसकी दया उसके क्रोध से पहले है। पश्चाताप का द्वार हर आत्मा के लिए खुला है।",
     ],
     prophetH: "मुहम्मद ﷺ कौन हैं?",
-    prophet:
-      "मक्का के एक व्यक्ति, जिन्हें उनके शत्रु भी ‘सत्यवादी और विश्वासपात्र’ कहते थे। वे न पढ़ सकते थे, न लिख सकते थे, फिर भी एक ऐसी पुस्तक लाए जिसने सबसे बड़े कवियों को चुनौती दी और 20वीं सदी में समझे गए वैज्ञानिक सत्य बताए। उन्होंने न धन माँगा, न ईश्वर होने का दावा किया: ‘मैं तो अल्लाह का दास और उसका दूत हूँ।’",
+    prophet: "मक्का के एक व्यक्ति, जिन्हें उनके शत्रु भी 'सत्यवादी और विश्वासपात्र' कहते थे। वे न पढ़ सकते थे, न लिख सकते थे, फिर भी एक ऐसी पुस्तक लाए जिसने सबसे बड़े कवियों को चुनौती दी और 20वीं सदी में समझे गए वैज्ञानिक सत्य बताए। उन्होंने न धन माँगा, न ईश्वर होने का दावा किया: 'मैं तो अल्लाह का दास और उसका दूत हूँ।'",
     whyH: "इस्लाम क्यों?",
     why: [
       "जीवन का अर्थ: तुम एक ईश्वर की उपासना के लिए बनाए गए हो।",
       "ईश्वर से सीधा संबंध — कोई पुरोहित नहीं, कोई मध्यस्थ नहीं।",
       "पूर्ण न्याय: एक कण भी अच्छाई या बुराई का व्यर्थ नहीं जाता।",
-      "आंतरिक शांति: ‘इस्लाम’ शब्द ‘सलाम’ — शांति — से है।",
+      "आंतरिक शांति: 'इस्लाम' शब्द 'सलाम' — शांति — से है।",
+    ],
+    mythsH: "आम भ्रांतियाँ",
+    myths: [
+      { q: "क्या इस्लाम तलवार से फैला?", a: "'धर्म में कोई ज़बरदस्ती नहीं' (क़ुरआन 2:256)। दुनिया के दो सबसे बड़े मुस्लिम देश — इंडोनेशिया और पाकिस्तान — व्यापार और चरित्र से इस्लाम में आए, सेना से नहीं।" },
+      { q: "क्या इस्लाम स्त्रियों पर अत्याचार करता है?", a: "इस्लाम ने 1400 वर्ष पहले स्त्री को उत्तराधिकार, काम और संपत्ति का अधिकार दिया — जब यूरोप बहस कर रहा था कि उसकी आत्मा है या नहीं। सांस्कृतिक अन्याय धर्म से नहीं है।" },
+      { q: "इस्लाम और आतंकवाद?", a: "'जिसने एक आत्मा को मारा… मानो उसने पूरी मानवजाति को मारा' (क़ुरआन 5:32)। इस्लाम निर्दोष की हत्या पूर्णतया मना करता है।" },
+      { q: "इस्लाम और मुसलमानों में क्या फ़र्क़ है?", a: "इस्लाम को उसके स्रोतों (क़ुरआन और सही सुन्नत) से जज करें, हर अनुयायी के कर्म से नहीं। मुसलमान इंसान हैं, ग़लती करते हैं।" },
+    ],
+    fearsH: "अगर मुझे डर है तो?",
+    fearsIntro: "निर्णय से पहले डरना मानवीय है। यहाँ तीन सबसे आम प्रश्न — ईमानदार उत्तर के साथ।",
+    fears: [
+      { q: "मेरा परिवार? क्या आज बताना ज़रूरी है?", a: "नहीं। समय लो। उनके लिए दुआ करो और बेहतर बेटा/बेटी बनो — तुम्हारा चरित्र शब्दों से पहले बोलेगा। तैयार होने पर बताना।" },
+      { q: "मेरे पिछले गुनाह?", a: "पैग़म्बर ﷺ ने कहा: 'इस्लाम पहले जो कुछ था उसे मिटा देता है।' जिस क्षण तुम सच्चे मन से शहादा पढ़ते हो, नवजात शिशु की तरह पवित्र हो जाते हो।" },
+      { q: "अगर मैं एक ही झटके में सब कुछ नहीं बदल पाऊँ?", a: "कोई माँग नहीं करता। सबसे कम से शुरू करो (दिन में एक नमाज़, एक पन्ना क़ुरआन) और अपनी गति से बढ़ो। अल्लाह निरंतरता से प्यार करता है, जल्दबाज़ी से नहीं।" },
     ],
     shahadaH: "मैं मुसलमान कैसे बनूँ?",
     shahadaIntro: "यह जितना सोचते हो उससे आसान है। एक सच्चा वाक्य:",
-    shahadaTranslation:
-      "‘मैं गवाही देता हूँ कि अल्लाह के सिवा कोई पूज्य नहीं, और मुहम्मद अल्लाह के रसूल हैं।’",
-    shahadaAfter:
-      "यदि सच्चे मन से कहो, तुम मुसलमान बन जाते हो। पिछले सारे पाप क्षमा हो जाते हैं — एक नया, स्वच्छ पन्ना शुरू।",
+    shahadaTranslation: "'मैं गवाही देता हूँ कि अल्लाह के सिवा कोई पूज्य नहीं, और मुहम्मद अल्लाह के रसूल हैं।'",
+    shahadaAfter: "यदि सच्चे मन से कहो, तुम मुसलमान बन जाते हो। पिछले सारे पाप क्षमा हो जाते हैं — एक नया, स्वच्छ पन्ना शुरू।",
+    nextH: "तुम्हारी यात्रा अभी शुरू होती है",
+    nextIntro: "पाँच सरल, व्यावहारिक कदम। बिना जल्दबाज़ी।",
+    next: [
+      { t: "पूरा स्नान (ग़ुस्ल) करो", b: "पूरे शरीर का स्नान तुम्हारी शुद्ध नयी शुरुआत का प्रतीक है।" },
+      { t: "नमाज़ सीखो", b: "पाँच दैनिक नमाज़ें तुम्हें सीधे अल्लाह से जोड़ती हैं। YouTube पर 15 मिनट के ट्यूटोरियल से शुरू करो।" },
+      { t: "सूरा अल-फ़ातिहा याद करो", b: "छोटी सूरा जो हर नमाज़ में पढ़ी जाती है। एक दिन में याद हो जाती है।" },
+      { t: "मस्जिद ढूँढो", b: "नज़दीकी मस्जिद तुम्हारा नया परिवार है। गर्मजोशी से स्वागत होगा।" },
+      { t: "परिवार के साथ धैर्य रखो", b: "आज बताना ज़रूरी नहीं। उनके लिए दुआ करो और बेहतर बर्ताव करो — तुम्हारा चरित्र बोलेगा।" },
+    ],
+    pillarsH: "ईमान के छह स्तंभ",
+    pillars: [
+      "अल्लाह, एकमात्र ईश्वर पर विश्वास।",
+      "उसके फ़रिश्तों पर विश्वास।",
+      "उसकी उतारी हुई किताबों पर विश्वास (तौरात, इंजील, क़ुरआन…)।",
+      "उसके पैग़म्बरों पर विश्वास (इब्राहीम, मूसा, ईसा, मुहम्मद ﷺ, और सभी दूसरे)।",
+      "आख़िरत के दिन पर विश्वास।",
+      "तक़दीर पर विश्वास — भला-बुरा उसकी हिकमत से आता है।",
+    ],
     ctaWhatsApp: "WhatsApp पर बात करें",
     ctaQuran: "अपनी भाषा में क़ुरआन पढ़ें",
-    ctaChat: "नूर (AI) से पूछें",
-    footer: "यह वेबसाइट एक निरंतर सदका है। हम ईश्वर से प्रार्थना करते हैं कि वह दिलों को इसके माध्यम से मार्ग दिखाए।",
+    ctaChat: "Al-Bayyinah (AI) से पूछें",
+    footer: "यह वेबसाइट एक निरंतर सदक़ा है। हम अल्लाह से प्रार्थना करते हैं कि वह दिलों को इसके माध्यम से मार्ग दिखाए।",
   },
+
   zh: {
     code: "zh",
     name: "中文",
@@ -249,8 +444,7 @@ export const LANGS: Record<string, LangContent> = {
     badge: "光的旅程",
     title: "在评判之前,先寻求真理。",
     subtitle: "一份平静的邀请,带你认识伊斯兰——没有压力,只有真理。",
-    intro:
-      "谁是真主?谁是穆罕默德 ﷺ?为什么是伊斯兰?在这里,你将以你的语言找到清晰、诚实的答案。",
+    intro: "谁是真主?谁是穆罕默德 ﷺ?为什么是伊斯兰?在这里,你将以你的语言找到清晰、诚实的答案。",
     allahH: "谁是安拉?",
     allah: [
       "「安拉」只是阿拉伯语中「神」的称呼——与亚伯拉罕、摩西、耶稣所敬拜的是同一位神。",
@@ -258,8 +452,7 @@ export const LANGS: Record<string, LangContent> = {
       "祂的慈悲先于祂的愤怒。忏悔之门向每个灵魂敞开。",
     ],
     prophetH: "谁是穆罕默德 ﷺ?",
-    prophet:
-      "一位来自麦加的人,连他的敌人都称他为「诚实者、可信者」。他不会读写,却带来一部挑战最伟大诗人的经典,并描述了直到20世纪才被理解的科学事实。他不求财富,也不自称神性:「我只是安拉的仆人和使者」。",
+    prophet: "一位来自麦加的人,连他的敌人都称他为「诚实者、可信者」。他不会读写,却带来一部挑战最伟大诗人的经典,并描述了直到20世纪才被理解的科学事实。他不求财富,也不自称神性:「我只是安拉的仆人和使者」。",
     whyH: "为什么是伊斯兰?",
     why: [
       "生命的意义:你被造是为了敬拜独一的神。",
@@ -267,17 +460,48 @@ export const LANGS: Record<string, LangContent> = {
       "绝对的公义:一丝善恶都不会被忽略。",
       "内心的平安:「伊斯兰」源自 salām——和平。",
     ],
+    mythsH: "常见误解",
+    myths: [
+      { q: "伊斯兰是靠剑传播的吗?", a: "「宗教绝无强迫」(《古兰经》2:256)。世界上最大的两个穆斯林国家——印度尼西亚和巴基斯坦——都是通过贸易与品德接受伊斯兰,而非军队。" },
+      { q: "伊斯兰压迫女性吗?", a: "伊斯兰在1400年前就赋予女性继承、工作和财产的权利,那时欧洲还在争论女性是否有灵魂。文化上的不公不是宗教本身。" },
+      { q: "伊斯兰与恐怖主义?", a: "「谁杀了一个人……如同杀了全人类」(《古兰经》5:32)。伊斯兰绝对禁止杀害无辜者。" },
+      { q: "伊斯兰与穆斯林有何区别?", a: "以伊斯兰的经典(《古兰经》与真实的圣行)来判断伊斯兰,而非以每个穆斯林的行为。穆斯林是人,也会犯错。" },
+    ],
+    fearsH: "如果我害怕怎么办?",
+    fearsIntro: "在做决定之前感到害怕是人之常情。这里有三个最常见的问题——以及诚实的回答。",
+    fears: [
+      { q: "我的家人怎么办?今天就要告诉他们吗?", a: "不。慢慢来。为他们祈祷,做更好的儿女——你的品格会先于你的言语说话。准备好时再说。" },
+      { q: "我过去的罪呢?", a: "先知 ﷺ 说:「伊斯兰消除之前的一切」。你真诚念出清真言的那一刻,如同新生婴儿般纯净重生。" },
+      { q: "如果我不能一下子改变全部呢?", a: "无人如此要求。从最少开始(每天一次礼拜、一页《古兰经》),按自己的节奏成长。真主喜爱恒常,不喜匆忙。" },
+    ],
     shahadaH: "我如何成为穆斯林?",
     shahadaIntro: "比你想象的更简单。只需一句真诚的话:",
-    shahadaTranslation:
-      "「我作证除安拉外别无应受拜的主,我作证穆罕默德是安拉的使者。」",
-    shahadaAfter:
-      "若你以真诚的心说出,你便成为穆斯林。一切过去的罪皆被赦免——你开启全新的一页,如初生婴儿般洁净。",
+    shahadaTranslation: "「我作证除安拉外别无应受拜的主,我作证穆罕默德是安拉的使者。」",
+    shahadaAfter: "若你以真诚的心说出,你便成为穆斯林。一切过去的罪皆被赦免——你开启全新的一页,如初生婴儿般洁净。",
+    nextH: "你的旅程从此刻开始",
+    nextIntro: "五个简单实用的步骤。不急不躁。",
+    next: [
+      { t: "全身沐浴(大净)", b: "全身沐浴象征你纯净的新起点。" },
+      { t: "学习礼拜", b: "每日五次礼拜让你直接与真主相连。可从 YouTube 一段 15 分钟的教程开始。" },
+      { t: "背诵开端章(法蒂哈)", b: "每次礼拜都要念的短章。一天即可背下。" },
+      { t: "寻找一座清真寺", b: "最近的清真寺就是你的新家庭。你会得到热情欢迎。" },
+      { t: "对家人保持耐心", b: "不必今天就告诉他们。为他们祈祷,行为更好——你的品格会替你说话。" },
+    ],
+    pillarsH: "信仰的六大支柱",
+    pillars: [
+      "信独一的真主。",
+      "信众天使。",
+      "信真主降示的经典(《讨拉特》《引支勒》《古兰经》……)。",
+      "信众先知(亚伯拉罕、摩西、耶稣、穆罕默德 ﷺ 及一切先知)。",
+      "信末日。",
+      "信前定——善恶皆出于真主的智慧。",
+    ],
     ctaWhatsApp: "在 WhatsApp 上与人交谈",
     ctaQuran: "用你的语言阅读《古兰经》",
     ctaChat: "向 Al-Bayyinah(AI)提问",
     footer: "本网站是一份持续的施舍。我们祈求真主借此引导众心。",
   },
+
   ja: {
     code: "ja",
     name: "日本語",
@@ -285,8 +509,7 @@ export const LANGS: Record<string, LangContent> = {
     badge: "光の旅",
     title: "判断する前に、真理を求めよ。",
     subtitle: "イスラームを知るための静かな招待——強制はなく、ただ真実のみ。",
-    intro:
-      "神とは誰か?ムハンマド ﷺ とは誰か?なぜイスラームか?ここに、あなたの言語で誠実な答えがあります。",
+    intro: "神とは誰か?ムハンマド ﷺ とは誰か?なぜイスラームか?ここに、あなたの言語で誠実な答えがあります。",
     allahH: "アッラーとは?",
     allah: [
       "「アッラー」とはアラビア語で「神」の意。アブラハム、モーセ、イエスが拝した同じ神。",
@@ -294,8 +517,7 @@ export const LANGS: Record<string, LangContent> = {
       "その慈悲は怒りに先立つ。悔い改めの門はすべての魂に開かれている。",
     ],
     prophetH: "ムハンマド ﷺ とは?",
-    prophet:
-      "メッカの一人の人。敵さえも「誠実な者・信頼に足る者」と呼んだ。文字を読めず書けなかったが、最も雄弁な詩人たちを凌駕し、20世紀まで知られなかった科学的事実を含む書を伝えた。富も神性も求めず、「私はただアッラーの僕、その使徒である」と語った。",
+    prophet: "メッカの一人の人。敵さえも「誠実な者・信頼に足る者」と呼んだ。文字を読めず書けなかったが、最も雄弁な詩人たちを凌駕し、20世紀まで知られなかった科学的事実を含む書を伝えた。富も神性も求めず、「私はただアッラーの僕、その使徒である」と語った。",
     whyH: "なぜイスラームか?",
     why: [
       "人生の意味:あなたは唯一の神を礼拝するために創られた。",
@@ -303,16 +525,111 @@ export const LANGS: Record<string, LangContent> = {
       "絶対の正義:善も悪も一片も失われない。",
       "内なる平安:「イスラーム」は salām(平和)に由来する。",
     ],
+    mythsH: "よくある誤解",
+    myths: [
+      { q: "イスラームは剣で広まった?", a: "「宗教に強制なし」(クルアーン 2:256)。世界最大のムスリム国であるインドネシアとパキスタンは、軍ではなく交易と人格を通じてイスラームを受け入れた。" },
+      { q: "イスラームは女性を抑圧する?", a: "イスラームは1400年前、女性に相続・労働・所有の権利を与えた。ヨーロッパがまだ女性に魂があるか論じていた時代である。文化的不正は宗教そのものではない。" },
+      { q: "イスラームとテロリズム?", a: "「一人の魂を殺す者は、全人類を殺したのに等しい」(クルアーン 5:32)。イスラームは無辜の殺害を絶対に禁じる。" },
+      { q: "イスラームとムスリムの違いは?", a: "イスラームはその源(クルアーンと真正なスンナ)によって判断すべきであり、個々の信者の行為ではない。ムスリムも人であり、過ちを犯す。" },
+    ],
+    fearsH: "もし怖いなら?",
+    fearsIntro: "決断の前にためらうのは人間らしいことです。最もよくある三つの質問と、正直な答えを。",
+    fears: [
+      { q: "家族はどうする?今日話すべき?", a: "いいえ。急がず。彼らのために祈り、より良い息子/娘となること——あなたの人格は言葉より先に語る。準備ができたときに話せば良い。" },
+      { q: "過去の罪は?", a: "預言者 ﷺ は言った:「イスラームはそれ以前のものを消し去る」。真心からシャハーダを唱えたその瞬間、新生児のように清く始まる。" },
+      { q: "一度にすべて変えられないなら?", a: "誰もそれを求めない。最小限から始めよ(1日1回の礼拝、クルアーン1ページ)、自分のペースで成長を。神は継続を愛し、焦りを愛さない。" },
+    ],
     shahadaH: "どうすればムスリムになれるか?",
     shahadaIntro: "思うよりも簡単です。誠実な一文だけ:",
-    shahadaTranslation:
-      "「アッラーのほかに神はなく、ムハンマドはアッラーの使徒であると私は証言する。」",
-    shahadaAfter:
-      "誠実な心で唱えれば、あなたはムスリムとなります。過去の罪はすべて赦され、生まれた日のように清い新たな一頁が始まります。",
+    shahadaTranslation: "「アッラーのほかに神はなく、ムハンマドはアッラーの使徒であると私は証言する。」",
+    shahadaAfter: "誠実な心で唱えれば、あなたはムスリムとなります。過去の罪はすべて赦され、生まれた日のように清い新たな一頁が始まります。",
+    nextH: "あなたの道はここから始まる",
+    nextIntro: "五つのシンプルで実践的なステップ。焦らずに。",
+    next: [
+      { t: "全身沐浴(グスル)", b: "全身を洗うことは、清い新たな出発の象徴です。" },
+      { t: "礼拝を学ぶ", b: "1日5回の礼拝は主と直接あなたを結びます。YouTube の15分チュートリアルから始めましょう。" },
+      { t: "アル・ファーティハを暗誦", b: "毎回の礼拝で読む短い章。1日で覚えられます。" },
+      { t: "モスクを探す", b: "最寄りのモスクはあなたの新しい家族。温かく迎えられます。" },
+      { t: "家族には忍耐を", b: "今日話す必要はない。彼らのために祈り、より良く接すること——あなたの人格が語ります。" },
+    ],
+    pillarsH: "信仰の六柱",
+    pillars: [
+      "唯一の神アッラーを信じる。",
+      "天使を信じる。",
+      "啓示された諸書(トーラー、福音書、クルアーン…)を信じる。",
+      "諸預言者(アブラハム、モーセ、イエス、ムハンマド ﷺ、その他すべて)を信じる。",
+      "最後の審判の日を信じる。",
+      "定命を信じる——善も悪も神の英知の下にある。",
+    ],
     ctaWhatsApp: "WhatsApp で相談する",
     ctaQuran: "あなたの言語でクルアーンを読む",
-    ctaChat: "ノール(AI)に質問する",
+    ctaChat: "Al-Bayyinah(AI)に質問する",
     footer: "このサイトは継続的な施しです。神がこれを通じて心を導かれるよう祈ります。",
+  },
+
+  el: {
+    code: "el",
+    name: "Ελληνικά",
+    dir: "ltr",
+    badge: "ΕΝΑ ΤΑΞΙΔΙ ΦΩΤΟΣ",
+    title: "Αναζήτησε την αλήθεια πριν κρίνεις.",
+    subtitle: "Μια ήρεμη πρόσκληση για να ανακαλύψεις το Ισλάμ — χωρίς πίεση, μόνο αλήθεια.",
+    intro: "Ποιος είναι ο Θεός; Ποιος ήταν ο Μωάμεθ ﷺ; Γιατί το Ισλάμ; Εδώ θα βρεις σαφείς και ειλικρινείς απαντήσεις στη γλώσσα σου.",
+    allahH: "Ποιος είναι ο Αλλάχ;",
+    allah: [
+      "«Αλλάχ» είναι απλώς η αραβική λέξη για τον Θεό — τον ίδιο Θεό του Αβραάμ, του Μωυσή και του Ιησού.",
+      "Ο Ένας και μοναδικός Θεός — χωρίς εταίρους, χωρίς γιο, χωρίς εικόνα. Δημιουργός των πάντων.",
+      "Το έλεός Του προηγείται της οργής Του. Η πόρτα της μετάνοιας είναι ανοιχτή σε κάθε ψυχή.",
+    ],
+    prophetH: "Ποιος είναι ο Μωάμεθ ﷺ;",
+    prophet: "Ένας άνθρωπος από τη Μέκκα, που ακόμη και οι εχθροί του τον αποκαλούσαν «τον Αληθινό, τον Άξιο Εμπιστοσύνης». Δεν ήξερε ούτε να διαβάζει ούτε να γράφει, ωστόσο έφερε ένα Βιβλίο που προκάλεσε τους μεγαλύτερους ποιητές και περιέγραψε επιστημονικές αλήθειες που έγιναν κατανοητές μόλις τον 20ό αιώνα. Δεν ζήτησε πλούτο ούτε ισχυρίστηκε θεότητα: «Είμαι μόνο ένας δούλος του Αλλάχ και ο Αγγελιοφόρος Του».",
+    whyH: "Γιατί το Ισλάμ;",
+    why: [
+      "Ένα νόημα για τη ζωή: δημιουργήθηκες για να λατρεύεις τον Ένα Θεό.",
+      "Άμεση σχέση με τον Θεό — χωρίς ιερέα, χωρίς μεσάζοντα.",
+      "Απόλυτη δικαιοσύνη: ούτε ένα άτομο καλού ή κακού δεν χάνεται.",
+      "Εσωτερική ειρήνη: «Ισλάμ» προέρχεται από το salām — ειρήνη.",
+    ],
+    mythsH: "Συνηθισμένες παρανοήσεις",
+    myths: [
+      { q: "Διαδόθηκε το Ισλάμ με το σπαθί;", a: "«Κανένας εξαναγκασμός στη θρησκεία» (Κοράνι 2:256). Οι δύο μεγαλύτερες μουσουλμανικές χώρες — Ινδονησία και Πακιστάν — αγκάλιασαν το Ισλάμ μέσω εμπορίου και χαρακτήρα, όχι στρατών." },
+      { q: "Καταπιέζει το Ισλάμ τις γυναίκες;", a: "Το Ισλάμ έδωσε στις γυναίκες δικαιώματα κληρονομιάς, εργασίας και ιδιοκτησίας πριν από 1400 χρόνια — όταν η Ευρώπη ακόμη συζητούσε αν έχουν ψυχή. Οι πολιτισμικές αδικίες δεν προέρχονται από τη θρησκεία." },
+      { q: "Ισλάμ και τρομοκρατία;", a: "«Όποιος σκοτώσει μια ψυχή… είναι σαν να σκότωσε όλη την ανθρωπότητα» (Κοράνι 5:32). Το Ισλάμ απαγορεύει απολύτως τη δολοφονία αθώων." },
+      { q: "Ποια είναι η διαφορά μεταξύ Ισλάμ και μουσουλμάνων;", a: "Κρίνε το Ισλάμ από τις πηγές του (Κοράνι και αυθεντική Σούννα), όχι από κάθε πράξη των οπαδών του. Οι μουσουλμάνοι είναι άνθρωποι και κάνουν λάθη." },
+    ],
+    fearsH: "Κι αν φοβάμαι;",
+    fearsIntro: "Είναι ανθρώπινο να διστάζεις πριν αποφασίσεις. Ιδού οι τρεις πιο συχνές ερωτήσεις — με ειλικρινείς απαντήσεις.",
+    fears: [
+      { q: "Η οικογένειά μου; Πρέπει να τους το πω σήμερα;", a: "Όχι. Πάρε τον χρόνο σου. Προσευχήσου για αυτούς και γίνε καλύτερος γιος/κόρη — ο χαρακτήρας σου θα μιλήσει πριν από τα λόγια. Πες το όταν είσαι έτοιμος/η." },
+      { q: "Οι αμαρτίες του παρελθόντος μου;", a: "Ο Προφήτης ﷺ είπε: «Το Ισλάμ σβήνει ό,τι προηγήθηκε». Τη στιγμή που λες τη Σαχάντα ειλικρινά, ξεκινάς αγνός σαν νεογέννητο." },
+      { q: "Κι αν δεν μπορώ να τα αλλάξω όλα αμέσως;", a: "Κανείς δεν το απαιτεί. Ξεκίνα από το ελάχιστο (μία προσευχή την ημέρα, μία σελίδα Κορανίου) και μεγάλωσε με τον δικό σου ρυθμό. Ο Θεός αγαπά τη σταθερότητα, όχι τη βιασύνη." },
+    ],
+    shahadaH: "Πώς γίνομαι μουσουλμάνος;",
+    shahadaIntro: "Είναι πιο απλό απ' ό,τι νομίζεις. Μία και μόνο ειλικρινής φράση:",
+    shahadaTranslation: "«Μαρτυρώ ότι δεν υπάρχει θεός εκτός από τον Αλλάχ, και μαρτυρώ ότι ο Μωάμεθ είναι ο Αγγελιοφόρος του Αλλάχ.»",
+    shahadaAfter: "Αν το πεις με ειλικρινή καρδιά, γίνεσαι μουσουλμάνος. Όλες οι προηγούμενες αμαρτίες συγχωρούνται — ξεκινάς μια νέα σελίδα, τόσο καθαρή όσο την ημέρα που γεννήθηκες.",
+    nextH: "Το ταξίδι σου αρχίζει τώρα",
+    nextIntro: "Πέντε απλά, πρακτικά βήματα. Χωρίς βιασύνη.",
+    next: [
+      { t: "Πλήρες λουτρό (Γκουσλ)", b: "Ένα λουτρό ολόκληρου του σώματος συμβολίζει την καθαρή νέα σου αρχή." },
+      { t: "Μάθε την προσευχή", b: "Πέντε καθημερινές προσευχές σε συνδέουν άμεσα με τον Κύριό σου. Ξεκίνα με ένα 15λεπτο βίντεο στο YouTube." },
+      { t: "Απομνημόνευσε την Αλ-Φάτιχα", b: "Το σύντομο κεφάλαιο που απαγγέλλεται σε κάθε προσευχή. Μαθαίνεται σε μία μέρα." },
+      { t: "Βρες ένα τζαμί", b: "Το κοντινότερο τζαμί είναι η νέα σου οικογένεια. Θα σε υποδεχτούν θερμά." },
+      { t: "Δείξε υπομονή στην οικογένεια", b: "Δεν χρειάζεται να τους το πεις σήμερα. Προσευχήσου γι' αυτούς και φέρσου καλύτερα — ο χαρακτήρας σου θα μιλήσει." },
+    ],
+    pillarsH: "Οι έξι στύλοι της πίστης",
+    pillars: [
+      "Πίστη στον Αλλάχ, τον Ένα Θεό.",
+      "Πίστη στους αγγέλους Του.",
+      "Πίστη στα αποκαλυμμένα Βιβλία Του (Τορά, Ευαγγέλιο, Κοράνι…).",
+      "Πίστη στους Προφήτες Του (Αβραάμ, Μωυσής, Ιησούς, Μωάμεθ ﷺ και όλους τους άλλους).",
+      "Πίστη στην Ημέρα της Κρίσης.",
+      "Πίστη στο Θείο Πεπρωμένο — το καλό και το κακό έρχονται με τη σοφία Του.",
+    ],
+    ctaWhatsApp: "Μίλησε με κάποιον στο WhatsApp",
+    ctaQuran: "Διάβασε το Κοράνι στη γλώσσα σου",
+    ctaChat: "Ρώτησε το Al-Bayyinah (AI)",
+    footer: "Αυτός ο ιστότοπος είναι μια συνεχής ελεημοσύνη. Παρακαλούμε τον Θεό να καθοδηγήσει καρδιές μέσω αυτού.",
   },
 };
 
