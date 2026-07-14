@@ -328,8 +328,43 @@ export function LanguageLanding({ code }: { code: keyof typeof LANGS }) {
         </div>
       </section>
 
+      {/* Deep topics */}
+      {(() => {
+        const DEEP: Record<string, { heading: string; topics: [string, string][] }> = {
+          es: { heading: "Temas en profundidad", topics: [["women-in-islam","La mujer en el Islam"],["jihad","El Jihad"],["science-quran","Ciencia y Corán"],["atheism-response","Respuesta al ateísmo"]] },
+          fr: { heading: "Sujets approfondis", topics: [["women-in-islam","La femme en Islam"],["jihad","Le Jihad"],["science-quran","Science et Coran"],["atheism-response","Réponse à l'athéisme"]] },
+          de: { heading: "Vertiefende Themen", topics: [["women-in-islam","Die Frau im Islam"],["jihad","Dschihad"],["science-quran","Wissenschaft & Koran"],["atheism-response","Antwort an Atheismus"]] },
+          pt: { heading: "Temas em profundidade", topics: [["women-in-islam","A mulher no Islam"],["jihad","O Jihad"],["science-quran","Ciência e Alcorão"],["atheism-response","Resposta ao ateísmo"]] },
+          ru: { heading: "Углублённые темы", topics: [["women-in-islam","Женщина в Исламе"],["jihad","Джихад"],["science-quran","Наука и Коран"],["atheism-response","Ответ атеизму"]] },
+          hi: { heading: "गहन विषय", topics: [["women-in-islam","इस्लाम में महिला"],["jihad","जिहाद"],["science-quran","विज्ञान और कुरआन"],["atheism-response","नास्तिकता का उत्तर"]] },
+          zh: { heading: "深入主题", topics: [["women-in-islam","伊斯兰中的女性"],["jihad","吉哈德"],["science-quran","科学与古兰经"],["atheism-response","回应无神论"]] },
+          ja: { heading: "深掘りのトピック", topics: [["women-in-islam","イスラームにおける女性"],["jihad","ジハード"],["science-quran","科学とクルアーン"],["atheism-response","無神論への回答"]] },
+        };
+        const d = DEEP[c.code as string];
+        if (!d) return null;
+        return (
+          <section className="py-20 px-6 bg-card/30 border-y border-border/50">
+            <div className="max-w-4xl mx-auto">
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-primary text-center mb-3">{d.heading}</h2>
+              <div className="mx-auto mt-4 h-px w-24 bg-gold-gradient mb-10" />
+              <div className="grid md:grid-cols-2 gap-4">
+                {d.topics.map(([slug, title]) => (
+                  <a
+                    key={slug}
+                    href={`/${c.code}/${slug}`}
+                    className="group flex items-center justify-between gap-4 p-5 rounded-2xl border border-border/60 bg-background hover:border-gold/60 hover:bg-accent transition"
+                  >
+                    <span className="font-display text-lg font-semibold text-foreground group-hover:text-gold transition">{title}</span>
+                    <span className="text-gold text-xl">→</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
-      <footer className="bg-background border-t border-border/50 py-10 px-6">
+
         <div className="max-w-6xl mx-auto text-center">
           <p className="text-foreground/75 max-w-xl mx-auto leading-relaxed mb-3">
             {c.footer}
