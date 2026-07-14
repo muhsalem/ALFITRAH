@@ -64,7 +64,7 @@ function ReflectSessionPage() {
   useEffect(() => {
     if (!running) return;
     timerRef.current = setInterval(() => {
-      setRemaining((r) => {
+      setRemaining((r: number) => {
         if (r <= 1) {
           if (timerRef.current) clearInterval(timerRef.current);
           setRunning(false);
