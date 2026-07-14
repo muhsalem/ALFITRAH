@@ -173,15 +173,12 @@ const GROUPS: Record<Lang, NavGroup[]> = {
   ],
 };
 
-// Curated primary items shown inline on desktop.
+// Only the 3 most essential items shown inline on desktop first-view.
+// Everything else lives in the hamburger to reduce cognitive overload.
 const PRIMARY_HREFS = new Set([
   "#shahada",
   "#why",
-  "#doubts",
-  "#prayer",
   "/journey",
-  "/resources",
-  "/donate",
 ]);
 
 function ThemeToggle() {
