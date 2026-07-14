@@ -184,6 +184,10 @@ function Index() {
       {/* FIRST IMPRESSION — rotating convert quote + Al-Fatiha listener */}
       <FirstImpression lang="ar" />
 
+      {/* 30-SECOND INTERACTIVE STORY */}
+      <InteractiveStory lang="ar" />
+
+
       {/* AYAH BANNER */}
       <section className="relative py-20 px-6 arabesque border-y border-border/50">
 
