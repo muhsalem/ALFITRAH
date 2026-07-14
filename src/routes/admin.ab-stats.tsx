@@ -1,0 +1,200 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { Button } from "@/components/ui/button";
+import { RefreshCw, TrendingUp } from "lucide-react";
+import { getAbStats, type AbStats } from "@/lib/ab.functions";
+import { supabase } from "@/integrations/supabase/client";
+
+export const Route = createFileRoute("/admin/ab-stats")({
+  component: AbStatsPage,
+  head: () => ({
+    meta: [
+      { title: "A/B Stats — البيّنة" },
+      { name: "robots", content: "noindex,nofollow" },
+    ],
+  }),
+});
+
+const EVENT_LABELS: Record<string, string> = {
+  assigned: "تعيين المتغيّر",
+  impression: "مشاهدة القسم",
+  quote_click: "تفاعل مع الشهادات",
+  fatiha_play: "تشغيل الفاتحة",
+  fatiha_complete: "إكمال الفاتحة",
+  cta_journey_click: "نقر على «ابدأ مسار القراءة»",
+  cta_reflect_click: "نقر على «بوّابة التأمل»",
+  journey_start: "دخول صفحة المسار",
+};
+
+function AbStatsPage() {
+  const [authed, setAuthed] = useState<boolean | null>(null);
+  const [stats, setStats] = useState<AbStats | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setAuthed(!!data.session);
+    });
+  }, []);
+
+  async function load() {
+    setLoading(true);
+    setErr(null);
+    try {
+      const s = await getAbStats({ data: { experiment: "first_impression_v1" } });
+      setStats(s);
+    } catch (e) {
+      setErr((e as Error).message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    if (authed) load();
+  }, [authed]);
+
+  if (authed === null) return null;
+
+  if (!authed) {
+    return (
+      <div dir="rtl" className="min-h-screen bg-background text-foreground">
+        <SiteHeader />
+        <main className="mx-auto max-w-lg px-4 py-16 text-center">
+          <h1 className="text-2xl font-bold mb-3">مطلوب تسجيل الدخول</h1>
+          <p className="text-muted-foreground mb-6">
+            هذه اللوحة للإدارة فقط. سجّل الدخول للاطلاع على نتائج التجربة.
+          </p>
+          <a
+            href="/auth"
+            className="inline-flex items-center px-6 py-3 rounded-full bg-primary text-primary-foreground font-semibold"
+          >
+            تسجيل الدخول
+          </a>
+        </main>
+      </div>
+    );
+  }
+
+  const variants = stats ? Object.keys(stats.conversion).sort() : [];
+  const allEvents = new Set<string>();
+  if (stats) {
+    for (const v of Object.keys(stats.totals)) {
+      for (const e of Object.keys(stats.totals[v])) allEvents.add(e);
+    }
+  }
+  const eventList = Array.from(allEvents).sort((a, b) => {
+    const order = Object.keys(EVENT_LABELS);
+    const ai = order.indexOf(a);
+    const bi = order.indexOf(b);
+    return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
+  });
+
+  return (
+    <div dir="rtl" className="min-h-screen bg-background text-foreground">
+      <SiteHeader />
+      <main className="mx-auto max-w-4xl px-4 py-10">
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
+              <TrendingUp className="h-6 w-6 text-primary" />
+              نتائج تجربة الانطباع الأول
+            </h1>
+            <p className="text-sm text-muted-foreground mt-1">
+              تجربة <code>first_impression_v1</code> — المتغيّر A: الشهادات
+              أوّلًا. المتغيّر B: الفاتحة أوّلًا.
+            </p>
+          </div>
+          <Button variant="outline" onClick={load} disabled={loading}>
+            <RefreshCw className={`h-4 w-4 me-1 ${loading ? "animate-spin" : ""}`} />
+            تحديث
+          </Button>
+        </div>
+
+        {err && (
+          <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm mb-6">
+            {err}
+          </div>
+        )}
+
+        {stats && variants.length === 0 && (
+          <p className="text-muted-foreground">لا توجد بيانات بعد.</p>
+        )}
+
+        {stats && variants.length > 0 && (
+          <>
+            {/* Conversion cards */}
+            <div className="grid sm:grid-cols-2 gap-4 mb-8">
+              {variants.map((v) => {
+                const c = stats.conversion[v];
+                const pct = (c.rate * 100).toFixed(1);
+                return (
+                  <div
+                    key={v}
+                    className="rounded-2xl border border-border/60 bg-card/50 p-5"
+                  >
+                    <div className="text-xs text-muted-foreground mb-1">
+                      المتغيّر {v} —{" "}
+                      {v === "A" ? "الشهادات أوّلًا" : "الفاتحة أوّلًا"}
+                    </div>
+                    <div className="text-3xl font-bold text-primary">{pct}%</div>
+                    <div className="text-sm text-muted-foreground mt-1">
+                      تحويل إلى المسار: {c.journeyStarts} من {c.impressions}{" "}
+                      مشاهدة
+                    </div>
+                    <div className="text-xs text-muted-foreground mt-2">
+                      زوّار فريدون: {stats.visitors[v] ?? 0}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Detailed table */}
+            <div className="rounded-2xl border border-border/60 overflow-hidden">
+              <table className="w-full text-sm">
+                <thead className="bg-muted/40">
+                  <tr>
+                    <th className="text-start p-3">الحدث</th>
+                    {variants.map((v) => (
+                      <th key={v} className="text-center p-3 w-24">
+                        {v}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {eventList.map((e) => (
+                    <tr key={e} className="border-t border-border/40">
+                      <td className="p-3">
+                        <div className="font-medium">
+                          {EVENT_LABELS[e] ?? e}
+                        </div>
+                        <div className="text-xs text-muted-foreground font-mono">
+                          {e}
+                        </div>
+                      </td>
+                      {variants.map((v) => (
+                        <td key={v} className="p-3 text-center tabular-nums">
+                          {stats.totals[v]?.[e] ?? 0}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <p className="text-xs text-muted-foreground mt-4 leading-relaxed">
+              «التحويل» = زوّار وصلوا لصفحة <code>/journey</code> بعد رؤية
+              الانطباع الأول (مرّة واحدة لكل زائر). البيانات مجهولة الهوية
+              (معرّف عشوائي في المتصفح فقط).
+            </p>
+          </>
+        )}
+      </main>
+    </div>
+  );
+}

@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      ab_events: {
+        Row: {
+          created_at: string
+          event: string
+          experiment: string
+          id: string
+          meta: Json | null
+          variant: string
+          visitor_id: string
+        }
+        Insert: {
+          created_at?: string
+          event: string
+          experiment: string
+          id?: string
+          meta?: Json | null
+          variant: string
+          visitor_id: string
+        }
+        Update: {
+          created_at?: string
+          event?: string
+          experiment?: string
+          id?: string
+          meta?: Json | null
+          variant?: string
+          visitor_id?: string
+        }
+        Relationships: []
+      }
       buddy_requests: {
         Row: {
           age_range: string | null

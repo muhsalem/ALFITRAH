@@ -282,6 +282,15 @@ function JourneyPage() {
     setProgress(local);
     setHydrated(true);
 
+    // A/B attribution — mark journey_start once per visitor with their variant
+    void import("@/lib/ab-client").then(
+      ({ FIRST_IMPRESSION_EXPERIMENT, getStoredVariant, trackAbOnce }) => {
+        const v = getStoredVariant(FIRST_IMPRESSION_EXPERIMENT);
+        if (v) trackAbOnce(FIRST_IMPRESSION_EXPERIMENT, v, "journey_start");
+      },
+    );
+
+
     (async () => {
       const { data } = await supabase.auth.getSession();
       const session = data.session;
