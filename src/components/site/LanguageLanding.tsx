@@ -364,7 +364,7 @@ export function LanguageLanding({ code }: { code: keyof typeof LANGS }) {
         );
       })()}
 
-
+      <footer className="bg-background border-t border-border/50 py-10 px-6">
         <div className="max-w-6xl mx-auto text-center">
           <p className="text-foreground/75 max-w-xl mx-auto leading-relaxed mb-3">
             {c.footer}
