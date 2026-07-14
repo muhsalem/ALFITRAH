@@ -109,6 +109,7 @@ import { Route as DeJihadRouteImport } from './routes/de.jihad'
 import { Route as DeAtheismResponseRouteImport } from './routes/de.atheism-response'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as NewMuslimDayDayRouteImport } from './routes/new-muslim.day.$day'
+import { Route as GiftManageTokenRouteImport } from './routes/gift.manage.$token'
 
 const ZhRoute = ZhRouteImport.update({
   id: '/zh',
@@ -610,6 +611,11 @@ const NewMuslimDayDayRoute = NewMuslimDayDayRouteImport.update({
   path: '/new-muslim/day/$day',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GiftManageTokenRoute = GiftManageTokenRouteImport.update({
+  id: '/gift/manage/$token',
+  path: '/gift/manage/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -711,6 +717,7 @@ export interface FileRoutesByFullPath {
   '/zh/jihad': typeof ZhJihadRoute
   '/zh/science-quran': typeof ZhScienceQuranRoute
   '/zh/women-in-islam': typeof ZhWomenInIslamRoute
+  '/gift/manage/$token': typeof GiftManageTokenRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
 }
 export interface FileRoutesByTo {
@@ -813,6 +820,7 @@ export interface FileRoutesByTo {
   '/zh/jihad': typeof ZhJihadRoute
   '/zh/science-quran': typeof ZhScienceQuranRoute
   '/zh/women-in-islam': typeof ZhWomenInIslamRoute
+  '/gift/manage/$token': typeof GiftManageTokenRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
 }
 export interface FileRoutesById {
@@ -916,6 +924,7 @@ export interface FileRoutesById {
   '/zh/jihad': typeof ZhJihadRoute
   '/zh/science-quran': typeof ZhScienceQuranRoute
   '/zh/women-in-islam': typeof ZhWomenInIslamRoute
+  '/gift/manage/$token': typeof GiftManageTokenRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
 }
 export interface FileRouteTypes {
@@ -1020,6 +1029,7 @@ export interface FileRouteTypes {
     | '/zh/jihad'
     | '/zh/science-quran'
     | '/zh/women-in-islam'
+    | '/gift/manage/$token'
     | '/new-muslim/day/$day'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -1122,6 +1132,7 @@ export interface FileRouteTypes {
     | '/zh/jihad'
     | '/zh/science-quran'
     | '/zh/women-in-islam'
+    | '/gift/manage/$token'
     | '/new-muslim/day/$day'
   id:
     | '__root__'
@@ -1224,6 +1235,7 @@ export interface FileRouteTypes {
     | '/zh/jihad'
     | '/zh/science-quran'
     | '/zh/women-in-islam'
+    | '/gift/manage/$token'
     | '/new-muslim/day/$day'
   fileRoutesById: FileRoutesById
 }
@@ -1277,6 +1289,7 @@ export interface RootRouteChildren {
   GiftTokenRoute: typeof GiftTokenRoute
   NewMuslimManageRoute: typeof NewMuslimManageRoute
   NewMuslimPlanRoute: typeof NewMuslimPlanRoute
+  GiftManageTokenRoute: typeof GiftManageTokenRoute
   NewMuslimDayDayRoute: typeof NewMuslimDayDayRoute
 }
 
@@ -1982,6 +1995,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewMuslimDayDayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gift/manage/$token': {
+      id: '/gift/manage/$token'
+      path: '/gift/manage/$token'
+      fullPath: '/gift/manage/$token'
+      preLoaderRoute: typeof GiftManageTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -2207,6 +2227,7 @@ const rootRouteChildren: RootRouteChildren = {
   GiftTokenRoute: GiftTokenRoute,
   NewMuslimManageRoute: NewMuslimManageRoute,
   NewMuslimPlanRoute: NewMuslimPlanRoute,
+  GiftManageTokenRoute: GiftManageTokenRoute,
   NewMuslimDayDayRoute: NewMuslimDayDayRoute,
 }
 export const routeTree = rootRouteImport
