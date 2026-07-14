@@ -41,6 +41,7 @@ import { Route as ForChristiansRouteImport } from './routes/for-christians'
 import { Route as ForAtheistsRouteImport } from './routes/for-atheists'
 import { Route as EsRouteImport } from './routes/es'
 import { Route as EnRouteImport } from './routes/en'
+import { Route as ElRouteImport } from './routes/el'
 import { Route as DonateRouteImport } from './routes/donate'
 import { Route as DeRouteImport } from './routes/de'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -235,6 +236,11 @@ const EnRoute = EnRouteImport.update({
   path: '/en',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ElRoute = ElRouteImport.update({
+  id: '/el',
+  path: '/el',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DonateRoute = DonateRouteImport.update({
   id: '/donate',
   path: '/donate',
@@ -413,6 +419,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/de': typeof DeRoute
   '/donate': typeof DonateRoute
+  '/el': typeof ElRoute
   '/en': typeof EnRouteWithChildren
   '/es': typeof EsRoute
   '/for-atheists': typeof ForAtheistsRoute
@@ -480,6 +487,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/de': typeof DeRoute
   '/donate': typeof DonateRoute
+  '/el': typeof ElRoute
   '/en': typeof EnRouteWithChildren
   '/es': typeof EsRoute
   '/for-atheists': typeof ForAtheistsRoute
@@ -548,6 +556,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/de': typeof DeRoute
   '/donate': typeof DonateRoute
+  '/el': typeof ElRoute
   '/en': typeof EnRouteWithChildren
   '/es': typeof EsRoute
   '/for-atheists': typeof ForAtheistsRoute
@@ -617,6 +626,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/de'
     | '/donate'
+    | '/el'
     | '/en'
     | '/es'
     | '/for-atheists'
@@ -684,6 +694,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/de'
     | '/donate'
+    | '/el'
     | '/en'
     | '/es'
     | '/for-atheists'
@@ -751,6 +762,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/de'
     | '/donate'
+    | '/el'
     | '/en'
     | '/es'
     | '/for-atheists'
@@ -819,6 +831,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DeRoute: typeof DeRoute
   DonateRoute: typeof DonateRoute
+  ElRoute: typeof ElRoute
   EnRoute: typeof EnRouteWithChildren
   EsRoute: typeof EsRoute
   ForAtheistsRoute: typeof ForAtheistsRoute
@@ -1081,6 +1094,13 @@ declare module '@tanstack/react-router' {
       path: '/en'
       fullPath: '/en'
       preLoaderRoute: typeof EnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/el': {
+      id: '/el'
+      path: '/el'
+      fullPath: '/el'
+      preLoaderRoute: typeof ElRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/donate': {
@@ -1373,6 +1393,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DeRoute: DeRoute,
   DonateRoute: DonateRoute,
+  ElRoute: ElRoute,
   EnRoute: EnRouteWithChildren,
   EsRoute: EsRoute,
   ForAtheistsRoute: ForAtheistsRoute,
