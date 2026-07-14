@@ -1,4 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import {
+  FIRST_IMPRESSION_EXPERIMENT,
+  getVariant,
+  trackAb,
+  trackAbOnce,
+  type AbVariant,
+} from "@/lib/ab-client";
 
 type Quote = { name: string; from: string; text: string };
 
@@ -44,7 +52,15 @@ export function FirstImpression({ lang = "ar" }: { lang?: "ar" | "en" }) {
   const quotes = isAr ? QUOTES_AR : QUOTES_EN;
   const [idx, setIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [variant, setVariant] = useState<AbVariant>("A");
   const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  // Assign variant + log impression once per visitor
+  useEffect(() => {
+    const v = getVariant(FIRST_IMPRESSION_EXPERIMENT);
+    setVariant(v);
+    trackAbOnce(FIRST_IMPRESSION_EXPERIMENT, v, "impression", { lang });
+  }, [lang]);
 
   useEffect(() => {
     const t = setInterval(() => setIdx((i) => (i + 1) % quotes.length), 5500);
@@ -58,117 +74,185 @@ export function FirstImpression({ lang = "ar" }: { lang?: "ar" | "en" }) {
       a.pause();
       setPlaying(false);
     } else {
-      a.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+      a.play()
+        .then(() => {
+          setPlaying(true);
+          trackAbOnce(FIRST_IMPRESSION_EXPERIMENT, variant, "fatiha_play", {
+            lang,
+          });
+        })
+        .catch(() => setPlaying(false));
     }
   };
 
+  const onQuoteDot = (i: number) => {
+    setIdx(i);
+    trackAb(FIRST_IMPRESSION_EXPERIMENT, variant, "quote_click", { i });
+  };
+
+  const onCtaJourney = () => {
+    trackAb(FIRST_IMPRESSION_EXPERIMENT, variant, "cta_journey_click", {
+      lang,
+    });
+  };
+  const onCtaReflect = () => {
+    trackAb(FIRST_IMPRESSION_EXPERIMENT, variant, "cta_reflect_click", {
+      lang,
+    });
+  };
+
+  // Variant B swaps column order so Al-Fatiha (audio) appears first.
+  const swap = variant === "B";
+
+  const QuoteCard = (
+    <article className="relative rounded-3xl border border-gold/30 bg-card p-8 md:p-10 shadow-elegant overflow-hidden">
+      <div className="absolute top-4 end-6 text-6xl text-gold/15 font-display leading-none" dir="ltr">“</div>
+      <div className="text-[11px] tracking-[0.35em] font-display text-gold mb-5 uppercase">
+        {isAr ? "شهادات من أسلموا" : "Voices of the converted"}
+      </div>
+      <div key={idx} className="animate-fade-in min-h-[8.5rem]">
+        <p
+          className={`text-lg md:text-xl leading-loose text-foreground/90 text-balance ${
+            isAr ? "font-arabic" : "font-display"
+          }`}
+        >
+          {quotes[idx].text}
+        </p>
+        <div className="mt-5 flex items-center gap-3">
+          <span className="w-10 h-10 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display font-bold text-sm">
+            {quotes[idx].name[0]}
+          </span>
+          <div>
+            <div className="text-sm font-bold text-primary">{quotes[idx].name}</div>
+            <div className="text-xs text-muted-foreground">{quotes[idx].from}</div>
+          </div>
+        </div>
+      </div>
+      <div className="mt-6 flex gap-1.5">
+        {quotes.map((_, i) => (
+          <button
+            key={i}
+            aria-label={`quote ${i + 1}`}
+            onClick={() => onQuoteDot(i)}
+            className={`h-1.5 rounded-full transition-all ${
+              i === idx ? "w-8 bg-gold" : "w-2 bg-border hover:bg-gold/50"
+            }`}
+          />
+        ))}
+      </div>
+    </article>
+  );
+
+  const FatihaCard = (
+    <article className="relative rounded-3xl border border-emerald/30 bg-primary text-primary-foreground p-8 md:p-10 shadow-glow overflow-hidden">
+      <div className="absolute inset-0 arabesque opacity-20 pointer-events-none" />
+      <div className="relative">
+        <div className="text-[11px] tracking-[0.35em] font-display text-gold mb-4 uppercase">
+          {isAr ? "أوّل ٣٠ ثانية مع القرآن" : "Your first 30 seconds with the Qur'an"}
+        </div>
+        <h3 className={`text-2xl md:text-3xl font-bold mb-2 ${isAr ? "font-arabic" : "font-display"}`}>
+          {isAr ? "سورة الفاتحة" : "Al-Fātiḥa — The Opening"}
+        </h3>
+        <p className="text-white/70 text-sm mb-6">
+          {isAr
+            ? "سبع آيات… تُقرأ في كلّ صلاة. اسمعها بقلبك، لا بأذنيك."
+            : "Seven verses. Recited in every prayer. Listen with your heart, not just your ears."}
+        </p>
+
+        <button
+          onClick={toggle}
+          className="group inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gold-gradient text-primary font-semibold hover:scale-[1.02] transition-transform"
+        >
+          <span className="w-9 h-9 rounded-full bg-primary/15 flex items-center justify-center">
+            {playing ? (
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            ) : (
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            )}
+          </span>
+          {playing
+            ? isAr ? "إيقاف" : "Pause"
+            : isAr ? "استمع الآن (مشاري العفاسي)" : "Listen now (Mishary Al-Afasy)"}
+        </button>
+
+        <audio
+          ref={audioRef}
+          src={FATIHA_AUDIO}
+          preload="none"
+          onEnded={() => {
+            setPlaying(false);
+            trackAbOnce(
+              FIRST_IMPRESSION_EXPERIMENT,
+              variant,
+              "fatiha_complete",
+              { lang },
+            );
+          }}
+        />
+
+        <div className="mt-6 space-y-2 max-h-56 overflow-y-auto pr-2">
+          {(isAr ? FATIHA_AR : FATIHA_EN).map((line, i) => (
+            <p
+              key={i}
+              className={`text-white/90 leading-relaxed ${
+                isAr ? "font-arabic text-lg text-right" : "text-sm"
+              }`}
+            >
+              {isAr ? (
+                <>
+                  <span className="text-gold text-xs align-super mx-1">{i + 1}</span>
+                  {line}
+                </>
+              ) : (
+                <>
+                  <span className="text-gold text-xs me-2">{i + 1}.</span>
+                  {line}
+                </>
+              )}
+            </p>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+
   return (
     <section
+      data-ab-experiment={FIRST_IMPRESSION_EXPERIMENT}
+      data-ab-variant={variant}
       className="relative py-16 md:py-20 px-6 border-y border-border/50 bg-gradient-to-b from-background via-secondary/20 to-background"
       dir={isAr ? "rtl" : "ltr"}
     >
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-stretch">
-        {/* Rotating convert quote */}
-        <article className="relative rounded-3xl border border-gold/30 bg-card p-8 md:p-10 shadow-elegant overflow-hidden">
-          <div className="absolute top-4 end-6 text-6xl text-gold/15 font-display leading-none" dir="ltr">“</div>
-          <div className="text-[11px] tracking-[0.35em] font-display text-gold mb-5 uppercase">
-            {isAr ? "شهادات من أسلموا" : "Voices of the converted"}
-          </div>
-          <div key={idx} className="animate-fade-in min-h-[8.5rem]">
-            <p
-              className={`text-lg md:text-xl leading-loose text-foreground/90 text-balance ${
-                isAr ? "font-arabic" : "font-display"
-              }`}
-            >
-              {quotes[idx].text}
-            </p>
-            <div className="mt-5 flex items-center gap-3">
-              <span className="w-10 h-10 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display font-bold text-sm">
-                {quotes[idx].name[0]}
-              </span>
-              <div>
-                <div className="text-sm font-bold text-primary">{quotes[idx].name}</div>
-                <div className="text-xs text-muted-foreground">{quotes[idx].from}</div>
-              </div>
-            </div>
-          </div>
-          <div className="mt-6 flex gap-1.5">
-            {quotes.map((_, i) => (
-              <button
-                key={i}
-                aria-label={`quote ${i + 1}`}
-                onClick={() => setIdx(i)}
-                className={`h-1.5 rounded-full transition-all ${
-                  i === idx ? "w-8 bg-gold" : "w-2 bg-border hover:bg-gold/50"
-                }`}
-              />
-            ))}
-          </div>
-        </article>
+        {swap ? (
+          <>
+            {FatihaCard}
+            {QuoteCard}
+          </>
+        ) : (
+          <>
+            {QuoteCard}
+            {FatihaCard}
+          </>
+        )}
+      </div>
 
-        {/* Al-Fatiha listener */}
-        <article className="relative rounded-3xl border border-emerald/30 bg-primary text-primary-foreground p-8 md:p-10 shadow-glow overflow-hidden">
-          <div className="absolute inset-0 arabesque opacity-20 pointer-events-none" />
-          <div className="relative">
-            <div className="text-[11px] tracking-[0.35em] font-display text-gold mb-4 uppercase">
-              {isAr ? "أوّل ٣٠ ثانية مع القرآن" : "Your first 30 seconds with the Qur'an"}
-            </div>
-            <h3 className={`text-2xl md:text-3xl font-bold mb-2 ${isAr ? "font-arabic" : "font-display"}`}>
-              {isAr ? "سورة الفاتحة" : "Al-Fātiḥa — The Opening"}
-            </h3>
-            <p className="text-white/70 text-sm mb-6">
-              {isAr
-                ? "سبع آيات… تُقرأ في كلّ صلاة. اسمعها بقلبك، لا بأذنيك."
-                : "Seven verses. Recited in every prayer. Listen with your heart, not just your ears."}
-            </p>
-
-            <button
-              onClick={toggle}
-              className="group inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gold-gradient text-primary font-semibold hover:scale-[1.02] transition-transform"
-            >
-              <span className="w-9 h-9 rounded-full bg-primary/15 flex items-center justify-center">
-                {playing ? (
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-                ) : (
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                )}
-              </span>
-              {playing
-                ? isAr ? "إيقاف" : "Pause"
-                : isAr ? "استمع الآن (مشاري العفاسي)" : "Listen now (Mishary Al-Afasy)"}
-            </button>
-
-            <audio
-              ref={audioRef}
-              src={FATIHA_AUDIO}
-              preload="none"
-              onEnded={() => setPlaying(false)}
-            />
-
-            <div className="mt-6 space-y-2 max-h-56 overflow-y-auto pr-2">
-              {(isAr ? FATIHA_AR : FATIHA_EN).map((line, i) => (
-                <p
-                  key={i}
-                  className={`text-white/90 leading-relaxed ${
-                    isAr ? "font-arabic text-lg text-right" : "text-sm"
-                  }`}
-                >
-                  {isAr ? (
-                    <>
-                      <span className="text-gold text-xs align-super mx-1">{i + 1}</span>
-                      {line}
-                    </>
-                  ) : (
-                    <>
-                      <span className="text-gold text-xs me-2">{i + 1}.</span>
-                      {line}
-                    </>
-                  )}
-                </p>
-              ))}
-            </div>
-          </div>
-        </article>
+      {/* Conversion CTAs — both tracked, both anchored to visitor variant */}
+      <div className="max-w-6xl mx-auto mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <Link
+          to="/journey"
+          onClick={onCtaJourney}
+          className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-gold-gradient text-primary font-semibold hover:scale-[1.02] transition-transform"
+        >
+          {isAr ? "ابدأ رحلة القراءة" : "Start the reading journey"}
+        </Link>
+        <Link
+          to="/reflect"
+          onClick={onCtaReflect}
+          className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-gold/40 text-foreground hover:border-gold hover:bg-gold/5 transition"
+        >
+          {isAr ? "أو جرّب بوّابة التأمل" : "Or try the reflection portal"}
+        </Link>
       </div>
     </section>
   );
