@@ -23,6 +23,7 @@ import { Route as ScienceQuranRouteImport } from './routes/science-quran'
 import { Route as RuRouteImport } from './routes/ru'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as ReflectRouteImport } from './routes/reflect'
 import { Route as QadarRouteImport } from './routes/qadar'
 import { Route as PtRouteImport } from './routes/pt'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -62,6 +63,7 @@ import { Route as RuWomenInIslamRouteImport } from './routes/ru.women-in-islam'
 import { Route as RuScienceQuranRouteImport } from './routes/ru.science-quran'
 import { Route as RuJihadRouteImport } from './routes/ru.jihad'
 import { Route as RuAtheismResponseRouteImport } from './routes/ru.atheism-response'
+import { Route as ReflectIdRouteImport } from './routes/reflect.$id'
 import { Route as PtWomenInIslamRouteImport } from './routes/pt.women-in-islam'
 import { Route as PtScienceQuranRouteImport } from './routes/pt.science-quran'
 import { Route as PtJihadRouteImport } from './routes/pt.jihad'
@@ -179,6 +181,11 @@ const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
 const ResourcesRoute = ResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReflectRoute = ReflectRouteImport.update({
+  id: '/reflect',
+  path: '/reflect',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QadarRoute = QadarRouteImport.update({
@@ -375,6 +382,11 @@ const RuAtheismResponseRoute = RuAtheismResponseRouteImport.update({
   id: '/atheism-response',
   path: '/atheism-response',
   getParentRoute: () => RuRoute,
+} as any)
+const ReflectIdRoute = ReflectIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ReflectRoute,
 } as any)
 const PtWomenInIslamRoute = PtWomenInIslamRouteImport.update({
   id: '/women-in-islam',
@@ -649,6 +661,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/pt': typeof PtRouteWithChildren
   '/qadar': typeof QadarRoute
+  '/reflect': typeof ReflectRouteWithChildren
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
@@ -709,6 +722,7 @@ export interface FileRoutesByFullPath {
   '/pt/jihad': typeof PtJihadRoute
   '/pt/science-quran': typeof PtScienceQuranRoute
   '/pt/women-in-islam': typeof PtWomenInIslamRoute
+  '/reflect/$id': typeof ReflectIdRoute
   '/ru/atheism-response': typeof RuAtheismResponseRoute
   '/ru/jihad': typeof RuJihadRoute
   '/ru/science-quran': typeof RuScienceQuranRoute
@@ -752,6 +766,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/pt': typeof PtRouteWithChildren
   '/qadar': typeof QadarRoute
+  '/reflect': typeof ReflectRouteWithChildren
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
@@ -812,6 +827,7 @@ export interface FileRoutesByTo {
   '/pt/jihad': typeof PtJihadRoute
   '/pt/science-quran': typeof PtScienceQuranRoute
   '/pt/women-in-islam': typeof PtWomenInIslamRoute
+  '/reflect/$id': typeof ReflectIdRoute
   '/ru/atheism-response': typeof RuAtheismResponseRoute
   '/ru/jihad': typeof RuJihadRoute
   '/ru/science-quran': typeof RuScienceQuranRoute
@@ -856,6 +872,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/pt': typeof PtRouteWithChildren
   '/qadar': typeof QadarRoute
+  '/reflect': typeof ReflectRouteWithChildren
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
@@ -916,6 +933,7 @@ export interface FileRoutesById {
   '/pt/jihad': typeof PtJihadRoute
   '/pt/science-quran': typeof PtScienceQuranRoute
   '/pt/women-in-islam': typeof PtWomenInIslamRoute
+  '/reflect/$id': typeof ReflectIdRoute
   '/ru/atheism-response': typeof RuAtheismResponseRoute
   '/ru/jihad': typeof RuJihadRoute
   '/ru/science-quran': typeof RuScienceQuranRoute
@@ -961,6 +979,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/pt'
     | '/qadar'
+    | '/reflect'
     | '/resources'
     | '/robots.txt'
     | '/ru'
@@ -1021,6 +1040,7 @@ export interface FileRouteTypes {
     | '/pt/jihad'
     | '/pt/science-quran'
     | '/pt/women-in-islam'
+    | '/reflect/$id'
     | '/ru/atheism-response'
     | '/ru/jihad'
     | '/ru/science-quran'
@@ -1064,6 +1084,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/pt'
     | '/qadar'
+    | '/reflect'
     | '/resources'
     | '/robots.txt'
     | '/ru'
@@ -1124,6 +1145,7 @@ export interface FileRouteTypes {
     | '/pt/jihad'
     | '/pt/science-quran'
     | '/pt/women-in-islam'
+    | '/reflect/$id'
     | '/ru/atheism-response'
     | '/ru/jihad'
     | '/ru/science-quran'
@@ -1167,6 +1189,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/pt'
     | '/qadar'
+    | '/reflect'
     | '/resources'
     | '/robots.txt'
     | '/ru'
@@ -1227,6 +1250,7 @@ export interface FileRouteTypes {
     | '/pt/jihad'
     | '/pt/science-quran'
     | '/pt/women-in-islam'
+    | '/reflect/$id'
     | '/ru/atheism-response'
     | '/ru/jihad'
     | '/ru/science-quran'
@@ -1271,6 +1295,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   PtRoute: typeof PtRouteWithChildren
   QadarRoute: typeof QadarRoute
+  ReflectRoute: typeof ReflectRouteWithChildren
   ResourcesRoute: typeof ResourcesRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   RuRoute: typeof RuRouteWithChildren
@@ -1391,6 +1416,13 @@ declare module '@tanstack/react-router' {
       path: '/resources'
       fullPath: '/resources'
       preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reflect': {
+      id: '/reflect'
+      path: '/reflect'
+      fullPath: '/reflect'
+      preLoaderRoute: typeof ReflectRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/qadar': {
@@ -1665,6 +1697,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/ru/atheism-response'
       preLoaderRoute: typeof RuAtheismResponseRouteImport
       parentRoute: typeof RuRoute
+    }
+    '/reflect/$id': {
+      id: '/reflect/$id'
+      path: '/$id'
+      fullPath: '/reflect/$id'
+      preLoaderRoute: typeof ReflectIdRouteImport
+      parentRoute: typeof ReflectRoute
     }
     '/pt/women-in-islam': {
       id: '/pt/women-in-islam'
@@ -2145,6 +2184,17 @@ const PtRouteChildren: PtRouteChildren = {
 
 const PtRouteWithChildren = PtRoute._addFileChildren(PtRouteChildren)
 
+interface ReflectRouteChildren {
+  ReflectIdRoute: typeof ReflectIdRoute
+}
+
+const ReflectRouteChildren: ReflectRouteChildren = {
+  ReflectIdRoute: ReflectIdRoute,
+}
+
+const ReflectRouteWithChildren =
+  ReflectRoute._addFileChildren(ReflectRouteChildren)
+
 interface RuRouteChildren {
   RuAtheismResponseRoute: typeof RuAtheismResponseRoute
   RuJihadRoute: typeof RuJihadRoute
@@ -2209,6 +2259,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   PtRoute: PtRouteWithChildren,
   QadarRoute: QadarRoute,
+  ReflectRoute: ReflectRouteWithChildren,
   ResourcesRoute: ResourcesRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   RuRoute: RuRouteWithChildren,

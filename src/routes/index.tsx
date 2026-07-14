@@ -208,7 +208,22 @@ function Index() {
       {/* EXPLORE ONLY — no-pressure path for seekers */}
       <PersonaOnly show={["curious", "seeker", "doubts"]}>
         <ExploreOnly lang="ar" />
+        <div className="max-w-4xl mx-auto px-4 -mt-4 mb-12">
+          <Link
+            to="/reflect"
+            className="block rounded-2xl border border-primary/30 bg-gradient-to-l from-primary/10 to-transparent p-6 hover:border-primary/60 transition"
+          >
+            <div className="text-xs text-primary mb-1">جديد · بلا وعظ</div>
+            <div className="text-xl font-semibold mb-1">
+              بوّابة التأمل — ٦ جلسات روحية شخصية
+            </div>
+            <div className="text-sm text-muted-foreground">
+              أسئلة صادقة، لحظات صمت، ونصوص هادئة. ٣–٥ دقائق لكل جلسة.
+            </div>
+          </Link>
+        </div>
       </PersonaOnly>
+
 
       {/* WHO IS ALLAH */}
       <Section
