@@ -32,6 +32,7 @@ import { PreConversionFAQ } from "@/components/site/PreConversionFAQ";
 import { BeginnerSchedule } from "@/components/site/BeginnerSchedule";
 import { VideoStories } from "@/components/site/VideoStories";
 import { FirstImpression } from "@/components/site/FirstImpression";
+import { InteractiveStory } from "@/components/site/InteractiveStory";
 import {
   PersonaProvider,
   PersonaOnly,
@@ -182,6 +183,10 @@ function Index() {
 
       {/* FIRST IMPRESSION — rotating convert quote + Al-Fatiha listener */}
       <FirstImpression lang="ar" />
+
+      {/* 30-SECOND INTERACTIVE STORY */}
+      <InteractiveStory lang="ar" />
+
 
       {/* AYAH BANNER */}
       <section className="relative py-20 px-6 arabesque border-y border-border/50">
