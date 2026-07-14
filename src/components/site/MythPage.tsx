@@ -11,19 +11,19 @@ export type MythBlock = {
   citations?: CitationProps[];
 };
 
-type Lang = "ar" | "en";
+type Lang = "ar" | "en" | "es" | "fr" | "de" | "pt" | "ru" | "hi" | "zh" | "ja";
 
-const LABELS = {
-  ar: {
-    myth: "الشُّبهة",
-    reality: "الحقيقة",
-    cta: "عندك سؤال لم يُجَب؟ تواصل معنا",
-  },
-  en: {
-    myth: "THE CLAIM",
-    reality: "THE REALITY",
-    cta: "Have an unanswered question? Contact us",
-  },
+const LABELS: Record<Lang, { myth: string; reality: string; cta: string }> = {
+  ar: { myth: "الشُّبهة", reality: "الحقيقة", cta: "عندك سؤال لم يُجَب؟ تواصل معنا" },
+  en: { myth: "THE CLAIM", reality: "THE REALITY", cta: "Have an unanswered question? Contact us" },
+  es: { myth: "LA AFIRMACIÓN", reality: "LA REALIDAD", cta: "¿Tienes una pregunta sin respuesta? Contáctanos" },
+  fr: { myth: "L'AFFIRMATION", reality: "LA RÉALITÉ", cta: "Une question sans réponse ? Contactez-nous" },
+  de: { myth: "DIE BEHAUPTUNG", reality: "DIE REALITÄT", cta: "Eine unbeantwortete Frage? Kontaktieren Sie uns" },
+  pt: { myth: "A AFIRMAÇÃO", reality: "A REALIDADE", cta: "Tem uma pergunta sem resposta? Fale conosco" },
+  ru: { myth: "УТВЕРЖДЕНИЕ", reality: "РЕАЛЬНОСТЬ", cta: "Есть вопрос без ответа? Свяжитесь с нами" },
+  hi: { myth: "दावा", reality: "सच्चाई", cta: "कोई अनुत्तरित प्रश्न है? हमसे संपर्क करें" },
+  zh: { myth: "常见说法", reality: "事实真相", cta: "还有未解答的问题？联系我们" },
+  ja: { myth: "主張", reality: "真実", cta: "未解決の質問がありますか？お問い合わせください" },
 };
 
 export function MythPage({
@@ -47,7 +47,7 @@ export function MythPage({
 
   return (
     <div dir={isAr ? "rtl" : "ltr"} className="min-h-screen bg-background">
-      <SiteHeader lang={lang} />
+      <SiteHeader lang={lang === "ar" ? "ar" : "en"} />
       <main className="pt-28 pb-24 px-6">
         <section className="max-w-3xl mx-auto text-center mb-16">
           <div className="text-[10px] tracking-[0.4em] text-gold font-display uppercase mb-4">
