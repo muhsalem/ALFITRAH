@@ -47,7 +47,7 @@ export function MythPage({
 
   return (
     <div dir={isAr ? "rtl" : "ltr"} className="min-h-screen bg-background">
-      <SiteHeader lang={lang} />
+      <SiteHeader lang={lang === "ar" ? "ar" : "en"} />
       <main className="pt-28 pb-24 px-6">
         <section className="max-w-3xl mx-auto text-center mb-16">
           <div className="text-[10px] tracking-[0.4em] text-gold font-display uppercase mb-4">
