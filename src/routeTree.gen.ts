@@ -76,6 +76,7 @@ import { Route as HiWomenInIslamRouteImport } from './routes/hi.women-in-islam'
 import { Route as HiScienceQuranRouteImport } from './routes/hi.science-quran'
 import { Route as HiJihadRouteImport } from './routes/hi.jihad'
 import { Route as HiAtheismResponseRouteImport } from './routes/hi.atheism-response'
+import { Route as GiftTokenRouteImport } from './routes/gift.$token'
 import { Route as FrWomenInIslamRouteImport } from './routes/fr.women-in-islam'
 import { Route as FrScienceQuranRouteImport } from './routes/fr.science-quran'
 import { Route as FrJihadRouteImport } from './routes/fr.jihad'
@@ -444,6 +445,11 @@ const HiAtheismResponseRoute = HiAtheismResponseRouteImport.update({
   path: '/atheism-response',
   getParentRoute: () => HiRoute,
 } as any)
+const GiftTokenRoute = GiftTokenRouteImport.update({
+  id: '/gift/$token',
+  path: '/gift/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FrWomenInIslamRoute = FrWomenInIslamRouteImport.update({
   id: '/women-in-islam',
   path: '/women-in-islam',
@@ -682,6 +688,7 @@ export interface FileRoutesByFullPath {
   '/fr/jihad': typeof FrJihadRoute
   '/fr/science-quran': typeof FrScienceQuranRoute
   '/fr/women-in-islam': typeof FrWomenInIslamRoute
+  '/gift/$token': typeof GiftTokenRoute
   '/hi/atheism-response': typeof HiAtheismResponseRoute
   '/hi/jihad': typeof HiJihadRoute
   '/hi/science-quran': typeof HiScienceQuranRoute
@@ -783,6 +790,7 @@ export interface FileRoutesByTo {
   '/fr/jihad': typeof FrJihadRoute
   '/fr/science-quran': typeof FrScienceQuranRoute
   '/fr/women-in-islam': typeof FrWomenInIslamRoute
+  '/gift/$token': typeof GiftTokenRoute
   '/hi/atheism-response': typeof HiAtheismResponseRoute
   '/hi/jihad': typeof HiJihadRoute
   '/hi/science-quran': typeof HiScienceQuranRoute
@@ -885,6 +893,7 @@ export interface FileRoutesById {
   '/fr/jihad': typeof FrJihadRoute
   '/fr/science-quran': typeof FrScienceQuranRoute
   '/fr/women-in-islam': typeof FrWomenInIslamRoute
+  '/gift/$token': typeof GiftTokenRoute
   '/hi/atheism-response': typeof HiAtheismResponseRoute
   '/hi/jihad': typeof HiJihadRoute
   '/hi/science-quran': typeof HiScienceQuranRoute
@@ -988,6 +997,7 @@ export interface FileRouteTypes {
     | '/fr/jihad'
     | '/fr/science-quran'
     | '/fr/women-in-islam'
+    | '/gift/$token'
     | '/hi/atheism-response'
     | '/hi/jihad'
     | '/hi/science-quran'
@@ -1089,6 +1099,7 @@ export interface FileRouteTypes {
     | '/fr/jihad'
     | '/fr/science-quran'
     | '/fr/women-in-islam'
+    | '/gift/$token'
     | '/hi/atheism-response'
     | '/hi/jihad'
     | '/hi/science-quran'
@@ -1190,6 +1201,7 @@ export interface FileRouteTypes {
     | '/fr/jihad'
     | '/fr/science-quran'
     | '/fr/women-in-islam'
+    | '/gift/$token'
     | '/hi/atheism-response'
     | '/hi/jihad'
     | '/hi/science-quran'
@@ -1262,6 +1274,7 @@ export interface RootRouteChildren {
   WomenInIslamRoute: typeof WomenInIslamRoute
   ZhRoute: typeof ZhRouteWithChildren
   ApiChatRoute: typeof ApiChatRoute
+  GiftTokenRoute: typeof GiftTokenRoute
   NewMuslimManageRoute: typeof NewMuslimManageRoute
   NewMuslimPlanRoute: typeof NewMuslimPlanRoute
   NewMuslimDayDayRoute: typeof NewMuslimDayDayRoute
@@ -1738,6 +1751,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HiAtheismResponseRouteImport
       parentRoute: typeof HiRoute
     }
+    '/gift/$token': {
+      id: '/gift/$token'
+      path: '/gift/$token'
+      fullPath: '/gift/$token'
+      preLoaderRoute: typeof GiftTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/fr/women-in-islam': {
       id: '/fr/women-in-islam'
       path: '/women-in-islam'
@@ -2184,6 +2204,7 @@ const rootRouteChildren: RootRouteChildren = {
   WomenInIslamRoute: WomenInIslamRoute,
   ZhRoute: ZhRouteWithChildren,
   ApiChatRoute: ApiChatRoute,
+  GiftTokenRoute: GiftTokenRoute,
   NewMuslimManageRoute: NewMuslimManageRoute,
   NewMuslimPlanRoute: NewMuslimPlanRoute,
   NewMuslimDayDayRoute: NewMuslimDayDayRoute,
