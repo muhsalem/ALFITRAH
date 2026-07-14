@@ -180,8 +180,12 @@ function Index() {
         </div>
       </section>
 
+      {/* FIRST IMPRESSION — rotating convert quote + Al-Fatiha listener */}
+      <FirstImpression lang="ar" />
+
       {/* AYAH BANNER */}
       <section className="relative py-20 px-6 arabesque border-y border-border/50">
+
         <div className="max-w-4xl mx-auto text-center">
           <p className="font-arabic text-2xl md:text-4xl lg:text-5xl leading-[1.8] text-primary font-semibold text-balance">
             ﴿ وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ ﴾
