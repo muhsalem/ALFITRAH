@@ -36,6 +36,7 @@ import { Route as HinduismIslamRouteImport } from './routes/hinduism-islam'
 import { Route as HiRouteImport } from './routes/hi'
 import { Route as HereafterRouteImport } from './routes/hereafter'
 import { Route as HadithAuthorityRouteImport } from './routes/hadith-authority'
+import { Route as GiftSendRouteImport } from './routes/gift-send'
 import { Route as FrRouteImport } from './routes/fr'
 import { Route as ForChristiansRouteImport } from './routes/for-christians'
 import { Route as ForAtheistsRouteImport } from './routes/for-atheists'
@@ -75,6 +76,7 @@ import { Route as HiWomenInIslamRouteImport } from './routes/hi.women-in-islam'
 import { Route as HiScienceQuranRouteImport } from './routes/hi.science-quran'
 import { Route as HiJihadRouteImport } from './routes/hi.jihad'
 import { Route as HiAtheismResponseRouteImport } from './routes/hi.atheism-response'
+import { Route as GiftTokenRouteImport } from './routes/gift.$token'
 import { Route as FrWomenInIslamRouteImport } from './routes/fr.women-in-islam'
 import { Route as FrScienceQuranRouteImport } from './routes/fr.science-quran'
 import { Route as FrJihadRouteImport } from './routes/fr.jihad'
@@ -107,6 +109,7 @@ import { Route as DeJihadRouteImport } from './routes/de.jihad'
 import { Route as DeAtheismResponseRouteImport } from './routes/de.atheism-response'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as NewMuslimDayDayRouteImport } from './routes/new-muslim.day.$day'
+import { Route as GiftManageTokenRouteImport } from './routes/gift.manage.$token'
 
 const ZhRoute = ZhRouteImport.update({
   id: '/zh',
@@ -241,6 +244,11 @@ const HereafterRoute = HereafterRouteImport.update({
 const HadithAuthorityRoute = HadithAuthorityRouteImport.update({
   id: '/hadith-authority',
   path: '/hadith-authority',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GiftSendRoute = GiftSendRouteImport.update({
+  id: '/gift-send',
+  path: '/gift-send',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FrRoute = FrRouteImport.update({
@@ -438,6 +446,11 @@ const HiAtheismResponseRoute = HiAtheismResponseRouteImport.update({
   path: '/atheism-response',
   getParentRoute: () => HiRoute,
 } as any)
+const GiftTokenRoute = GiftTokenRouteImport.update({
+  id: '/gift/$token',
+  path: '/gift/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FrWomenInIslamRoute = FrWomenInIslamRouteImport.update({
   id: '/women-in-islam',
   path: '/women-in-islam',
@@ -598,6 +611,11 @@ const NewMuslimDayDayRoute = NewMuslimDayDayRouteImport.update({
   path: '/new-muslim/day/$day',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GiftManageTokenRoute = GiftManageTokenRouteImport.update({
+  id: '/gift/manage/$token',
+  path: '/gift/manage/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -617,6 +635,7 @@ export interface FileRoutesByFullPath {
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
+  '/gift-send': typeof GiftSendRoute
   '/hadith-authority': typeof HadithAuthorityRoute
   '/hereafter': typeof HereafterRoute
   '/hi': typeof HiRouteWithChildren
@@ -675,6 +694,7 @@ export interface FileRoutesByFullPath {
   '/fr/jihad': typeof FrJihadRoute
   '/fr/science-quran': typeof FrScienceQuranRoute
   '/fr/women-in-islam': typeof FrWomenInIslamRoute
+  '/gift/$token': typeof GiftTokenRoute
   '/hi/atheism-response': typeof HiAtheismResponseRoute
   '/hi/jihad': typeof HiJihadRoute
   '/hi/science-quran': typeof HiScienceQuranRoute
@@ -697,6 +717,7 @@ export interface FileRoutesByFullPath {
   '/zh/jihad': typeof ZhJihadRoute
   '/zh/science-quran': typeof ZhScienceQuranRoute
   '/zh/women-in-islam': typeof ZhWomenInIslamRoute
+  '/gift/manage/$token': typeof GiftManageTokenRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
 }
 export interface FileRoutesByTo {
@@ -717,6 +738,7 @@ export interface FileRoutesByTo {
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
+  '/gift-send': typeof GiftSendRoute
   '/hadith-authority': typeof HadithAuthorityRoute
   '/hereafter': typeof HereafterRoute
   '/hi': typeof HiRouteWithChildren
@@ -775,6 +797,7 @@ export interface FileRoutesByTo {
   '/fr/jihad': typeof FrJihadRoute
   '/fr/science-quran': typeof FrScienceQuranRoute
   '/fr/women-in-islam': typeof FrWomenInIslamRoute
+  '/gift/$token': typeof GiftTokenRoute
   '/hi/atheism-response': typeof HiAtheismResponseRoute
   '/hi/jihad': typeof HiJihadRoute
   '/hi/science-quran': typeof HiScienceQuranRoute
@@ -797,6 +820,7 @@ export interface FileRoutesByTo {
   '/zh/jihad': typeof ZhJihadRoute
   '/zh/science-quran': typeof ZhScienceQuranRoute
   '/zh/women-in-islam': typeof ZhWomenInIslamRoute
+  '/gift/manage/$token': typeof GiftManageTokenRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
 }
 export interface FileRoutesById {
@@ -818,6 +842,7 @@ export interface FileRoutesById {
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
+  '/gift-send': typeof GiftSendRoute
   '/hadith-authority': typeof HadithAuthorityRoute
   '/hereafter': typeof HereafterRoute
   '/hi': typeof HiRouteWithChildren
@@ -876,6 +901,7 @@ export interface FileRoutesById {
   '/fr/jihad': typeof FrJihadRoute
   '/fr/science-quran': typeof FrScienceQuranRoute
   '/fr/women-in-islam': typeof FrWomenInIslamRoute
+  '/gift/$token': typeof GiftTokenRoute
   '/hi/atheism-response': typeof HiAtheismResponseRoute
   '/hi/jihad': typeof HiJihadRoute
   '/hi/science-quran': typeof HiScienceQuranRoute
@@ -898,6 +924,7 @@ export interface FileRoutesById {
   '/zh/jihad': typeof ZhJihadRoute
   '/zh/science-quran': typeof ZhScienceQuranRoute
   '/zh/women-in-islam': typeof ZhWomenInIslamRoute
+  '/gift/manage/$token': typeof GiftManageTokenRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
 }
 export interface FileRouteTypes {
@@ -920,6 +947,7 @@ export interface FileRouteTypes {
     | '/for-atheists'
     | '/for-christians'
     | '/fr'
+    | '/gift-send'
     | '/hadith-authority'
     | '/hereafter'
     | '/hi'
@@ -978,6 +1006,7 @@ export interface FileRouteTypes {
     | '/fr/jihad'
     | '/fr/science-quran'
     | '/fr/women-in-islam'
+    | '/gift/$token'
     | '/hi/atheism-response'
     | '/hi/jihad'
     | '/hi/science-quran'
@@ -1000,6 +1029,7 @@ export interface FileRouteTypes {
     | '/zh/jihad'
     | '/zh/science-quran'
     | '/zh/women-in-islam'
+    | '/gift/manage/$token'
     | '/new-muslim/day/$day'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -1020,6 +1050,7 @@ export interface FileRouteTypes {
     | '/for-atheists'
     | '/for-christians'
     | '/fr'
+    | '/gift-send'
     | '/hadith-authority'
     | '/hereafter'
     | '/hi'
@@ -1078,6 +1109,7 @@ export interface FileRouteTypes {
     | '/fr/jihad'
     | '/fr/science-quran'
     | '/fr/women-in-islam'
+    | '/gift/$token'
     | '/hi/atheism-response'
     | '/hi/jihad'
     | '/hi/science-quran'
@@ -1100,6 +1132,7 @@ export interface FileRouteTypes {
     | '/zh/jihad'
     | '/zh/science-quran'
     | '/zh/women-in-islam'
+    | '/gift/manage/$token'
     | '/new-muslim/day/$day'
   id:
     | '__root__'
@@ -1120,6 +1153,7 @@ export interface FileRouteTypes {
     | '/for-atheists'
     | '/for-christians'
     | '/fr'
+    | '/gift-send'
     | '/hadith-authority'
     | '/hereafter'
     | '/hi'
@@ -1178,6 +1212,7 @@ export interface FileRouteTypes {
     | '/fr/jihad'
     | '/fr/science-quran'
     | '/fr/women-in-islam'
+    | '/gift/$token'
     | '/hi/atheism-response'
     | '/hi/jihad'
     | '/hi/science-quran'
@@ -1200,6 +1235,7 @@ export interface FileRouteTypes {
     | '/zh/jihad'
     | '/zh/science-quran'
     | '/zh/women-in-islam'
+    | '/gift/manage/$token'
     | '/new-muslim/day/$day'
   fileRoutesById: FileRoutesById
 }
@@ -1221,6 +1257,7 @@ export interface RootRouteChildren {
   ForAtheistsRoute: typeof ForAtheistsRoute
   ForChristiansRoute: typeof ForChristiansRoute
   FrRoute: typeof FrRouteWithChildren
+  GiftSendRoute: typeof GiftSendRoute
   HadithAuthorityRoute: typeof HadithAuthorityRoute
   HereafterRoute: typeof HereafterRoute
   HiRoute: typeof HiRouteWithChildren
@@ -1249,8 +1286,10 @@ export interface RootRouteChildren {
   WomenInIslamRoute: typeof WomenInIslamRoute
   ZhRoute: typeof ZhRouteWithChildren
   ApiChatRoute: typeof ApiChatRoute
+  GiftTokenRoute: typeof GiftTokenRoute
   NewMuslimManageRoute: typeof NewMuslimManageRoute
   NewMuslimPlanRoute: typeof NewMuslimPlanRoute
+  GiftManageTokenRoute: typeof GiftManageTokenRoute
   NewMuslimDayDayRoute: typeof NewMuslimDayDayRoute
 }
 
@@ -1443,6 +1482,13 @@ declare module '@tanstack/react-router' {
       path: '/hadith-authority'
       fullPath: '/hadith-authority'
       preLoaderRoute: typeof HadithAuthorityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gift-send': {
+      id: '/gift-send'
+      path: '/gift-send'
+      fullPath: '/gift-send'
+      preLoaderRoute: typeof GiftSendRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fr': {
@@ -1718,6 +1764,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HiAtheismResponseRouteImport
       parentRoute: typeof HiRoute
     }
+    '/gift/$token': {
+      id: '/gift/$token'
+      path: '/gift/$token'
+      fullPath: '/gift/$token'
+      preLoaderRoute: typeof GiftTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/fr/women-in-islam': {
       id: '/fr/women-in-islam'
       path: '/women-in-islam'
@@ -1942,6 +1995,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewMuslimDayDayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gift/manage/$token': {
+      id: '/gift/manage/$token'
+      path: '/gift/manage/$token'
+      fullPath: '/gift/manage/$token'
+      preLoaderRoute: typeof GiftManageTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -2135,6 +2195,7 @@ const rootRouteChildren: RootRouteChildren = {
   ForAtheistsRoute: ForAtheistsRoute,
   ForChristiansRoute: ForChristiansRoute,
   FrRoute: FrRouteWithChildren,
+  GiftSendRoute: GiftSendRoute,
   HadithAuthorityRoute: HadithAuthorityRoute,
   HereafterRoute: HereafterRoute,
   HiRoute: HiRouteWithChildren,
@@ -2163,8 +2224,10 @@ const rootRouteChildren: RootRouteChildren = {
   WomenInIslamRoute: WomenInIslamRoute,
   ZhRoute: ZhRouteWithChildren,
   ApiChatRoute: ApiChatRoute,
+  GiftTokenRoute: GiftTokenRoute,
   NewMuslimManageRoute: NewMuslimManageRoute,
   NewMuslimPlanRoute: NewMuslimPlanRoute,
+  GiftManageTokenRoute: GiftManageTokenRoute,
   NewMuslimDayDayRoute: NewMuslimDayDayRoute,
 }
 export const routeTree = rootRouteImport
