@@ -32,6 +32,7 @@ import { PreConversionFAQ } from "@/components/site/PreConversionFAQ";
 import { BeginnerSchedule } from "@/components/site/BeginnerSchedule";
 import { VideoStories } from "@/components/site/VideoStories";
 import { FirstImpression } from "@/components/site/FirstImpression";
+import { InteractiveStory } from "@/components/site/InteractiveStory";
 import {
   PersonaProvider,
   PersonaOnly,
