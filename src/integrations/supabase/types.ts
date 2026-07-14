@@ -185,6 +185,54 @@ export type Database = {
         }
         Relationships: []
       }
+      gift_invites: {
+        Row: {
+          created_at: string
+          id: string
+          journey_path: string
+          lang: string
+          last_visited_at: string | null
+          message: string
+          opened_at: string | null
+          recipient_email: string | null
+          recipient_name: string | null
+          sender_email: string | null
+          sender_name: string
+          token: string
+          visit_count: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          journey_path?: string
+          lang?: string
+          last_visited_at?: string | null
+          message: string
+          opened_at?: string | null
+          recipient_email?: string | null
+          recipient_name?: string | null
+          sender_email?: string | null
+          sender_name: string
+          token: string
+          visit_count?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          journey_path?: string
+          lang?: string
+          last_visited_at?: string | null
+          message?: string
+          opened_at?: string | null
+          recipient_email?: string | null
+          recipient_name?: string | null
+          sender_email?: string | null
+          sender_name?: string
+          token?: string
+          visit_count?: number
+        }
+        Relationships: []
+      }
       gift_requests: {
         Row: {
           address: string | null
