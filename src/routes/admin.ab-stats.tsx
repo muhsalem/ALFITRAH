@@ -182,7 +182,7 @@ function AbStatsPage() {
               if (!ca?.impressions || !cb?.impressions) return null;
               const p1 = ca.rate, p2 = cb.rate;
               const n1 = ca.impressions, n2 = cb.impressions;
-              const p = (ca.journeyStarts + cb.journeyStarts) / (n1 + n2);
+              const p = (ca.conversions + cb.conversions) / (n1 + n2);
               const se = Math.sqrt(p * (1 - p) * (1 / n1 + 1 / n2));
               const z = se > 0 ? (p2 - p1) / se : 0;
               const absZ = Math.abs(z);
