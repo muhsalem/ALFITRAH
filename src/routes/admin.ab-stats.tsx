@@ -165,6 +165,14 @@ function AbStatsPage() {
               <RefreshCw className={`h-4 w-4 me-1 ${loading ? "animate-spin" : ""}`} />
               تحديث
             </Button>
+            <Button
+              variant="outline"
+              onClick={() => exportSummaryCsv(stats, selectedKey, primaryEvent, fromIso, toIsoStr)}
+              disabled={!stats || variants.length === 0}
+            >
+              <Download className="h-4 w-4 me-1" />
+              تصدير CSV
+            </Button>
           </div>
         </div>
 
