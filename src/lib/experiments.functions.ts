@@ -112,6 +112,7 @@ export const upsertExperiment = createServerFn({ method: "POST" })
       name: data.name,
       description: data.description ?? null,
       variants: data.variants,
+      weights: data.weights ?? [],
       active: data.active,
       start_at: data.start_at ?? null,
       end_at: data.end_at ?? null,
