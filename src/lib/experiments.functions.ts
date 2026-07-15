@@ -78,7 +78,7 @@ export const getActiveExperiments = createServerFn({ method: "GET" }).handler(
     const nowIso = new Date().toISOString();
     const { data, error } = await supabaseAdmin
       .from("ab_experiments")
-      .select("key,variants,weights,active,start_at,end_at")
+      .select("key,variants,weights,active,start_at,end_at,primary_event")
       .eq("active", true);
     if (error) {
       console.error("[experiments] active read failed", error);
@@ -96,6 +96,7 @@ export const getActiveExperiments = createServerFn({ method: "GET" }).handler(
         weights: ((r as { weights?: number[] }).weights ?? []) as number[],
         start_at: (r.start_at as string | null) ?? null,
         end_at: (r.end_at as string | null) ?? null,
+        primary_event: ((r as { primary_event?: string | null }).primary_event ?? null),
       }));
   },
 );
