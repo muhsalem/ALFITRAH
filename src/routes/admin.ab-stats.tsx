@@ -729,9 +729,13 @@ function TimelineChart({ timeline }: { timeline: AbTimelinePoint[] }) {
 function ConversionRateChart({
   experimentKey,
   primaryEvent,
+  from,
+  to,
 }: {
   experimentKey: string;
   primaryEvent: string;
+  from?: string;
+  to?: string;
 }) {
   const [granularity, setGranularity] = useState<"day" | "week">("day");
   const [days, setDays] = useState(30);
@@ -746,7 +750,7 @@ function ConversionRateChart({
       setErr(null);
       try {
         const s = await getConversionSeries({
-          data: { experiment: experimentKey, granularity, days, primaryEvent },
+          data: { experiment: experimentKey, granularity, days, primaryEvent, from, to },
         });
         if (!cancelled) setSeries(s);
       } catch (e) {
