@@ -305,5 +305,13 @@ export const listEvents = createServerFn({ method: "GET" })
     if (data.to) q = q.lte("created_at", data.to);
     const { data: rows, error } = await q;
     if (error) throw new Error(error.message);
-    return (rows ?? []) as EventRow[];
+    return (rows ?? []).map((r) => ({
+      id: String(r.id),
+      visitor_id: String(r.visitor_id),
+      experiment: String(r.experiment),
+      variant: String(r.variant),
+      event: String(r.event),
+      meta: r.meta == null ? null : JSON.stringify(r.meta),
+      created_at: String(r.created_at),
+    }));
   });
