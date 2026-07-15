@@ -53,6 +53,7 @@ export type Database = {
           id: string
           key: string
           name: string
+          primary_event: string | null
           start_at: string | null
           updated_at: string
           variants: string[]
@@ -66,6 +67,7 @@ export type Database = {
           id?: string
           key: string
           name: string
+          primary_event?: string | null
           start_at?: string | null
           updated_at?: string
           variants?: string[]
@@ -79,6 +81,7 @@ export type Database = {
           id?: string
           key?: string
           name?: string
+          primary_event?: string | null
           start_at?: string | null
           updated_at?: string
           variants?: string[]
