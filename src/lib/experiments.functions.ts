@@ -266,3 +266,52 @@ export const listAssignments = createServerFn({ method: "GET" })
       .sort((a, b) => b.last_seen.localeCompare(a.last_seen))
       .slice(0, data.limit);
   });
+
+export type EventRow = {
+  id: string;
+  visitor_id: string;
+  experiment: string;
+  variant: string;
+  event: string;
+  meta: string | null;
+  created_at: string;
+};
+
+export const listEvents = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: unknown) =>
+    z
+      .object({
+        experiment: z.string().trim().min(1).max(64),
+        variant: z.string().trim().max(16).optional(),
+        from: z.string().datetime().optional(),
+        to: z.string().datetime().optional(),
+        limit: z.number().int().min(1).max(50000).optional().default(10000),
+      })
+      .parse(data),
+  )
+  .handler(async ({ data }): Promise<EventRow[]> => {
+    const { supabaseAdmin } = await import(
+      "@/integrations/supabase/client.server"
+    );
+    let q = supabaseAdmin
+      .from("ab_events")
+      .select("id,visitor_id,experiment,variant,event,meta,created_at")
+      .eq("experiment", data.experiment)
+      .order("created_at", { ascending: false })
+      .limit(data.limit);
+    if (data.variant) q = q.eq("variant", data.variant);
+    if (data.from) q = q.gte("created_at", data.from);
+    if (data.to) q = q.lte("created_at", data.to);
+    const { data: rows, error } = await q;
+    if (error) throw new Error(error.message);
+    return (rows ?? []).map((r) => ({
+      id: String(r.id),
+      visitor_id: String(r.visitor_id),
+      experiment: String(r.experiment),
+      variant: String(r.variant),
+      event: String(r.event),
+      meta: r.meta == null ? null : JSON.stringify(r.meta),
+      created_at: String(r.created_at),
+    }));
+  });

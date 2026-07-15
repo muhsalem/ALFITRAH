@@ -13,6 +13,7 @@ import {
   toggleExperiment,
   deleteExperiment,
   listAssignments,
+  listEvents,
   ALLOWED_PRIMARY_EVENTS,
   type Experiment,
   type AssignmentRow,
@@ -28,6 +29,7 @@ import {
   Search,
   Copy,
   Bug,
+  Download,
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/experiments")({
@@ -511,6 +513,8 @@ function ExperimentsAdminPage() {
 
         <AssignmentsDebugPanel rows={rows} />
 
+        <EventsExportPanel rows={rows} />
+
 
         <p className="text-xs text-muted-foreground mt-8">
           ملاحظة: يتم تطبيق الإيقاف على المتصفح خلال دقيقة تقريبًا (يُقرأ عند
@@ -773,6 +777,172 @@ function AssignmentsDebugPanel({ rows }: { rows: Experiment[] }) {
           </table>
         </div>
       )}
+    </section>
+  );
+}
+
+function toCsv(rows: Array<Record<string, unknown>>, headers: string[]): string {
+  const esc = (v: unknown) => {
+    if (v == null) return "";
+    const s = String(v);
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const head = headers.join(",");
+  const body = rows.map((r) => headers.map((h) => esc(r[h])).join(",")).join("\n");
+  return head + "\n" + body;
+}
+
+function download(filename: string, content: string) {
+  const blob = new Blob(["\uFEFF" + content], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function toDatetimeLocal(iso: string): string {
+  const d = new Date(iso);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function EventsExportPanel({ rows }: { rows: Experiment[] }) {
+  const [expKey, setExpKey] = useState<string>("");
+  const [variant, setVariant] = useState<string>("");
+  const [from, setFrom] = useState<string>(() =>
+    toDatetimeLocal(new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString()),
+  );
+  const [to, setTo] = useState<string>(() => toDatetimeLocal(new Date().toISOString()));
+  const [limit, setLimit] = useState(10000);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const [lastCount, setLastCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!expKey && rows.length) setExpKey(rows[0].key);
+  }, [rows, expKey]);
+
+  const selected = rows.find((r) => r.key === expKey);
+  const variants = selected?.variants ?? [];
+
+  async function handleExport() {
+    if (!expKey) return;
+    setBusy(true);
+    setErr(null);
+    setLastCount(null);
+    try {
+      const payload: {
+        experiment: string;
+        variant?: string;
+        from?: string;
+        to?: string;
+        limit: number;
+      } = { experiment: expKey, limit };
+      if (variant) payload.variant = variant;
+      if (from) payload.from = new Date(from).toISOString();
+      if (to) payload.to = new Date(to).toISOString();
+      const events = await listEvents({ data: payload });
+      setLastCount(events.length);
+      const csv = toCsv(
+        events as unknown as Array<Record<string, unknown>>,
+        ["created_at", "experiment", "variant", "event", "visitor_id", "meta", "id"],
+      );
+      const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+      const suffix = variant ? `-${variant}` : "";
+      download(`ab_events-${expKey}${suffix}-${stamp}.csv`, csv);
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "فشل التصدير");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="mt-10 border rounded-lg p-4 bg-card/40">
+      <div className="flex items-center gap-2 mb-4">
+        <Download className="h-5 w-5 text-primary" />
+        <h2 className="text-lg font-semibold">تصدير أحداث CSV</h2>
+      </div>
+      <div className="grid gap-3 md:grid-cols-5">
+        <div>
+          <Label className="text-xs">التجربة</Label>
+          <select
+            value={expKey}
+            onChange={(e) => {
+              setExpKey(e.target.value);
+              setVariant("");
+            }}
+            className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm"
+          >
+            {rows.map((r) => (
+              <option key={r.id} value={r.key}>
+                {r.name} ({r.key})
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <Label className="text-xs">المتغيّر</Label>
+          <select
+            value={variant}
+            onChange={(e) => setVariant(e.target.value)}
+            className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm"
+          >
+            <option value="">الكل</option>
+            {variants.map((v) => (
+              <option key={v} value={v}>
+                {v}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <Label className="text-xs">من</Label>
+          <Input
+            type="datetime-local"
+            value={from}
+            onChange={(e) => setFrom(e.target.value)}
+          />
+        </div>
+        <div>
+          <Label className="text-xs">إلى</Label>
+          <Input
+            type="datetime-local"
+            value={to}
+            onChange={(e) => setTo(e.target.value)}
+          />
+        </div>
+        <div>
+          <Label className="text-xs">الحد الأقصى</Label>
+          <Input
+            type="number"
+            min={1}
+            max={50000}
+            value={limit}
+            onChange={(e) => setLimit(Math.min(50000, Math.max(1, Number(e.target.value) || 1)))}
+          />
+        </div>
+      </div>
+      <div className="flex items-center gap-3 mt-4">
+        <Button onClick={handleExport} disabled={busy || !expKey}>
+          <Download className="h-4 w-4 mr-2" />
+          {busy ? "جاري التصدير…" : "تنزيل CSV"}
+        </Button>
+        {lastCount != null && (
+          <span className="text-sm text-muted-foreground">
+            تم تصدير {lastCount.toLocaleString("ar-EG")} حدث
+          </span>
+        )}
+        {err && <span className="text-sm text-destructive">{err}</span>}
+      </div>
+      <p className="text-xs text-muted-foreground mt-3">
+        الأعمدة: created_at, experiment, variant, event, visitor_id, meta (JSON), id.
+        الحد الأقصى 50,000 صف لكل تصدير.
+      </p>
     </section>
   );
 }
