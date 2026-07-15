@@ -486,6 +486,9 @@ function ExperimentsAdminPage() {
           </div>
         </section>
 
+        <AssignmentsDebugPanel rows={rows} />
+
+
         <p className="text-xs text-muted-foreground mt-8">
           ملاحظة: يتم تطبيق الإيقاف على المتصفح خلال دقيقة تقريبًا (يُقرأ عند
           أوّل حدث بعد إعادة تحميل الصفحة). الأحداث السابقة تبقى محفوظة لعرضها
