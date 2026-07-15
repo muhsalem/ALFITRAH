@@ -178,6 +178,7 @@ function ExperimentsAdminPage() {
           active: form.active,
           start_at: fromLocalInput(form.start_at),
           end_at: fromLocalInput(form.end_at),
+          primary_event: form.primary_event.trim() || null,
         },
       });
       reset();
