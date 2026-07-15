@@ -225,7 +225,99 @@ function AbStatsPage() {
               })}
             </div>
 
+            {/* Funnel chart */}
+            <div className="rounded-2xl border border-border/60 bg-card/50 p-5 mb-8">
+              <h2 className="text-lg font-bold mb-1">مسار التحويل (Funnel)</h2>
+              <p className="text-xs text-muted-foreground mb-5">
+                مشاهدة → تفاعل (فاتحة/شهادات) → نقر «ابدأ الرحلة» → دخول
+                صفحة المسار. النِّسب محسوبة من قمّة القمع لكل متغيّر.
+              </p>
+              <div className={`grid gap-6 ${variants.length > 1 ? "md:grid-cols-2" : ""}`}>
+                {variants.map((v) => {
+                  const t = stats.totals[v] ?? {};
+                  const steps = [
+                    { key: "impression", label: "مشاهدة القسم", count: t.impression ?? 0 },
+                    {
+                      key: "engage",
+                      label: "تفاعل (فاتحة/شهادات)",
+                      count: (t.fatiha_play ?? 0) + (t.quote_click ?? 0),
+                    },
+                    {
+                      key: "cta",
+                      label: "نقر «ابدأ الرحلة»",
+                      count: t.cta_journey_click ?? 0,
+                    },
+                    {
+                      key: "journey_start",
+                      label: "دخول صفحة المسار",
+                      count: t.journey_start ?? 0,
+                    },
+                  ];
+                  const top = Math.max(steps[0].count, 1);
+                  return (
+                    <div key={v} className="space-y-2">
+                      <div className="text-sm font-semibold mb-2">
+                        المتغيّر {v} —{" "}
+                        <span className="text-muted-foreground font-normal">
+                          {v === "A" ? "الشهادات أوّلًا" : "الفاتحة أوّلًا"}
+                        </span>
+                      </div>
+                      {steps.map((s, i) => {
+                        const pctOfTop = (s.count / top) * 100;
+                        const prev = i > 0 ? steps[i - 1].count : s.count;
+                        const dropRate = prev > 0 ? ((prev - s.count) / prev) * 100 : 0;
+                        const conv = top > 0 ? (s.count / top) * 100 : 0;
+                        const worstDrop = i > 0 && dropRate >= 60 && prev >= 20;
+                        return (
+                          <div key={s.key}>
+                            <div className="flex items-baseline justify-between text-xs mb-1">
+                              <span className="font-medium">{s.label}</span>
+                              <span className="tabular-nums text-muted-foreground">
+                                {s.count} · {conv.toFixed(1)}%
+                                {i > 0 && (
+                                  <span className={`ms-2 ${worstDrop ? "text-destructive font-bold" : ""}`}>
+                                    ▼ {dropRate.toFixed(0)}%
+                                  </span>
+                                )}
+                              </span>
+                            </div>
+                            <div className="h-6 rounded-md bg-muted overflow-hidden">
+                              <div
+                                className={`h-full transition-all ${
+                                  i === steps.length - 1
+                                    ? "bg-gradient-to-l from-gold to-primary"
+                                    : "bg-gradient-to-l from-primary to-primary/50"
+                                }`}
+                                style={{ width: `${Math.max(pctOfTop, 2)}%` }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                      {(() => {
+                        const drops = steps.slice(1).map((s, i) => ({
+                          label: `${steps[i].label} → ${s.label}`,
+                          rate: steps[i].count > 0 ? ((steps[i].count - s.count) / steps[i].count) * 100 : 0,
+                          prev: steps[i].count,
+                        }));
+                        const worst = drops
+                          .filter((d) => d.prev >= 20)
+                          .sort((a, b) => b.rate - a.rate)[0];
+                        if (!worst) return null;
+                        return (
+                          <div className="mt-3 text-xs rounded-lg border border-destructive/30 bg-destructive/5 p-2">
+                            أكبر هبوط: <b>{worst.label}</b> ({worst.rate.toFixed(0)}%)
+                          </div>
+                        );
+                      })()}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
             {/* Detailed table */}
+
             <div className="rounded-2xl border border-border/60 overflow-hidden">
               <table className="w-full text-sm">
                 <thead className="bg-muted/40">
