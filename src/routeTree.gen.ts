@@ -111,6 +111,7 @@ import { Route as DeScienceQuranRouteImport } from './routes/de.science-quran'
 import { Route as DeJihadRouteImport } from './routes/de.jihad'
 import { Route as DeAtheismResponseRouteImport } from './routes/de.atheism-response'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as AdminExperimentsRouteImport } from './routes/admin.experiments'
 import { Route as AdminAbStatsRouteImport } from './routes/admin.ab-stats'
 import { Route as NewMuslimDayDayRouteImport } from './routes/new-muslim.day.$day'
 import { Route as GiftManageTokenRouteImport } from './routes/gift.manage.$token'
@@ -625,6 +626,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminExperimentsRoute = AdminExperimentsRouteImport.update({
+  id: '/admin/experiments',
+  path: '/admin/experiments',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminAbStatsRoute = AdminAbStatsRouteImport.update({
   id: '/admin/ab-stats',
   path: '/admin/ab-stats',
@@ -690,6 +696,7 @@ export interface FileRoutesByFullPath {
   '/women-in-islam': typeof WomenInIslamRoute
   '/zh': typeof ZhRouteWithChildren
   '/admin/ab-stats': typeof AdminAbStatsRoute
+  '/admin/experiments': typeof AdminExperimentsRoute
   '/api/chat': typeof ApiChatRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
   '/de/jihad': typeof DeJihadRoute
@@ -797,6 +804,7 @@ export interface FileRoutesByTo {
   '/women-in-islam': typeof WomenInIslamRoute
   '/zh': typeof ZhRouteWithChildren
   '/admin/ab-stats': typeof AdminAbStatsRoute
+  '/admin/experiments': typeof AdminExperimentsRoute
   '/api/chat': typeof ApiChatRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
   '/de/jihad': typeof DeJihadRoute
@@ -905,6 +913,7 @@ export interface FileRoutesById {
   '/women-in-islam': typeof WomenInIslamRoute
   '/zh': typeof ZhRouteWithChildren
   '/admin/ab-stats': typeof AdminAbStatsRoute
+  '/admin/experiments': typeof AdminExperimentsRoute
   '/api/chat': typeof ApiChatRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
   '/de/jihad': typeof DeJihadRoute
@@ -1014,6 +1023,7 @@ export interface FileRouteTypes {
     | '/women-in-islam'
     | '/zh'
     | '/admin/ab-stats'
+    | '/admin/experiments'
     | '/api/chat'
     | '/de/atheism-response'
     | '/de/jihad'
@@ -1121,6 +1131,7 @@ export interface FileRouteTypes {
     | '/women-in-islam'
     | '/zh'
     | '/admin/ab-stats'
+    | '/admin/experiments'
     | '/api/chat'
     | '/de/atheism-response'
     | '/de/jihad'
@@ -1228,6 +1239,7 @@ export interface FileRouteTypes {
     | '/women-in-islam'
     | '/zh'
     | '/admin/ab-stats'
+    | '/admin/experiments'
     | '/api/chat'
     | '/de/atheism-response'
     | '/de/jihad'
@@ -1336,6 +1348,7 @@ export interface RootRouteChildren {
   WomenInIslamRoute: typeof WomenInIslamRoute
   ZhRoute: typeof ZhRouteWithChildren
   AdminAbStatsRoute: typeof AdminAbStatsRoute
+  AdminExperimentsRoute: typeof AdminExperimentsRoute
   ApiChatRoute: typeof ApiChatRoute
   GiftTokenRoute: typeof GiftTokenRoute
   NewMuslimManageRoute: typeof NewMuslimManageRoute
@@ -2060,6 +2073,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/experiments': {
+      id: '/admin/experiments'
+      path: '/admin/experiments'
+      fullPath: '/admin/experiments'
+      preLoaderRoute: typeof AdminExperimentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/ab-stats': {
       id: '/admin/ab-stats'
       path: '/admin/ab-stats'
@@ -2316,6 +2336,7 @@ const rootRouteChildren: RootRouteChildren = {
   WomenInIslamRoute: WomenInIslamRoute,
   ZhRoute: ZhRouteWithChildren,
   AdminAbStatsRoute: AdminAbStatsRoute,
+  AdminExperimentsRoute: AdminExperimentsRoute,
   ApiChatRoute: ApiChatRoute,
   GiftTokenRoute: GiftTokenRoute,
   NewMuslimManageRoute: NewMuslimManageRoute,
