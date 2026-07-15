@@ -40,6 +40,7 @@ type FormState = {
   name: string;
   description: string;
   variantsCsv: string;
+  weightsCsv: string;
   active: boolean;
   start_at: string; // datetime-local
   end_at: string;
@@ -50,6 +51,7 @@ const EMPTY: FormState = {
   name: "",
   description: "",
   variantsCsv: "A, B",
+  weightsCsv: "50, 50",
   active: true,
   start_at: "",
   end_at: "",
