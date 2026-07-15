@@ -291,7 +291,8 @@ function AbStatsPage() {
             </div>
 
 
-            {/* Funnel chart */}
+            {/* Funnel chart — first_impression only */}
+            {selectedKey === "first_impression_v1" && (
             <div className="rounded-2xl border border-border/60 bg-card/50 p-5 mb-8">
               <h2 className="text-lg font-bold mb-1">مسار التحويل (Funnel)</h2>
               <p className="text-xs text-muted-foreground mb-5">
