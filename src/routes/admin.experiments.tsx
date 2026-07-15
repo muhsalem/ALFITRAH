@@ -469,7 +469,8 @@ function ExperimentsAdminPage() {
                       </p>
                     )}
                     <div className="text-xs text-muted-foreground mt-1">
-                      من: {fmtDate(r.start_at)} · إلى: {fmtDate(r.end_at)}
+                      من: {fmtDate(r.start_at)} · إلى: {fmtDate(r.end_at)} · حدث النجاح:{" "}
+                      <code dir="ltr">{r.primary_event ?? "journey_start"}</code>
                     </div>
                   </div>
                   <div className="flex gap-2 shrink-0">
