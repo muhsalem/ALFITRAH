@@ -48,8 +48,9 @@ type FormState = {
   variantsCsv: string;
   weightsCsv: string;
   active: boolean;
-  start_at: string; // datetime-local
+  start_at: string;
   end_at: string;
+  primary_event: string;
 };
 
 const EMPTY: FormState = {
@@ -61,6 +62,7 @@ const EMPTY: FormState = {
   active: true,
   start_at: "",
   end_at: "",
+  primary_event: "journey_start",
 };
 
 function toLocalInput(iso: string | null): string {
