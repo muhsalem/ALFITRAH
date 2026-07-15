@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, TrendingUp } from "lucide-react";
-import { getAbStats, type AbStats } from "@/lib/ab.functions";
+import { getAbStats, type AbStats, type AbTimelinePoint } from "@/lib/ab.functions";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/admin/ab-stats")({
@@ -316,7 +316,12 @@ function AbStatsPage() {
               </div>
             </div>
 
+            {/* Timeline chart */}
+            <TimelineChart timeline={stats.timeline} />
+
             {/* Detailed table */}
+
+
 
             <div className="rounded-2xl border border-border/60 overflow-hidden">
               <table className="w-full text-sm">
@@ -363,3 +368,209 @@ function AbStatsPage() {
     </div>
   );
 }
+
+const TIMELINE_EVENTS = [
+  { key: "assigned", label: "تعيين", color: "hsl(var(--muted-foreground))" },
+  { key: "impression", label: "مشاهدة", color: "hsl(var(--primary))" },
+  { key: "journey_start", label: "بدء المسار", color: "hsl(var(--gold, 45 90% 55%))" },
+] as const;
+
+function TimelineChart({ timeline }: { timeline: AbTimelinePoint[] }) {
+  const [granularity, setGranularity] = useState<"hour" | "day">("hour");
+
+  if (!timeline || timeline.length === 0) {
+    return (
+      <div className="rounded-2xl border border-border/60 bg-card/50 p-5 mb-8">
+        <h2 className="text-lg font-bold mb-1">المخطط الزمني</h2>
+        <p className="text-xs text-muted-foreground">لا توجد بيانات بعد.</p>
+      </div>
+    );
+  }
+
+  // Aggregate to selected granularity
+  const bucketMap = new Map<string, Record<string, number>>();
+  for (const p of timeline) {
+    const d = new Date(p.bucket);
+    if (granularity === "day") d.setUTCHours(0, 0, 0, 0);
+    const key = d.toISOString();
+    let b = bucketMap.get(key);
+    if (!b) {
+      b = {};
+      bucketMap.set(key, b);
+    }
+    for (const [ev, n] of Object.entries(p.counts)) {
+      b[ev] = (b[ev] || 0) + n;
+    }
+  }
+  // Fill gaps
+  const keys = Array.from(bucketMap.keys()).sort();
+  const first = new Date(keys[0]);
+  const last = new Date(keys[keys.length - 1]);
+  const stepMs = granularity === "hour" ? 3_600_000 : 86_400_000;
+  const filled: { bucket: string; counts: Record<string, number> }[] = [];
+  for (let t = first.getTime(); t <= last.getTime(); t += stepMs) {
+    const key = new Date(t).toISOString();
+    filled.push({ bucket: key, counts: bucketMap.get(key) ?? {} });
+  }
+  // Cap to last 48 hours / 30 days for readability
+  const cap = granularity === "hour" ? 48 : 30;
+  const points = filled.slice(-cap);
+
+  const maxVal = Math.max(
+    1,
+    ...points.map((p) =>
+      TIMELINE_EVENTS.reduce((s, e) => s + (p.counts[e.key] ?? 0), 0),
+    ),
+  );
+
+  const totals = TIMELINE_EVENTS.map((e) => ({
+    ...e,
+    total: points.reduce((s, p) => s + (p.counts[e.key] ?? 0), 0),
+  }));
+
+  const fmtLabel = (iso: string) => {
+    const d = new Date(iso);
+    if (granularity === "hour") {
+      return `${String(d.getUTCHours()).padStart(2, "0")}:00`;
+    }
+    return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`;
+  };
+
+  const W = 800;
+  const H = 220;
+  const padL = 40;
+  const padR = 12;
+  const padT = 12;
+  const padB = 28;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  const barW = chartW / points.length;
+
+  return (
+    <div className="rounded-2xl border border-border/60 bg-card/50 p-5 mb-8">
+      <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
+        <div>
+          <h2 className="text-lg font-bold">المخطط الزمني للأحداث</h2>
+          <p className="text-xs text-muted-foreground mt-1">
+            تعيين المتغيّر · مشاهدة القسم · دخول صفحة المسار — بتوقيت UTC.
+            {granularity === "hour"
+              ? " آخر ٤٨ ساعة."
+              : " آخر ٣٠ يومًا."}
+          </p>
+        </div>
+        <div className="inline-flex rounded-lg border border-border/60 overflow-hidden text-xs">
+          <button
+            className={`px-3 py-1.5 ${granularity === "hour" ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}
+            onClick={() => setGranularity("hour")}
+          >
+            بالساعة
+          </button>
+          <button
+            className={`px-3 py-1.5 ${granularity === "day" ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}
+            onClick={() => setGranularity("day")}
+          >
+            باليوم
+          </button>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-4 flex-wrap text-xs mb-3">
+        {totals.map((t) => (
+          <div key={t.key} className="inline-flex items-center gap-1.5">
+            <span
+              className="inline-block w-3 h-3 rounded-sm"
+              style={{ background: t.color }}
+            />
+            <span>{t.label}</span>
+            <span className="text-muted-foreground tabular-nums">
+              ({t.total})
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <div className="overflow-x-auto" dir="ltr">
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          className="w-full min-w-[560px] h-56"
+          role="img"
+          aria-label="Timeline chart"
+        >
+          {/* Y-axis grid */}
+          {[0, 0.25, 0.5, 0.75, 1].map((f) => {
+            const y = padT + chartH - chartH * f;
+            const val = Math.round(maxVal * f);
+            return (
+              <g key={f}>
+                <line
+                  x1={padL}
+                  x2={W - padR}
+                  y1={y}
+                  y2={y}
+                  stroke="hsl(var(--border))"
+                  strokeDasharray="2 3"
+                  opacity={0.5}
+                />
+                <text
+                  x={padL - 6}
+                  y={y + 3}
+                  textAnchor="end"
+                  fontSize="10"
+                  fill="hsl(var(--muted-foreground))"
+                >
+                  {val}
+                </text>
+              </g>
+            );
+          })}
+          {/* Bars (stacked) */}
+          {points.map((p, i) => {
+            let acc = 0;
+            return (
+              <g key={p.bucket}>
+                {TIMELINE_EVENTS.map((e) => {
+                  const v = p.counts[e.key] ?? 0;
+                  if (!v) return null;
+                  const h = (v / maxVal) * chartH;
+                  const y = padT + chartH - acc - h;
+                  acc += h;
+                  return (
+                    <rect
+                      key={e.key}
+                      x={padL + i * barW + 1}
+                      y={y}
+                      width={Math.max(barW - 2, 1)}
+                      height={h}
+                      fill={e.color}
+                      opacity={0.9}
+                    >
+                      <title>{`${fmtLabel(p.bucket)} — ${e.label}: ${v}`}</title>
+                    </rect>
+                  );
+                })}
+              </g>
+            );
+          })}
+          {/* X-axis labels (every ~8th) */}
+          {points.map((p, i) => {
+            const step = Math.max(1, Math.floor(points.length / 8));
+            if (i % step !== 0) return null;
+            return (
+              <text
+                key={p.bucket}
+                x={padL + i * barW + barW / 2}
+                y={H - padB + 14}
+                textAnchor="middle"
+                fontSize="10"
+                fill="hsl(var(--muted-foreground))"
+              >
+                {fmtLabel(p.bucket)}
+              </text>
+            );
+          })}
+        </svg>
+      </div>
+    </div>
+  );
+}
+
