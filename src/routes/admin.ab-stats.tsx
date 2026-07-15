@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, TrendingUp } from "lucide-react";
-import { getAbStats, type AbStats } from "@/lib/ab.functions";
+import { getAbStats, type AbStats, type AbTimelinePoint } from "@/lib/ab.functions";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/admin/ab-stats")({
