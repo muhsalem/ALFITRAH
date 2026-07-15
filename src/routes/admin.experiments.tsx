@@ -13,6 +13,7 @@ import {
   toggleExperiment,
   deleteExperiment,
   listAssignments,
+  listEvents,
   ALLOWED_PRIMARY_EVENTS,
   type Experiment,
   type AssignmentRow,
