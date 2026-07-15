@@ -29,6 +29,7 @@ import {
   Search,
   Copy,
   Bug,
+  Download,
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/experiments")({
