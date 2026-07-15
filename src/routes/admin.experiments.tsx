@@ -109,12 +109,18 @@ function ExperimentsAdminPage() {
   }, [authed]);
 
   function edit(row: Experiment) {
+    const variants = row.variants ?? [];
+    const weights = row.weights ?? [];
     setForm({
       id: row.id,
       key: row.key,
       name: row.name,
       description: row.description ?? "",
-      variantsCsv: (row.variants ?? []).join(", "),
+      variantsCsv: variants.join(", "),
+      weightsCsv:
+        weights.length === variants.length && weights.length > 0
+          ? weights.join(", ")
+          : variants.map(() => Math.floor(100 / Math.max(variants.length, 1))).join(", "),
       active: row.active,
       start_at: toLocalInput(row.start_at),
       end_at: toLocalInput(row.end_at),
@@ -134,6 +140,24 @@ function ExperimentsAdminPage() {
         .split(",")
         .map((s) => s.trim())
         .filter(Boolean);
+      const weightsRaw = form.weightsCsv
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      let weights: number[] = [];
+      if (weightsRaw.length > 0) {
+        if (weightsRaw.length !== variants.length) {
+          throw new Error("عدد النسب يجب أن يطابق عدد المتغيّرات");
+        }
+        weights = weightsRaw.map((w) => {
+          const n = Number(w);
+          if (!Number.isFinite(n) || n < 0) throw new Error("نسبة غير صالحة: " + w);
+          return Math.round(n);
+        });
+        if (weights.reduce((a, b) => a + b, 0) <= 0) {
+          throw new Error("مجموع النسب يجب أن يكون أكبر من صفر");
+        }
+      }
       await upsertExperiment({
         data: {
           id: form.id,
@@ -141,6 +165,7 @@ function ExperimentsAdminPage() {
           name: form.name.trim(),
           description: form.description.trim() || null,
           variants,
+          weights,
           active: form.active,
           start_at: fromLocalInput(form.start_at),
           end_at: fromLocalInput(form.end_at),
