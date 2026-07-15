@@ -70,7 +70,10 @@ export function trackAb(
   event: string,
   meta?: Record<string, unknown>,
 ) {
+  // Consent gate: skip all network tracking unless the user opted in.
+  if (!hasConsent()) return;
   try {
+
     void logAbEvent({
       data: {
         visitorId: getVisitorId(),
