@@ -30,6 +30,70 @@ const EVENT_LABELS: Record<string, string> = {
 
 const eventLabel = (e: string) => EVENT_LABELS[e] ?? e;
 
+function csvEscape(v: string | number): string {
+  const s = String(v);
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+function exportSummaryCsv(
+  stats: AbStats | null,
+  experimentKey: string,
+  primaryEvent: string,
+  from: string,
+  to: string,
+) {
+  if (!stats) return;
+  const variants = Object.keys(stats.conversion).sort();
+  const allEvents = new Set<string>();
+  for (const v of Object.keys(stats.totals)) {
+    for (const e of Object.keys(stats.totals[v])) allEvents.add(e);
+  }
+  const eventList = Array.from(allEvents).sort();
+
+  const rows: string[] = [];
+  rows.push(`# experiment,${csvEscape(experimentKey)}`);
+  rows.push(`# primary_event,${csvEscape(primaryEvent)}`);
+  rows.push(`# from,${csvEscape(from || "")}`);
+  rows.push(`# to,${csvEscape(to || "")}`);
+  rows.push(`# generated_at,${new Date().toISOString()}`);
+  rows.push("");
+
+  const header = [
+    "variant",
+    "visitors",
+    "impressions",
+    "conversions",
+    "conversion_rate",
+    ...eventList.map((e) => `event_${e}`),
+  ];
+  rows.push(header.map(csvEscape).join(","));
+  for (const v of variants) {
+    const c = stats.conversion[v];
+    const t = stats.totals[v] ?? {};
+    const row = [
+      v,
+      stats.visitors[v] ?? 0,
+      c.impressions,
+      c.conversions,
+      (c.rate * 100).toFixed(2) + "%",
+      ...eventList.map((e) => t[e] ?? 0),
+    ];
+    rows.push(row.map(csvEscape).join(","));
+  }
+
+  const csv = "\uFEFF" + rows.join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  a.download = `ab-summary-${experimentKey}-${stamp}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
 function AbStatsPage() {
   const [authed, setAuthed] = useState<boolean | null>(null);
   const [experiments, setExperiments] = useState<Experiment[]>([]);
