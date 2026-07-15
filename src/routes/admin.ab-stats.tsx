@@ -37,6 +37,16 @@ function AbStatsPage() {
   const [stats, setStats] = useState<AbStats | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [fromDate, setFromDate] = useState<string>("");
+  const [toDate, setToDate] = useState<string>("");
+
+  const toIso = (v: string) => {
+    if (!v) return undefined;
+    const d = new Date(v);
+    return isNaN(d.getTime()) ? undefined : d.toISOString();
+  };
+  const fromIso = toIso(fromDate);
+  const toIsoStr = toIso(toDate);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
