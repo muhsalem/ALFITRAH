@@ -12,7 +12,9 @@ import {
   upsertExperiment,
   toggleExperiment,
   deleteExperiment,
+  listAssignments,
   type Experiment,
+  type AssignmentRow,
 } from "@/lib/experiments.functions";
 import {
   Plus,
@@ -22,6 +24,9 @@ import {
   BarChart3,
   Play,
   Pause,
+  Search,
+  Copy,
+  Bug,
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/experiments")({
