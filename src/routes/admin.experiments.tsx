@@ -377,13 +377,13 @@ function ExperimentsAdminPage() {
               <input
                 type="search"
                 placeholder="ابحث في الأحداث المتتبَّعة..."
-                value={form.primary_event_search ?? ""}
-                onChange={(e) => setForm({ ...form, primary_event_search: e.target.value })}
+                value={primaryEventSearch}
+                onChange={(e) => setPrimaryEventSearch(e.target.value)}
                 className="mt-1 w-full h-9 rounded-md border bg-background px-3 text-sm"
                 dir="ltr"
               />
               {(() => {
-                const q = (form.primary_event_search ?? "").trim().toLowerCase();
+                const q = primaryEventSearch.trim().toLowerCase();
                 const filtered = q
                   ? ALLOWED_PRIMARY_EVENTS.filter((ev) => ev.toLowerCase().includes(q))
                   : ALLOWED_PRIMARY_EVENTS;
