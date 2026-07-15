@@ -132,6 +132,7 @@ function ExperimentsAdminPage() {
       active: row.active,
       start_at: toLocalInput(row.start_at),
       end_at: toLocalInput(row.end_at),
+      primary_event: row.primary_event ?? "journey_start",
     });
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
   }
