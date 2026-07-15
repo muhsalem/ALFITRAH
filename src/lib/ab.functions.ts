@@ -47,6 +47,8 @@ export const logAbEvent = createServerFn({ method: "POST" })
 const statsSchema = z.object({
   experiment: z.string().trim().max(64).default(EXPERIMENT),
   primaryEvent: z.string().trim().min(1).max(64).optional(),
+  from: z.string().datetime().optional(),
+  to: z.string().datetime().optional(),
 });
 
 export type AbTimelinePoint = {
