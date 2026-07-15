@@ -96,6 +96,7 @@ function ExperimentsAdminPage() {
   const [err, setErr] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState<FormState>(EMPTY);
+  const [primaryEventSearch, setPrimaryEventSearch] = useState("");
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setAuthed(!!data.session));
@@ -373,17 +374,45 @@ function ExperimentsAdminPage() {
             </div>
             <div className="md:col-span-2">
               <Label htmlFor="primary_event">الحدث الأساسي للنجاح</Label>
-              <select
-                id="primary_event"
+              <input
+                type="search"
+                placeholder="ابحث في الأحداث المتتبَّعة..."
+                value={primaryEventSearch}
+                onChange={(e) => setPrimaryEventSearch(e.target.value)}
+                className="mt-1 w-full h-9 rounded-md border bg-background px-3 text-sm"
                 dir="ltr"
-                value={form.primary_event}
-                onChange={(e) => setForm({ ...form, primary_event: e.target.value })}
-                className="mt-1 w-full h-10 rounded-md border bg-background px-3 text-sm"
-              >
-                {ALLOWED_PRIMARY_EVENTS.map((ev) => (
-                  <option key={ev} value={ev}>{ev}</option>
-                ))}
-              </select>
+              />
+              {(() => {
+                const q = primaryEventSearch.trim().toLowerCase();
+                const filtered = q
+                  ? ALLOWED_PRIMARY_EVENTS.filter((ev) => ev.toLowerCase().includes(q))
+                  : ALLOWED_PRIMARY_EVENTS;
+                const currentAllowed = ALLOWED_PRIMARY_EVENTS.includes(form.primary_event as typeof ALLOWED_PRIMARY_EVENTS[number]);
+                return (
+                  <>
+                    <select
+                      id="primary_event"
+                      dir="ltr"
+                      size={Math.min(6, Math.max(3, filtered.length))}
+                      value={form.primary_event}
+                      onChange={(e) => setForm({ ...form, primary_event: e.target.value })}
+                      className="mt-2 w-full rounded-md border bg-background px-3 py-1 text-sm"
+                    >
+                      {filtered.length === 0 && (
+                        <option disabled value="">لا نتائج مطابقة</option>
+                      )}
+                      {filtered.map((ev) => (
+                        <option key={ev} value={ev}>{ev}</option>
+                      ))}
+                    </select>
+                    {!currentAllowed && (
+                      <p className="text-xs text-destructive mt-1">
+                        ⚠️ الحدث الحالي «{form.primary_event}» غير مُتتبَّع — اختر حدثًا من القائمة.
+                      </p>
+                    )}
+                  </>
+                );
+              })()}
               <p className="text-xs text-muted-foreground mt-1">
                 يُحتسب معدّل التحويل ومؤشر التحسّن مقارنةً بهذا الحدث في لوحة النتائج.
               </p>
