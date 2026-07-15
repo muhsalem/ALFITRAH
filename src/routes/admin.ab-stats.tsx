@@ -71,7 +71,9 @@ function AbStatsPage() {
     setLoading(true);
     setErr(null);
     try {
-      const s = await getAbStats({ data: { experiment: selectedKey } });
+      const s = await getAbStats({
+        data: { experiment: selectedKey, from: fromIso, to: toIsoStr },
+      });
       setStats(s);
     } catch (e) {
       setErr((e as Error).message);
@@ -83,7 +85,7 @@ function AbStatsPage() {
   useEffect(() => {
     if (authed) load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authed, selectedKey]);
+  }, [authed, selectedKey, fromIso, toIsoStr]);
 
 
   if (authed === null) return null;
