@@ -231,7 +231,7 @@ function AbStatsPage() {
             </Button>
             <Button
               variant="outline"
-              onClick={() => exportSummaryCsv(stats, selectedKey, primaryEvent, fromIso, toIsoStr)}
+              onClick={() => exportSummaryCsv(stats, selectedKey, primaryEvent, fromIso ?? "", toIsoStr ?? "")}
               disabled={!stats || variants.length === 0}
             >
               <Download className="h-4 w-4 me-1" />
