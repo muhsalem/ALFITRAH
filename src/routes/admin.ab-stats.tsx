@@ -125,19 +125,92 @@ function AbStatsPage() {
 
         {stats && variants.length > 0 && (
           <>
+            {/* Significance banner */}
+            {(() => {
+              if (variants.length < 2) return null;
+              const [a, b] = variants;
+              const ca = stats.conversion[a];
+              const cb = stats.conversion[b];
+              if (!ca?.impressions || !cb?.impressions) return null;
+              const p1 = ca.rate, p2 = cb.rate;
+              const n1 = ca.impressions, n2 = cb.impressions;
+              const p = (ca.journeyStarts + cb.journeyStarts) / (n1 + n2);
+              const se = Math.sqrt(p * (1 - p) * (1 / n1 + 1 / n2));
+              const z = se > 0 ? (p2 - p1) / se : 0;
+              const absZ = Math.abs(z);
+              // two-tailed p-value approx via erfc
+              const erfc = (x: number) => {
+                const t = 1 / (1 + 0.3275911 * Math.abs(x));
+                const y =
+                  1 -
+                  (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t -
+                    0.284496736) *
+                    t +
+                    0.254829592) *
+                    t *
+                    Math.exp(-x * x);
+                return x >= 0 ? 1 - y : 1 + y;
+              };
+              const pValue = erfc(absZ / Math.SQRT2);
+              const winner = p2 > p1 ? b : a;
+              const loser = winner === a ? b : a;
+              const lift =
+                p1 > 0 && p2 > 0
+                  ? (((winner === b ? p2 : p1) / (loser === b ? p2 : p1)) - 1) * 100
+                  : 0;
+              const significant = pValue < 0.05 && n1 >= 100 && n2 >= 100;
+              return (
+                <div
+                  className={`rounded-2xl border p-4 mb-6 text-sm ${
+                    significant
+                      ? "border-emerald/40 bg-emerald/5"
+                      : "border-border/60 bg-muted/20"
+                  }`}
+                >
+                  {significant ? (
+                    <>
+                      ✅ <b>المتغيّر {winner}</b> يتفوّق بفارق{" "}
+                      <b>{lift.toFixed(1)}%</b> — دلالة إحصائية{" "}
+                      (p={pValue.toFixed(3)}, z={z.toFixed(2)}).
+                    </>
+                  ) : (
+                    <>
+                      ⏳ لا توجد دلالة إحصائية بعد (p={pValue.toFixed(3)}, z=
+                      {z.toFixed(2)}). تحتاج مزيدًا من الزوّار (الحد الأدنى ~100
+                      لكل متغيّر).
+                    </>
+                  )}
+                </div>
+              );
+            })()}
+
             {/* Conversion cards */}
             <div className="grid sm:grid-cols-2 gap-4 mb-8">
               {variants.map((v) => {
                 const c = stats.conversion[v];
                 const pct = (c.rate * 100).toFixed(1);
+                const other = variants.find((x) => x !== v);
+                const isWinner =
+                  other &&
+                  stats.conversion[v].rate > stats.conversion[other].rate &&
+                  stats.conversion[v].impressions >= 50;
                 return (
                   <div
                     key={v}
-                    className="rounded-2xl border border-border/60 bg-card/50 p-5"
+                    className={`rounded-2xl border p-5 ${
+                      isWinner
+                        ? "border-gold/60 bg-gold/5 shadow-glow"
+                        : "border-border/60 bg-card/50"
+                    }`}
                   >
-                    <div className="text-xs text-muted-foreground mb-1">
-                      المتغيّر {v} —{" "}
-                      {v === "A" ? "الشهادات أوّلًا" : "الفاتحة أوّلًا"}
+                    <div className="text-xs text-muted-foreground mb-1 flex items-center justify-between">
+                      <span>
+                        المتغيّر {v} —{" "}
+                        {v === "A" ? "الشهادات أوّلًا" : "الفاتحة أوّلًا"}
+                      </span>
+                      {isWinner && (
+                        <span className="text-gold font-bold">★ الأعلى</span>
+                      )}
                     </div>
                     <div className="text-3xl font-bold text-primary">{pct}%</div>
                     <div className="text-sm text-muted-foreground mt-1">
