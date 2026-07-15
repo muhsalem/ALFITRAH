@@ -206,14 +206,16 @@ export const getConversionSeries = createServerFn({ method: "GET" })
         "journey_start";
     }
 
-    const since = new Date(Date.now() - data.days * 86400000).toISOString();
-    const { data: rows, error } = await supabaseAdmin
+    const since = data.from ?? new Date(Date.now() - data.days * 86400000).toISOString();
+    let q = supabaseAdmin
       .from("ab_events")
       .select("variant,event,created_at")
       .eq("experiment", data.experiment)
       .in("event", ["impression", primaryEvent])
       .gte("created_at", since)
       .limit(100000);
+    if (data.to) q = q.lte("created_at", data.to);
+    const { data: rows, error } = await q;
     if (error) {
       console.error("[ab] series read failed", error);
       throw new Error("Failed to load series");
