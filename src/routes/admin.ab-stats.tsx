@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, TrendingUp } from "lucide-react";
-import { getAbStats, type AbStats, type AbTimelinePoint } from "@/lib/ab.functions";
+import { getAbStats, getConversionSeries, type AbStats, type AbTimelinePoint, type ConversionSeries } from "@/lib/ab.functions";
 import { listExperiments, type Experiment } from "@/lib/experiments.functions";
 import { supabase } from "@/integrations/supabase/client";
 
