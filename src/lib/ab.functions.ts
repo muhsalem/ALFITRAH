@@ -92,11 +92,14 @@ export const getAbStats = createServerFn({ method: "GET" })
         "journey_start";
     }
 
-    const { data: rows, error } = await supabaseAdmin
+    let q = supabaseAdmin
       .from("ab_events")
       .select("variant,event,visitor_id,created_at")
       .eq("experiment", data.experiment)
       .limit(50000);
+    if (data.from) q = q.gte("created_at", data.from);
+    if (data.to) q = q.lte("created_at", data.to);
+    const { data: rows, error } = await q;
     if (error) {
       console.error("[ab] stats read failed", error);
       throw new Error("Failed to load stats");
