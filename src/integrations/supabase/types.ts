@@ -44,6 +44,45 @@ export type Database = {
         }
         Relationships: []
       }
+      ab_experiments: {
+        Row: {
+          active: boolean
+          created_at: string
+          description: string | null
+          end_at: string | null
+          id: string
+          key: string
+          name: string
+          start_at: string | null
+          updated_at: string
+          variants: string[]
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          description?: string | null
+          end_at?: string | null
+          id?: string
+          key: string
+          name: string
+          start_at?: string | null
+          updated_at?: string
+          variants?: string[]
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          description?: string | null
+          end_at?: string | null
+          id?: string
+          key?: string
+          name?: string
+          start_at?: string | null
+          updated_at?: string
+          variants?: string[]
+        }
+        Relationships: []
+      }
       buddy_requests: {
         Row: {
           age_range: string | null

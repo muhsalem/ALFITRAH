@@ -1,4 +1,5 @@
 import { logAbEvent } from "./ab.functions";
+import { getActiveExperiments, type ActiveExperiment } from "./experiments.functions";
 import { hasConsent } from "./consent";
 
 
@@ -8,6 +9,30 @@ const IMPRESSION_ONCE_PREFIX = "ab_impressed_v1:";
 
 export const FIRST_IMPRESSION_EXPERIMENT = "first_impression_v1";
 export type AbVariant = "A" | "B";
+
+// In-memory cache of active experiments; populated fire-and-forget.
+// Until primed we don't know status → default to allowing tracking so we
+// never silently drop events on cold start.
+let activeCache: Map<string, ActiveExperiment> | null = null;
+let activePromise: Promise<void> | null = null;
+
+export function primeActiveExperiments(): Promise<void> {
+  if (activePromise) return activePromise;
+  activePromise = getActiveExperiments()
+    .then((rows) => {
+      activeCache = new Map(rows.map((r) => [r.key, r]));
+    })
+    .catch(() => {
+      activeCache = new Map();
+    });
+  return activePromise;
+}
+
+/** true iff we have a cache AND the experiment key is not currently active/in-window. */
+function isExperimentDisabled(experiment: string): boolean {
+  if (!activeCache) return false; // unknown → allow (fail-open on cold start)
+  return !activeCache.has(experiment);
+}
 
 function safeStorage(): Storage | null {
   try {
@@ -72,6 +97,10 @@ export function trackAb(
 ) {
   // Consent gate: skip all network tracking unless the user opted in.
   if (!hasConsent()) return;
+  // Experiment kill-switch: prime cache once, then drop events for
+  // experiments the admin has paused or scheduled out-of-window.
+  void primeActiveExperiments();
+  if (isExperimentDisabled(experiment)) return;
   try {
 
     void logAbEvent({
