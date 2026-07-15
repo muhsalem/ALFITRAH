@@ -167,3 +167,86 @@ export const deleteExperiment = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
     return { ok: true };
   });
+
+export type AssignmentRow = {
+  visitor_id: string;
+  variant: string;
+  assigned_at: string;
+  event_count: number;
+  last_seen: string;
+  events: Record<string, number>;
+};
+
+export const listAssignments = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: unknown) =>
+    z
+      .object({
+        experiment: z.string().trim().min(1).max(64),
+        limit: z.number().int().min(1).max(1000).optional().default(200),
+        search: z.string().trim().max(64).optional(),
+      })
+      .parse(data),
+  )
+  .handler(async ({ data }): Promise<AssignmentRow[]> => {
+    const { supabaseAdmin } = await import(
+      "@/integrations/supabase/client.server"
+    );
+    let q = supabaseAdmin
+      .from("ab_events")
+      .select("visitor_id,variant,event,created_at")
+      .eq("experiment", data.experiment)
+      .order("created_at", { ascending: false })
+      .limit(20000);
+    if (data.search) q = q.ilike("visitor_id", `%${data.search}%`);
+    const { data: rows, error } = await q;
+    if (error) throw new Error(error.message);
+
+    const byVisitor = new Map<
+      string,
+      {
+        variant: string;
+        assigned_at: string;
+        last_seen: string;
+        events: Record<string, number>;
+        count: number;
+      }
+    >();
+    // rows are newest-first; walk in reverse so assigned_at is the earliest assign
+    for (let i = (rows ?? []).length - 1; i >= 0; i--) {
+      const r = rows![i];
+      const vid = String(r.visitor_id);
+      const created = String(r.created_at);
+      const ev = String(r.event);
+      let cur = byVisitor.get(vid);
+      if (!cur) {
+        cur = {
+          variant: String(r.variant),
+          assigned_at: created,
+          last_seen: created,
+          events: {},
+          count: 0,
+        };
+        byVisitor.set(vid, cur);
+      }
+      if (ev === "assigned" && created < cur.assigned_at) {
+        cur.assigned_at = created;
+        cur.variant = String(r.variant);
+      }
+      if (created > cur.last_seen) cur.last_seen = created;
+      cur.events[ev] = (cur.events[ev] || 0) + 1;
+      cur.count += 1;
+    }
+
+    return Array.from(byVisitor.entries())
+      .map(([visitor_id, v]) => ({
+        visitor_id,
+        variant: v.variant,
+        assigned_at: v.assigned_at,
+        last_seen: v.last_seen,
+        event_count: v.count,
+        events: v.events,
+      }))
+      .sort((a, b) => b.last_seen.localeCompare(a.last_seen))
+      .slice(0, data.limit);
+  });

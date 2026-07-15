@@ -12,7 +12,9 @@ import {
   upsertExperiment,
   toggleExperiment,
   deleteExperiment,
+  listAssignments,
   type Experiment,
+  type AssignmentRow,
 } from "@/lib/experiments.functions";
 import {
   Plus,
@@ -22,6 +24,9 @@ import {
   BarChart3,
   Play,
   Pause,
+  Search,
+  Copy,
+  Bug,
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/experiments")({
@@ -481,6 +486,9 @@ function ExperimentsAdminPage() {
           </div>
         </section>
 
+        <AssignmentsDebugPanel rows={rows} />
+
+
         <p className="text-xs text-muted-foreground mt-8">
           ملاحظة: يتم تطبيق الإيقاف على المتصفح خلال دقيقة تقريبًا (يُقرأ عند
           أوّل حدث بعد إعادة تحميل الصفحة). الأحداث السابقة تبقى محفوظة لعرضها
@@ -488,5 +496,260 @@ function ExperimentsAdminPage() {
         </p>
       </main>
     </div>
+  );
+}
+
+function fmtDateTime(iso: string): string {
+  return new Date(iso).toLocaleString("ar-EG", {
+    dateStyle: "short",
+    timeStyle: "medium",
+  });
+}
+
+function AssignmentsDebugPanel({ rows }: { rows: Experiment[] }) {
+  const [expKey, setExpKey] = useState<string>("");
+  const [search, setSearch] = useState("");
+  const [limit, setLimit] = useState(200);
+  const [data, setData] = useState<AssignmentRow[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!expKey && rows.length > 0) setExpKey(rows[0].key);
+  }, [rows, expKey]);
+
+  async function load() {
+    if (!expKey) return;
+    setLoading(true);
+    setErr(null);
+    try {
+      const r = await listAssignments({
+        data: {
+          experiment: expKey,
+          limit,
+          search: search.trim() || undefined,
+        },
+      });
+      setData(r);
+    } catch (e) {
+      setErr((e as Error).message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    if (expKey) load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [expKey]);
+
+  const selectedExp = rows.find((r) => r.key === expKey);
+  const variantColor = (v: string) => {
+    const palette = [
+      "bg-blue-500/15 text-blue-600 dark:text-blue-400",
+      "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
+      "bg-amber-500/15 text-amber-600 dark:text-amber-400",
+      "bg-purple-500/15 text-purple-600 dark:text-purple-400",
+      "bg-rose-500/15 text-rose-600 dark:text-rose-400",
+    ];
+    const idx = (selectedExp?.variants ?? []).indexOf(v);
+    return palette[Math.max(0, idx) % palette.length];
+  };
+
+  // distribution counts by variant among currently loaded rows
+  const dist: Record<string, number> = {};
+  for (const r of data) dist[r.variant] = (dist[r.variant] || 0) + 1;
+  const total = data.length;
+
+  function exportCsv() {
+    const header = [
+      "visitor_id",
+      "variant",
+      "assigned_at",
+      "last_seen",
+      "event_count",
+      "events_json",
+    ];
+    const lines = [header.join(",")];
+    for (const r of data) {
+      lines.push(
+        [
+          r.visitor_id,
+          r.variant,
+          r.assigned_at,
+          r.last_seen,
+          String(r.event_count),
+          `"${JSON.stringify(r.events).replace(/"/g, '""')}"`,
+        ].join(","),
+      );
+    }
+    const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `assignments-${expKey}-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  return (
+    <section className="mt-10 rounded-xl border bg-card p-5">
+      <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
+        <div className="flex items-center gap-2">
+          <Bug className="h-5 w-5 text-primary" />
+          <h2 className="text-lg font-semibold">
+            تعيينات الزوّار (تصحيح)
+          </h2>
+        </div>
+        <div className="flex gap-2 flex-wrap items-center">
+          <select
+            className="h-9 rounded-md border bg-background px-3 text-sm"
+            value={expKey}
+            onChange={(e) => setExpKey(e.target.value)}
+            dir="ltr"
+          >
+            {rows.map((r) => (
+              <option key={r.id} value={r.key}>
+                {r.key}
+              </option>
+            ))}
+          </select>
+          <div className="relative">
+            <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground pointer-events-none" />
+            <Input
+              dir="ltr"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && load()}
+              placeholder="بحث في visitor_id"
+              className="h-9 pl-8 w-52"
+            />
+          </div>
+          <select
+            className="h-9 rounded-md border bg-background px-2 text-sm"
+            value={limit}
+            onChange={(e) => setLimit(Number(e.target.value))}
+          >
+            <option value={100}>100</option>
+            <option value={200}>200</option>
+            <option value={500}>500</option>
+            <option value={1000}>1000</option>
+          </select>
+          <Button size="sm" variant="outline" onClick={load} disabled={loading}>
+            <RefreshCw
+              className={`h-4 w-4 mr-2 ${loading ? "animate-spin" : ""}`}
+            />
+            تحديث
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={exportCsv}
+            disabled={data.length === 0}
+          >
+            CSV
+          </Button>
+        </div>
+      </div>
+
+      <p className="text-xs text-muted-foreground mb-3">
+        كل صفّ يمثّل زائرًا فريدًا (يُعرَّف بمعرّف عشوائي في cookie/localStorage
+        — لا يحتوي على بيانات شخصية). يتم استنتاج المتغيّر من أوّل حدث
+        <span dir="ltr"> assigned </span> مسجَّل لذلك الزائر.
+      </p>
+
+      {err && (
+        <div className="mb-3 rounded-md border border-destructive/50 bg-destructive/10 p-2 text-sm text-destructive">
+          {err}
+        </div>
+      )}
+
+      {/* Distribution summary */}
+      {total > 0 && (
+        <div className="mb-4 flex flex-wrap gap-2 text-xs">
+          <span className="text-muted-foreground">التوزيع الفعلي:</span>
+          {Object.entries(dist)
+            .sort(([a], [b]) => a.localeCompare(b))
+            .map(([v, c]) => (
+              <span
+                key={v}
+                className={`px-2 py-0.5 rounded-full font-medium ${variantColor(v)}`}
+              >
+                {v}: {c} ({((c / total) * 100).toFixed(1)}%)
+              </span>
+            ))}
+          <span className="text-muted-foreground">
+            · المجموع: {total}
+          </span>
+        </div>
+      )}
+
+      {loading && data.length === 0 && (
+        <div className="text-sm text-muted-foreground py-6 text-center">
+          جارٍ التحميل…
+        </div>
+      )}
+
+      {!loading && data.length === 0 && (
+        <div className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
+          لا توجد تعيينات مسجَّلة لهذه التجربة بعد.
+        </div>
+      )}
+
+      {data.length > 0 && (
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="text-xs text-muted-foreground border-b">
+              <tr className="text-right">
+                <th className="py-2 px-2 font-medium">Visitor</th>
+                <th className="py-2 px-2 font-medium">المتغيّر</th>
+                <th className="py-2 px-2 font-medium">أوّل تعيين</th>
+                <th className="py-2 px-2 font-medium">آخر نشاط</th>
+                <th className="py-2 px-2 font-medium">أحداث</th>
+                <th className="py-2 px-2 font-medium">تفاصيل</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.map((r) => (
+                <tr key={r.visitor_id} className="border-b last:border-b-0 hover:bg-muted/30">
+                  <td className="py-2 px-2 font-mono text-xs" dir="ltr">
+                    <button
+                      className="inline-flex items-center gap-1 hover:text-primary"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(r.visitor_id).catch(() => {});
+                      }}
+                      title="نسخ"
+                    >
+                      {r.visitor_id.slice(0, 10)}…{r.visitor_id.slice(-4)}
+                      <Copy className="h-3 w-3 opacity-60" />
+                    </button>
+                  </td>
+                  <td className="py-2 px-2">
+                    <span
+                      className={`text-xs px-2 py-0.5 rounded-full font-medium ${variantColor(r.variant)}`}
+                    >
+                      {r.variant}
+                    </span>
+                  </td>
+                  <td className="py-2 px-2 text-xs text-muted-foreground whitespace-nowrap">
+                    {fmtDateTime(r.assigned_at)}
+                  </td>
+                  <td className="py-2 px-2 text-xs text-muted-foreground whitespace-nowrap">
+                    {fmtDateTime(r.last_seen)}
+                  </td>
+                  <td className="py-2 px-2 text-xs">{r.event_count}</td>
+                  <td className="py-2 px-2 text-xs text-muted-foreground" dir="ltr">
+                    {Object.entries(r.events)
+                      .sort(([a], [b]) => a.localeCompare(b))
+                      .map(([k, v]) => `${k}:${v}`)
+                      .join(" · ")}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
   );
 }
