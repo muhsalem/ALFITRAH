@@ -369,6 +369,23 @@ function ExperimentsAdminPage() {
                 onChange={(e) => setForm({ ...form, end_at: e.target.value })}
               />
             </div>
+            <div className="md:col-span-2">
+              <Label htmlFor="primary_event">الحدث الأساسي للنجاح</Label>
+              <select
+                id="primary_event"
+                dir="ltr"
+                value={form.primary_event}
+                onChange={(e) => setForm({ ...form, primary_event: e.target.value })}
+                className="mt-1 w-full h-10 rounded-md border bg-background px-3 text-sm"
+              >
+                {ALLOWED_PRIMARY_EVENTS.map((ev) => (
+                  <option key={ev} value={ev}>{ev}</option>
+                ))}
+              </select>
+              <p className="text-xs text-muted-foreground mt-1">
+                يُحتسب معدّل التحويل ومؤشر التحسّن مقارنةً بهذا الحدث في لوحة النتائج.
+              </p>
+            </div>
             <div className="flex items-center gap-3 md:col-span-2">
               <Switch
                 id="active"
