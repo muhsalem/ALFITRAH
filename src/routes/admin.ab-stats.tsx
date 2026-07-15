@@ -382,6 +382,7 @@ function AbStatsPage() {
                 })}
               </div>
             </div>
+            )}
 
             {/* Timeline chart */}
             <TimelineChart timeline={stats.timeline} />
