@@ -112,32 +112,60 @@ function AbStatsPage() {
     return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
   });
 
+  const selectedExp = experiments.find((e) => e.key === selectedKey);
+  const primaryEvent = stats?.primaryEvent ?? "journey_start";
+
   return (
     <div dir="rtl" className="min-h-screen bg-background text-foreground">
       <SiteHeader />
       <main className="mx-auto max-w-4xl px-4 py-10">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
           <div>
             <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
               <TrendingUp className="h-6 w-6 text-primary" />
-              نتائج تجربة الانطباع الأول
+              نتائج التجارب A/B
             </h1>
             <p className="text-sm text-muted-foreground mt-1">
-              تجربة <code>first_impression_v1</code> — المتغيّر A: الشهادات
-              أوّلًا. المتغيّر B: الفاتحة أوّلًا.
+              حدث النجاح لهذه التجربة:{" "}
+              <code dir="ltr">{primaryEvent}</code>{" "}
+              <span className="text-muted-foreground/70">
+                ({eventLabel(primaryEvent)})
+              </span>
             </p>
           </div>
-          <Button variant="outline" onClick={load} disabled={loading}>
-            <RefreshCw className={`h-4 w-4 me-1 ${loading ? "animate-spin" : ""}`} />
-            تحديث
-          </Button>
+          <div className="flex items-center gap-2">
+            <select
+              value={selectedKey}
+              onChange={(e) => setSelectedKey(e.target.value)}
+              dir="ltr"
+              className="h-9 rounded-md border bg-background px-2 text-sm"
+            >
+              {(experiments.length > 0
+                ? experiments
+                : [{ key: "first_impression_v1", name: "first_impression_v1", primary_event: null } as Experiment]
+              ).map((exp) => (
+                <option key={exp.key} value={exp.key}>
+                  {exp.name || exp.key}
+                </option>
+              ))}
+            </select>
+            <Button variant="outline" onClick={load} disabled={loading}>
+              <RefreshCw className={`h-4 w-4 me-1 ${loading ? "animate-spin" : ""}`} />
+              تحديث
+            </Button>
+          </div>
         </div>
+
+        {selectedExp?.description && (
+          <p className="text-xs text-muted-foreground mb-4">{selectedExp.description}</p>
+        )}
 
         {err && (
           <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm mb-6">
             {err}
           </div>
         )}
+
 
         {stats && variants.length === 0 && (
           <p className="text-muted-foreground">لا توجد بيانات بعد.</p>
