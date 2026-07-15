@@ -97,6 +97,10 @@ export function trackAb(
 ) {
   // Consent gate: skip all network tracking unless the user opted in.
   if (!hasConsent()) return;
+  // Experiment kill-switch: prime cache once, then drop events for
+  // experiments the admin has paused or scheduled out-of-window.
+  void primeActiveExperiments();
+  if (isExperimentDisabled(experiment)) return;
   try {
 
     void logAbEvent({
