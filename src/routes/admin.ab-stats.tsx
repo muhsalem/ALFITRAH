@@ -465,6 +465,8 @@ function AbStatsPage() {
             <ConversionRateChart
               experimentKey={selectedKey}
               primaryEvent={primaryEvent}
+              from={fromIso}
+              to={toIsoStr}
             />
 
 
