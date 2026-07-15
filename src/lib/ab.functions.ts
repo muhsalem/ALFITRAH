@@ -148,4 +148,123 @@ export const getAbStats = createServerFn({ method: "GET" })
     };
   });
 
+const seriesSchema = z.object({
+  experiment: z.string().trim().max(64).default(EXPERIMENT),
+  primaryEvent: z.string().trim().min(1).max(64).optional(),
+  granularity: z.enum(["day", "week"]).default("day"),
+  days: z.number().int().min(1).max(180).optional().default(30),
+});
+
+export type ConversionSeriesPoint = {
+  bucket: string; // YYYY-MM-DD (day) or YYYY-Www ISO week key
+  perVariant: Record<
+    string,
+    { impressions: number; conversions: number; rate: number }
+  >;
+};
+
+export type ConversionSeries = {
+  experiment: string;
+  primaryEvent: string;
+  granularity: "day" | "week";
+  variants: string[];
+  points: ConversionSeriesPoint[];
+};
+
+function isoWeekKey(d: Date): string {
+  // ISO week: Thursday of the current week determines the year
+  const tmp = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+  const dayNum = tmp.getUTCDay() || 7;
+  tmp.setUTCDate(tmp.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(tmp.getUTCFullYear(), 0, 1));
+  const week = Math.ceil(((tmp.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
+  return `${tmp.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+}
+
+export const getConversionSeries = createServerFn({ method: "GET" })
+  .inputValidator((data: unknown) => seriesSchema.parse(data))
+  .handler(async ({ data }): Promise<ConversionSeries> => {
+    const { supabaseAdmin } = await import(
+      "@/integrations/supabase/client.server"
+    );
+    let primaryEvent = data.primaryEvent ?? "";
+    if (!primaryEvent) {
+      const { data: exp } = await supabaseAdmin
+        .from("ab_experiments")
+        .select("primary_event")
+        .eq("key", data.experiment)
+        .maybeSingle();
+      primaryEvent =
+        (exp as { primary_event?: string | null } | null)?.primary_event ||
+        "journey_start";
+    }
+
+    const since = new Date(Date.now() - data.days * 86400000).toISOString();
+    const { data: rows, error } = await supabaseAdmin
+      .from("ab_events")
+      .select("variant,event,created_at")
+      .eq("experiment", data.experiment)
+      .in("event", ["impression", primaryEvent])
+      .gte("created_at", since)
+      .limit(100000);
+    if (error) {
+      console.error("[ab] series read failed", error);
+      throw new Error("Failed to load series");
+    }
+
+    const bucketOf = (iso: string): string => {
+      const d = new Date(iso);
+      if (data.granularity === "week") return isoWeekKey(d);
+      return d.toISOString().slice(0, 10);
+    };
+
+    const map = new Map<
+      string,
+      Map<string, { impressions: number; conversions: number }>
+    >();
+    const variantSet = new Set<string>();
+    for (const r of rows ?? []) {
+      const bucket = bucketOf(String(r.created_at));
+      const variant = String(r.variant);
+      variantSet.add(variant);
+      let byVar = map.get(bucket);
+      if (!byVar) {
+        byVar = new Map();
+        map.set(bucket, byVar);
+      }
+      let cell = byVar.get(variant);
+      if (!cell) {
+        cell = { impressions: 0, conversions: 0 };
+        byVar.set(variant, cell);
+      }
+      if (r.event === "impression") cell.impressions += 1;
+      else if (r.event === primaryEvent) cell.conversions += 1;
+    }
+
+    const variants = Array.from(variantSet).sort();
+    const points: ConversionSeriesPoint[] = Array.from(map.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([bucket, byVar]) => {
+        const perVariant: ConversionSeriesPoint["perVariant"] = {};
+        for (const v of variants) {
+          const c = byVar.get(v) ?? { impressions: 0, conversions: 0 };
+          perVariant[v] = {
+            impressions: c.impressions,
+            conversions: c.conversions,
+            rate: c.impressions > 0 ? c.conversions / c.impressions : 0,
+          };
+        }
+        return { bucket, perVariant };
+      });
+
+    return {
+      experiment: data.experiment,
+      primaryEvent,
+      granularity: data.granularity,
+      variants,
+      points,
+    };
+  });
+
+
 
