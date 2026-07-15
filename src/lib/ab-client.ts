@@ -1,4 +1,6 @@
 import { logAbEvent } from "./ab.functions";
+import { hasConsent } from "./consent";
+
 
 const VISITOR_KEY = "ab_visitor_id_v1";
 const VARIANT_KEY_PREFIX = "ab_variant_v1:";
