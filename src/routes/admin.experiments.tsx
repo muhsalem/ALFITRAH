@@ -40,6 +40,7 @@ type FormState = {
   name: string;
   description: string;
   variantsCsv: string;
+  weightsCsv: string;
   active: boolean;
   start_at: string; // datetime-local
   end_at: string;
@@ -50,6 +51,7 @@ const EMPTY: FormState = {
   name: "",
   description: "",
   variantsCsv: "A, B",
+  weightsCsv: "50, 50",
   active: true,
   start_at: "",
   end_at: "",
@@ -107,12 +109,18 @@ function ExperimentsAdminPage() {
   }, [authed]);
 
   function edit(row: Experiment) {
+    const variants = row.variants ?? [];
+    const weights = row.weights ?? [];
     setForm({
       id: row.id,
       key: row.key,
       name: row.name,
       description: row.description ?? "",
-      variantsCsv: (row.variants ?? []).join(", "),
+      variantsCsv: variants.join(", "),
+      weightsCsv:
+        weights.length === variants.length && weights.length > 0
+          ? weights.join(", ")
+          : variants.map(() => Math.floor(100 / Math.max(variants.length, 1))).join(", "),
       active: row.active,
       start_at: toLocalInput(row.start_at),
       end_at: toLocalInput(row.end_at),
@@ -132,6 +140,24 @@ function ExperimentsAdminPage() {
         .split(",")
         .map((s) => s.trim())
         .filter(Boolean);
+      const weightsRaw = form.weightsCsv
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      let weights: number[] = [];
+      if (weightsRaw.length > 0) {
+        if (weightsRaw.length !== variants.length) {
+          throw new Error("عدد النسب يجب أن يطابق عدد المتغيّرات");
+        }
+        weights = weightsRaw.map((w) => {
+          const n = Number(w);
+          if (!Number.isFinite(n) || n < 0) throw new Error("نسبة غير صالحة: " + w);
+          return Math.round(n);
+        });
+        if (weights.reduce((a, b) => a + b, 0) <= 0) {
+          throw new Error("مجموع النسب يجب أن يكون أكبر من صفر");
+        }
+      }
       await upsertExperiment({
         data: {
           id: form.id,
@@ -139,6 +165,7 @@ function ExperimentsAdminPage() {
           name: form.name.trim(),
           description: form.description.trim() || null,
           variants,
+          weights,
           active: form.active,
           start_at: fromLocalInput(form.start_at),
           end_at: fromLocalInput(form.end_at),
@@ -271,8 +298,48 @@ function ExperimentsAdminPage() {
                 onChange={(e) => setForm({ ...form, variantsCsv: e.target.value })}
               />
               <p className="text-xs text-muted-foreground mt-1">
-                على الأقل متغيّرين. سيقسّم الزوّار بالتساوي.
+                على الأقل متغيّرين. إن تُرك حقل النسب فارغًا سيقسّم الزوّار بالتساوي.
               </p>
+            </div>
+            <div className="md:col-span-2">
+              <Label htmlFor="weights">نسب التوزيع (٪ لكل متغيّر — بنفس الترتيب)</Label>
+              <Input
+                id="weights"
+                dir="ltr"
+                placeholder="50, 50"
+                value={form.weightsCsv}
+                onChange={(e) => setForm({ ...form, weightsCsv: e.target.value })}
+              />
+              {(() => {
+                const variants = form.variantsCsv.split(",").map((s) => s.trim()).filter(Boolean);
+                const raw = form.weightsCsv.split(",").map((s) => s.trim()).filter(Boolean);
+                if (raw.length === 0) {
+                  const eq = variants.length ? Math.round(100 / variants.length) : 0;
+                  return (
+                    <p className="text-xs text-muted-foreground mt-1">
+                      فارغ = توزيع متساوٍ ({variants.map((v) => `${v}: ${eq}%`).join(" · ") || "—"}).
+                    </p>
+                  );
+                }
+                const nums = raw.map((n) => Number(n));
+                const bad = nums.some((n) => !Number.isFinite(n) || n < 0);
+                const total = nums.reduce((a, b) => a + (Number.isFinite(b) ? b : 0), 0);
+                if (bad || raw.length !== variants.length || total <= 0) {
+                  return (
+                    <p className="text-xs text-destructive mt-1">
+                      يجب أن يكون عدد النسب مطابقًا لعدد المتغيّرات ومجموعها &gt; 0.
+                    </p>
+                  );
+                }
+                return (
+                  <p className="text-xs text-muted-foreground mt-1">
+                    الحصص الفعلية:{" "}
+                    {variants
+                      .map((v, i) => `${v}: ${((nums[i] / total) * 100).toFixed(1)}%`)
+                      .join(" · ")}
+                  </p>
+                );
+              })()}
             </div>
             <div>
               <Label htmlFor="start_at">تاريخ البدء (اختياري)</Label>
@@ -358,7 +425,16 @@ function ExperimentsAdminPage() {
                       </span>
                     </div>
                     <div className="text-xs text-muted-foreground mt-0.5" dir="ltr">
-                      {r.key} · [{(r.variants ?? []).join(", ")}]
+                      {r.key} · [{(() => {
+                        const vs = r.variants ?? [];
+                        const ws = r.weights ?? [];
+                        const total = ws.reduce((a, b) => a + b, 0);
+                        if (ws.length === vs.length && total > 0) {
+                          return vs.map((v, i) => `${v}: ${((ws[i] / total) * 100).toFixed(0)}%`).join(", ");
+                        }
+                        const eq = vs.length ? Math.round(100 / vs.length) : 0;
+                        return vs.map((v) => `${v}: ${eq}%`).join(", ");
+                      })()}]
                     </div>
                     {r.description && (
                       <p className="text-sm mt-1 text-muted-foreground line-clamp-2">

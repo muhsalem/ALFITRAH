@@ -64,6 +64,20 @@ export function getVisitorId(): string {
   return id;
 }
 
+function pickWeighted(variants: string[], weights: number[]): string {
+  const ws =
+    weights.length === variants.length && weights.some((w) => w > 0)
+      ? weights
+      : variants.map(() => 1);
+  const total = ws.reduce((a, b) => a + b, 0);
+  let r = Math.random() * total;
+  for (let i = 0; i < variants.length; i++) {
+    r -= ws[i];
+    if (r <= 0) return variants[i];
+  }
+  return variants[variants.length - 1];
+}
+
 export function getVariant(experiment: string): AbVariant {
   const s = safeStorage();
   const key = VARIANT_KEY_PREFIX + experiment;
@@ -71,7 +85,11 @@ export function getVariant(experiment: string): AbVariant {
     const stored = s.getItem(key);
     if (stored === "A" || stored === "B") return stored;
   }
-  const v: AbVariant = Math.random() < 0.5 ? "A" : "B";
+  const cfg = activeCache?.get(experiment);
+  const variants = cfg?.variants ?? ["A", "B"];
+  const weights = cfg?.weights ?? [];
+  const picked = pickWeighted(variants, weights);
+  const v: AbVariant = picked === "B" ? "B" : "A";
   if (s) {
     try {
       s.setItem(key, v);
