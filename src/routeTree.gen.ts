@@ -26,6 +26,7 @@ import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ReflectRouteImport } from './routes/reflect'
 import { Route as QadarRouteImport } from './routes/qadar'
 import { Route as PtRouteImport } from './routes/pt'
+import { Route as PrivacyTrackingRouteImport } from './routes/privacy-tracking'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as OldTestamentViolenceRouteImport } from './routes/old-testament-violence'
@@ -197,6 +198,11 @@ const QadarRoute = QadarRouteImport.update({
 const PtRoute = PtRouteImport.update({
   id: '/pt',
   path: '/pt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyTrackingRoute = PrivacyTrackingRouteImport.update({
+  id: '/privacy-tracking',
+  path: '/privacy-tracking',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -665,6 +671,7 @@ export interface FileRoutesByFullPath {
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/privacy': typeof PrivacyRoute
+  '/privacy-tracking': typeof PrivacyTrackingRoute
   '/pt': typeof PtRouteWithChildren
   '/qadar': typeof QadarRoute
   '/reflect': typeof ReflectRouteWithChildren
@@ -771,6 +778,7 @@ export interface FileRoutesByTo {
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/privacy': typeof PrivacyRoute
+  '/privacy-tracking': typeof PrivacyTrackingRoute
   '/pt': typeof PtRouteWithChildren
   '/qadar': typeof QadarRoute
   '/reflect': typeof ReflectRouteWithChildren
@@ -878,6 +886,7 @@ export interface FileRoutesById {
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/privacy': typeof PrivacyRoute
+  '/privacy-tracking': typeof PrivacyTrackingRoute
   '/pt': typeof PtRouteWithChildren
   '/qadar': typeof QadarRoute
   '/reflect': typeof ReflectRouteWithChildren
@@ -986,6 +995,7 @@ export interface FileRouteTypes {
     | '/old-testament-violence'
     | '/order-status'
     | '/privacy'
+    | '/privacy-tracking'
     | '/pt'
     | '/qadar'
     | '/reflect'
@@ -1092,6 +1102,7 @@ export interface FileRouteTypes {
     | '/old-testament-violence'
     | '/order-status'
     | '/privacy'
+    | '/privacy-tracking'
     | '/pt'
     | '/qadar'
     | '/reflect'
@@ -1198,6 +1209,7 @@ export interface FileRouteTypes {
     | '/old-testament-violence'
     | '/order-status'
     | '/privacy'
+    | '/privacy-tracking'
     | '/pt'
     | '/qadar'
     | '/reflect'
@@ -1305,6 +1317,7 @@ export interface RootRouteChildren {
   OldTestamentViolenceRoute: typeof OldTestamentViolenceRoute
   OrderStatusRoute: typeof OrderStatusRoute
   PrivacyRoute: typeof PrivacyRoute
+  PrivacyTrackingRoute: typeof PrivacyTrackingRoute
   PtRoute: typeof PtRouteWithChildren
   QadarRoute: typeof QadarRoute
   ReflectRoute: typeof ReflectRouteWithChildren
@@ -1450,6 +1463,13 @@ declare module '@tanstack/react-router' {
       path: '/pt'
       fullPath: '/pt'
       preLoaderRoute: typeof PtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-tracking': {
+      id: '/privacy-tracking'
+      path: '/privacy-tracking'
+      fullPath: '/privacy-tracking'
+      preLoaderRoute: typeof PrivacyTrackingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -2277,6 +2297,7 @@ const rootRouteChildren: RootRouteChildren = {
   OldTestamentViolenceRoute: OldTestamentViolenceRoute,
   OrderStatusRoute: OrderStatusRoute,
   PrivacyRoute: PrivacyRoute,
+  PrivacyTrackingRoute: PrivacyTrackingRoute,
   PtRoute: PtRouteWithChildren,
   QadarRoute: QadarRoute,
   ReflectRoute: ReflectRouteWithChildren,
