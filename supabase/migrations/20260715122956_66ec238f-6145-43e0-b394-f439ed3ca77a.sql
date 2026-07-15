@@ -1,0 +1,1 @@
+ALTER TABLE public.ab_experiments ADD COLUMN IF NOT EXISTS weights integer[] NOT NULL DEFAULT '{}'::integer[];

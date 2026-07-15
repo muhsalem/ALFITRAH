@@ -56,6 +56,7 @@ export type Database = {
           start_at: string | null
           updated_at: string
           variants: string[]
+          weights: number[]
         }
         Insert: {
           active?: boolean
@@ -68,6 +69,7 @@ export type Database = {
           start_at?: string | null
           updated_at?: string
           variants?: string[]
+          weights?: number[]
         }
         Update: {
           active?: boolean
@@ -80,6 +82,7 @@ export type Database = {
           start_at?: string | null
           updated_at?: string
           variants?: string[]
+          weights?: number[]
         }
         Relationships: []
       }
