@@ -8,6 +8,7 @@ export type Experiment = {
   name: string;
   description: string | null;
   variants: string[];
+  weights: number[];
   active: boolean;
   start_at: string | null;
   end_at: string | null;
@@ -18,6 +19,7 @@ export type Experiment = {
 export type ActiveExperiment = {
   key: string;
   variants: string[];
+  weights: number[];
   start_at: string | null;
   end_at: string | null;
 };
@@ -25,19 +27,33 @@ export type ActiveExperiment = {
 const keyRe = /^[a-z0-9_]{3,64}$/;
 const variantRe = /^[A-Za-z0-9_-]{1,16}$/;
 
-const upsertSchema = z.object({
-  id: z.string().uuid().optional(),
-  key: z.string().trim().regex(keyRe, "المفتاح: أحرف صغيرة/أرقام/شرطة سفلية"),
-  name: z.string().trim().min(2).max(120),
-  description: z.string().trim().max(500).optional().nullable(),
-  variants: z
-    .array(z.string().trim().regex(variantRe))
-    .min(2, "متغيّرين على الأقل")
-    .max(8),
-  active: z.boolean(),
-  start_at: z.string().datetime().optional().nullable(),
-  end_at: z.string().datetime().optional().nullable(),
-});
+const upsertSchema = z
+  .object({
+    id: z.string().uuid().optional(),
+    key: z.string().trim().regex(keyRe, "المفتاح: أحرف صغيرة/أرقام/شرطة سفلية"),
+    name: z.string().trim().min(2).max(120),
+    description: z.string().trim().max(500).optional().nullable(),
+    variants: z
+      .array(z.string().trim().regex(variantRe))
+      .min(2, "متغيّرين على الأقل")
+      .max(8),
+    weights: z
+      .array(z.number().int().min(0).max(1000))
+      .max(8)
+      .optional()
+      .default([]),
+    active: z.boolean(),
+    start_at: z.string().datetime().optional().nullable(),
+    end_at: z.string().datetime().optional().nullable(),
+  })
+  .refine(
+    (v) => v.weights.length === 0 || v.weights.length === v.variants.length,
+    { message: "عدد النسب يجب أن يطابق عدد المتغيّرات", path: ["weights"] },
+  )
+  .refine(
+    (v) => v.weights.length === 0 || v.weights.reduce((a, b) => a + b, 0) > 0,
+    { message: "مجموع النسب يجب أن يكون أكبر من صفر", path: ["weights"] },
+  );
 
 /** Public: keys + variants of currently-active, in-window experiments. */
 export const getActiveExperiments = createServerFn({ method: "GET" }).handler(
