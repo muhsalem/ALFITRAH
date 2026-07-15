@@ -425,7 +425,16 @@ function ExperimentsAdminPage() {
                       </span>
                     </div>
                     <div className="text-xs text-muted-foreground mt-0.5" dir="ltr">
-                      {r.key} · [{(r.variants ?? []).join(", ")}]
+                      {r.key} · [{(() => {
+                        const vs = r.variants ?? [];
+                        const ws = r.weights ?? [];
+                        const total = ws.reduce((a, b) => a + b, 0);
+                        if (ws.length === vs.length && total > 0) {
+                          return vs.map((v, i) => `${v}: ${((ws[i] / total) * 100).toFixed(0)}%`).join(", ");
+                        }
+                        const eq = vs.length ? Math.round(100 / vs.length) : 0;
+                        return vs.map((v) => `${v}: ${eq}%`).join(", ");
+                      })()}]
                     </div>
                     {r.description && (
                       <p className="text-sm mt-1 text-muted-foreground line-clamp-2">
