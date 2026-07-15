@@ -131,6 +131,7 @@ export const upsertExperiment = createServerFn({ method: "POST" })
       active: data.active,
       start_at: data.start_at ?? null,
       end_at: data.end_at ?? null,
+      primary_event: data.primary_event ?? null,
     };
     if (data.id) {
       const { error } = await supabaseAdmin
