@@ -273,7 +273,7 @@ export type EventRow = {
   experiment: string;
   variant: string;
   event: string;
-  meta: Record<string, unknown> | null;
+  meta: string | null;
   created_at: string;
 };
 
