@@ -298,8 +298,48 @@ function ExperimentsAdminPage() {
                 onChange={(e) => setForm({ ...form, variantsCsv: e.target.value })}
               />
               <p className="text-xs text-muted-foreground mt-1">
-                على الأقل متغيّرين. سيقسّم الزوّار بالتساوي.
+                على الأقل متغيّرين. إن تُرك حقل النسب فارغًا سيقسّم الزوّار بالتساوي.
               </p>
+            </div>
+            <div className="md:col-span-2">
+              <Label htmlFor="weights">نسب التوزيع (٪ لكل متغيّر — بنفس الترتيب)</Label>
+              <Input
+                id="weights"
+                dir="ltr"
+                placeholder="50, 50"
+                value={form.weightsCsv}
+                onChange={(e) => setForm({ ...form, weightsCsv: e.target.value })}
+              />
+              {(() => {
+                const variants = form.variantsCsv.split(",").map((s) => s.trim()).filter(Boolean);
+                const raw = form.weightsCsv.split(",").map((s) => s.trim()).filter(Boolean);
+                if (raw.length === 0) {
+                  const eq = variants.length ? Math.round(100 / variants.length) : 0;
+                  return (
+                    <p className="text-xs text-muted-foreground mt-1">
+                      فارغ = توزيع متساوٍ ({variants.map((v) => `${v}: ${eq}%`).join(" · ") || "—"}).
+                    </p>
+                  );
+                }
+                const nums = raw.map((n) => Number(n));
+                const bad = nums.some((n) => !Number.isFinite(n) || n < 0);
+                const total = nums.reduce((a, b) => a + (Number.isFinite(b) ? b : 0), 0);
+                if (bad || raw.length !== variants.length || total <= 0) {
+                  return (
+                    <p className="text-xs text-destructive mt-1">
+                      يجب أن يكون عدد النسب مطابقًا لعدد المتغيّرات ومجموعها &gt; 0.
+                    </p>
+                  );
+                }
+                return (
+                  <p className="text-xs text-muted-foreground mt-1">
+                    الحصص الفعلية:{" "}
+                    {variants
+                      .map((v, i) => `${v}: ${((nums[i] / total) * 100).toFixed(1)}%`)
+                      .join(" · ")}
+                  </p>
+                );
+              })()}
             </div>
             <div>
               <Label htmlFor="start_at">تاريخ البدء (اختياري)</Label>
