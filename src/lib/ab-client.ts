@@ -28,15 +28,10 @@ export function primeActiveExperiments(): Promise<void> {
   return activePromise;
 }
 
-/** true if we know the experiment is registered AND currently disabled/out-of-window. */
+/** true iff we have a cache AND the experiment key is not currently active/in-window. */
 function isExperimentDisabled(experiment: string): boolean {
-  if (!activeCache) return false; // unknown → allow
-  // Only enforce for keys we've ever seen active; unknown keys are treated as
-  // ad-hoc (allowed) so removing a row from the DB doesn't kill legacy events.
-  // Managed experiments must be re-added to the DB to gate them.
-  return activeCache.size > 0 && !activeCache.has(experiment) && experiment === FIRST_IMPRESSION_EXPERIMENT
-    ? true
-    : false;
+  if (!activeCache) return false; // unknown → allow (fail-open on cold start)
+  return !activeCache.has(experiment);
 }
 
 function safeStorage(): Storage | null {
