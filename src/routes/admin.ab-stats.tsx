@@ -316,7 +316,12 @@ function AbStatsPage() {
               </div>
             </div>
 
+            {/* Timeline chart */}
+            <TimelineChart timeline={stats.timeline} />
+
             {/* Detailed table */}
+
+
 
             <div className="rounded-2xl border border-border/60 overflow-hidden">
               <table className="w-full text-sm">
