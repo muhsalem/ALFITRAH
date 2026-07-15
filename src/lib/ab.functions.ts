@@ -46,22 +46,29 @@ export const logAbEvent = createServerFn({ method: "POST" })
 
 const statsSchema = z.object({
   experiment: z.string().trim().max(64).default(EXPERIMENT),
+  primaryEvent: z.string().trim().min(1).max(64).optional(),
 });
 
 export type AbTimelinePoint = {
-  bucket: string; // ISO hour bucket, e.g. "2026-07-15T14:00:00.000Z"
+  bucket: string; // ISO hour bucket
   counts: Record<string, number>; // event -> count (across variants)
+};
+
+export type AbConversion = {
+  impressions: number;
+  conversions: number;
+  rate: number;
+  /** back-compat alias for existing UI */
+  journeyStarts: number;
 };
 
 export type AbStats = {
   experiment: string;
-  totals: Record<string, Record<string, number>>; // variant -> event -> count
-  visitors: Record<string, number>; // variant -> unique visitors
-  conversion: Record<
-    string,
-    { impressions: number; journeyStarts: number; rate: number }
-  >;
-  timeline: AbTimelinePoint[]; // hourly buckets, ascending
+  primaryEvent: string;
+  totals: Record<string, Record<string, number>>;
+  visitors: Record<string, number>;
+  conversion: Record<string, AbConversion>;
+  timeline: AbTimelinePoint[];
 };
 
 export const getAbStats = createServerFn({ method: "GET" })
@@ -70,6 +77,19 @@ export const getAbStats = createServerFn({ method: "GET" })
     const { supabaseAdmin } = await import(
       "@/integrations/supabase/client.server"
     );
+    // Resolve primary event: explicit param > experiment config > default
+    let primaryEvent = data.primaryEvent ?? "";
+    if (!primaryEvent) {
+      const { data: exp } = await supabaseAdmin
+        .from("ab_experiments")
+        .select("primary_event")
+        .eq("key", data.experiment)
+        .maybeSingle();
+      primaryEvent =
+        (exp as { primary_event?: string | null } | null)?.primary_event ||
+        "journey_start";
+    }
+
     const { data: rows, error } = await supabaseAdmin
       .from("ab_events")
       .select("variant,event,visitor_id,created_at")
@@ -82,11 +102,7 @@ export const getAbStats = createServerFn({ method: "GET" })
     const totals: Record<string, Record<string, number>> = {};
     const uniq: Record<string, Set<string>> = {};
     const buckets = new Map<string, Record<string, number>>();
-    const TRACKED_EVENTS = new Set([
-      "assigned",
-      "impression",
-      "journey_start",
-    ]);
+    const trackedEvents = new Set(["assigned", "impression", primaryEvent]);
     for (const r of rows ?? []) {
       const v = String(r.variant);
       const e = String(r.event);
@@ -94,7 +110,7 @@ export const getAbStats = createServerFn({ method: "GET" })
       totals[v][e] = (totals[v][e] || 0) + 1;
       uniq[v] = uniq[v] || new Set();
       uniq[v].add(String(r.visitor_id));
-      if (TRACKED_EVENTS.has(e) && r.created_at) {
+      if (trackedEvents.has(e) && r.created_at) {
         const d = new Date(r.created_at as string);
         d.setUTCMinutes(0, 0, 0);
         const key = d.toISOString();
@@ -109,11 +125,12 @@ export const getAbStats = createServerFn({ method: "GET" })
     const conversion: AbStats["conversion"] = {};
     for (const v of Object.keys(totals)) {
       const impressions = totals[v]?.impression ?? 0;
-      const journeyStarts = totals[v]?.journey_start ?? 0;
+      const conversions = totals[v]?.[primaryEvent] ?? 0;
       conversion[v] = {
         impressions,
-        journeyStarts,
-        rate: impressions > 0 ? journeyStarts / impressions : 0,
+        conversions,
+        journeyStarts: conversions,
+        rate: impressions > 0 ? conversions / impressions : 0,
       };
     }
     const visitors: Record<string, number> = {};
@@ -123,10 +140,12 @@ export const getAbStats = createServerFn({ method: "GET" })
       .map(([bucket, counts]) => ({ bucket, counts }));
     return {
       experiment: data.experiment,
+      primaryEvent,
       totals,
       visitors,
       conversion,
       timeline,
     };
   });
+
 
