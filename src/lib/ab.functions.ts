@@ -47,6 +47,8 @@ export const logAbEvent = createServerFn({ method: "POST" })
 const statsSchema = z.object({
   experiment: z.string().trim().max(64).default(EXPERIMENT),
   primaryEvent: z.string().trim().min(1).max(64).optional(),
+  from: z.string().datetime().optional(),
+  to: z.string().datetime().optional(),
 });
 
 export type AbTimelinePoint = {
@@ -90,11 +92,14 @@ export const getAbStats = createServerFn({ method: "GET" })
         "journey_start";
     }
 
-    const { data: rows, error } = await supabaseAdmin
+    let q = supabaseAdmin
       .from("ab_events")
       .select("variant,event,visitor_id,created_at")
       .eq("experiment", data.experiment)
       .limit(50000);
+    if (data.from) q = q.gte("created_at", data.from);
+    if (data.to) q = q.lte("created_at", data.to);
+    const { data: rows, error } = await q;
     if (error) {
       console.error("[ab] stats read failed", error);
       throw new Error("Failed to load stats");
@@ -153,6 +158,8 @@ const seriesSchema = z.object({
   primaryEvent: z.string().trim().min(1).max(64).optional(),
   granularity: z.enum(["day", "week"]).default("day"),
   days: z.number().int().min(1).max(180).optional().default(30),
+  from: z.string().datetime().optional(),
+  to: z.string().datetime().optional(),
 });
 
 export type ConversionSeriesPoint = {
@@ -199,14 +206,16 @@ export const getConversionSeries = createServerFn({ method: "GET" })
         "journey_start";
     }
 
-    const since = new Date(Date.now() - data.days * 86400000).toISOString();
-    const { data: rows, error } = await supabaseAdmin
+    const since = data.from ?? new Date(Date.now() - data.days * 86400000).toISOString();
+    let q = supabaseAdmin
       .from("ab_events")
       .select("variant,event,created_at")
       .eq("experiment", data.experiment)
       .in("event", ["impression", primaryEvent])
       .gte("created_at", since)
       .limit(100000);
+    if (data.to) q = q.lte("created_at", data.to);
+    const { data: rows, error } = await q;
     if (error) {
       console.error("[ab] series read failed", error);
       throw new Error("Failed to load series");

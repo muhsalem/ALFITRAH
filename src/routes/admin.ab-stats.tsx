@@ -37,6 +37,16 @@ function AbStatsPage() {
   const [stats, setStats] = useState<AbStats | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [fromDate, setFromDate] = useState<string>("");
+  const [toDate, setToDate] = useState<string>("");
+
+  const toIso = (v: string) => {
+    if (!v) return undefined;
+    const d = new Date(v);
+    return isNaN(d.getTime()) ? undefined : d.toISOString();
+  };
+  const fromIso = toIso(fromDate);
+  const toIsoStr = toIso(toDate);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -61,7 +71,9 @@ function AbStatsPage() {
     setLoading(true);
     setErr(null);
     try {
-      const s = await getAbStats({ data: { experiment: selectedKey } });
+      const s = await getAbStats({
+        data: { experiment: selectedKey, from: fromIso, to: toIsoStr },
+      });
       setStats(s);
     } catch (e) {
       setErr((e as Error).message);
@@ -73,7 +85,7 @@ function AbStatsPage() {
   useEffect(() => {
     if (authed) load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authed, selectedKey]);
+  }, [authed, selectedKey, fromIso, toIsoStr]);
 
 
   if (authed === null) return null;
@@ -155,6 +167,68 @@ function AbStatsPage() {
             </Button>
           </div>
         </div>
+
+        {/* Date range filter */}
+        <div className="flex flex-wrap items-end gap-3 mb-6 rounded-xl border border-border/60 bg-card/40 p-3">
+          <div className="flex flex-col gap-1">
+            <label className="text-xs text-muted-foreground">من تاريخ</label>
+            <input
+              type="datetime-local"
+              value={fromDate}
+              onChange={(e) => setFromDate(e.target.value)}
+              className="h-9 rounded-md border bg-background px-2 text-sm"
+              dir="ltr"
+            />
+          </div>
+          <div className="flex flex-col gap-1">
+            <label className="text-xs text-muted-foreground">إلى تاريخ</label>
+            <input
+              type="datetime-local"
+              value={toDate}
+              onChange={(e) => setToDate(e.target.value)}
+              className="h-9 rounded-md border bg-background px-2 text-sm"
+              dir="ltr"
+            />
+          </div>
+          <div className="flex items-center gap-2">
+            {[
+              { label: "٢٤ ساعة", h: 24 },
+              { label: "٧ أيام", h: 24 * 7 },
+              { label: "٣٠ يوم", h: 24 * 30 },
+            ].map((p) => (
+              <Button
+                key={p.h}
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  const now = new Date();
+                  const from = new Date(now.getTime() - p.h * 3600 * 1000);
+                  const fmt = (d: Date) =>
+                    new Date(d.getTime() - d.getTimezoneOffset() * 60000)
+                      .toISOString()
+                      .slice(0, 16);
+                  setFromDate(fmt(from));
+                  setToDate(fmt(now));
+                }}
+              >
+                {p.label}
+              </Button>
+            ))}
+            {(fromDate || toDate) && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setFromDate("");
+                  setToDate("");
+                }}
+              >
+                مسح
+              </Button>
+            )}
+          </div>
+        </div>
+
 
         {selectedExp?.description && (
           <p className="text-xs text-muted-foreground mb-4">{selectedExp.description}</p>
@@ -391,6 +465,8 @@ function AbStatsPage() {
             <ConversionRateChart
               experimentKey={selectedKey}
               primaryEvent={primaryEvent}
+              from={fromIso}
+              to={toIsoStr}
             />
 
 
@@ -653,9 +729,13 @@ function TimelineChart({ timeline }: { timeline: AbTimelinePoint[] }) {
 function ConversionRateChart({
   experimentKey,
   primaryEvent,
+  from,
+  to,
 }: {
   experimentKey: string;
   primaryEvent: string;
+  from?: string;
+  to?: string;
 }) {
   const [granularity, setGranularity] = useState<"day" | "week">("day");
   const [days, setDays] = useState(30);
@@ -670,7 +750,7 @@ function ConversionRateChart({
       setErr(null);
       try {
         const s = await getConversionSeries({
-          data: { experiment: experimentKey, granularity, days, primaryEvent },
+          data: { experiment: experimentKey, granularity, days, primaryEvent, from, to },
         });
         if (!cancelled) setSeries(s);
       } catch (e) {
@@ -682,7 +762,7 @@ function ConversionRateChart({
     return () => {
       cancelled = true;
     };
-  }, [experimentKey, granularity, days, primaryEvent]);
+  }, [experimentKey, granularity, days, primaryEvent, from, to]);
 
   const points = series?.points ?? [];
   const variants = series?.variants ?? [];
