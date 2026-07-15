@@ -13,6 +13,7 @@ import {
   toggleExperiment,
   deleteExperiment,
   listAssignments,
+  ALLOWED_PRIMARY_EVENTS,
   type Experiment,
   type AssignmentRow,
 } from "@/lib/experiments.functions";
@@ -47,8 +48,9 @@ type FormState = {
   variantsCsv: string;
   weightsCsv: string;
   active: boolean;
-  start_at: string; // datetime-local
+  start_at: string;
   end_at: string;
+  primary_event: string;
 };
 
 const EMPTY: FormState = {
@@ -60,6 +62,7 @@ const EMPTY: FormState = {
   active: true,
   start_at: "",
   end_at: "",
+  primary_event: "journey_start",
 };
 
 function toLocalInput(iso: string | null): string {
@@ -129,6 +132,7 @@ function ExperimentsAdminPage() {
       active: row.active,
       start_at: toLocalInput(row.start_at),
       end_at: toLocalInput(row.end_at),
+      primary_event: row.primary_event ?? "journey_start",
     });
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -174,6 +178,7 @@ function ExperimentsAdminPage() {
           active: form.active,
           start_at: fromLocalInput(form.start_at),
           end_at: fromLocalInput(form.end_at),
+          primary_event: form.primary_event.trim() || null,
         },
       });
       reset();
@@ -364,6 +369,23 @@ function ExperimentsAdminPage() {
                 onChange={(e) => setForm({ ...form, end_at: e.target.value })}
               />
             </div>
+            <div className="md:col-span-2">
+              <Label htmlFor="primary_event">الحدث الأساسي للنجاح</Label>
+              <select
+                id="primary_event"
+                dir="ltr"
+                value={form.primary_event}
+                onChange={(e) => setForm({ ...form, primary_event: e.target.value })}
+                className="mt-1 w-full h-10 rounded-md border bg-background px-3 text-sm"
+              >
+                {ALLOWED_PRIMARY_EVENTS.map((ev) => (
+                  <option key={ev} value={ev}>{ev}</option>
+                ))}
+              </select>
+              <p className="text-xs text-muted-foreground mt-1">
+                يُحتسب معدّل التحويل ومؤشر التحسّن مقارنةً بهذا الحدث في لوحة النتائج.
+              </p>
+            </div>
             <div className="flex items-center gap-3 md:col-span-2">
               <Switch
                 id="active"
@@ -447,7 +469,8 @@ function ExperimentsAdminPage() {
                       </p>
                     )}
                     <div className="text-xs text-muted-foreground mt-1">
-                      من: {fmtDate(r.start_at)} · إلى: {fmtDate(r.end_at)}
+                      من: {fmtDate(r.start_at)} · إلى: {fmtDate(r.end_at)} · حدث النجاح:{" "}
+                      <code dir="ltr">{r.primary_event ?? "journey_start"}</code>
                     </div>
                   </div>
                   <div className="flex gap-2 shrink-0">

@@ -2,6 +2,16 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
 
+export const ALLOWED_PRIMARY_EVENTS = [
+  "journey_start",
+  "cta_journey_click",
+  "cta_reflect_click",
+  "fatiha_play",
+  "fatiha_complete",
+  "quote_click",
+  "impression",
+] as const;
+
 export type Experiment = {
   id: string;
   key: string;
@@ -12,6 +22,7 @@ export type Experiment = {
   active: boolean;
   start_at: string | null;
   end_at: string | null;
+  primary_event: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -22,6 +33,7 @@ export type ActiveExperiment = {
   weights: number[];
   start_at: string | null;
   end_at: string | null;
+  primary_event: string | null;
 };
 
 const keyRe = /^[a-z0-9_]{3,64}$/;
@@ -45,6 +57,7 @@ const upsertSchema = z
     active: z.boolean(),
     start_at: z.string().datetime().optional().nullable(),
     end_at: z.string().datetime().optional().nullable(),
+    primary_event: z.string().trim().min(1).max(64).optional().nullable(),
   })
   .refine(
     (v) => v.weights.length === 0 || v.weights.length === v.variants.length,
@@ -55,6 +68,7 @@ const upsertSchema = z
     { message: "مجموع النسب يجب أن يكون أكبر من صفر", path: ["weights"] },
   );
 
+
 /** Public: keys + variants of currently-active, in-window experiments. */
 export const getActiveExperiments = createServerFn({ method: "GET" }).handler(
   async (): Promise<ActiveExperiment[]> => {
@@ -64,7 +78,7 @@ export const getActiveExperiments = createServerFn({ method: "GET" }).handler(
     const nowIso = new Date().toISOString();
     const { data, error } = await supabaseAdmin
       .from("ab_experiments")
-      .select("key,variants,weights,active,start_at,end_at")
+      .select("key,variants,weights,active,start_at,end_at,primary_event")
       .eq("active", true);
     if (error) {
       console.error("[experiments] active read failed", error);
@@ -82,6 +96,7 @@ export const getActiveExperiments = createServerFn({ method: "GET" }).handler(
         weights: ((r as { weights?: number[] }).weights ?? []) as number[],
         start_at: (r.start_at as string | null) ?? null,
         end_at: (r.end_at as string | null) ?? null,
+        primary_event: ((r as { primary_event?: string | null }).primary_event ?? null),
       }));
   },
 );
@@ -116,6 +131,7 @@ export const upsertExperiment = createServerFn({ method: "POST" })
       active: data.active,
       start_at: data.start_at ?? null,
       end_at: data.end_at ?? null,
+      primary_event: data.primary_event ?? null,
     };
     if (data.id) {
       const { error } = await supabaseAdmin

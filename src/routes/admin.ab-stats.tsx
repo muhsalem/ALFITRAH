@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, TrendingUp } from "lucide-react";
 import { getAbStats, type AbStats, type AbTimelinePoint } from "@/lib/ab.functions";
+import { listExperiments, type Experiment } from "@/lib/experiments.functions";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/admin/ab-stats")({
@@ -27,8 +28,12 @@ const EVENT_LABELS: Record<string, string> = {
   journey_start: "دخول صفحة المسار",
 };
 
+const eventLabel = (e: string) => EVENT_LABELS[e] ?? e;
+
 function AbStatsPage() {
   const [authed, setAuthed] = useState<boolean | null>(null);
+  const [experiments, setExperiments] = useState<Experiment[]>([]);
+  const [selectedKey, setSelectedKey] = useState<string>("first_impression_v1");
   const [stats, setStats] = useState<AbStats | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -39,11 +44,24 @@ function AbStatsPage() {
     });
   }, []);
 
+  useEffect(() => {
+    if (!authed) return;
+    listExperiments()
+      .then((r) => {
+        setExperiments(r);
+        if (r.length > 0 && !r.some((x) => x.key === selectedKey)) {
+          setSelectedKey(r[0].key);
+        }
+      })
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authed]);
+
   async function load() {
     setLoading(true);
     setErr(null);
     try {
-      const s = await getAbStats({ data: { experiment: "first_impression_v1" } });
+      const s = await getAbStats({ data: { experiment: selectedKey } });
       setStats(s);
     } catch (e) {
       setErr((e as Error).message);
@@ -54,7 +72,9 @@ function AbStatsPage() {
 
   useEffect(() => {
     if (authed) load();
-  }, [authed]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authed, selectedKey]);
+
 
   if (authed === null) return null;
 
@@ -92,32 +112,60 @@ function AbStatsPage() {
     return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi);
   });
 
+  const selectedExp = experiments.find((e) => e.key === selectedKey);
+  const primaryEvent = stats?.primaryEvent ?? "journey_start";
+
   return (
     <div dir="rtl" className="min-h-screen bg-background text-foreground">
       <SiteHeader />
       <main className="mx-auto max-w-4xl px-4 py-10">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
           <div>
             <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
               <TrendingUp className="h-6 w-6 text-primary" />
-              نتائج تجربة الانطباع الأول
+              نتائج التجارب A/B
             </h1>
             <p className="text-sm text-muted-foreground mt-1">
-              تجربة <code>first_impression_v1</code> — المتغيّر A: الشهادات
-              أوّلًا. المتغيّر B: الفاتحة أوّلًا.
+              حدث النجاح لهذه التجربة:{" "}
+              <code dir="ltr">{primaryEvent}</code>{" "}
+              <span className="text-muted-foreground/70">
+                ({eventLabel(primaryEvent)})
+              </span>
             </p>
           </div>
-          <Button variant="outline" onClick={load} disabled={loading}>
-            <RefreshCw className={`h-4 w-4 me-1 ${loading ? "animate-spin" : ""}`} />
-            تحديث
-          </Button>
+          <div className="flex items-center gap-2">
+            <select
+              value={selectedKey}
+              onChange={(e) => setSelectedKey(e.target.value)}
+              dir="ltr"
+              className="h-9 rounded-md border bg-background px-2 text-sm"
+            >
+              {(experiments.length > 0
+                ? experiments
+                : [{ key: "first_impression_v1", name: "first_impression_v1", primary_event: null } as Experiment]
+              ).map((exp) => (
+                <option key={exp.key} value={exp.key}>
+                  {exp.name || exp.key}
+                </option>
+              ))}
+            </select>
+            <Button variant="outline" onClick={load} disabled={loading}>
+              <RefreshCw className={`h-4 w-4 me-1 ${loading ? "animate-spin" : ""}`} />
+              تحديث
+            </Button>
+          </div>
         </div>
+
+        {selectedExp?.description && (
+          <p className="text-xs text-muted-foreground mb-4">{selectedExp.description}</p>
+        )}
 
         {err && (
           <div className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm mb-6">
             {err}
           </div>
         )}
+
 
         {stats && variants.length === 0 && (
           <p className="text-muted-foreground">لا توجد بيانات بعد.</p>
@@ -134,7 +182,7 @@ function AbStatsPage() {
               if (!ca?.impressions || !cb?.impressions) return null;
               const p1 = ca.rate, p2 = cb.rate;
               const n1 = ca.impressions, n2 = cb.impressions;
-              const p = (ca.journeyStarts + cb.journeyStarts) / (n1 + n2);
+              const p = (ca.conversions + cb.conversions) / (n1 + n2);
               const se = Math.sqrt(p * (1 - p) * (1 / n1 + 1 / n2));
               const z = se > 0 ? (p2 - p1) / se : 0;
               const absZ = Math.abs(z);
@@ -204,19 +252,36 @@ function AbStatsPage() {
                     }`}
                   >
                     <div className="text-xs text-muted-foreground mb-1 flex items-center justify-between">
-                      <span>
-                        المتغيّر {v} —{" "}
-                        {v === "A" ? "الشهادات أوّلًا" : "الفاتحة أوّلًا"}
-                      </span>
+                      <span>المتغيّر {v}</span>
                       {isWinner && (
                         <span className="text-gold font-bold">★ الأعلى</span>
                       )}
                     </div>
                     <div className="text-3xl font-bold text-primary">{pct}%</div>
                     <div className="text-sm text-muted-foreground mt-1">
-                      تحويل إلى المسار: {c.journeyStarts} من {c.impressions}{" "}
-                      مشاهدة
+                      {eventLabel(primaryEvent)}: {c.conversions} من{" "}
+                      {c.impressions} مشاهدة
                     </div>
+                    {(() => {
+                      const other = variants.find((x) => x !== v);
+                      if (!other) return null;
+                      const otherRate = stats.conversion[other].rate;
+                      if (otherRate <= 0 || c.rate <= 0) return null;
+                      const lift = ((c.rate - otherRate) / otherRate) * 100;
+                      const positive = lift > 0;
+                      return (
+                        <div
+                          className={`text-xs mt-2 font-semibold ${
+                            positive
+                              ? "text-emerald-600 dark:text-emerald-400"
+                              : "text-destructive"
+                          }`}
+                        >
+                          {positive ? "▲" : "▼"} {Math.abs(lift).toFixed(1)}%{" "}
+                          مقارنةً بـ {other}
+                        </div>
+                      );
+                    })()}
                     <div className="text-xs text-muted-foreground mt-2">
                       زوّار فريدون: {stats.visitors[v] ?? 0}
                     </div>
@@ -225,7 +290,9 @@ function AbStatsPage() {
               })}
             </div>
 
-            {/* Funnel chart */}
+
+            {/* Funnel chart — first_impression only */}
+            {selectedKey === "first_impression_v1" && (
             <div className="rounded-2xl border border-border/60 bg-card/50 p-5 mb-8">
               <h2 className="text-lg font-bold mb-1">مسار التحويل (Funnel)</h2>
               <p className="text-xs text-muted-foreground mb-5">
@@ -315,6 +382,7 @@ function AbStatsPage() {
                 })}
               </div>
             </div>
+            )}
 
             {/* Timeline chart */}
             <TimelineChart timeline={stats.timeline} />
