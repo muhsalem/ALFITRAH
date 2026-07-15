@@ -96,6 +96,7 @@ function ExperimentsAdminPage() {
   const [err, setErr] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState<FormState>(EMPTY);
+  const [primaryEventSearch, setPrimaryEventSearch] = useState("");
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setAuthed(!!data.session));
