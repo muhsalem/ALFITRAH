@@ -252,19 +252,36 @@ function AbStatsPage() {
                     }`}
                   >
                     <div className="text-xs text-muted-foreground mb-1 flex items-center justify-between">
-                      <span>
-                        المتغيّر {v} —{" "}
-                        {v === "A" ? "الشهادات أوّلًا" : "الفاتحة أوّلًا"}
-                      </span>
+                      <span>المتغيّر {v}</span>
                       {isWinner && (
                         <span className="text-gold font-bold">★ الأعلى</span>
                       )}
                     </div>
                     <div className="text-3xl font-bold text-primary">{pct}%</div>
                     <div className="text-sm text-muted-foreground mt-1">
-                      تحويل إلى المسار: {c.journeyStarts} من {c.impressions}{" "}
-                      مشاهدة
+                      {eventLabel(primaryEvent)}: {c.conversions} من{" "}
+                      {c.impressions} مشاهدة
                     </div>
+                    {(() => {
+                      const other = variants.find((x) => x !== v);
+                      if (!other) return null;
+                      const otherRate = stats.conversion[other].rate;
+                      if (otherRate <= 0 || c.rate <= 0) return null;
+                      const lift = ((c.rate - otherRate) / otherRate) * 100;
+                      const positive = lift > 0;
+                      return (
+                        <div
+                          className={`text-xs mt-2 font-semibold ${
+                            positive
+                              ? "text-emerald-600 dark:text-emerald-400"
+                              : "text-destructive"
+                          }`}
+                        >
+                          {positive ? "▲" : "▼"} {Math.abs(lift).toFixed(1)}%{" "}
+                          مقارنةً بـ {other}
+                        </div>
+                      );
+                    })()}
                     <div className="text-xs text-muted-foreground mt-2">
                       زوّار فريدون: {stats.visitors[v] ?? 0}
                     </div>
@@ -272,6 +289,7 @@ function AbStatsPage() {
                 );
               })}
             </div>
+
 
             {/* Funnel chart */}
             <div className="rounded-2xl border border-border/60 bg-card/50 p-5 mb-8">
