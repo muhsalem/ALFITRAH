@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, TrendingUp } from "lucide-react";
 import { getAbStats, type AbStats, type AbTimelinePoint } from "@/lib/ab.functions";
+import { listExperiments, type Experiment } from "@/lib/experiments.functions";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/admin/ab-stats")({
@@ -27,8 +28,12 @@ const EVENT_LABELS: Record<string, string> = {
   journey_start: "دخول صفحة المسار",
 };
 
+const eventLabel = (e: string) => EVENT_LABELS[e] ?? e;
+
 function AbStatsPage() {
   const [authed, setAuthed] = useState<boolean | null>(null);
+  const [experiments, setExperiments] = useState<Experiment[]>([]);
+  const [selectedKey, setSelectedKey] = useState<string>("first_impression_v1");
   const [stats, setStats] = useState<AbStats | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -39,11 +44,24 @@ function AbStatsPage() {
     });
   }, []);
 
+  useEffect(() => {
+    if (!authed) return;
+    listExperiments()
+      .then((r) => {
+        setExperiments(r);
+        if (r.length > 0 && !r.some((x) => x.key === selectedKey)) {
+          setSelectedKey(r[0].key);
+        }
+      })
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authed]);
+
   async function load() {
     setLoading(true);
     setErr(null);
     try {
-      const s = await getAbStats({ data: { experiment: "first_impression_v1" } });
+      const s = await getAbStats({ data: { experiment: selectedKey } });
       setStats(s);
     } catch (e) {
       setErr((e as Error).message);
@@ -54,7 +72,9 @@ function AbStatsPage() {
 
   useEffect(() => {
     if (authed) load();
-  }, [authed]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authed, selectedKey]);
+
 
   if (authed === null) return null;
 
