@@ -513,6 +513,8 @@ function ExperimentsAdminPage() {
 
         <AssignmentsDebugPanel rows={rows} />
 
+        <EventsExportPanel rows={rows} />
+
 
         <p className="text-xs text-muted-foreground mt-8">
           ملاحظة: يتم تطبيق الإيقاف على المتصفح خلال دقيقة تقريبًا (يُقرأ عند
