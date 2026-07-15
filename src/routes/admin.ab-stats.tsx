@@ -650,3 +650,168 @@ function TimelineChart({ timeline }: { timeline: AbTimelinePoint[] }) {
   );
 }
 
+function ConversionRateChart({
+  experimentKey,
+  primaryEvent,
+}: {
+  experimentKey: string;
+  primaryEvent: string;
+}) {
+  const [granularity, setGranularity] = useState<"day" | "week">("day");
+  const [days, setDays] = useState(30);
+  const [series, setSeries] = useState<ConversionSeries | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      setLoading(true);
+      setErr(null);
+      try {
+        const s = await getConversionSeries({
+          data: { experiment: experimentKey, granularity, days, primaryEvent },
+        });
+        if (!cancelled) setSeries(s);
+      } catch (e) {
+        if (!cancelled) setErr(e instanceof Error ? e.message : "فشل التحميل");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [experimentKey, granularity, days, primaryEvent]);
+
+  const points = series?.points ?? [];
+  const variants = series?.variants ?? [];
+  const colors = ["#eab308", "#3b82f6", "#22c55e", "#ef4444", "#a855f7", "#06b6d4"];
+  const maxRate = Math.max(
+    0.01,
+    ...points.flatMap((p) => variants.map((v) => p.perVariant[v]?.rate ?? 0)),
+  );
+  const W = 720;
+  const H = 240;
+  const padL = 44;
+  const padR = 16;
+  const padT = 16;
+  const padB = 32;
+  const innerW = W - padL - padR;
+  const innerH = H - padT - padB;
+  const xOf = (i: number) =>
+    padL + (points.length <= 1 ? innerW / 2 : (i * innerW) / (points.length - 1));
+  const yOf = (rate: number) => padT + innerH - (rate / maxRate) * innerH;
+
+  return (
+    <div className="rounded-2xl border border-border/60 p-4 bg-card/40 mt-4">
+      <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
+        <div>
+          <h3 className="text-lg font-semibold">معدل التحويل عبر الزمن</h3>
+          <p className="text-xs text-muted-foreground">
+            الحدث: <code dir="ltr">{primaryEvent}</code> · النسبة =
+            conversions ÷ impressions
+          </p>
+        </div>
+        <div className="flex items-center gap-2 text-sm">
+          <select
+            value={granularity}
+            onChange={(e) => setGranularity(e.target.value as "day" | "week")}
+            className="h-9 rounded-md border border-input bg-background px-2"
+          >
+            <option value="day">يومي</option>
+            <option value="week">أسبوعي</option>
+          </select>
+          <select
+            value={days}
+            onChange={(e) => setDays(Number(e.target.value))}
+            className="h-9 rounded-md border border-input bg-background px-2"
+          >
+            <option value={7}>آخر 7 أيام</option>
+            <option value={14}>آخر 14 يومًا</option>
+            <option value={30}>آخر 30 يومًا</option>
+            <option value={60}>آخر 60 يومًا</option>
+            <option value={90}>آخر 90 يومًا</option>
+            <option value={180}>آخر 180 يومًا</option>
+          </select>
+        </div>
+      </div>
+
+      {loading ? (
+        <div className="text-sm text-muted-foreground py-8 text-center">جاري التحميل…</div>
+      ) : err ? (
+        <div className="text-sm text-destructive py-8 text-center">{err}</div>
+      ) : points.length === 0 ? (
+        <div className="text-sm text-muted-foreground py-8 text-center">
+          لا توجد بيانات كافية في النطاق المحدّد.
+        </div>
+      ) : (
+        <>
+          <div className="overflow-x-auto">
+            <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto">
+              {[0, 0.25, 0.5, 0.75, 1].map((frac) => {
+                const y = padT + innerH - frac * innerH;
+                const val = frac * maxRate;
+                return (
+                  <g key={frac}>
+                    <line x1={padL} x2={W - padR} y1={y} y2={y} stroke="currentColor" strokeOpacity={0.1} />
+                    <text x={padL - 6} y={y + 3} textAnchor="end" fontSize={10} fill="currentColor" fillOpacity={0.6}>
+                      {(val * 100).toFixed(1)}%
+                    </text>
+                  </g>
+                );
+              })}
+              {points.map((p, i) => {
+                const step = Math.max(1, Math.ceil(points.length / 8));
+                if (i % step !== 0 && i !== points.length - 1) return null;
+                return (
+                  <text key={p.bucket} x={xOf(i)} y={H - 10} textAnchor="middle" fontSize={10} fill="currentColor" fillOpacity={0.6}>
+                    {p.bucket}
+                  </text>
+                );
+              })}
+              {variants.map((v, vi) => {
+                const color = colors[vi % colors.length];
+                const d = points
+                  .map((p, i) => {
+                    const rate = p.perVariant[v]?.rate ?? 0;
+                    return `${i === 0 ? "M" : "L"}${xOf(i)},${yOf(rate)}`;
+                  })
+                  .join(" ");
+                return (
+                  <g key={v}>
+                    <path d={d} fill="none" stroke={color} strokeWidth={2} />
+                    {points.map((p, i) => {
+                      const cell = p.perVariant[v];
+                      if (!cell || cell.impressions === 0) return null;
+                      return (
+                        <circle key={i} cx={xOf(i)} cy={yOf(cell.rate)} r={3} fill={color}>
+                          <title>
+                            {p.bucket} · {v}: {(cell.rate * 100).toFixed(2)}% ({cell.conversions}/{cell.impressions})
+                          </title>
+                        </circle>
+                      );
+                    })}
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+          <div className="flex items-center gap-4 mt-3 flex-wrap text-sm">
+            {variants.map((v, vi) => (
+              <div key={v} className="flex items-center gap-2">
+                <span className="inline-block w-3 h-3 rounded-full" style={{ background: colors[vi % colors.length] }} />
+                <span className="font-medium">{v}</span>
+              </div>
+            ))}
+            <span className="text-xs text-muted-foreground ms-auto">
+              {points.length} نقطة · حد أعلى: {(maxRate * 100).toFixed(1)}%
+            </span>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+
