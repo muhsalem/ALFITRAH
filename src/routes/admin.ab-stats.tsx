@@ -168,6 +168,68 @@ function AbStatsPage() {
           </div>
         </div>
 
+        {/* Date range filter */}
+        <div className="flex flex-wrap items-end gap-3 mb-6 rounded-xl border border-border/60 bg-card/40 p-3">
+          <div className="flex flex-col gap-1">
+            <label className="text-xs text-muted-foreground">من تاريخ</label>
+            <input
+              type="datetime-local"
+              value={fromDate}
+              onChange={(e) => setFromDate(e.target.value)}
+              className="h-9 rounded-md border bg-background px-2 text-sm"
+              dir="ltr"
+            />
+          </div>
+          <div className="flex flex-col gap-1">
+            <label className="text-xs text-muted-foreground">إلى تاريخ</label>
+            <input
+              type="datetime-local"
+              value={toDate}
+              onChange={(e) => setToDate(e.target.value)}
+              className="h-9 rounded-md border bg-background px-2 text-sm"
+              dir="ltr"
+            />
+          </div>
+          <div className="flex items-center gap-2">
+            {[
+              { label: "٢٤ ساعة", h: 24 },
+              { label: "٧ أيام", h: 24 * 7 },
+              { label: "٣٠ يوم", h: 24 * 30 },
+            ].map((p) => (
+              <Button
+                key={p.h}
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  const now = new Date();
+                  const from = new Date(now.getTime() - p.h * 3600 * 1000);
+                  const fmt = (d: Date) =>
+                    new Date(d.getTime() - d.getTimezoneOffset() * 60000)
+                      .toISOString()
+                      .slice(0, 16);
+                  setFromDate(fmt(from));
+                  setToDate(fmt(now));
+                }}
+              >
+                {p.label}
+              </Button>
+            ))}
+            {(fromDate || toDate) && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setFromDate("");
+                  setToDate("");
+                }}
+              >
+                مسح
+              </Button>
+            )}
+          </div>
+        </div>
+
+
         {selectedExp?.description && (
           <p className="text-xs text-muted-foreground mb-4">{selectedExp.description}</p>
         )}
