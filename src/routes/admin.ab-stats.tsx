@@ -762,7 +762,7 @@ function ConversionRateChart({
     return () => {
       cancelled = true;
     };
-  }, [experimentKey, granularity, days, primaryEvent]);
+  }, [experimentKey, granularity, days, primaryEvent, from, to]);
 
   const points = series?.points ?? [];
   const variants = series?.variants ?? [];
