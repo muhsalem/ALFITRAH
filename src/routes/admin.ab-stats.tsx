@@ -387,6 +387,14 @@ function AbStatsPage() {
             {/* Timeline chart */}
             <TimelineChart timeline={stats.timeline} />
 
+            {/* Conversion rate over time */}
+            <ConversionRateChart
+              experimentKey={selectedKey}
+              primaryEvent={primaryEvent}
+            />
+
+
+
             {/* Detailed table */}
 
 
