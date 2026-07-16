@@ -2986,11 +2986,21 @@ function AbStatsPage() {
                           </button>
                         </div>
                       </div>
-                      <div className="text-[10.5px] text-muted-foreground">
-                        القالب: <code className="font-mono">{batchTemplate.template}</code>
+                      <div className="text-[10.5px] text-muted-foreground flex items-center justify-between gap-2 flex-wrap">
+                        <span>القالب: <code className="font-mono">{batchTemplate.template}</code></span>
+                        {batchLevelFilter.size < 3 && (
+                          <span className="text-primary">
+                            معروض {batchTemplate.rows.filter((r) => batchLevelFilter.has(r.level)).length} / {batchTemplate.rows.length}
+                          </span>
+                        )}
                       </div>
                       <div className="max-h-56 overflow-y-auto rounded border border-border/60 bg-background/70 divide-y divide-border/40">
-                        {batchTemplate.rows.map((r) => (
+                        {batchTemplate.rows.filter((r) => batchLevelFilter.has(r.level)).length === 0 ? (
+                          <div className="px-2 py-4 text-center text-[11px] text-muted-foreground">
+                            لا توجد صفوف مطابقة للفلتر الحالي.
+                          </div>
+                        ) : batchTemplate.rows.filter((r) => batchLevelFilter.has(r.level)).map((r) => (
+
                           <div
                             key={r.key}
                             className="flex items-center justify-between gap-2 px-2 py-1.5 text-[11px] hover:bg-muted/40"
