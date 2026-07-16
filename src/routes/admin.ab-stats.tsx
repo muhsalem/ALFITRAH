@@ -1731,6 +1731,7 @@ function AbStatsPage() {
                           variants: expVariants.filter((v) => exportVariants.has(v)),
                           events: expEventList.filter((e) => exportEvents.has(e)),
                           hiddenColumns: Array.from(exportHiddenColumns),
+                          segments: activeSegments,
                         },
 
                       );
