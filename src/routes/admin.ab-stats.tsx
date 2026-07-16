@@ -1017,20 +1017,38 @@ function AbStatsPage() {
                 إلغاء
               </Button>
               <Button
-                onClick={() => {
-                  const finalName = sanitizeFilename(
-                    previewFilenameOverride || previewCsv.filename,
-                    "csv",
-                    previewCsv.filename,
-                  );
-                  downloadCsv(finalName, previewCsv.csv);
-                  setPreviewFilenameOverride("");
-                  setPreviewCsv(null);
+                disabled={downloadingCsv}
+                onClick={async () => {
+                  setDownloadingCsv(true);
+                  try {
+                    await new Promise((r) => setTimeout(r, 0));
+                    const finalName = sanitizeFilename(
+                      previewFilenameOverride || previewCsv.filename,
+                      "csv",
+                      previewCsv.filename,
+                    );
+                    downloadCsv(finalName, previewCsv.csv);
+                    toast.success("تم تنزيل ملف CSV", { description: finalName });
+                    setPreviewFilenameOverride("");
+                    setPreviewCsv(null);
+                  } catch (err) {
+                    console.error(err);
+                    toast.error("فشل تنزيل ملف CSV", {
+                      description: err instanceof Error ? err.message : "خطأ غير متوقع أثناء التنزيل",
+                    });
+                  } finally {
+                    setDownloadingCsv(false);
+                  }
                 }}
               >
-                <Download className="h-4 w-4 me-1" />
-                تنزيل الملف
+                {downloadingCsv ? (
+                  <Loader2 className="h-4 w-4 me-1 animate-spin" />
+                ) : (
+                  <Download className="h-4 w-4 me-1" />
+                )}
+                {downloadingCsv ? "جارٍ التنزيل…" : "تنزيل الملف"}
               </Button>
+
             </div>
 
           </div>
