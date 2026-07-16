@@ -2803,13 +2803,14 @@ function AbStatsPage() {
                               disabled={r.level === "error"}
                               onClick={() => {
                                 setExportFilenameOverride(r.filename);
-                                setTriedTemplate({
+                                recordTried({
                                   name: `${batchTemplate.name} · ${r.key}`,
                                   template: batchTemplate.template,
                                   preview: r.filename,
                                   level: r.level,
                                   message: r.message,
                                 });
+
                                 toast.success("تم اختيار الاسم للتصدير", { description: r.filename });
                               }}
                               title={r.level === "error" ? "غير صالح — لا يمكن اختياره" : `استخدم «${r.filename}»`}
