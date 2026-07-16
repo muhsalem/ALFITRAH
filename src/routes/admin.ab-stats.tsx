@@ -2455,7 +2455,112 @@ function AbStatsPage() {
                       )}
                     </div>
                   )}
+
+                  {batchTemplate && (
+                    <div className="mt-2 rounded-lg border border-primary/40 bg-primary/5 p-3 space-y-2">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div className="text-[11.5px] font-semibold text-foreground">
+                          دفعة القالب: <span className="text-primary">«{batchTemplate.name}»</span>
+                          <span className="text-muted-foreground font-normal">
+                            {" "}— حسب {batchTemplate.mode === "variants" ? "المتغيرات" : "الأحداث"} ({batchTemplate.rows.length})
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500 text-white">
+                            ✓ {batchTemplate.summary.ok}
+                          </span>
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500 text-white">
+                            ⚠ {batchTemplate.summary.warn}
+                          </span>
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-destructive text-destructive-foreground">
+                            ✕ {batchTemplate.summary.error}
+                          </span>
+                          <button
+                            type="button"
+                            className="text-[10.5px] px-1.5 py-0.5 rounded border border-border/70 text-foreground/80 hover:bg-muted"
+                            onClick={() => {
+                              const lines = batchTemplate.rows
+                                .map((r) => `${r.filename}.csv\t${r.level}${r.message ? "\t" + r.message : ""}`)
+                                .join("\n");
+                              navigator.clipboard.writeText(lines).then(
+                                () => toast.success("تم نسخ نتائج الدفعة"),
+                                () => toast.error("تعذّر النسخ"),
+                              );
+                            }}
+                            title="نسخ كل نتائج الدفعة إلى الحافظة"
+                          >
+                            نسخ
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="إغلاق الدفعة"
+                            className="text-muted-foreground hover:text-foreground transition-colors"
+                            onClick={() => setBatchTemplate(null)}
+                          >
+                            <X className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                      <div className="text-[10.5px] text-muted-foreground">
+                        القالب: <code className="font-mono">{batchTemplate.template}</code>
+                      </div>
+                      <div className="max-h-56 overflow-y-auto rounded border border-border/60 bg-background/70 divide-y divide-border/40">
+                        {batchTemplate.rows.map((r) => (
+                          <div
+                            key={r.key}
+                            className="flex items-center justify-between gap-2 px-2 py-1.5 text-[11px] hover:bg-muted/40"
+                          >
+                            <div className="flex items-center gap-1.5 min-w-0 flex-1">
+                              <span
+                                className={`inline-flex items-center justify-center w-4 h-4 rounded text-[9px] font-bold flex-shrink-0 ${
+                                  r.level === "error"
+                                    ? "bg-destructive text-destructive-foreground"
+                                    : r.level === "warn"
+                                      ? "bg-amber-500 text-white"
+                                      : "bg-emerald-500 text-white"
+                                }`}
+                                title={r.message ?? (r.level === "ok" ? "صالح" : r.level)}
+                              >
+                                {r.level === "error" ? "✕" : r.level === "warn" ? "⚠" : "✓"}
+                              </span>
+                              <span className="text-[10px] text-muted-foreground font-medium truncate max-w-[80px]">
+                                {r.key}
+                              </span>
+                              <code className="font-mono text-[11px] truncate flex-1">
+                                {r.filename}.csv
+                              </code>
+                            </div>
+                            <button
+                              type="button"
+                              className="text-[10px] px-1.5 py-0.5 rounded border border-primary/40 text-primary hover:bg-primary/10 flex-shrink-0"
+                              disabled={r.level === "error"}
+                              onClick={() => {
+                                setExportFilenameOverride(r.filename);
+                                setTriedTemplate({
+                                  name: `${batchTemplate.name} · ${r.key}`,
+                                  template: batchTemplate.template,
+                                  preview: r.filename,
+                                  level: r.level,
+                                  message: r.message,
+                                });
+                                toast.success("تم اختيار الاسم للتصدير", { description: r.filename });
+                              }}
+                              title={r.level === "error" ? "غير صالح — لا يمكن اختياره" : `استخدم «${r.filename}»`}
+                            >
+                              استخدم
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                      {batchTemplate.summary.error > 0 && (
+                        <p className="text-[10.5px] text-destructive leading-relaxed">
+                          يوجد {batchTemplate.summary.error} اسم غير صالح — راجعها قبل الاختيار للتصدير.
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </div>
+
 
 
                 {/* Column visibility control */}
