@@ -73,6 +73,9 @@ function truncateCsvForPreview(
     shownLines: limit,
     truncated: true,
   };
+}
+
+
 
 
 
