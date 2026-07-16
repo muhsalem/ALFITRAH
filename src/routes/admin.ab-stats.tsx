@@ -331,6 +331,78 @@ function AbStatsPage() {
   const [outerXlsxLoading, setOuterXlsxLoading] = useState(false);
   const [openingExport, setOpeningExport] = useState(false);
 
+  // Export filter presets (persisted in localStorage)
+  type ExportPreset = {
+    name: string;
+    experiment: string;
+    from: string;
+    to: string;
+    variants: string[];
+    events: string[];
+    filenameOverride: string;
+    savedAt: string;
+  };
+  const PRESETS_KEY = "bayyinah:ab:export-presets:v1";
+  const [presets, setPresets] = useState<ExportPreset[]>([]);
+  const [selectedPreset, setSelectedPreset] = useState<string>("");
+  const [presetNameInput, setPresetNameInput] = useState<string>("");
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(PRESETS_KEY);
+      if (raw) setPresets(JSON.parse(raw));
+    } catch {}
+  }, []);
+
+  const persistPresets = (list: ExportPreset[]) => {
+    setPresets(list);
+    try { localStorage.setItem(PRESETS_KEY, JSON.stringify(list)); } catch {}
+  };
+
+  const saveCurrentPreset = () => {
+    const name = presetNameInput.trim();
+    if (!name) { toast.error("أدخل اسمًا للـ Preset أولًا"); return; }
+    const preset: ExportPreset = {
+      name,
+      experiment: exportExperiment,
+      from: exportFrom,
+      to: exportTo,
+      variants: Array.from(exportVariants),
+      events: Array.from(exportEvents),
+      filenameOverride: exportFilenameOverride,
+      savedAt: new Date().toISOString(),
+    };
+    const next = [...presets.filter((p) => p.name !== name), preset].sort((a, b) => a.name.localeCompare(b.name));
+    persistPresets(next);
+    setSelectedPreset(name);
+    setPresetNameInput("");
+    toast.success(`تم حفظ الـ Preset «${name}»`);
+  };
+
+  const applyPreset = (name: string) => {
+    setSelectedPreset(name);
+    if (!name) return;
+    const p = presets.find((x) => x.name === name);
+    if (!p) return;
+    setExportExperiment(p.experiment);
+    setExportFrom(p.from);
+    setExportTo(p.to);
+    setExportVariants(new Set(p.variants));
+    setExportEvents(new Set(p.events));
+    setExportFilenameOverride(p.filenameOverride || "");
+    toast.success(`تم تحميل الـ Preset «${name}»`);
+  };
+
+  const deletePreset = (name: string) => {
+    if (!name) return;
+    const next = presets.filter((p) => p.name !== name);
+    persistPresets(next);
+    if (selectedPreset === name) setSelectedPreset("");
+    toast.success(`تم حذف الـ Preset «${name}»`);
+  };
+
+
+
 
   const toIso = (v: string) => {
     if (!v) return undefined;
