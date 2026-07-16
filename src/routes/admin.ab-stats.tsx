@@ -1403,7 +1403,93 @@ function AbStatsPage() {
                   </span>
                 </div>
 
+                {/* Column visibility control */}
+                {built && (
+                  <div className="rounded-lg border border-border/60 bg-muted/20 p-3 space-y-2">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <div className="text-xs font-semibold text-muted-foreground">
+                        الأعمدة — تحكّم دقيق
+                      </div>
+                      <div className="text-[11px] text-muted-foreground">
+                        متوقع: <b>{built.rowCount}</b> صف × <b>{built.columns.length}</b> عمود
+                        {" "}(من أصل <b>{built.allColumns.length}</b> عمود متاح)
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setExportHiddenColumns(new Set())}
+                        className="h-7 px-2 rounded-md border text-[11px] hover:bg-muted"
+                      >
+                        إظهار الكل
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const evs = built.allColumns.filter((c) => c.startsWith("event_"));
+                          setExportHiddenColumns(new Set(evs));
+                        }}
+                        className="h-7 px-2 rounded-md border text-[11px] hover:bg-muted"
+                      >
+                        إخفاء أعمدة الأحداث
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const keep = new Set(["variant", "visitors", "conversion_rate"]);
+                          setExportHiddenColumns(new Set(built.allColumns.filter((c) => !keep.has(c))));
+                        }}
+                        className="h-7 px-2 rounded-md border text-[11px] hover:bg-muted"
+                      >
+                        الأساسية فقط
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setExportHiddenColumns(new Set(built.allColumns))}
+                        className="h-7 px-2 rounded-md border text-[11px] hover:bg-muted disabled:opacity-40"
+                        disabled={built.allColumns.length === 0}
+                      >
+                        إخفاء الكل
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {built.allColumns.map((c) => {
+                        const isHidden = exportHiddenColumns.has(c);
+                        const isLocked = c === "variant" && !isHidden && built.columns.length === 1;
+                        return (
+                          <button
+                            key={c}
+                            type="button"
+                            onClick={() => {
+                              const next = new Set(exportHiddenColumns);
+                              if (next.has(c)) next.delete(c); else next.add(c);
+                              setExportHiddenColumns(next);
+                            }}
+                            disabled={isLocked}
+                            dir="ltr"
+                            className={
+                              "text-[11px] px-2 py-0.5 rounded font-mono border transition " +
+                              (isHidden
+                                ? "bg-background border-dashed border-border/60 text-muted-foreground line-through hover:bg-muted"
+                                : "bg-primary/10 border-primary/40 text-foreground hover:bg-primary/20")
+                            }
+                            title={isHidden ? "أضف العمود" : "احذف العمود"}
+                          >
+                            {isHidden ? "+ " : "× "}{c}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {built.columns.length === 0 && (
+                      <div className="text-[11px] text-destructive">
+                        لا يوجد أي عمود مرئي — أضف عمودًا واحدًا على الأقل قبل التصدير.
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 {/* Preview */}
+
                 <div>
                   <div className="text-xs text-muted-foreground mb-2">
                     {exportLoading ? "جاري تحميل البيانات..." : built ? (
