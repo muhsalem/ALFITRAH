@@ -501,6 +501,13 @@ function AbStatsPage() {
     summary: { ok: number; warn: number; error: number };
   } | null>(null);
   const [multiBatchSelected, setMultiBatchSelected] = useState<Set<string>>(new Set());
+  const [historyTemplate, setHistoryTemplate] = useState<{
+    name: string;
+    loading: boolean;
+    entries: FilenameTemplateHistoryEntry[];
+    error?: string;
+  } | null>(null);
+
   useEffect(() => {
     // Instant cache load from localStorage; server sync happens after auth.
     setFilenameTemplates(loadFilenameTemplates());
