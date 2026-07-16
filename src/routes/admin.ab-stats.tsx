@@ -125,8 +125,8 @@ function buildSummaryCsv(
   primaryEvent: string,
   from: string,
   to: string,
-  opts?: { events?: string[]; variants?: string[] },
-): { filename: string; csv: string; rowCount: number; columns: string[] } | null {
+  opts?: { events?: string[]; variants?: string[]; hiddenColumns?: string[] },
+): { filename: string; csv: string; rowCount: number; columns: string[]; allColumns: string[] } | null {
   if (!stats) return null;
   const allVariants = Object.keys(stats.conversion).sort();
   const variantFilter = opts?.variants && opts.variants.length > 0
@@ -155,7 +155,7 @@ function buildSummaryCsv(
   rows.push(`# generated_at,${new Date().toISOString()}`);
   rows.push("");
 
-  const header = [
+  const allColumns = [
     "variant",
     "visitors",
     "impressions",
@@ -163,11 +163,14 @@ function buildSummaryCsv(
     "conversion_rate",
     ...eventList.map((e) => `event_${e}`),
   ];
+  const hidden = new Set(opts?.hiddenColumns ?? []);
+  const keepIdx = allColumns.map((c, i) => (hidden.has(c) ? -1 : i)).filter((i) => i >= 0);
+  const header = keepIdx.map((i) => allColumns[i]);
   rows.push(header.map(csvEscape).join(","));
   for (const v of variants) {
     const c = stats.conversion[v];
     const t = stats.totals[v] ?? {};
-    const row = [
+    const full: (string | number)[] = [
       v,
       stats.visitors[v] ?? 0,
       c?.impressions ?? 0,
@@ -175,13 +178,14 @@ function buildSummaryCsv(
       ((c?.rate ?? 0) * 100).toFixed(2) + "%",
       ...eventList.map((e) => t[e] ?? 0),
     ];
-    rows.push(row.map(csvEscape).join(","));
+    rows.push(keepIdx.map((i) => csvEscape(full[i])).join(","));
   }
 
   const csv = "\uFEFF" + rows.join("\n");
   const hasFilters = Boolean(
     (opts?.events && opts.events.length > 0) ||
-      (opts?.variants && opts.variants.length > 0),
+      (opts?.variants && opts.variants.length > 0) ||
+      (opts?.hiddenColumns && opts.hiddenColumns.length > 0),
   );
   const report = hasFilters ? "summary-filtered" : "summary";
   return {
@@ -189,9 +193,11 @@ function buildSummaryCsv(
     csv,
     rowCount: variants.length,
     columns: header,
+    allColumns,
   };
 
 }
+
 
 function buildSummaryXlsx(
   stats: AbStats | null,
