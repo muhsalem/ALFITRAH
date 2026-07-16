@@ -2008,7 +2008,159 @@ function AbStatsPage() {
                         >
                           مسح الكل
                         </Button>
-                      )}
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        className="h-7 text-[11px]"
+                        disabled={filenameTemplates.length === 0}
+                        onClick={() => {
+                          try {
+                            const payload = {
+                              app: "bayyinah",
+                              kind: "filename-templates",
+                              version: 1,
+                              exportedAt: new Date().toISOString(),
+                              items: filenameTemplates.map((t) => ({
+                                name: t.name,
+                                template: t.template,
+                                createdAt: t.createdAt,
+                              })),
+                            };
+                            const blob = new Blob([JSON.stringify(payload, null, 2)], {
+                              type: "application/json",
+                            });
+                            const url = URL.createObjectURL(blob);
+                            const a = document.createElement("a");
+                            a.href = url;
+                            a.download = `bayyinah-filename-templates-${fmtStampCompact()}.json`;
+                            document.body.appendChild(a);
+                            a.click();
+                            a.remove();
+                            URL.revokeObjectURL(url);
+                            toast.success("تم تصدير القوالب", {
+                              description: `${filenameTemplates.length} قالب`,
+                            });
+                          } catch (e) {
+                            toast.error("تعذّر التصدير", {
+                              description: e instanceof Error ? e.message : undefined,
+                            });
+                          }
+                        }}
+                        title="تصدير كل القوالب كملف JSON"
+                      >
+                        تصدير القوالب
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        className="h-7 text-[11px]"
+                        onClick={() => {
+                          const input = document.createElement("input");
+                          input.type = "file";
+                          input.accept = "application/json,.json";
+                          input.onchange = async () => {
+                            const file = input.files?.[0];
+                            if (!file) return;
+                            try {
+                              const text = await file.text();
+                              const parsed = JSON.parse(text);
+                              const rawItems: unknown = Array.isArray(parsed)
+                                ? parsed
+                                : parsed?.items;
+                              if (!Array.isArray(rawItems)) {
+                                throw new Error("صيغة الملف غير صحيحة");
+                              }
+                              const cleaned: FilenameTemplate[] = [];
+                              const seen = new Set<string>();
+                              for (const it of rawItems) {
+                                if (!it || typeof it !== "object") continue;
+                                const name = String((it as { name?: unknown }).name ?? "")
+                                  .trim()
+                                  .slice(0, 60);
+                                const template = String(
+                                  (it as { template?: unknown }).template ?? "",
+                                )
+                                  .trim()
+                                  .slice(0, 200);
+                                if (!name || !template || seen.has(name)) continue;
+                                seen.add(name);
+                                const createdAtRaw = (it as { createdAt?: unknown }).createdAt;
+                                cleaned.push({
+                                  name,
+                                  template,
+                                  createdAt:
+                                    typeof createdAtRaw === "string"
+                                      ? createdAtRaw
+                                      : new Date().toISOString(),
+                                });
+                              }
+                              if (cleaned.length === 0) {
+                                toast.error("لا توجد قوالب صالحة في الملف");
+                                return;
+                              }
+                              const mode = window.confirm(
+                                `تم العثور على ${cleaned.length} قالب. اضغط «موافق» لدمجها مع القوالب الحالية، أو «إلغاء» للاستبدال الكامل.`,
+                              )
+                                ? "merge"
+                                : "replace";
+                              let merged: FilenameTemplate[];
+                              if (mode === "merge") {
+                                const map = new Map<string, FilenameTemplate>();
+                                for (const t of filenameTemplates) map.set(t.name, t);
+                                for (const t of cleaned) map.set(t.name, t);
+                                merged = Array.from(map.values()).slice(
+                                  0,
+                                  FILENAME_TEMPLATE_LIMIT,
+                                );
+                              } else {
+                                merged = cleaned.slice(0, FILENAME_TEMPLATE_LIMIT);
+                              }
+                              setFilenameTemplates(merged);
+                              saveFilenameTemplatesToStorage(merged);
+                              if (authed) {
+                                try {
+                                  setTemplatesSyncStatus("syncing");
+                                  if (mode === "replace") {
+                                    await clearFilenameTemplates();
+                                  }
+                                  await importFilenameTemplates({
+                                    data: {
+                                      items: merged.map((t) => ({
+                                        name: t.name,
+                                        template: t.template,
+                                      })),
+                                    },
+                                  });
+                                  setTemplatesSyncStatus("synced");
+                                  toast.success("تم استيراد القوالب ومزامنتها", {
+                                    description: `${merged.length} قالب`,
+                                  });
+                                } catch (e) {
+                                  setTemplatesSyncStatus("local");
+                                  toast.error("تعذّر المزامنة — حُفظت محليًا فقط", {
+                                    description: e instanceof Error ? e.message : undefined,
+                                  });
+                                }
+                              } else {
+                                toast.success("تم استيراد القوالب محليًا", {
+                                  description: `${merged.length} قالب`,
+                                });
+                              }
+                            } catch (e) {
+                              toast.error("فشل قراءة الملف", {
+                                description: e instanceof Error ? e.message : undefined,
+                              });
+                            }
+                          };
+                          input.click();
+                        }}
+                        title="استيراد قوالب من ملف JSON سبق تصديره"
+                      >
+                        استيراد القوالب
+                      </Button>
+
 
                     </div>
                   </div>
