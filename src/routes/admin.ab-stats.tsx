@@ -2268,10 +2268,11 @@ function AbStatsPage() {
                                   toast.error("القالب مطبَّق — لكن الاسم غير صالح", {
                                     description: v.message,
                                   });
-                                } else if (v.level === "warning") {
+                                } else if (v.level === "warn") {
                                   toast.warning("القالب مطبَّق مع تنبيه", {
                                     description: v.message ?? preview,
                                   });
+
                                 } else {
                                   toast.success("القالب مطبَّق وجاهز للتصدير", {
                                     description: preview,
