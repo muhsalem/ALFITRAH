@@ -1108,12 +1108,46 @@ function AbStatsPage() {
                   </div>
                 </div>
 
+                {/* Filename override */}
+                <div>
+                  <label className="block text-xs text-muted-foreground mb-1">
+                    اسم الملف عند التنزيل (يُطبَّق على CSV وXLSX):
+                  </label>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      dir="ltr"
+                      value={exportFilenameOverride || (built?.filename ?? "")}
+                      onChange={(e) => setExportFilenameOverride(e.target.value)}
+                      className="flex-1 text-xs font-mono px-3 py-2 rounded-md bg-background border border-border/60 focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder={built?.filename ?? "bayyinah-ab-summary_..."}
+                      disabled={!built}
+                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setExportFilenameOverride("")}
+                      disabled={!exportFilenameOverride}
+                      title="استعادة الاسم الافتراضي"
+                    >
+                      الافتراضي
+                    </Button>
+                  </div>
+                  <span className="block text-[11px] text-muted-foreground mt-1">
+                    الافتراضي يعتمد على التجربة والمدة الزمنية. يُضاف الامتداد المناسب تلقائيًا (<code>.csv</code> أو <code>.xlsx</code>).
+                  </span>
+                </div>
+
                 {/* Preview */}
                 <div>
                   <div className="text-xs text-muted-foreground mb-2">
                     {exportLoading ? "جاري تحميل البيانات..." : built ? (
                       <>
-                        <code dir="ltr">{built.filename}</code> · {built.rowCount} صف · {built.columns.length} عمود
+                        <code dir="ltr">
+                          {sanitizeFilename(exportFilenameOverride || built.filename, "csv", built.filename)}
+                        </code>{" "}
+                        · {built.rowCount} صف · {built.columns.length} عمود
                       </>
                     ) : "لا توجد بيانات للمعاينة."}
                   </div>
@@ -1150,7 +1184,13 @@ function AbStatsPage() {
                       },
                     );
                     if (!xlsx) return;
-                    downloadBlob(xlsx.filename, xlsx.blob);
+                    const finalName = sanitizeFilename(
+                      exportFilenameOverride || xlsx.filename,
+                      "xlsx",
+                      xlsx.filename,
+                    );
+                    downloadBlob(finalName, xlsx.blob);
+                    setExportFilenameOverride("");
                     setExportOpen(false);
                   }}
                 >
@@ -1161,7 +1201,13 @@ function AbStatsPage() {
                   disabled={!built || exportVariants.size === 0}
                   onClick={() => {
                     if (!built) return;
-                    downloadCsv(built.filename, built.csv);
+                    const finalName = sanitizeFilename(
+                      exportFilenameOverride || built.filename,
+                      "csv",
+                      built.filename,
+                    );
+                    downloadCsv(finalName, built.csv);
+                    setExportFilenameOverride("");
                     setExportOpen(false);
                   }}
                 >
@@ -1169,6 +1215,7 @@ function AbStatsPage() {
                   تنزيل CSV
                 </Button>
               </div>
+
             </div>
           </div>
         );
