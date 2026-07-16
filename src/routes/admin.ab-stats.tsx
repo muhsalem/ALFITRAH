@@ -2051,13 +2051,26 @@ function AbStatsPage() {
                               type="button"
                               aria-label={`حذف القالب ${tpl.name}`}
                               className="text-muted-foreground hover:text-destructive transition-colors"
-                              onClick={() => {
+                              onClick={async () => {
                                 setFilenameTemplates((prev) => {
                                   const next = prev.filter((t) => t.name !== tpl.name);
                                   saveFilenameTemplatesToStorage(next);
                                   return next;
                                 });
+                                if (authed) {
+                                  try {
+                                    setTemplatesSyncStatus("syncing");
+                                    await deleteFilenameTemplate({ data: { name: tpl.name } });
+                                    setTemplatesSyncStatus("synced");
+                                  } catch (e) {
+                                    setTemplatesSyncStatus("local");
+                                    toast.error("تعذّر الحذف من الحساب", {
+                                      description: e instanceof Error ? e.message : tpl.name,
+                                    });
+                                  }
+                                }
                               }}
+
                             >
                               <X className="h-3 w-3" />
                             </button>
