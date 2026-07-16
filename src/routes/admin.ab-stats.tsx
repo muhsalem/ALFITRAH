@@ -125,8 +125,8 @@ function buildSummaryCsv(
   primaryEvent: string,
   from: string,
   to: string,
-  opts?: { events?: string[]; variants?: string[] },
-): { filename: string; csv: string; rowCount: number; columns: string[] } | null {
+  opts?: { events?: string[]; variants?: string[]; hiddenColumns?: string[] },
+): { filename: string; csv: string; rowCount: number; columns: string[]; allColumns: string[] } | null {
   if (!stats) return null;
   const allVariants = Object.keys(stats.conversion).sort();
   const variantFilter = opts?.variants && opts.variants.length > 0
@@ -155,7 +155,7 @@ function buildSummaryCsv(
   rows.push(`# generated_at,${new Date().toISOString()}`);
   rows.push("");
 
-  const header = [
+  const allColumns = [
     "variant",
     "visitors",
     "impressions",
@@ -163,11 +163,14 @@ function buildSummaryCsv(
     "conversion_rate",
     ...eventList.map((e) => `event_${e}`),
   ];
+  const hidden = new Set(opts?.hiddenColumns ?? []);
+  const keepIdx = allColumns.map((c, i) => (hidden.has(c) ? -1 : i)).filter((i) => i >= 0);
+  const header = keepIdx.map((i) => allColumns[i]);
   rows.push(header.map(csvEscape).join(","));
   for (const v of variants) {
     const c = stats.conversion[v];
     const t = stats.totals[v] ?? {};
-    const row = [
+    const full: (string | number)[] = [
       v,
       stats.visitors[v] ?? 0,
       c?.impressions ?? 0,
@@ -175,13 +178,14 @@ function buildSummaryCsv(
       ((c?.rate ?? 0) * 100).toFixed(2) + "%",
       ...eventList.map((e) => t[e] ?? 0),
     ];
-    rows.push(row.map(csvEscape).join(","));
+    rows.push(keepIdx.map((i) => csvEscape(full[i])).join(","));
   }
 
   const csv = "\uFEFF" + rows.join("\n");
   const hasFilters = Boolean(
     (opts?.events && opts.events.length > 0) ||
-      (opts?.variants && opts.variants.length > 0),
+      (opts?.variants && opts.variants.length > 0) ||
+      (opts?.hiddenColumns && opts.hiddenColumns.length > 0),
   );
   const report = hasFilters ? "summary-filtered" : "summary";
   return {
@@ -189,9 +193,11 @@ function buildSummaryCsv(
     csv,
     rowCount: variants.length,
     columns: header,
+    allColumns,
   };
 
 }
+
 
 function buildSummaryXlsx(
   stats: AbStats | null,
@@ -199,7 +205,7 @@ function buildSummaryXlsx(
   primaryEvent: string,
   from: string,
   to: string,
-  opts?: { events?: string[]; variants?: string[] },
+  opts?: { events?: string[]; variants?: string[]; hiddenColumns?: string[] },
 ): { filename: string; blob: Blob } | null {
   if (!stats) return null;
   const allVariants = Object.keys(stats.conversion).sort();
@@ -218,9 +224,10 @@ function buildSummaryXlsx(
     ["to", to || ""],
     ["variants", variants.join("|") || "all"],
     ["events", eventList.join("|") || "none"],
+    ["hidden_columns", (opts?.hiddenColumns ?? []).join("|") || "none"],
     ["generated_at", new Date().toISOString()],
   ];
-  const header = [
+  const allColumns = [
     "variant",
     "visitors",
     "impressions",
@@ -228,27 +235,34 @@ function buildSummaryXlsx(
     "conversion_rate",
     ...eventList.map((e) => `event_${e}`),
   ];
+  const hidden = new Set(opts?.hiddenColumns ?? []);
+  const keepIdx = allColumns.map((c, i) => (hidden.has(c) ? -1 : i)).filter((i) => i >= 0);
+  const header = keepIdx.map((i) => allColumns[i]);
   const dataAoa: (string | number)[][] = [header];
   for (const v of variants) {
     const c = stats.conversion[v];
     const t = stats.totals[v] ?? {};
-    dataAoa.push([
+    const full: (string | number)[] = [
       v,
       stats.visitors[v] ?? 0,
       c?.impressions ?? 0,
       c?.conversions ?? 0,
       Number(((c?.rate ?? 0) * 100).toFixed(2)) / 100,
       ...eventList.map((e) => (t[e] ?? 0) as number),
-    ]);
+    ];
+    dataAoa.push(keepIdx.map((i) => full[i]));
   }
 
   const wb = XLSX.utils.book_new();
   const summarySheet = XLSX.utils.aoa_to_sheet(dataAoa);
-  // Format conversion_rate column as percentage
-  const rateColLetter = XLSX.utils.encode_col(4);
-  for (let r = 1; r < dataAoa.length; r++) {
-    const cell = summarySheet[`${rateColLetter}${r + 1}`];
-    if (cell) cell.z = "0.00%";
+  // Format conversion_rate column as percentage (if it's still visible)
+  const rateVisibleIdx = header.indexOf("conversion_rate");
+  if (rateVisibleIdx >= 0) {
+    const rateColLetter = XLSX.utils.encode_col(rateVisibleIdx);
+    for (let r = 1; r < dataAoa.length; r++) {
+      const cell = summarySheet[`${rateColLetter}${r + 1}`];
+      if (cell) cell.z = "0.00%";
+    }
   }
   // Column widths
   summarySheet["!cols"] = header.map((h) => ({ wch: Math.max(12, h.length + 2) }));
@@ -264,8 +278,10 @@ function buildSummaryXlsx(
   });
   const hasFilters = Boolean(
     (opts?.events && opts.events.length > 0) ||
-      (opts?.variants && opts.variants.length > 0),
+      (opts?.variants && opts.variants.length > 0) ||
+      (opts?.hiddenColumns && opts.hiddenColumns.length > 0),
   );
+
   const report = hasFilters ? "summary-filtered" : "summary";
   return {
     filename: buildExportFilename(report, experimentKey, from, to, "xlsx"),
@@ -323,8 +339,10 @@ function AbStatsPage() {
   const [exportTo, setExportTo] = useState<string>("");
   const [exportVariants, setExportVariants] = useState<Set<string>>(new Set());
   const [exportEvents, setExportEvents] = useState<Set<string>>(new Set());
+  const [exportHiddenColumns, setExportHiddenColumns] = useState<Set<string>>(new Set());
   const [exportStats, setExportStats] = useState<AbStats | null>(null);
   const [exportLoading, setExportLoading] = useState(false);
+
 
   const [downloadingCsv, setDownloadingCsv] = useState(false);
   const [downloadingXlsx, setDownloadingXlsx] = useState(false);
@@ -340,8 +358,10 @@ function AbStatsPage() {
     variants: string[];
     events: string[];
     filenameOverride: string;
+    hiddenColumns?: string[];
     savedAt: string;
   };
+
   const PRESETS_KEY = "bayyinah:ab:export-presets:v1";
   const [presets, setPresets] = useState<ExportPreset[]>([]);
   const [selectedPreset, setSelectedPreset] = useState<string>("");
@@ -370,8 +390,10 @@ function AbStatsPage() {
       variants: Array.from(exportVariants),
       events: Array.from(exportEvents),
       filenameOverride: exportFilenameOverride,
+      hiddenColumns: Array.from(exportHiddenColumns),
       savedAt: new Date().toISOString(),
     };
+
     const next = [...presets.filter((p) => p.name !== name), preset].sort((a, b) => a.name.localeCompare(b.name));
     persistPresets(next);
     setSelectedPreset(name);
@@ -390,6 +412,8 @@ function AbStatsPage() {
     setExportVariants(new Set(p.variants));
     setExportEvents(new Set(p.events));
     setExportFilenameOverride(p.filenameOverride || "");
+    setExportHiddenColumns(new Set(p.hiddenColumns ?? []));
+
     toast.success(`تم تحميل الـ Preset «${name}»`);
   };
 
@@ -1146,7 +1170,9 @@ function AbStatsPage() {
           {
             variants: expVariants.filter((v) => exportVariants.has(v)),
             events: expEventList.filter((e) => exportEvents.has(e)),
+            hiddenColumns: Array.from(exportHiddenColumns),
           },
+
         );
         const toggle = (set: Set<string>, key: string, updater: (s: Set<string>) => void) => {
           const next = new Set(set);
@@ -1377,7 +1403,93 @@ function AbStatsPage() {
                   </span>
                 </div>
 
+                {/* Column visibility control */}
+                {built && (
+                  <div className="rounded-lg border border-border/60 bg-muted/20 p-3 space-y-2">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <div className="text-xs font-semibold text-muted-foreground">
+                        الأعمدة — تحكّم دقيق
+                      </div>
+                      <div className="text-[11px] text-muted-foreground">
+                        متوقع: <b>{built.rowCount}</b> صف × <b>{built.columns.length}</b> عمود
+                        {" "}(من أصل <b>{built.allColumns.length}</b> عمود متاح)
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setExportHiddenColumns(new Set())}
+                        className="h-7 px-2 rounded-md border text-[11px] hover:bg-muted"
+                      >
+                        إظهار الكل
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const evs = built.allColumns.filter((c) => c.startsWith("event_"));
+                          setExportHiddenColumns(new Set(evs));
+                        }}
+                        className="h-7 px-2 rounded-md border text-[11px] hover:bg-muted"
+                      >
+                        إخفاء أعمدة الأحداث
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const keep = new Set(["variant", "visitors", "conversion_rate"]);
+                          setExportHiddenColumns(new Set(built.allColumns.filter((c) => !keep.has(c))));
+                        }}
+                        className="h-7 px-2 rounded-md border text-[11px] hover:bg-muted"
+                      >
+                        الأساسية فقط
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setExportHiddenColumns(new Set(built.allColumns))}
+                        className="h-7 px-2 rounded-md border text-[11px] hover:bg-muted disabled:opacity-40"
+                        disabled={built.allColumns.length === 0}
+                      >
+                        إخفاء الكل
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {built.allColumns.map((c) => {
+                        const isHidden = exportHiddenColumns.has(c);
+                        const isLocked = c === "variant" && !isHidden && built.columns.length === 1;
+                        return (
+                          <button
+                            key={c}
+                            type="button"
+                            onClick={() => {
+                              const next = new Set(exportHiddenColumns);
+                              if (next.has(c)) next.delete(c); else next.add(c);
+                              setExportHiddenColumns(next);
+                            }}
+                            disabled={isLocked}
+                            dir="ltr"
+                            className={
+                              "text-[11px] px-2 py-0.5 rounded font-mono border transition " +
+                              (isHidden
+                                ? "bg-background border-dashed border-border/60 text-muted-foreground line-through hover:bg-muted"
+                                : "bg-primary/10 border-primary/40 text-foreground hover:bg-primary/20")
+                            }
+                            title={isHidden ? "أضف العمود" : "احذف العمود"}
+                          >
+                            {isHidden ? "+ " : "× "}{c}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {built.columns.length === 0 && (
+                      <div className="text-[11px] text-destructive">
+                        لا يوجد أي عمود مرئي — أضف عمودًا واحدًا على الأقل قبل التصدير.
+                      </div>
+                    )}
+                  </div>
+                )}
+
                 {/* Preview */}
+
                 <div>
                   <div className="text-xs text-muted-foreground mb-2">
                     {exportLoading ? "جاري تحميل البيانات..." : built ? (
@@ -1458,7 +1570,9 @@ function AbStatsPage() {
                         {
                           variants: expVariants.filter((v) => exportVariants.has(v)),
                           events: expEventList.filter((e) => exportEvents.has(e)),
+                          hiddenColumns: Array.from(exportHiddenColumns),
                         },
+
                       );
                       if (!xlsx) {
                         toast.error("لا توجد بيانات مطابقة للفلاتر لتوليد XLSX");
