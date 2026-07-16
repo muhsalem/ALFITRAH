@@ -907,6 +907,86 @@ function AbStatsPage() {
           )}
         </div>
 
+        {/* Export history */}
+        <details className="mb-6 rounded-xl border border-border/60 bg-card/40 p-3" open={exportHistory.length > 0 && exportHistory.length <= 3}>
+          <summary className="flex items-center justify-between cursor-pointer list-none">
+            <div>
+              <div className="text-sm font-semibold">سجل التصدير — آخر {EXPORT_HISTORY_MAX} عملية</div>
+              <div className="text-[11px] text-muted-foreground">
+                يُحفَظ محليًا في هذا المتصفح فقط. اضغط لعرض/إخفاء التفاصيل.
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-muted-foreground">{exportHistory.length} عملية</span>
+              {exportHistory.length > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-xs h-7"
+                  onClick={(e) => { e.preventDefault(); clearExportHistory(); toast.success("تم مسح السجل"); }}
+                >
+                  مسح
+                </Button>
+              )}
+            </div>
+          </summary>
+          {exportHistory.length === 0 ? (
+            <p className="mt-3 text-xs text-muted-foreground">لا توجد عمليات تصدير بعد.</p>
+          ) : (
+            <div className="mt-3 max-h-72 overflow-auto rounded-md border border-border/40">
+              <table className="w-full text-[11px]">
+                <thead className="bg-muted/40 text-muted-foreground">
+                  <tr>
+                    <th className="text-start p-2 font-medium">الوقت</th>
+                    <th className="text-start p-2 font-medium">النوع</th>
+                    <th className="text-start p-2 font-medium">التجربة</th>
+                    <th className="text-start p-2 font-medium">النطاق</th>
+                    <th className="text-start p-2 font-medium">الفلاتر</th>
+                    <th className="text-start p-2 font-medium">الملف</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {exportHistory.map((h, i) => {
+                    const d = new Date(h.at);
+                    const fmtDate = d.toLocaleString("ar", { dateStyle: "short", timeStyle: "short" });
+                    const range = h.from || h.to ? `${h.from || "…"} → ${h.to || "…"}` : "الكل";
+                    const chips: string[] = [];
+                    if (h.variants && h.variants.length > 0) chips.push(`v:${h.variants.length}`);
+                    if (h.events && h.events.length > 0) chips.push(`e:${h.events.length}`);
+                    if (h.hiddenColumns && h.hiddenColumns.length > 0) chips.push(`hide:${h.hiddenColumns.length}`);
+                    const segs = h.segments ? Object.entries(h.segments).filter(([, v]) => v && v.length > 0) : [];
+                    if (segs.length > 0) chips.push(...segs.map(([k, v]) => `${k}=${v.join("|")}`));
+                    return (
+                      <tr key={i} className="border-t border-border/40 align-top hover:bg-muted/20">
+                        <td className="p-2 whitespace-nowrap">{fmtDate}</td>
+                        <td className="p-2">
+                          <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${h.format === "xlsx" ? "bg-emerald-500/15 text-emerald-600" : "bg-sky-500/15 text-sky-600"}`}>
+                            {h.format.toUpperCase()}
+                          </span>
+                        </td>
+                        <td className="p-2 font-mono" dir="ltr">{h.experiment}</td>
+                        <td className="p-2 font-mono text-[10px]" dir="ltr">{range}</td>
+                        <td className="p-2">
+                          {chips.length === 0 ? (
+                            <span className="text-muted-foreground">—</span>
+                          ) : (
+                            <div className="flex flex-wrap gap-1">
+                              {chips.map((c, ci) => (
+                                <code key={ci} className="px-1 py-0.5 rounded bg-muted/60 text-[10px]" dir="ltr">{c}</code>
+                              ))}
+                            </div>
+                          )}
+                        </td>
+                        <td className="p-2 font-mono text-[10px] break-all" dir="ltr" title={h.filename}>{h.filename}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </details>
+
         {selectedExp?.description && (
           <p className="text-xs text-muted-foreground mb-4">{selectedExp.description}</p>
         )}
