@@ -688,7 +688,7 @@ function AbStatsPage() {
                 setOuterXlsxLoading(true);
                 try {
                   await new Promise((r) => setTimeout(r, 0));
-                  const built = buildSummaryXlsx(stats, selectedKey, primaryEvent, fromIso ?? "", toIsoStr ?? "");
+                  const built = buildSummaryXlsx(stats, selectedKey, primaryEvent, fromIso ?? "", toIsoStr ?? "", { segments: activeSegments });
                   if (!built) {
                     toast.error("لا توجد بيانات كافية لتوليد ملف XLSX");
                     return;
