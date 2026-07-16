@@ -117,7 +117,7 @@ export const getAbStats = createServerFn({ method: "GET" })
 
     let q = supabaseAdmin
       .from("ab_events")
-      .select("variant,event,visitor_id,created_at")
+      .select("variant,event,visitor_id,created_at,meta")
       .eq("experiment", data.experiment)
       .limit(50000);
     if (data.from) q = q.gte("created_at", data.from);
@@ -132,6 +132,7 @@ export const getAbStats = createServerFn({ method: "GET" })
     const buckets = new Map<string, Record<string, number>>();
     const trackedEvents = new Set(["assigned", "impression", primaryEvent]);
     for (const r of rows ?? []) {
+      if (!matchMeta((r as { meta?: unknown }).meta, data.metaFilters)) continue;
       const v = String(r.variant);
       const e = String(r.event);
       totals[v] = totals[v] || {};
