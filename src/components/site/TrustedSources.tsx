@@ -40,7 +40,9 @@ const SOURCES: Source[] = [
     },
     tag: { ar: "مؤسّسة رسميّة", en: "Official body" },
     icon: Building2,
+  },
   {
+
     name: { ar: "مؤسّسة أصول — Osoul Store", en: "Osoul Global Foundation" },
     url: "https://osoulstore.com/ar/book-list/textbook",
     desc: {
