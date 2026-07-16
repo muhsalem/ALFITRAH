@@ -244,11 +244,14 @@ function AbStatsPage() {
             </Button>
             <Button
               variant="outline"
-              onClick={() => exportSummaryCsv(stats, selectedKey, primaryEvent, fromIso ?? "", toIsoStr ?? "")}
+              onClick={() => {
+                const built = buildSummaryCsv(stats, selectedKey, primaryEvent, fromIso ?? "", toIsoStr ?? "");
+                if (built) setPreviewCsv(built);
+              }}
               disabled={!stats || variants.length === 0}
             >
-              <Download className="h-4 w-4 me-1" />
-              تصدير CSV
+              <Eye className="h-4 w-4 me-1" />
+              معاينة CSV
             </Button>
           </div>
         </div>
