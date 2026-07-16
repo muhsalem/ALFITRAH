@@ -226,8 +226,16 @@ function buildSummaryXlsx(
   const blob = new Blob([out], {
     type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   });
-  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-  return { filename: `ab-summary-${experimentKey}-${stamp}.xlsx`, blob };
+  const hasFilters = Boolean(
+    (opts?.events && opts.events.length > 0) ||
+      (opts?.variants && opts.variants.length > 0),
+  );
+  const report = hasFilters ? "summary-filtered" : "summary";
+  return {
+    filename: buildExportFilename(report, experimentKey, from, to, "xlsx"),
+    blob,
+  };
+
 }
 
 function downloadBlob(filename: string, blob: Blob) {
