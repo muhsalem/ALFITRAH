@@ -358,8 +358,10 @@ function AbStatsPage() {
     variants: string[];
     events: string[];
     filenameOverride: string;
+    hiddenColumns?: string[];
     savedAt: string;
   };
+
   const PRESETS_KEY = "bayyinah:ab:export-presets:v1";
   const [presets, setPresets] = useState<ExportPreset[]>([]);
   const [selectedPreset, setSelectedPreset] = useState<string>("");
