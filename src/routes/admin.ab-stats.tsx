@@ -349,6 +349,30 @@ function AbStatsPage() {
   const [outerXlsxLoading, setOuterXlsxLoading] = useState(false);
   const [openingExport, setOpeningExport] = useState(false);
 
+  // Segment filters (device / channel / tz / lang from meta)
+  const SEGMENT_KEYS = ["device", "channel", "tz", "lang"] as const;
+  const SEGMENT_LABELS: Record<string, string> = {
+    device: "الجهاز",
+    channel: "القناة",
+    tz: "المنطقة الزمنية",
+    lang: "اللغة",
+  };
+  const [facets, setFacets] = useState<MetaFacets>({});
+  const [segments, setSegments] = useState<Record<string, string[]>>({});
+  const cleanSegments = (s: Record<string, string[]>) => {
+    const out: Record<string, string[]> = {};
+    for (const [k, v] of Object.entries(s)) if (v && v.length > 0) out[k] = v;
+    return out;
+  };
+  const activeSegments = cleanSegments(segments);
+  const hasSegments = Object.keys(activeSegments).length > 0;
+  const segmentsSlug = hasSegments
+    ? Object.entries(activeSegments)
+        .map(([k, vs]) => `${k}-${vs.join("+")}`)
+        .join("_")
+        .slice(0, 60)
+    : "";
+
   // Export filter presets (persisted in localStorage)
   type ExportPreset = {
     name: string;
