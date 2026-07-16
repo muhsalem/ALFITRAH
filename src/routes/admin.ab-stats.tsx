@@ -314,6 +314,34 @@ function downloadBlob(filename: string, blob: Blob) {
   URL.revokeObjectURL(url);
 }
 
+// ---------- Export history (localStorage) ----------
+type ExportHistoryEntry = {
+  at: string; // ISO
+  format: "csv" | "xlsx";
+  filename: string;
+  experiment: string;
+  from?: string;
+  to?: string;
+  variants?: string[];
+  events?: string[];
+  hiddenColumns?: string[];
+  segments?: Record<string, string[]>;
+  source: "quick-xlsx" | "export-dialog";
+};
+const EXPORT_HISTORY_KEY = "ab_export_history_v1";
+const EXPORT_HISTORY_MAX = 20;
+function loadExportHistory(): ExportHistoryEntry[] {
+  try {
+    const raw = localStorage.getItem(EXPORT_HISTORY_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as ExportHistoryEntry[]).slice(0, EXPORT_HISTORY_MAX) : [];
+  } catch { return []; }
+}
+function saveExportHistory(entries: ExportHistoryEntry[]) {
+  try { localStorage.setItem(EXPORT_HISTORY_KEY, JSON.stringify(entries.slice(0, EXPORT_HISTORY_MAX))); } catch {}
+}
+
 function downloadCsv(filename: string, csv: string) {
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
@@ -372,6 +400,16 @@ function AbStatsPage() {
   };
   const [facets, setFacets] = useState<MetaFacets>({});
   const [segments, setSegments] = useState<Record<string, string[]>>({});
+  const [exportHistory, setExportHistory] = useState<ExportHistoryEntry[]>([]);
+  useEffect(() => { setExportHistory(loadExportHistory()); }, []);
+  const recordExport = (entry: Omit<ExportHistoryEntry, "at">) => {
+    setExportHistory((prev) => {
+      const next = [{ ...entry, at: new Date().toISOString() }, ...prev].slice(0, EXPORT_HISTORY_MAX);
+      saveExportHistory(next);
+      return next;
+    });
+  };
+  const clearExportHistory = () => { saveExportHistory([]); setExportHistory([]); };
   const cleanSegments = (s: Record<string, string[]>) => {
     const out: Record<string, string[]> = {};
     for (const [k, v] of Object.entries(s)) if (v && v.length > 0) out[k] = v;
@@ -694,6 +732,7 @@ function AbStatsPage() {
                     return;
                   }
                   downloadBlob(built.filename, built.blob);
+                  recordExport({ format: "xlsx", filename: built.filename, experiment: selectedKey, from: fromIso ?? "", to: toIsoStr ?? "", segments: activeSegments, source: "quick-xlsx" });
                   toast.success("تم تنزيل ملف XLSX", { description: built.filename });
                 } catch (err) {
                   console.error(err);
@@ -867,6 +906,86 @@ function AbStatsPage() {
             </div>
           )}
         </div>
+
+        {/* Export history */}
+        <details className="mb-6 rounded-xl border border-border/60 bg-card/40 p-3" open={exportHistory.length > 0 && exportHistory.length <= 3}>
+          <summary className="flex items-center justify-between cursor-pointer list-none">
+            <div>
+              <div className="text-sm font-semibold">سجل التصدير — آخر {EXPORT_HISTORY_MAX} عملية</div>
+              <div className="text-[11px] text-muted-foreground">
+                يُحفَظ محليًا في هذا المتصفح فقط. اضغط لعرض/إخفاء التفاصيل.
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-muted-foreground">{exportHistory.length} عملية</span>
+              {exportHistory.length > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-xs h-7"
+                  onClick={(e) => { e.preventDefault(); clearExportHistory(); toast.success("تم مسح السجل"); }}
+                >
+                  مسح
+                </Button>
+              )}
+            </div>
+          </summary>
+          {exportHistory.length === 0 ? (
+            <p className="mt-3 text-xs text-muted-foreground">لا توجد عمليات تصدير بعد.</p>
+          ) : (
+            <div className="mt-3 max-h-72 overflow-auto rounded-md border border-border/40">
+              <table className="w-full text-[11px]">
+                <thead className="bg-muted/40 text-muted-foreground">
+                  <tr>
+                    <th className="text-start p-2 font-medium">الوقت</th>
+                    <th className="text-start p-2 font-medium">النوع</th>
+                    <th className="text-start p-2 font-medium">التجربة</th>
+                    <th className="text-start p-2 font-medium">النطاق</th>
+                    <th className="text-start p-2 font-medium">الفلاتر</th>
+                    <th className="text-start p-2 font-medium">الملف</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {exportHistory.map((h, i) => {
+                    const d = new Date(h.at);
+                    const fmtDate = d.toLocaleString("ar", { dateStyle: "short", timeStyle: "short" });
+                    const range = h.from || h.to ? `${h.from || "…"} → ${h.to || "…"}` : "الكل";
+                    const chips: string[] = [];
+                    if (h.variants && h.variants.length > 0) chips.push(`v:${h.variants.length}`);
+                    if (h.events && h.events.length > 0) chips.push(`e:${h.events.length}`);
+                    if (h.hiddenColumns && h.hiddenColumns.length > 0) chips.push(`hide:${h.hiddenColumns.length}`);
+                    const segs = h.segments ? Object.entries(h.segments).filter(([, v]) => v && v.length > 0) : [];
+                    if (segs.length > 0) chips.push(...segs.map(([k, v]) => `${k}=${v.join("|")}`));
+                    return (
+                      <tr key={i} className="border-t border-border/40 align-top hover:bg-muted/20">
+                        <td className="p-2 whitespace-nowrap">{fmtDate}</td>
+                        <td className="p-2">
+                          <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${h.format === "xlsx" ? "bg-emerald-500/15 text-emerald-600" : "bg-sky-500/15 text-sky-600"}`}>
+                            {h.format.toUpperCase()}
+                          </span>
+                        </td>
+                        <td className="p-2 font-mono" dir="ltr">{h.experiment}</td>
+                        <td className="p-2 font-mono text-[10px]" dir="ltr">{range}</td>
+                        <td className="p-2">
+                          {chips.length === 0 ? (
+                            <span className="text-muted-foreground">—</span>
+                          ) : (
+                            <div className="flex flex-wrap gap-1">
+                              {chips.map((c, ci) => (
+                                <code key={ci} className="px-1 py-0.5 rounded bg-muted/60 text-[10px]" dir="ltr">{c}</code>
+                              ))}
+                            </div>
+                          )}
+                        </td>
+                        <td className="p-2 font-mono text-[10px] break-all" dir="ltr" title={h.filename}>{h.filename}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </details>
 
         {selectedExp?.description && (
           <p className="text-xs text-muted-foreground mb-4">{selectedExp.description}</p>
@@ -1283,6 +1402,7 @@ function AbStatsPage() {
                       previewCsv.filename,
                     );
                     downloadCsv(finalName, previewCsv.csv);
+                    recordExport({ format: "csv", filename: finalName, experiment: exportExperiment, from: exportFrom, to: exportTo, variants: Array.from(exportVariants), events: Array.from(exportEvents), hiddenColumns: Array.from(exportHiddenColumns), segments: activeSegments, source: "export-dialog" });
                     toast.success("تم تنزيل ملف CSV", { description: finalName });
                     setPreviewFilenameOverride("");
                     setPreviewCsv(null);
@@ -1745,6 +1865,7 @@ function AbStatsPage() {
                         xlsx.filename,
                       );
                       downloadBlob(finalName, xlsx.blob);
+                      recordExport({ format: "xlsx", filename: finalName, experiment: exportExperiment, from: exportFrom, to: exportTo, variants: Array.from(exportVariants), events: Array.from(exportEvents), hiddenColumns: Array.from(exportHiddenColumns), segments: activeSegments, source: "export-dialog" });
                       toast.success("تم تنزيل ملف XLSX", { description: finalName });
                       setExportFilenameOverride("");
                       setExportOpen(false);
@@ -1778,6 +1899,7 @@ function AbStatsPage() {
                         built.filename,
                       );
                       downloadCsv(finalName, built.csv);
+                      recordExport({ format: "csv", filename: finalName, experiment: exportExperiment, from: exportFrom, to: exportTo, variants: Array.from(exportVariants), events: Array.from(exportEvents), hiddenColumns: Array.from(exportHiddenColumns), segments: activeSegments, source: "export-dialog" });
                       toast.success("تم تنزيل ملف CSV", { description: finalName });
                       setExportFilenameOverride("");
                       setExportOpen(false);
