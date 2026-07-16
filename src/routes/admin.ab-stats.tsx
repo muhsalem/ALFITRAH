@@ -129,6 +129,14 @@ function AbStatsPage() {
     | { filename: string; csv: string; rowCount: number; columns: string[] }
     | null
   >(null);
+  const [exportOpen, setExportOpen] = useState(false);
+  const [exportExperiment, setExportExperiment] = useState<string>("");
+  const [exportFrom, setExportFrom] = useState<string>("");
+  const [exportTo, setExportTo] = useState<string>("");
+  const [exportVariants, setExportVariants] = useState<Set<string>>(new Set());
+  const [exportEvents, setExportEvents] = useState<Set<string>>(new Set());
+  const [exportStats, setExportStats] = useState<AbStats | null>(null);
+  const [exportLoading, setExportLoading] = useState(false);
 
   const toIso = (v: string) => {
     if (!v) return undefined;
