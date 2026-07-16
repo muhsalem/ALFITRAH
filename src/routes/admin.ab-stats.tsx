@@ -57,6 +57,24 @@ function sanitizeFilename(name: string, ext: string, fallback: string): string {
   return lower.endsWith(suffix) ? cleaned : `${cleaned}.${ext}`;
 }
 
+function truncateCsvForPreview(
+  csv: string,
+  limit: number,
+): { text: string; totalLines: number; shownLines: number; truncated: boolean } {
+  const clean = csv.replace(/^\uFEFF/, "");
+  const lines = clean.split("\n");
+  const totalLines = lines.length;
+  if (totalLines <= limit) {
+    return { text: clean, totalLines, shownLines: totalLines, truncated: false };
+  }
+  return {
+    text: lines.slice(0, limit).join("\n"),
+    totalLines,
+    shownLines: limit,
+    truncated: true,
+  };
+
+
 
 function fmtStampCompact(d = new Date()): string {
   const pad = (n: number) => String(n).padStart(2, "0");
