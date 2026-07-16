@@ -768,6 +768,95 @@ function AbStatsPage() {
         </div>
 
 
+        {/* Segment filters — device / channel / tz / lang */}
+        <div className="mb-6 rounded-xl border border-border/60 bg-card/40 p-3">
+          <div className="flex items-center justify-between mb-2 flex-wrap gap-2">
+            <div>
+              <div className="text-sm font-semibold">تقسيم البيانات — Segments</div>
+              <div className="text-[11px] text-muted-foreground">
+                فلاتر تعتمد على خصائص الحدث (جهاز/قناة/منطقة/لغة). تُطبَّق على المخططات والتصدير.
+              </div>
+            </div>
+            {hasSegments && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setSegments({})}
+                className="text-xs"
+              >
+                مسح كل الفلاتر
+              </Button>
+            )}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {SEGMENT_KEYS.map((k) => {
+              const vals = facets[k] ?? [];
+              const selected = new Set(segments[k] ?? []);
+              return (
+                <div key={k} className="rounded-lg border border-border/50 bg-muted/20 p-2">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <div className="text-xs font-medium">
+                      {SEGMENT_LABELS[k]} <span className="text-muted-foreground">({selected.size}/{vals.length})</span>
+                    </div>
+                    {selected.size > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setSegments((prev) => { const n = { ...prev }; delete n[k]; return n; })}
+                        className="text-[10px] underline text-muted-foreground"
+                      >
+                        مسح
+                      </button>
+                    )}
+                  </div>
+                  {vals.length === 0 ? (
+                    <p className="text-[11px] text-muted-foreground">لا توجد بيانات لهذا البُعد في النطاق المحدد.</p>
+                  ) : (
+                    <div className="flex flex-wrap gap-1.5 max-h-24 overflow-auto">
+                      {vals.map((f) => {
+                        const on = selected.has(f.value);
+                        return (
+                          <button
+                            key={f.value}
+                            type="button"
+                            onClick={() => setSegments((prev) => {
+                              const cur = new Set(prev[k] ?? []);
+                              if (cur.has(f.value)) cur.delete(f.value);
+                              else cur.add(f.value);
+                              const next = { ...prev };
+                              if (cur.size === 0) delete next[k];
+                              else next[k] = Array.from(cur);
+                              return next;
+                            })}
+                            className={`px-2 py-0.5 rounded-full text-[11px] border transition ${
+                              on
+                                ? "bg-primary text-primary-foreground border-primary"
+                                : "bg-background border-border/60 hover:border-primary/60"
+                            }`}
+                            dir="ltr"
+                            title={`${f.value} — ${f.count}`}
+                          >
+                            {f.value} <span className="opacity-60">({f.count})</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          {hasSegments && (
+            <div className="mt-2 text-[11px] text-muted-foreground">
+              فلاتر نشطة:{" "}
+              {Object.entries(activeSegments).map(([k, vs]) => (
+                <code key={k} dir="ltr" className="me-2">
+                  {k}={vs.join("|")}
+                </code>
+              ))}
+            </div>
+          )}
+        </div>
+
         {selectedExp?.description && (
           <p className="text-xs text-muted-foreground mb-4">{selectedExp.description}</p>
         )}
