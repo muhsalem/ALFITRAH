@@ -548,6 +548,19 @@ function AbStatsPage() {
     summary: { ok: number; warn: number; error: number };
   } | null>(null);
   const [multiBatchSelected, setMultiBatchSelected] = useState<Set<string>>(new Set());
+  const [batchLevelFilter, setBatchLevelFilter] = useState<Set<"ok" | "warn" | "error">>(
+    new Set(["ok", "warn", "error"]),
+  );
+  const toggleBatchLevel = (lvl: "ok" | "warn" | "error") => {
+    setBatchLevelFilter((prev) => {
+      const next = new Set(prev);
+      if (next.has(lvl)) next.delete(lvl); else next.add(lvl);
+      // Never allow an empty filter (would hide everything); re-enable all instead.
+      if (next.size === 0) return new Set(["ok", "warn", "error"]);
+      return next;
+    });
+  };
+
   const [historyTemplate, setHistoryTemplate] = useState<{
     name: string;
     loading: boolean;
