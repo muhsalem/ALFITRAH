@@ -1965,7 +1965,7 @@ function AbStatsPage() {
                 </Button>
                 <Button
                   variant="outline"
-                  disabled={!exportStats || exportVariants.size === 0 || downloadingXlsx || downloadingCsv}
+                  disabled={!exportStats || exportVariants.size === 0 || downloadingXlsx || downloadingCsv || validateFilenameInput(exportFilenameOverride).level === "error"}
                   onClick={async () => {
                     setDownloadingXlsx(true);
                     try {
