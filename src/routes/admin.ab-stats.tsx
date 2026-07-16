@@ -105,6 +105,90 @@ function buildSummaryCsv(
   };
 }
 
+function buildSummaryXlsx(
+  stats: AbStats | null,
+  experimentKey: string,
+  primaryEvent: string,
+  from: string,
+  to: string,
+  opts?: { events?: string[]; variants?: string[] },
+): { filename: string; blob: Blob } | null {
+  if (!stats) return null;
+  const allVariants = Object.keys(stats.conversion).sort();
+  const variantFilter = opts?.variants && opts.variants.length > 0 ? new Set(opts.variants) : null;
+  const variants = variantFilter ? allVariants.filter((v) => variantFilter.has(v)) : allVariants;
+  const discovered = new Set<string>();
+  for (const v of Object.keys(stats.totals)) for (const e of Object.keys(stats.totals[v])) discovered.add(e);
+  const eventList = opts?.events && opts.events.length > 0
+    ? opts.events.filter((e) => discovered.has(e))
+    : Array.from(discovered).sort();
+
+  const metaAoa: (string | number)[][] = [
+    ["experiment", experimentKey],
+    ["primary_event", primaryEvent],
+    ["from", from || ""],
+    ["to", to || ""],
+    ["variants", variants.join("|") || "all"],
+    ["events", eventList.join("|") || "none"],
+    ["generated_at", new Date().toISOString()],
+  ];
+  const header = [
+    "variant",
+    "visitors",
+    "impressions",
+    "conversions",
+    "conversion_rate",
+    ...eventList.map((e) => `event_${e}`),
+  ];
+  const dataAoa: (string | number)[][] = [header];
+  for (const v of variants) {
+    const c = stats.conversion[v];
+    const t = stats.totals[v] ?? {};
+    dataAoa.push([
+      v,
+      stats.visitors[v] ?? 0,
+      c?.impressions ?? 0,
+      c?.conversions ?? 0,
+      Number(((c?.rate ?? 0) * 100).toFixed(2)) / 100,
+      ...eventList.map((e) => (t[e] ?? 0) as number),
+    ]);
+  }
+
+  const wb = XLSX.utils.book_new();
+  const summarySheet = XLSX.utils.aoa_to_sheet(dataAoa);
+  // Format conversion_rate column as percentage
+  const rateColLetter = XLSX.utils.encode_col(4);
+  for (let r = 1; r < dataAoa.length; r++) {
+    const cell = summarySheet[`${rateColLetter}${r + 1}`];
+    if (cell) cell.z = "0.00%";
+  }
+  // Column widths
+  summarySheet["!cols"] = header.map((h) => ({ wch: Math.max(12, h.length + 2) }));
+  XLSX.utils.book_append_sheet(wb, summarySheet, "Summary");
+
+  const metaSheet = XLSX.utils.aoa_to_sheet(metaAoa);
+  metaSheet["!cols"] = [{ wch: 18 }, { wch: 60 }];
+  XLSX.utils.book_append_sheet(wb, metaSheet, "Meta");
+
+  const out = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+  const blob = new Blob([out], {
+    type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  });
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  return { filename: `ab-summary-${experimentKey}-${stamp}.xlsx`, blob };
+}
+
+function downloadBlob(filename: string, blob: Blob) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
 function downloadCsv(filename: string, csv: string) {
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
