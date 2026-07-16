@@ -109,6 +109,49 @@ function validateFilenameInput(
   };
 }
 
+type FilenameTemplate = { name: string; template: string; createdAt: string };
+const FILENAME_TEMPLATES_KEY = "bayyinah_ab_filename_templates_v1";
+const FILENAME_TEMPLATE_LIMIT = 20;
+
+function loadFilenameTemplates(): FilenameTemplate[] {
+  try {
+    const raw = localStorage.getItem(FILENAME_TEMPLATES_KEY);
+    if (!raw) return [];
+    const arr = JSON.parse(raw);
+    if (!Array.isArray(arr)) return [];
+    return arr.filter((t) => t && typeof t.name === "string" && typeof t.template === "string");
+  } catch {
+    return [];
+  }
+}
+
+function saveFilenameTemplatesToStorage(list: FilenameTemplate[]) {
+  try {
+    localStorage.setItem(
+      FILENAME_TEMPLATES_KEY,
+      JSON.stringify(list.slice(0, FILENAME_TEMPLATE_LIMIT)),
+    );
+  } catch {
+    /* quota — ignore */
+  }
+}
+
+function expandFilenameTemplate(
+  tpl: string,
+  ctx: { experiment: string; from: string; to: string; variants: string[]; events: string[] },
+): string {
+  const stamp = fmtStampCompact();
+  return (tpl || "")
+    .replace(/\{experiment\}/g, slugify(ctx.experiment || "experiment"))
+    .replace(/\{from\}/g, ctx.from ? ctx.from.slice(0, 10).replace(/-/g, "") : "start")
+    .replace(/\{to\}/g, ctx.to ? ctx.to.slice(0, 10).replace(/-/g, "") : "now")
+    .replace(/\{range\}/g, fmtRangePart(ctx.from, ctx.to))
+    .replace(/\{stamp\}/g, stamp)
+    .replace(/\{date\}/g, stamp.slice(0, 8))
+    .replace(/\{variants\}/g, ctx.variants.map(slugify).join("-") || "all")
+    .replace(/\{events\}/g, ctx.events.map(slugify).join("-") || "all");
+}
+
 function truncateCsvForPreview(
   csv: string,
   limit: number,
