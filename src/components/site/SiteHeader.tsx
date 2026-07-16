@@ -167,6 +167,7 @@ const GROUPS: Record<Lang, NavGroup[]> = {
       title: "Support & Contact",
       items: [
         { href: "/donate", label: "Donate" },
+        { href: "/waqf", label: "Digital Waqf" },
         { href: "/en/transparency", label: "Transparency" },
         { href: "#contact", label: "Contact" },
       ],
