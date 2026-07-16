@@ -112,6 +112,10 @@ function AbStatsPage() {
   const [loading, setLoading] = useState(false);
   const [fromDate, setFromDate] = useState<string>("");
   const [toDate, setToDate] = useState<string>("");
+  const [previewCsv, setPreviewCsv] = useState<
+    | { filename: string; csv: string; rowCount: number; columns: string[] }
+    | null
+  >(null);
 
   const toIso = (v: string) => {
     if (!v) return undefined;
