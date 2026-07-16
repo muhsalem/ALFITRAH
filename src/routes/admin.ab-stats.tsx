@@ -1170,7 +1170,9 @@ function AbStatsPage() {
           {
             variants: expVariants.filter((v) => exportVariants.has(v)),
             events: expEventList.filter((e) => exportEvents.has(e)),
+            hiddenColumns: Array.from(exportHiddenColumns),
           },
+
         );
         const toggle = (set: Set<string>, key: string, updater: (s: Set<string>) => void) => {
           const next = new Set(set);
