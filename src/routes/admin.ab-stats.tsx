@@ -2008,7 +2008,9 @@ function AbStatsPage() {
                         >
                           مسح الكل
                         </Button>
+                      )}
                       <Button
+
                         type="button"
                         size="sm"
                         variant="outline"
