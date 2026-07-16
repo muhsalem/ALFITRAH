@@ -482,6 +482,13 @@ function AbStatsPage() {
   // "local" = only localStorage (not signed-in or sync failed).
   // "syncing" = talking to server. "synced" = mirrored to account.
   const [templatesSyncStatus, setTemplatesSyncStatus] = useState<"local" | "syncing" | "synced">("local");
+  const [triedTemplate, setTriedTemplate] = useState<{
+    name: string;
+    template: string;
+    preview: string;
+    level: "ok" | "warn" | "error";
+    message?: string;
+  } | null>(null);
   useEffect(() => {
     // Instant cache load from localStorage; server sync happens after auth.
     setFilenameTemplates(loadFilenameTemplates());
