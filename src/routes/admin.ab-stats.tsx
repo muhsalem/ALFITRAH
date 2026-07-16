@@ -2532,6 +2532,37 @@ function AbStatsPage() {
                               دفعة
                             </button>
 
+                            <button
+                              type="button"
+                              className="text-[10.5px] px-1.5 py-0.5 rounded border border-border/70 text-foreground/80 hover:bg-muted transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                              disabled={!authed}
+                              title={authed ? `عرض سجل تغييرات القالب «${tpl.name}»` : "سجّل الدخول لعرض السجل"}
+                              onClick={async () => {
+                                setHistoryTemplate({ name: tpl.name, loading: true, entries: [] });
+                                try {
+                                  const entries = await listFilenameTemplateHistory({ data: { name: tpl.name } });
+                                  setHistoryTemplate({ name: tpl.name, loading: false, entries });
+                                  if (entries.length === 0) {
+                                    toast.info(`لا يوجد سجل بعد لـ «${tpl.name}»`, {
+                                      description: "يُسجَّل تلقائيًا عند كل تعديل للقالب.",
+                                    });
+                                  }
+                                } catch (e) {
+                                  setHistoryTemplate({
+                                    name: tpl.name,
+                                    loading: false,
+                                    entries: [],
+                                    error: e instanceof Error ? e.message : "فشل التحميل",
+                                  });
+                                  toast.error("تعذّر تحميل السجل", {
+                                    description: e instanceof Error ? e.message : tpl.name,
+                                  });
+                                }
+                              }}
+                            >
+                              سجل
+                            </button>
+
 
                             <button
                               type="button"
