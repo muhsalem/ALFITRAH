@@ -234,7 +234,7 @@ export const getConversionSeries = createServerFn({ method: "GET" })
     const since = data.from ?? new Date(Date.now() - data.days * 86400000).toISOString();
     let q = supabaseAdmin
       .from("ab_events")
-      .select("variant,event,created_at")
+      .select("variant,event,created_at,meta")
       .eq("experiment", data.experiment)
       .in("event", ["impression", primaryEvent])
       .gte("created_at", since)
@@ -258,6 +258,7 @@ export const getConversionSeries = createServerFn({ method: "GET" })
     >();
     const variantSet = new Set<string>();
     for (const r of rows ?? []) {
+      if (!matchMeta((r as { meta?: unknown }).meta, data.metaFilters)) continue;
       const bucket = bucketOf(String(r.created_at));
       const variant = String(r.variant);
       variantSet.add(variant);
