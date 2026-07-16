@@ -2538,6 +2538,7 @@ function AbStatsPage() {
                         );
                       })}
                     </div>
+                    </div>
                   )}
 
                   {triedTemplate && (
