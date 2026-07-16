@@ -2,11 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
-import { RefreshCw, TrendingUp, Download, Eye, X, FileSpreadsheet } from "lucide-react";
+import { RefreshCw, TrendingUp, Download, Eye, X, FileSpreadsheet, Loader2 } from "lucide-react";
 import * as XLSX from "xlsx";
+import { toast } from "sonner";
 import { getAbStats, getConversionSeries, type AbStats, type AbTimelinePoint, type ConversionSeries } from "@/lib/ab.functions";
 import { listExperiments, type Experiment } from "@/lib/experiments.functions";
 import { supabase } from "@/integrations/supabase/client";
+
 
 export const Route = createFileRoute("/admin/ab-stats")({
   component: AbStatsPage,
@@ -324,6 +326,12 @@ function AbStatsPage() {
   const [exportStats, setExportStats] = useState<AbStats | null>(null);
   const [exportLoading, setExportLoading] = useState(false);
 
+  const [downloadingCsv, setDownloadingCsv] = useState(false);
+  const [downloadingXlsx, setDownloadingXlsx] = useState(false);
+  const [outerXlsxLoading, setOuterXlsxLoading] = useState(false);
+  const [openingExport, setOpeningExport] = useState(false);
+
+
   const toIso = (v: string) => {
     if (!v) return undefined;
     const d = new Date(v);
@@ -479,31 +487,67 @@ function AbStatsPage() {
             </Button>
             <Button
               variant="outline"
-              onClick={() => {
-                setExportExperiment(selectedKey);
-                setExportFrom(fromDate);
-                setExportTo(toDate);
-                setExportVariants(new Set(variants));
-                setExportEvents(new Set(eventList));
-                setExportStats(stats);
-                setExportOpen(true);
+              onClick={async () => {
+                setOpeningExport(true);
+                try {
+                  await new Promise((r) => setTimeout(r, 0));
+                  setExportExperiment(selectedKey);
+                  setExportFrom(fromDate);
+                  setExportTo(toDate);
+                  setExportVariants(new Set(variants));
+                  setExportEvents(new Set(eventList));
+                  setExportStats(stats);
+                  setExportOpen(true);
+                } catch (err) {
+                  console.error(err);
+                  toast.error("تعذّر فتح نافذة التصدير", {
+                    description: err instanceof Error ? err.message : "خطأ غير متوقع",
+                  });
+                } finally {
+                  setOpeningExport(false);
+                }
               }}
-              disabled={!stats || variants.length === 0}
+              disabled={!stats || variants.length === 0 || openingExport}
             >
-              <Eye className="h-4 w-4 me-1" />
-              تصدير CSV مع فلاتر
+              {openingExport ? (
+                <Loader2 className="h-4 w-4 me-1 animate-spin" />
+              ) : (
+                <Eye className="h-4 w-4 me-1" />
+              )}
+              {openingExport ? "جارٍ التحضير…" : "تصدير CSV مع فلاتر"}
             </Button>
             <Button
               variant="outline"
-              onClick={() => {
-                const built = buildSummaryXlsx(stats, selectedKey, primaryEvent, fromIso ?? "", toIsoStr ?? "");
-                if (built) downloadBlob(built.filename, built.blob);
+              onClick={async () => {
+                setOuterXlsxLoading(true);
+                try {
+                  await new Promise((r) => setTimeout(r, 0));
+                  const built = buildSummaryXlsx(stats, selectedKey, primaryEvent, fromIso ?? "", toIsoStr ?? "");
+                  if (!built) {
+                    toast.error("لا توجد بيانات كافية لتوليد ملف XLSX");
+                    return;
+                  }
+                  downloadBlob(built.filename, built.blob);
+                  toast.success("تم تنزيل ملف XLSX", { description: built.filename });
+                } catch (err) {
+                  console.error(err);
+                  toast.error("فشل توليد ملف XLSX", {
+                    description: err instanceof Error ? err.message : "خطأ غير متوقع أثناء التوليد",
+                  });
+                } finally {
+                  setOuterXlsxLoading(false);
+                }
               }}
-              disabled={!stats || variants.length === 0}
+              disabled={!stats || variants.length === 0 || outerXlsxLoading}
             >
-              <FileSpreadsheet className="h-4 w-4 me-1" />
-              تصدير XLSX
+              {outerXlsxLoading ? (
+                <Loader2 className="h-4 w-4 me-1 animate-spin" />
+              ) : (
+                <FileSpreadsheet className="h-4 w-4 me-1" />
+              )}
+              {outerXlsxLoading ? "جارٍ التوليد…" : "تصدير XLSX"}
             </Button>
+
           </div>
         </div>
 
@@ -973,20 +1017,38 @@ function AbStatsPage() {
                 إلغاء
               </Button>
               <Button
-                onClick={() => {
-                  const finalName = sanitizeFilename(
-                    previewFilenameOverride || previewCsv.filename,
-                    "csv",
-                    previewCsv.filename,
-                  );
-                  downloadCsv(finalName, previewCsv.csv);
-                  setPreviewFilenameOverride("");
-                  setPreviewCsv(null);
+                disabled={downloadingCsv}
+                onClick={async () => {
+                  setDownloadingCsv(true);
+                  try {
+                    await new Promise((r) => setTimeout(r, 0));
+                    const finalName = sanitizeFilename(
+                      previewFilenameOverride || previewCsv.filename,
+                      "csv",
+                      previewCsv.filename,
+                    );
+                    downloadCsv(finalName, previewCsv.csv);
+                    toast.success("تم تنزيل ملف CSV", { description: finalName });
+                    setPreviewFilenameOverride("");
+                    setPreviewCsv(null);
+                  } catch (err) {
+                    console.error(err);
+                    toast.error("فشل تنزيل ملف CSV", {
+                      description: err instanceof Error ? err.message : "خطأ غير متوقع أثناء التنزيل",
+                    });
+                  } finally {
+                    setDownloadingCsv(false);
+                  }
                 }}
               >
-                <Download className="h-4 w-4 me-1" />
-                تنزيل الملف
+                {downloadingCsv ? (
+                  <Loader2 className="h-4 w-4 me-1 animate-spin" />
+                ) : (
+                  <Download className="h-4 w-4 me-1" />
+                )}
+                {downloadingCsv ? "جارٍ التنزيل…" : "تنزيل الملف"}
               </Button>
+
             </div>
 
           </div>
@@ -1252,53 +1314,95 @@ function AbStatsPage() {
               </div>
 
               <div className="flex items-center justify-end gap-2 p-4 border-t border-border/60">
-                <Button variant="ghost" onClick={() => setExportOpen(false)}>إلغاء</Button>
+                <Button
+                  variant="ghost"
+                  onClick={() => setExportOpen(false)}
+                  disabled={downloadingCsv || downloadingXlsx}
+                >
+                  إلغاء
+                </Button>
                 <Button
                   variant="outline"
-                  disabled={!exportStats || exportVariants.size === 0}
-                  onClick={() => {
-                    const xlsx = buildSummaryXlsx(
-                      exportStats,
-                      exportExperiment,
-                      expPrimary,
-                      exportFromIso ?? "",
-                      exportToIso ?? "",
-                      {
-                        variants: expVariants.filter((v) => exportVariants.has(v)),
-                        events: expEventList.filter((e) => exportEvents.has(e)),
-                      },
-                    );
-                    if (!xlsx) return;
-                    const finalName = sanitizeFilename(
-                      exportFilenameOverride || xlsx.filename,
-                      "xlsx",
-                      xlsx.filename,
-                    );
-                    downloadBlob(finalName, xlsx.blob);
-                    setExportFilenameOverride("");
-                    setExportOpen(false);
+                  disabled={!exportStats || exportVariants.size === 0 || downloadingXlsx || downloadingCsv}
+                  onClick={async () => {
+                    setDownloadingXlsx(true);
+                    try {
+                      await new Promise((r) => setTimeout(r, 0));
+                      const xlsx = buildSummaryXlsx(
+                        exportStats,
+                        exportExperiment,
+                        expPrimary,
+                        exportFromIso ?? "",
+                        exportToIso ?? "",
+                        {
+                          variants: expVariants.filter((v) => exportVariants.has(v)),
+                          events: expEventList.filter((e) => exportEvents.has(e)),
+                        },
+                      );
+                      if (!xlsx) {
+                        toast.error("لا توجد بيانات مطابقة للفلاتر لتوليد XLSX");
+                        return;
+                      }
+                      const finalName = sanitizeFilename(
+                        exportFilenameOverride || xlsx.filename,
+                        "xlsx",
+                        xlsx.filename,
+                      );
+                      downloadBlob(finalName, xlsx.blob);
+                      toast.success("تم تنزيل ملف XLSX", { description: finalName });
+                      setExportFilenameOverride("");
+                      setExportOpen(false);
+                    } catch (err) {
+                      console.error(err);
+                      toast.error("فشل توليد ملف XLSX", {
+                        description: err instanceof Error ? err.message : "خطأ غير متوقع أثناء التوليد",
+                      });
+                    } finally {
+                      setDownloadingXlsx(false);
+                    }
                   }}
                 >
-                  <FileSpreadsheet className="h-4 w-4 me-1" />
-                  تنزيل XLSX
+                  {downloadingXlsx ? (
+                    <Loader2 className="h-4 w-4 me-1 animate-spin" />
+                  ) : (
+                    <FileSpreadsheet className="h-4 w-4 me-1" />
+                  )}
+                  {downloadingXlsx ? "جارٍ التوليد…" : "تنزيل XLSX"}
                 </Button>
                 <Button
-                  disabled={!built || exportVariants.size === 0}
-                  onClick={() => {
+                  disabled={!built || exportVariants.size === 0 || downloadingCsv || downloadingXlsx}
+                  onClick={async () => {
                     if (!built) return;
-                    const finalName = sanitizeFilename(
-                      exportFilenameOverride || built.filename,
-                      "csv",
-                      built.filename,
-                    );
-                    downloadCsv(finalName, built.csv);
-                    setExportFilenameOverride("");
-                    setExportOpen(false);
+                    setDownloadingCsv(true);
+                    try {
+                      await new Promise((r) => setTimeout(r, 0));
+                      const finalName = sanitizeFilename(
+                        exportFilenameOverride || built.filename,
+                        "csv",
+                        built.filename,
+                      );
+                      downloadCsv(finalName, built.csv);
+                      toast.success("تم تنزيل ملف CSV", { description: finalName });
+                      setExportFilenameOverride("");
+                      setExportOpen(false);
+                    } catch (err) {
+                      console.error(err);
+                      toast.error("فشل تنزيل ملف CSV", {
+                        description: err instanceof Error ? err.message : "خطأ غير متوقع أثناء التنزيل",
+                      });
+                    } finally {
+                      setDownloadingCsv(false);
+                    }
                   }}
                 >
-                  <Download className="h-4 w-4 me-1" />
-                  تنزيل CSV
+                  {downloadingCsv ? (
+                    <Loader2 className="h-4 w-4 me-1 animate-spin" />
+                  ) : (
+                    <Download className="h-4 w-4 me-1" />
+                  )}
+                  {downloadingCsv ? "جارٍ التنزيل…" : "تنزيل CSV"}
                 </Button>
+
               </div>
 
             </div>
