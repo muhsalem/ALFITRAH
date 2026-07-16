@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
-import { RefreshCw, TrendingUp, Download } from "lucide-react";
+import { RefreshCw, TrendingUp, Download, Eye, X } from "lucide-react";
 import { getAbStats, getConversionSeries, type AbStats, type AbTimelinePoint, type ConversionSeries } from "@/lib/ab.functions";
 import { listExperiments, type Experiment } from "@/lib/experiments.functions";
 import { supabase } from "@/integrations/supabase/client";
@@ -35,14 +35,14 @@ function csvEscape(v: string | number): string {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-function exportSummaryCsv(
+function buildSummaryCsv(
   stats: AbStats | null,
   experimentKey: string,
   primaryEvent: string,
   from: string,
   to: string,
-) {
-  if (!stats) return;
+): { filename: string; csv: string; rowCount: number; columns: string[] } | null {
+  if (!stats) return null;
   const variants = Object.keys(stats.conversion).sort();
   const allEvents = new Set<string>();
   for (const v of Object.keys(stats.totals)) {
@@ -82,12 +82,21 @@ function exportSummaryCsv(
   }
 
   const csv = "\uFEFF" + rows.join("\n");
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  return {
+    filename: `ab-summary-${experimentKey}-${stamp}.csv`,
+    csv,
+    rowCount: variants.length,
+    columns: header,
+  };
+}
+
+function downloadCsv(filename: string, csv: string) {
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-  a.download = `ab-summary-${experimentKey}-${stamp}.csv`;
+  a.download = filename;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -103,6 +112,10 @@ function AbStatsPage() {
   const [loading, setLoading] = useState(false);
   const [fromDate, setFromDate] = useState<string>("");
   const [toDate, setToDate] = useState<string>("");
+  const [previewCsv, setPreviewCsv] = useState<
+    | { filename: string; csv: string; rowCount: number; columns: string[] }
+    | null
+  >(null);
 
   const toIso = (v: string) => {
     if (!v) return undefined;
@@ -231,11 +244,14 @@ function AbStatsPage() {
             </Button>
             <Button
               variant="outline"
-              onClick={() => exportSummaryCsv(stats, selectedKey, primaryEvent, fromIso ?? "", toIsoStr ?? "")}
+              onClick={() => {
+                const built = buildSummaryCsv(stats, selectedKey, primaryEvent, fromIso ?? "", toIsoStr ?? "");
+                if (built) setPreviewCsv(built);
+              }}
               disabled={!stats || variants.length === 0}
             >
-              <Download className="h-4 w-4 me-1" />
-              تصدير CSV
+              <Eye className="h-4 w-4 me-1" />
+              معاينة CSV
             </Button>
           </div>
         </div>
@@ -589,6 +605,76 @@ function AbStatsPage() {
           </>
         )}
       </main>
+
+      {previewCsv && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+          onClick={() => setPreviewCsv(null)}
+        >
+          <div
+            dir="rtl"
+            className="w-full max-w-3xl max-h-[85vh] flex flex-col rounded-2xl border border-border/60 bg-card shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between p-4 border-b border-border/60">
+              <div>
+                <h3 className="font-bold text-lg">معاينة ملف CSV</h3>
+                <p className="text-xs text-muted-foreground mt-1">
+                  <code dir="ltr">{previewCsv.filename}</code> · {previewCsv.rowCount} صف بيانات · {previewCsv.columns.length} عمود
+                </p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  النطاق:{" "}
+                  <code dir="ltr">{fromIso ?? "—"}</code> →{" "}
+                  <code dir="ltr">{toIsoStr ?? "—"}</code>
+                </p>
+              </div>
+              <button
+                onClick={() => setPreviewCsv(null)}
+                className="p-2 rounded-md hover:bg-muted"
+                aria-label="إغلاق"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="p-4 overflow-auto flex-1">
+              <div className="mb-2 text-xs text-muted-foreground">الأعمدة:</div>
+              <div className="flex flex-wrap gap-1 mb-4">
+                {previewCsv.columns.map((c) => (
+                  <span
+                    key={c}
+                    dir="ltr"
+                    className="text-[11px] px-2 py-0.5 rounded bg-muted border border-border/40 font-mono"
+                  >
+                    {c}
+                  </span>
+                ))}
+              </div>
+              <pre
+                dir="ltr"
+                className="text-xs bg-muted/40 border border-border/40 rounded-md p-3 overflow-auto max-h-[45vh] whitespace-pre font-mono leading-relaxed"
+              >
+                {previewCsv.csv.replace(/^\uFEFF/, "")}
+              </pre>
+            </div>
+
+            <div className="flex items-center justify-end gap-2 p-4 border-t border-border/60">
+              <Button variant="ghost" onClick={() => setPreviewCsv(null)}>
+                إلغاء
+              </Button>
+              <Button
+                onClick={() => {
+                  downloadCsv(previewCsv.filename, previewCsv.csv);
+                  setPreviewCsv(null);
+                }}
+              >
+                <Download className="h-4 w-4 me-1" />
+                تنزيل الملف
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
