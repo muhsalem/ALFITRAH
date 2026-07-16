@@ -324,6 +324,94 @@ function PersonaGateModal({
           })}
         </div>
 
+        <div className="mb-6 p-4 md:p-5 rounded-2xl border border-gold/30 bg-gold-gradient/5">
+          <div className={`flex items-center gap-2 mb-3 ${isAr ? "font-arabic" : ""}`}>
+            <Wand2 className="w-4 h-4 text-gold" />
+            <h3 className="text-sm md:text-base font-bold text-primary">
+              {aiCopy.title}
+            </h3>
+          </div>
+          <textarea
+            value={aiText}
+            onChange={(e) => {
+              setAiText(e.target.value);
+              if (aiResult) setAiResult(null);
+              if (aiError) setAiError(null);
+            }}
+            placeholder={aiCopy.placeholder}
+            rows={3}
+            maxLength={600}
+            dir={isAr ? "rtl" : "ltr"}
+            className={`w-full resize-none rounded-xl border border-border/60 bg-background/70 p-3 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-gold/60 ${
+              isAr ? "font-arabic" : ""
+            }`}
+          />
+          {aiError && (
+            <p className={`mt-2 text-xs text-destructive ${isAr ? "font-arabic" : ""}`}>
+              {aiError}
+            </p>
+          )}
+          {!aiResult && (
+            <button
+              onClick={runClassify}
+              disabled={aiLoading}
+              className={`mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-gradient text-white text-sm font-bold shadow-glow hover:shadow-elegant transition disabled:opacity-60 ${
+                isAr ? "font-arabic" : ""
+              }`}
+            >
+              {aiLoading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  {aiCopy.loading}
+                </>
+              ) : (
+                <>
+                  <Wand2 className="w-4 h-4" />
+                  {aiCopy.button}
+                </>
+              )}
+            </button>
+          )}
+          {aiResult && suggestedLabel && (
+            <div className="mt-3 p-3 rounded-xl bg-background border border-gold/40">
+              <p className={`text-xs text-muted-foreground mb-1 ${isAr ? "font-arabic" : ""}`}>
+                {aiCopy.suggest}
+              </p>
+              <p className={`text-base font-bold text-primary mb-1 ${isAr ? "font-arabic font-display" : "font-display"}`}>
+                {suggestedLabel}
+                <span className="ms-2 text-[10px] font-normal text-muted-foreground">
+                  {Math.round(aiResult.confidence * 100)}%
+                </span>
+              </p>
+              {aiResult.reason && (
+                <p className={`text-xs text-foreground/70 mb-3 ${isAr ? "font-arabic" : ""}`}>
+                  {aiResult.reason}
+                </p>
+              )}
+              <div className="flex flex-wrap gap-2">
+                <button
+                  onClick={() => onSelect(aiResult.persona)}
+                  className={`px-4 py-2 rounded-full bg-gold-gradient text-white text-xs font-bold shadow-glow hover:shadow-elegant transition ${
+                    isAr ? "font-arabic" : ""
+                  }`}
+                >
+                  {aiCopy.accept} →
+                </button>
+                <button
+                  onClick={() => setAiResult(null)}
+                  className={`px-4 py-2 rounded-full border border-border/60 text-xs font-semibold hover:border-gold/60 hover:text-gold transition ${
+                    isAr ? "font-arabic" : ""
+                  }`}
+                >
+                  {aiCopy.redo}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+
+
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-border/40">
           <p
             className={`text-xs text-muted-foreground ${
