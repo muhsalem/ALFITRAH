@@ -2307,6 +2307,68 @@ function AbStatsPage() {
 
                             <button
                               type="button"
+                              className="text-[10.5px] px-1.5 py-0.5 rounded border border-border/70 text-foreground/80 hover:bg-muted transition-colors"
+                              onClick={() => {
+                                const selectedVariants = expVariants.filter((v) => exportVariants.has(v));
+                                const selectedEvents = expEventList.filter((e) => exportEvents.has(e));
+                                const mode: "variants" | "events" =
+                                  selectedVariants.length >= 2
+                                    ? "variants"
+                                    : selectedEvents.length >= 2
+                                      ? "events"
+                                      : selectedVariants.length >= 1
+                                        ? "variants"
+                                        : "events";
+                                const keys = mode === "variants" ? selectedVariants : selectedEvents;
+                                if (keys.length === 0) {
+                                  toast.error("لا توجد عناصر للتطبيق الدفعي", {
+                                    description: "حدّد متغيرات أو أحداث لتوليد أسماء متعددة.",
+                                  });
+                                  return;
+                                }
+                                const rows = keys.map((key) => {
+                                  const filename = expandFilenameTemplate(tpl.template, {
+                                    experiment: exportExperiment,
+                                    from: exportFrom,
+                                    to: exportTo,
+                                    variants: mode === "variants" ? [key] : selectedVariants,
+                                    events: mode === "events" ? [key] : selectedEvents,
+                                  });
+                                  const v = validateFilenameInput(filename);
+                                  const level: "ok" | "warn" | "error" =
+                                    v.level === "error" ? "error" : v.level === "warn" ? "warn" : "ok";
+                                  return { key, filename, level, message: v.message };
+                                });
+                                const summary = rows.reduce(
+                                  (acc, r) => {
+                                    acc[r.level] += 1;
+                                    return acc;
+                                  },
+                                  { ok: 0, warn: 0, error: 0 },
+                                );
+                                setBatchTemplate({ name: tpl.name, template: tpl.template, mode, rows, summary });
+                                if (summary.error > 0) {
+                                  toast.error(`دفعة «${tpl.name}» — ${summary.error} اسم غير صالح`, {
+                                    description: `نجاح ${summary.ok} · تنبيه ${summary.warn} · خطأ ${summary.error}`,
+                                  });
+                                } else if (summary.warn > 0) {
+                                  toast.warning(`دفعة «${tpl.name}» — ${summary.warn} تنبيه`, {
+                                    description: `نجاح ${summary.ok} · تنبيه ${summary.warn}`,
+                                  });
+                                } else {
+                                  toast.success(`دفعة «${tpl.name}» جاهزة`, {
+                                    description: `${summary.ok} اسم صالح`,
+                                  });
+                                }
+                              }}
+                              title={`توليد اسم لكل ${expVariants.filter((v) => exportVariants.has(v)).length >= 2 || expEventList.filter((e) => exportEvents.has(e)).length < 2 ? "متغير محدد" : "حدث محدد"} باستخدام «${tpl.name}»`}
+                            >
+                              دفعة
+                            </button>
+
+
+                            <button
+                              type="button"
                               aria-label={`حذف القالب ${tpl.name}`}
                               className="text-muted-foreground hover:text-destructive transition-colors"
                               onClick={async () => {
