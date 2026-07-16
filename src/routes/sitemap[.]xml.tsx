@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 // Multilingual sitemap with hreflang alternates.
 // Languages that have dedicated landing pages under /<lang>.
-const LANGS = ["ar", "en", "es", "fr", "de", "pt", "ru", "hi", "zh", "ja", "el"] as const;
+const LANGS = ["ar", "en", "es", "fr", "de", "pt", "ru", "hi", "zh", "ja", "el", "tr", "id", "ur", "sw", "ko"] as const;
 type Lang = (typeof LANGS)[number];
 
 // Topics translated across languages (deep-content).
@@ -62,6 +62,7 @@ const AR_ROUTES = [
   "/advisory-board",
   "/buddy-match",
   "/transparency",
+  "/waqf",
   "/new-muslim/plan",
   "/resources",
   "/journey",
