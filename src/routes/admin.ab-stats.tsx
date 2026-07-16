@@ -2013,9 +2013,66 @@ function AbStatsPage() {
                     </div>
                   </div>
 
-                  <p className="text-[11px] text-muted-foreground leading-relaxed">
-                    الرموز المتاحة داخل القالب: <code>{"{experiment}"}</code> <code>{"{from}"}</code> <code>{"{to}"}</code> <code>{"{range}"}</code> <code>{"{date}"}</code> <code>{"{stamp}"}</code> <code>{"{variants}"}</code> <code>{"{events}"}</code> — تُستبدل تلقائيًا عند الاستدعاء بحسب التجربة والفلاتر الحالية.
-                  </p>
+                  <details className="rounded-md border border-border/50 bg-background/40 open:bg-background/60">
+                    <summary className="cursor-pointer select-none px-2.5 py-1.5 text-[11px] font-medium text-foreground/90 hover:text-primary transition-colors">
+                      دليل الرموز المدعومة داخل القالب (اضغط للعرض)
+                    </summary>
+                    <div className="px-2.5 pb-2.5 pt-1">
+                      <p className="text-[10.5px] text-muted-foreground mb-2 leading-relaxed">
+                        كل رمز يُستبدل تلقائيًا عند التصدير بحسب التجربة والفلاتر الحالية. الأمثلة أدناه مبنية على إعداداتك الحالية:
+                      </p>
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr className="text-muted-foreground text-right">
+                              <th className="py-1 pr-2 font-medium">الرمز</th>
+                              <th className="py-1 pr-2 font-medium">الوصف</th>
+                              <th className="py-1 pr-2 font-medium">مثال ناتج</th>
+                            </tr>
+                          </thead>
+                          <tbody className="align-top">
+                            {(() => {
+                              const ctx = {
+                                experiment: exportExperiment,
+                                from: exportFrom,
+                                to: exportTo,
+                                variants: expVariants.filter((v) => exportVariants.has(v)),
+                                events: expEventList.filter((e) => exportEvents.has(e)),
+                              };
+                              const rows: Array<{ token: string; desc: string }> = [
+                                { token: "{experiment}", desc: "اسم التجربة الحالية (مبسّط للأحرف الإنجليزية)" },
+                                { token: "{from}", desc: "تاريخ البداية بصيغة YYYYMMDD أو start عند عدم التحديد" },
+                                { token: "{to}", desc: "تاريخ النهاية بصيغة YYYYMMDD أو now عند عدم التحديد" },
+                                { token: "{range}", desc: "نطاق التاريخ المضغوط (البداية-النهاية)" },
+                                { token: "{date}", desc: "تاريخ اليوم فقط (YYYYMMDD)" },
+                                { token: "{stamp}", desc: "طابع زمني كامل بالتاريخ والوقت" },
+                                { token: "{variants}", desc: "المتغيّرات المختارة بالفلاتر، أو all عند اختيار الكل" },
+                                { token: "{events}", desc: "الأحداث المختارة بالفلاتر، أو all عند اختيار الكل" },
+                              ];
+                              return rows.map((r) => {
+                                const example = expandFilenameTemplate(r.token, ctx);
+                                return (
+                                  <tr key={r.token} className="border-t border-border/40">
+                                    <td className="py-1 pr-2">
+                                      <code className="text-primary/90 whitespace-nowrap">{r.token}</code>
+                                    </td>
+                                    <td className="py-1 pr-2 text-muted-foreground leading-snug">{r.desc}</td>
+                                    <td className="py-1 pr-2">
+                                      <code className="text-foreground/90 break-all">{example}</code>
+                                    </td>
+                                  </tr>
+                                );
+                              });
+                            })()}
+                          </tbody>
+                        </table>
+                      </div>
+                      <p className="text-[10.5px] text-muted-foreground mt-2 leading-relaxed">
+                        مثال قالب: <code>{"bayyinah_{experiment}_{range}_{stamp}"}</code> — يمكنك دمج أي عدد من الرموز مع نص ثابت.
+                      </p>
+                    </div>
+                  </details>
+
 
                   {filenameTemplates.length === 0 ? (
                     <p className="text-[11px] text-muted-foreground italic">
