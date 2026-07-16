@@ -2330,6 +2330,62 @@ function AbStatsPage() {
                       })}
                     </div>
                   )}
+
+                  {triedTemplate && (
+                    <div
+                      className={`mt-2 rounded-lg border p-3 text-[11.5px] space-y-1.5 ${
+                        triedTemplate.level === "error"
+                          ? "border-destructive/50 bg-destructive/10"
+                          : triedTemplate.level === "warn"
+                            ? "border-amber-500/50 bg-amber-500/10"
+                            : "border-emerald-500/50 bg-emerald-500/10"
+                      }`}
+                      role="status"
+                      aria-live="polite"
+                    >
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div className="font-semibold text-foreground">
+                          معاينة القالب: <span className="text-primary">«{triedTemplate.name}»</span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <span
+                            className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold ${
+                              triedTemplate.level === "error"
+                                ? "bg-destructive text-destructive-foreground"
+                                : triedTemplate.level === "warn"
+                                  ? "bg-amber-500 text-white"
+                                  : "bg-emerald-500 text-white"
+                            }`}
+                          >
+                            {triedTemplate.level === "error"
+                              ? "خطأ — التصدير معطَّل"
+                              : triedTemplate.level === "warn"
+                                ? "تنبيه — التصدير مسموح"
+                                : "صالح — جاهز للتصدير"}
+                          </span>
+                          <button
+                            type="button"
+                            aria-label="إغلاق المعاينة"
+                            className="text-muted-foreground hover:text-foreground transition-colors"
+                            onClick={() => setTriedTemplate(null)}
+                          >
+                            <X className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                      <div className="text-[10.5px] text-muted-foreground">
+                        القالب: <code className="font-mono">{triedTemplate.template}</code>
+                      </div>
+                      <div className="rounded border border-border/60 bg-background/70 px-2 py-1.5 font-mono text-[12px] break-all">
+                        {triedTemplate.preview}.csv
+                      </div>
+                      {triedTemplate.message && (
+                        <div className="text-[10.5px] leading-relaxed">
+                          {triedTemplate.message}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
 
 
