@@ -489,6 +489,13 @@ function AbStatsPage() {
     level: "ok" | "warn" | "error";
     message?: string;
   } | null>(null);
+  const [batchTemplate, setBatchTemplate] = useState<{
+    name: string;
+    template: string;
+    mode: "variants" | "events";
+    rows: { key: string; filename: string; level: "ok" | "warn" | "error"; message?: string }[];
+    summary: { ok: number; warn: number; error: number };
+  } | null>(null);
   useEffect(() => {
     // Instant cache load from localStorage; server sync happens after auth.
     setFilenameTemplates(loadFilenameTemplates());
