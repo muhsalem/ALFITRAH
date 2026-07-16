@@ -124,7 +124,7 @@ export function SafetyBanner({ lang = "ar" }: { lang?: Lang }) {
             secret ? "bg-destructive text-destructive-foreground" : "bg-card border border-border/60 text-foreground/70 hover:text-gold hover:border-gold/60"
           }`}
         >
-          {secret ? <EyeOff className="w-4.5 h-4.5" /> : <Eye className="w-4.5 h-4.5" />}
+          {secret ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
         </button>
       )}
 
