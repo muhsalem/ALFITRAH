@@ -206,6 +206,11 @@ export const deleteFilenameTemplate = createServerFn({ method: "POST" })
       .eq("user_id", context.userId)
       .eq("name", data.name);
     if (error) throw new Error(error.message);
+    await context.supabase
+      .from("admin_filename_template_history")
+      .delete()
+      .eq("user_id", context.userId)
+      .eq("name", data.name);
     return { ok: true };
   });
 
@@ -217,8 +222,13 @@ export const clearFilenameTemplates = createServerFn({ method: "POST" })
       .delete()
       .eq("user_id", context.userId);
     if (error) throw new Error(error.message);
+    await context.supabase
+      .from("admin_filename_template_history")
+      .delete()
+      .eq("user_id", context.userId);
     return { ok: true };
   });
+
 
 /**
  * Bulk import — used once on first sync to migrate any locally-stored
