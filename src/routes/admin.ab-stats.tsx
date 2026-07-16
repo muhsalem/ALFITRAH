@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
-import { RefreshCw, TrendingUp, Download } from "lucide-react";
+import { RefreshCw, TrendingUp, Download, Eye, X } from "lucide-react";
 import { getAbStats, getConversionSeries, type AbStats, type AbTimelinePoint, type ConversionSeries } from "@/lib/ab.functions";
 import { listExperiments, type Experiment } from "@/lib/experiments.functions";
 import { supabase } from "@/integrations/supabase/client";
