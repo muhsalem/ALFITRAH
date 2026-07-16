@@ -163,10 +163,18 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      {/* Skip-to-content link for keyboard/screen-reader users (a11y). */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-3 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground focus:shadow-lg"
+      >
+        تجاوز إلى المحتوى الرئيسي
+      </a>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <ConsentBanner />
     </QueryClientProvider>
   );
+
 }
 
