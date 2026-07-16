@@ -487,31 +487,67 @@ function AbStatsPage() {
             </Button>
             <Button
               variant="outline"
-              onClick={() => {
-                setExportExperiment(selectedKey);
-                setExportFrom(fromDate);
-                setExportTo(toDate);
-                setExportVariants(new Set(variants));
-                setExportEvents(new Set(eventList));
-                setExportStats(stats);
-                setExportOpen(true);
+              onClick={async () => {
+                setOpeningExport(true);
+                try {
+                  await new Promise((r) => setTimeout(r, 0));
+                  setExportExperiment(selectedKey);
+                  setExportFrom(fromDate);
+                  setExportTo(toDate);
+                  setExportVariants(new Set(variants));
+                  setExportEvents(new Set(eventList));
+                  setExportStats(stats);
+                  setExportOpen(true);
+                } catch (err) {
+                  console.error(err);
+                  toast.error("تعذّر فتح نافذة التصدير", {
+                    description: err instanceof Error ? err.message : "خطأ غير متوقع",
+                  });
+                } finally {
+                  setOpeningExport(false);
+                }
               }}
-              disabled={!stats || variants.length === 0}
+              disabled={!stats || variants.length === 0 || openingExport}
             >
-              <Eye className="h-4 w-4 me-1" />
-              تصدير CSV مع فلاتر
+              {openingExport ? (
+                <Loader2 className="h-4 w-4 me-1 animate-spin" />
+              ) : (
+                <Eye className="h-4 w-4 me-1" />
+              )}
+              {openingExport ? "جارٍ التحضير…" : "تصدير CSV مع فلاتر"}
             </Button>
             <Button
               variant="outline"
-              onClick={() => {
-                const built = buildSummaryXlsx(stats, selectedKey, primaryEvent, fromIso ?? "", toIsoStr ?? "");
-                if (built) downloadBlob(built.filename, built.blob);
+              onClick={async () => {
+                setOuterXlsxLoading(true);
+                try {
+                  await new Promise((r) => setTimeout(r, 0));
+                  const built = buildSummaryXlsx(stats, selectedKey, primaryEvent, fromIso ?? "", toIsoStr ?? "");
+                  if (!built) {
+                    toast.error("لا توجد بيانات كافية لتوليد ملف XLSX");
+                    return;
+                  }
+                  downloadBlob(built.filename, built.blob);
+                  toast.success("تم تنزيل ملف XLSX", { description: built.filename });
+                } catch (err) {
+                  console.error(err);
+                  toast.error("فشل توليد ملف XLSX", {
+                    description: err instanceof Error ? err.message : "خطأ غير متوقع أثناء التوليد",
+                  });
+                } finally {
+                  setOuterXlsxLoading(false);
+                }
               }}
-              disabled={!stats || variants.length === 0}
+              disabled={!stats || variants.length === 0 || outerXlsxLoading}
             >
-              <FileSpreadsheet className="h-4 w-4 me-1" />
-              تصدير XLSX
+              {outerXlsxLoading ? (
+                <Loader2 className="h-4 w-4 me-1 animate-spin" />
+              ) : (
+                <FileSpreadsheet className="h-4 w-4 me-1" />
+              )}
+              {outerXlsxLoading ? "جارٍ التوليد…" : "تصدير XLSX"}
             </Button>
+
           </div>
         </div>
 
