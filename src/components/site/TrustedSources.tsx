@@ -1,4 +1,4 @@
-import { ExternalLink, BookOpen, Globe2, Building2 } from "lucide-react";
+import { ExternalLink, BookOpen, Globe2, Building2, Library } from "lucide-react";
 
 type Lang = "ar" | "en";
 
@@ -41,7 +41,19 @@ const SOURCES: Source[] = [
     tag: { ar: "مؤسّسة رسميّة", en: "Official body" },
     icon: Building2,
   },
+  {
+
+    name: { ar: "مؤسّسة أصول — Osoul Store", en: "Osoul Global Foundation" },
+    url: "https://osoulstore.com/ar/book-list/textbook",
+    desc: {
+      ar: "مكتبة كتب دعويّة معتمدة من مؤسّسة أصول العالميّة — مناهج ومقرّرات للتعريف بالإسلام بلغاتٍ متعدّدة، مطبوعة ورقميّة.",
+      en: "Curated dawah textbook library from Osoul Global Foundation — introductory Islamic curricula in multiple languages, print and digital.",
+    },
+    tag: { ar: "مكتبة مناهج", en: "Textbook library" },
+    icon: Library,
+  },
 ];
+
 
 const T = {
   ar: {
