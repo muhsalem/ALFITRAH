@@ -392,6 +392,17 @@ function AbStatsPage() {
               <Eye className="h-4 w-4 me-1" />
               تصدير CSV مع فلاتر
             </Button>
+            <Button
+              variant="outline"
+              onClick={() => {
+                const built = buildSummaryXlsx(stats, selectedKey, primaryEvent, fromIso ?? "", toIsoStr ?? "");
+                if (built) downloadBlob(built.filename, built.blob);
+              }}
+              disabled={!stats || variants.length === 0}
+            >
+              <FileSpreadsheet className="h-4 w-4 me-1" />
+              تصدير XLSX
+            </Button>
           </div>
         </div>
 
