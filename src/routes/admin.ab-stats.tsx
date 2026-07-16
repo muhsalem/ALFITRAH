@@ -484,7 +484,12 @@ function AbStatsPage() {
     setErr(null);
     try {
       const s = await getAbStats({
-        data: { experiment: selectedKey, from: fromIso, to: toIsoStr },
+        data: {
+          experiment: selectedKey,
+          from: fromIso,
+          to: toIsoStr,
+          metaFilters: hasSegments ? activeSegments : undefined,
+        },
       });
       setStats(s);
     } catch (e) {
@@ -494,8 +499,27 @@ function AbStatsPage() {
     }
   }
 
+  const segmentsKey = JSON.stringify(activeSegments);
   useEffect(() => {
     if (authed) load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authed, selectedKey, fromIso, toIsoStr, segmentsKey]);
+
+  // Load facets (available segment values) whenever experiment/date changes
+  useEffect(() => {
+    if (!authed) return;
+    let cancelled = false;
+    getMetaFacets({
+      data: {
+        experiment: selectedKey,
+        from: fromIso,
+        to: toIsoStr,
+        keys: [...SEGMENT_KEYS],
+      },
+    })
+      .then((f) => { if (!cancelled) setFacets(f); })
+      .catch(() => { if (!cancelled) setFacets({}); });
+    return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authed, selectedKey, fromIso, toIsoStr]);
 
@@ -507,7 +531,12 @@ function AbStatsPage() {
     let cancelled = false;
     setExportLoading(true);
     getAbStats({
-      data: { experiment: exportExperiment, from: exportFromIso, to: exportToIso },
+      data: {
+        experiment: exportExperiment,
+        from: exportFromIso,
+        to: exportToIso,
+        metaFilters: hasSegments ? activeSegments : undefined,
+      },
     })
       .then((s) => {
         if (cancelled) return;
@@ -523,7 +552,7 @@ function AbStatsPage() {
       .finally(() => { if (!cancelled) setExportLoading(false); });
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [exportOpen, exportExperiment, exportFromIso, exportToIso]);
+  }, [exportOpen, exportExperiment, exportFromIso, exportToIso, segmentsKey]);
 
 
 
