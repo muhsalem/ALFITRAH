@@ -383,6 +383,7 @@ function AbStatsPage() {
     events: string[];
     filenameOverride: string;
     hiddenColumns?: string[];
+    segments?: Record<string, string[]>;
     savedAt: string;
   };
 
