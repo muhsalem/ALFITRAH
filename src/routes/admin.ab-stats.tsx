@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { RefreshCw, TrendingUp, Download, Eye, X, FileSpreadsheet, Loader2 } from "lucide-react";
 import * as XLSX from "xlsx";
 import { toast } from "sonner";
-import { getAbStats, getConversionSeries, type AbStats, type AbTimelinePoint, type ConversionSeries } from "@/lib/ab.functions";
+import { getAbStats, getConversionSeries, getMetaFacets, type AbStats, type AbTimelinePoint, type ConversionSeries, type MetaFacets } from "@/lib/ab.functions";
 import { listExperiments, type Experiment } from "@/lib/experiments.functions";
 import { supabase } from "@/integrations/supabase/client";
 
