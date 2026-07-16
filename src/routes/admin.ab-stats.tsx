@@ -154,6 +154,10 @@ function buildSummaryCsv(
   rows.push(`# to,${csvEscape(to || "")}`);
   rows.push(`# variants,${csvEscape(variants.join("|") || "all")}`);
   rows.push(`# events,${csvEscape(eventList.join("|") || "none")}`);
+  const segEntries = Object.entries(opts?.segments ?? {}).filter(([, v]) => v && v.length > 0);
+  if (segEntries.length > 0) {
+    rows.push(`# segments,${csvEscape(segEntries.map(([k, v]) => `${k}=${v.join("|")}`).join(";"))}`);
+  }
   rows.push(`# generated_at,${new Date().toISOString()}`);
   rows.push("");
 
