@@ -696,6 +696,53 @@ function AbStatsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authed, selectedKey, fromIso, toIsoStr]);
 
+  // Sync filename templates with the account once signed-in.
+  // First run: pull server list; if local has entries not on server, migrate them up.
+  useEffect(() => {
+    if (!authed) return;
+    let cancelled = false;
+    (async () => {
+      setTemplatesSyncStatus("syncing");
+      try {
+        const remote = await listFilenameTemplates();
+        if (cancelled) return;
+        const local = loadFilenameTemplates();
+        const remoteNames = new Set(remote.map((t) => t.name));
+        const onlyLocal = local.filter((t) => !remoteNames.has(t.name));
+        let merged: FilenameTemplate[] = remote.map((t) => ({
+          name: t.name,
+          template: t.template,
+          createdAt: t.createdAt,
+        }));
+        if (onlyLocal.length > 0) {
+          const imported = await importFilenameTemplates({
+            data: { items: onlyLocal.map((t) => ({ name: t.name, template: t.template })) },
+          });
+          const byName = new Map(merged.map((t) => [t.name, t]));
+          for (const t of imported) {
+            byName.set(t.name, { name: t.name, template: t.template, createdAt: t.createdAt });
+          }
+          merged = Array.from(byName.values()).sort(
+            (a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""),
+          );
+        }
+        if (cancelled) return;
+        setFilenameTemplates(merged);
+        saveFilenameTemplatesToStorage(merged);
+        setTemplatesSyncStatus("synced");
+      } catch (e) {
+        if (cancelled) return;
+        setTemplatesSyncStatus("local");
+        console.warn("filename templates sync failed", e);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [authed]);
+
+
+
   const exportFromIso = toIso(exportFrom);
   const exportToIso = toIso(exportTo);
 
