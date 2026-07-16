@@ -13,7 +13,11 @@ import {
   deleteFilenameTemplate,
   clearFilenameTemplates,
   importFilenameTemplates,
+  listFilenameTemplateHistory,
+  revertFilenameTemplate,
+  type FilenameTemplateHistoryEntry,
 } from "@/lib/filename-templates.functions";
+
 import { supabase } from "@/integrations/supabase/client";
 
 
