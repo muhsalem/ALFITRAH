@@ -120,7 +120,7 @@ function PillarCard({ q, a, en, num }: { q: string; a: string; en: string; num: 
 function Index() {
   return (
     <PersonaProvider lang="ar">
-      <main className="min-h-screen bg-background text-foreground">
+      <main id="main-content" tabIndex={-1} className="min-h-screen bg-background text-foreground">
         <SiteHeader lang="ar" />
         <PersonaSwitcher lang="ar" />
 

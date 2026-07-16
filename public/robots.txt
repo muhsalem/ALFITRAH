@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /admin
+Disallow: /auth
+Disallow: /order-status
+Disallow: /api/
+Disallow: /_authenticated/
+
+Sitemap: /sitemap.xml

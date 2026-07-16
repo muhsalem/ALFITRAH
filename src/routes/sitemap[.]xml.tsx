@@ -1,5 +1,89 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+// Multilingual sitemap with hreflang alternates.
+// Languages that have dedicated landing pages under /<lang>.
+const LANGS = ["ar", "en", "es", "fr", "de", "pt", "ru", "hi", "zh", "ja", "el"] as const;
+type Lang = (typeof LANGS)[number];
+
+// Topics translated across languages (deep-content).
+const DEEP_TOPICS = [
+  "women-in-islam",
+  "jihad",
+  "science-quran",
+  "atheism-response",
+] as const;
+
+// Topics that exist in ar (root) + en only.
+const EN_TOPICS = [
+  "judaism-islam",
+  "hinduism-islam",
+  "buddhism-islam",
+  "atheism-response",
+  "old-testament-violence",
+  "buddy-match",
+  "advisory-board",
+  "transparency",
+  "science-quran",
+  "terrorism-islam",
+  "women-in-islam",
+  "jihad",
+  "sharia-myths",
+  "hereafter",
+  "qadar",
+  "hadith-authority",
+  "slavery-islam",
+  "apostasy-freedom",
+] as const;
+
+// Arabic-only routes (base site).
+const AR_ROUTES = [
+  "/",
+  "/about",
+  "/contact",
+  "/for-christians",
+  "/for-atheists",
+  "/women",
+  "/women-in-islam",
+  "/jihad",
+  "/sharia-myths",
+  "/science-quran",
+  "/slavery-islam",
+  "/apostasy-freedom",
+  "/hereafter",
+  "/qadar",
+  "/hadith-authority",
+  "/terrorism-islam",
+  "/judaism-islam",
+  "/hinduism-islam",
+  "/buddhism-islam",
+  "/atheism-response",
+  "/old-testament-violence",
+  "/trusted-sources",
+  "/advisory-board",
+  "/buddy-match",
+  "/transparency",
+  "/new-muslim/plan",
+  "/resources",
+  "/journey",
+  "/donate",
+  "/privacy",
+  "/terms",
+  "/reflect",
+] as const;
+
+function langHref(origin: string, lang: Lang, path: string) {
+  if (lang === "ar") return `${origin}${path}`;
+  // Language landings live at /<lang>
+  if (path === "/") return `${origin}/${lang}`;
+  return `${origin}/${lang}${path}`;
+}
+
+interface Entry {
+  loc: string;
+  priority: string;
+  alternates?: { lang: string; href: string }[];
+}
+
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
@@ -7,79 +91,87 @@ export const Route = createFileRoute("/sitemap.xml")({
         const url = new URL(request.url);
         const origin = `${url.protocol}//${url.host}`;
         const lastmod = new Date().toISOString().split("T")[0];
-        const urls = [
-          { loc: `${origin}/`, priority: "1.0" },
-          { loc: `${origin}/en`, priority: "0.9" },
-          { loc: `${origin}/about`, priority: "0.7" },
-          { loc: `${origin}/contact`, priority: "0.6" },
-          { loc: `${origin}/for-christians`, priority: "0.7" },
-          { loc: `${origin}/for-atheists`, priority: "0.7" },
-          { loc: `${origin}/women`, priority: "0.8" },
-          { loc: `${origin}/women-in-islam`, priority: "0.9" },
-          { loc: `${origin}/jihad`, priority: "0.8" },
-          { loc: `${origin}/sharia-myths`, priority: "0.8" },
-          { loc: `${origin}/science-quran`, priority: "0.9" },
-          { loc: `${origin}/slavery-islam`, priority: "0.8" },
-          { loc: `${origin}/apostasy-freedom`, priority: "0.8" },
-          { loc: `${origin}/hereafter`, priority: "0.9" },
-          { loc: `${origin}/qadar`, priority: "0.8" },
-          { loc: `${origin}/hadith-authority`, priority: "0.8" },
-          { loc: `${origin}/terrorism-islam`, priority: "0.9" },
-          { loc: `${origin}/judaism-islam`, priority: "0.9" },
-          { loc: `${origin}/hinduism-islam`, priority: "0.9" },
-          { loc: `${origin}/buddhism-islam`, priority: "0.9" },
-          { loc: `${origin}/atheism-response`, priority: "0.9" },
-          { loc: `${origin}/old-testament-violence`, priority: "0.8" },
-          { loc: `${origin}/trusted-sources`, priority: "0.7" },
-          { loc: `${origin}/advisory-board`, priority: "0.7" },
-          { loc: `${origin}/buddy-match`, priority: "0.8" },
-          { loc: `${origin}/transparency`, priority: "0.6" },
-          { loc: `${origin}/new-muslim/plan`, priority: "0.9" },
-          ...Array.from({ length: 40 }, (_, i) => ({
-            loc: `${origin}/new-muslim/day/${i + 1}`,
-            priority: "0.6",
-          })),
-          { loc: `${origin}/resources`, priority: "0.8" },
-          { loc: `${origin}/journey`, priority: "0.9" },
-          { loc: `${origin}/donate`, priority: "0.5" },
-          { loc: `${origin}/privacy`, priority: "0.3" },
-          { loc: `${origin}/terms`, priority: "0.3" },
-          { loc: `${origin}/en/judaism-islam`, priority: "0.9" },
-          { loc: `${origin}/en/hinduism-islam`, priority: "0.9" },
-          { loc: `${origin}/en/buddhism-islam`, priority: "0.9" },
-          { loc: `${origin}/en/atheism-response`, priority: "0.9" },
-          { loc: `${origin}/en/old-testament-violence`, priority: "0.8" },
-          { loc: `${origin}/en/buddy-match`, priority: "0.8" },
-          { loc: `${origin}/en/advisory-board`, priority: "0.7" },
-          { loc: `${origin}/en/transparency`, priority: "0.6" },
-          { loc: `${origin}/en/science-quran`, priority: "0.9" },
-          { loc: `${origin}/en/terrorism-islam`, priority: "0.9" },
-          { loc: `${origin}/en/women-in-islam`, priority: "0.9" },
-          { loc: `${origin}/en/jihad`, priority: "0.8" },
-          { loc: `${origin}/en/sharia-myths`, priority: "0.8" },
-          { loc: `${origin}/en/hereafter`, priority: "0.9" },
-          { loc: `${origin}/en/qadar`, priority: "0.8" },
-          { loc: `${origin}/en/hadith-authority`, priority: "0.8" },
-          { loc: `${origin}/en/slavery-islam`, priority: "0.8" },
-          { loc: `${origin}/en/apostasy-freedom`, priority: "0.8" },
-        ];
-        // Deep translations: 4 topics × 8 languages
-        for (const lang of ["es","fr","de","pt","ru","hi","zh","ja"]) {
-          for (const topic of ["women-in-islam","jihad","science-quran","atheism-response"]) {
-            urls.push({ loc: `${origin}/${lang}/${topic}`, priority: "0.7" });
+        const entries: Entry[] = [];
+
+        // Home + language landings with hreflang alternates.
+        {
+          const alternates = LANGS.map((l) => ({
+            lang: l === "ar" ? "ar" : l,
+            href: langHref(origin, l, "/"),
+          }));
+          alternates.push({ lang: "x-default", href: `${origin}/` });
+          entries.push({ loc: `${origin}/`, priority: "1.0", alternates });
+          for (const l of LANGS.filter((x) => x !== "ar")) {
+            entries.push({
+              loc: `${origin}/${l}`,
+              priority: "0.9",
+              alternates,
+            });
           }
         }
+
+        // Arabic-only routes
+        for (const p of AR_ROUTES) {
+          if (p === "/") continue;
+          entries.push({ loc: `${origin}${p}`, priority: "0.7" });
+        }
+
+        // Deep topics — ar + en + 8 languages
+        for (const topic of DEEP_TOPICS) {
+          const alts = [
+            { lang: "ar", href: `${origin}/${topic}` },
+            { lang: "en", href: `${origin}/en/${topic}` },
+            ...(["es", "fr", "de", "pt", "ru", "hi", "zh", "ja"] as const).map((l) => ({
+              lang: l,
+              href: `${origin}/${l}/${topic}`,
+            })),
+            { lang: "x-default", href: `${origin}/${topic}` },
+          ];
+          entries.push({ loc: `${origin}/${topic}`, priority: "0.8", alternates: alts });
+          entries.push({ loc: `${origin}/en/${topic}`, priority: "0.8", alternates: alts });
+          for (const l of ["es", "fr", "de", "pt", "ru", "hi", "zh", "ja"] as const) {
+            entries.push({
+              loc: `${origin}/${l}/${topic}`,
+              priority: "0.7",
+              alternates: alts,
+            });
+          }
+        }
+
+        // EN topics that don't appear in DEEP_TOPICS (ar + en only)
+        for (const t of EN_TOPICS) {
+          if (DEEP_TOPICS.includes(t as any)) continue;
+          const alts = [
+            { lang: "ar", href: `${origin}/${t}` },
+            { lang: "en", href: `${origin}/en/${t}` },
+            { lang: "x-default", href: `${origin}/${t}` },
+          ];
+          entries.push({ loc: `${origin}/en/${t}`, priority: "0.8", alternates: alts });
+        }
+
+        // New-muslim 40-day plan
+        for (let i = 1; i <= 40; i++) {
+          entries.push({ loc: `${origin}/new-muslim/day/${i}`, priority: "0.6" });
+        }
+
         const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urls
-  .map(
-    (u) => `  <url>
+${entries
+  .map((u) => {
+    const alts = (u.alternates ?? [])
+      .map(
+        (a) =>
+          `    <xhtml:link rel="alternate" hreflang="${a.lang}" href="${a.href}"/>`,
+      )
+      .join("\n");
+    return `  <url>
     <loc>${u.loc}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>${u.priority}</priority>
-  </url>`,
-  )
+${alts}
+  </url>`;
+  })
   .join("\n")}
 </urlset>`;
         return new Response(body, {
