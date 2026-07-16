@@ -2643,9 +2643,30 @@ function AbStatsPage() {
                       <div className="text-[10.5px] text-muted-foreground">
                         القالب: <code className="font-mono">{triedTemplate.template}</code>
                       </div>
-                      <div className="rounded border border-border/60 bg-background/70 px-2 py-1.5 font-mono text-[12px] break-all">
-                        {triedTemplate.preview}.csv
+                      <div className="flex items-center gap-2">
+                        <div className="flex-1 rounded border border-border/60 bg-background/70 px-2 py-1.5 font-mono text-[12px] break-all">
+                          {triedTemplate.preview}.csv
+                        </div>
+                        <button
+                          type="button"
+                          className="text-[10.5px] px-2 py-1 rounded border border-border/70 text-foreground/80 hover:bg-muted transition-colors whitespace-nowrap"
+                          title="نسخ اسم الملف الناتج"
+                          onClick={async () => {
+                            const filename = `${triedTemplate.preview}.csv`;
+                            try {
+                              await navigator.clipboard.writeText(filename);
+                              toast.success("تم نسخ اسم الملف", { description: filename });
+                            } catch (e) {
+                              toast.error("تعذّر النسخ", {
+                                description: e instanceof Error ? e.message : filename,
+                              });
+                            }
+                          }}
+                        >
+                          نسخ الاسم
+                        </button>
                       </div>
+
                       {triedTemplate.message && (
                         <div className="text-[10.5px] leading-relaxed">
                           {triedTemplate.message}
