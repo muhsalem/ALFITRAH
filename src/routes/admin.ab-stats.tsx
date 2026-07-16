@@ -548,6 +548,19 @@ function AbStatsPage() {
     summary: { ok: number; warn: number; error: number };
   } | null>(null);
   const [multiBatchSelected, setMultiBatchSelected] = useState<Set<string>>(new Set());
+  const [batchLevelFilter, setBatchLevelFilter] = useState<Set<"ok" | "warn" | "error">>(
+    new Set(["ok", "warn", "error"]),
+  );
+  const toggleBatchLevel = (lvl: "ok" | "warn" | "error") => {
+    setBatchLevelFilter((prev) => {
+      const next = new Set(prev);
+      if (next.has(lvl)) next.delete(lvl); else next.add(lvl);
+      // Never allow an empty filter (would hide everything); re-enable all instead.
+      if (next.size === 0) return new Set(["ok", "warn", "error"]);
+      return next;
+    });
+  };
+
   const [historyTemplate, setHistoryTemplate] = useState<{
     name: string;
     loading: boolean;
@@ -2803,15 +2816,53 @@ function AbStatsPage() {
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500 text-white">
+                          <button
+                            type="button"
+                            onClick={() => toggleBatchLevel("ok")}
+                            title={batchLevelFilter.has("ok") ? "إخفاء الصفوف الصالحة" : "إظهار الصفوف الصالحة"}
+                            className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold border transition-opacity ${
+                              batchLevelFilter.has("ok")
+                                ? "bg-emerald-500 text-white border-emerald-500"
+                                : "bg-transparent text-emerald-600 border-emerald-500/50 opacity-60"
+                            }`}
+                          >
                             ✓ {batchTemplate.summary.ok}
-                          </span>
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500 text-white">
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => toggleBatchLevel("warn")}
+                            title={batchLevelFilter.has("warn") ? "إخفاء التنبيهات" : "إظهار التنبيهات"}
+                            className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold border transition-opacity ${
+                              batchLevelFilter.has("warn")
+                                ? "bg-amber-500 text-white border-amber-500"
+                                : "bg-transparent text-amber-600 border-amber-500/50 opacity-60"
+                            }`}
+                          >
                             ⚠ {batchTemplate.summary.warn}
-                          </span>
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-destructive text-destructive-foreground">
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => toggleBatchLevel("error")}
+                            title={batchLevelFilter.has("error") ? "إخفاء الأخطاء" : "إظهار الأخطاء"}
+                            className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold border transition-opacity ${
+                              batchLevelFilter.has("error")
+                                ? "bg-destructive text-destructive-foreground border-destructive"
+                                : "bg-transparent text-destructive border-destructive/50 opacity-60"
+                            }`}
+                          >
                             ✕ {batchTemplate.summary.error}
-                          </span>
+                          </button>
+                          {batchLevelFilter.size < 3 && (
+                            <button
+                              type="button"
+                              onClick={() => setBatchLevelFilter(new Set(["ok", "warn", "error"]))}
+                              className="text-[10px] px-1.5 py-0.5 rounded border border-border/70 text-muted-foreground hover:text-foreground hover:bg-muted"
+                              title="عرض كل الحالات"
+                            >
+                              الكل
+                            </button>
+                          )}
+
                           <button
                             type="button"
                             className="text-[10.5px] px-1.5 py-0.5 rounded border border-primary/40 text-primary hover:bg-primary/10 disabled:opacity-50 disabled:cursor-not-allowed"
@@ -2935,11 +2986,21 @@ function AbStatsPage() {
                           </button>
                         </div>
                       </div>
-                      <div className="text-[10.5px] text-muted-foreground">
-                        القالب: <code className="font-mono">{batchTemplate.template}</code>
+                      <div className="text-[10.5px] text-muted-foreground flex items-center justify-between gap-2 flex-wrap">
+                        <span>القالب: <code className="font-mono">{batchTemplate.template}</code></span>
+                        {batchLevelFilter.size < 3 && (
+                          <span className="text-primary">
+                            معروض {batchTemplate.rows.filter((r) => batchLevelFilter.has(r.level)).length} / {batchTemplate.rows.length}
+                          </span>
+                        )}
                       </div>
                       <div className="max-h-56 overflow-y-auto rounded border border-border/60 bg-background/70 divide-y divide-border/40">
-                        {batchTemplate.rows.map((r) => (
+                        {batchTemplate.rows.filter((r) => batchLevelFilter.has(r.level)).length === 0 ? (
+                          <div className="px-2 py-4 text-center text-[11px] text-muted-foreground">
+                            لا توجد صفوف مطابقة للفلتر الحالي.
+                          </div>
+                        ) : batchTemplate.rows.filter((r) => batchLevelFilter.has(r.level)).map((r) => (
+
                           <div
                             key={r.key}
                             className="flex items-center justify-between gap-2 px-2 py-1.5 text-[11px] hover:bg-muted/40"
