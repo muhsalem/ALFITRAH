@@ -2492,13 +2492,14 @@ function AbStatsPage() {
                                 setExportFilenameOverride(preview);
                                 const v = validateFilenameInput(preview);
                                 const level = v.level === "error" ? "error" : v.level === "warn" ? "warn" : "ok";
-                                setTriedTemplate({
+                                recordTried({
                                   name: tpl.name,
                                   template: tpl.template,
                                   preview,
                                   level,
                                   message: v.message,
                                 });
+
                                 if (level === "error") {
                                   toast.error("القالب مطبَّق — لكن الاسم غير صالح", {
                                     description: v.message,
