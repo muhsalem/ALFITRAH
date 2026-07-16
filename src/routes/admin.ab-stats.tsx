@@ -35,14 +35,14 @@ function csvEscape(v: string | number): string {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-function exportSummaryCsv(
+function buildSummaryCsv(
   stats: AbStats | null,
   experimentKey: string,
   primaryEvent: string,
   from: string,
   to: string,
-) {
-  if (!stats) return;
+): { filename: string; csv: string; rowCount: number; columns: string[] } | null {
+  if (!stats) return null;
   const variants = Object.keys(stats.conversion).sort();
   const allEvents = new Set<string>();
   for (const v of Object.keys(stats.totals)) {
@@ -82,12 +82,21 @@ function exportSummaryCsv(
   }
 
   const csv = "\uFEFF" + rows.join("\n");
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  return {
+    filename: `ab-summary-${experimentKey}-${stamp}.csv`,
+    csv,
+    rowCount: variants.length,
+    columns: header,
+  };
+}
+
+function downloadCsv(filename: string, csv: string) {
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-  a.download = `ab-summary-${experimentKey}-${stamp}.csv`;
+  a.download = filename;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
