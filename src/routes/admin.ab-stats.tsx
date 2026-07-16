@@ -196,9 +196,13 @@ function buildSummaryCsv(
       segEntriesF.length > 0,
   );
   const report = hasFilters ? "summary-filtered" : "summary";
-  const segSlug = segEntriesF.map(([k, v]) => `${k}-${v.join("-")}`).join("_");
+  const parts: string[] = [];
+  if (opts?.variants && opts.variants.length > 0) parts.push(`v-${opts.variants.map(slugify).join("-")}`);
+  if (opts?.events && opts.events.length > 0) parts.push(`e-${opts.events.map(slugify).join("-")}`);
+  if (segEntriesF.length > 0) parts.push(segEntriesF.map(([k, v]) => `${k}-${v.join("-")}`).join("_"));
+  const extraSlug = parts.join("_");
   return {
-    filename: buildExportFilename(report, experimentKey, from, to, "csv", segSlug || undefined),
+    filename: buildExportFilename(report, experimentKey, from, to, "csv", extraSlug || undefined),
     csv,
     rowCount: variants.length,
     columns: header,
