@@ -412,6 +412,8 @@ function AbStatsPage() {
     setExportVariants(new Set(p.variants));
     setExportEvents(new Set(p.events));
     setExportFilenameOverride(p.filenameOverride || "");
+    setExportHiddenColumns(new Set(p.hiddenColumns ?? []));
+
     toast.success(`تم تحميل الـ Preset «${name}»`);
   };
 
