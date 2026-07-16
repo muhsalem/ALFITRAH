@@ -493,6 +493,53 @@ function AbStatsPage() {
     level: "ok" | "warn" | "error";
     message?: string;
   } | null>(null);
+  type TriedHistoryEntry = {
+    at: string;
+    name: string;
+    template: string;
+    preview: string;
+    level: "ok" | "warn" | "error";
+    message?: string;
+  };
+  const TRIED_HISTORY_KEY = "ab-stats.tried-history.v1";
+  const TRIED_HISTORY_MAX = 10;
+  const [triedHistory, setTriedHistory] = useState<TriedHistoryEntry[]>([]);
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(TRIED_HISTORY_KEY);
+      if (raw) setTriedHistory(JSON.parse(raw));
+    } catch {
+      // ignore
+    }
+  }, []);
+  const recordTried = (
+    entry: Omit<TriedHistoryEntry, "at">,
+  ) => {
+    setTriedTemplate({
+      name: entry.name,
+      template: entry.template,
+      preview: entry.preview,
+      level: entry.level,
+      message: entry.message,
+    });
+    setTriedHistory((prev) => {
+      const next = [{ ...entry, at: new Date().toISOString() }, ...prev].slice(
+        0,
+        TRIED_HISTORY_MAX,
+      );
+      try {
+        localStorage.setItem(TRIED_HISTORY_KEY, JSON.stringify(next));
+      } catch {
+        // ignore quota errors
+      }
+      return next;
+    });
+  };
+  const clearTriedHistory = () => {
+    try { localStorage.removeItem(TRIED_HISTORY_KEY); } catch { /* ignore */ }
+    setTriedHistory([]);
+  };
+
   const [batchTemplate, setBatchTemplate] = useState<{
     name: string;
     template: string;
