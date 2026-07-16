@@ -2816,15 +2816,53 @@ function AbStatsPage() {
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500 text-white">
+                          <button
+                            type="button"
+                            onClick={() => toggleBatchLevel("ok")}
+                            title={batchLevelFilter.has("ok") ? "إخفاء الصفوف الصالحة" : "إظهار الصفوف الصالحة"}
+                            className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold border transition-opacity ${
+                              batchLevelFilter.has("ok")
+                                ? "bg-emerald-500 text-white border-emerald-500"
+                                : "bg-transparent text-emerald-600 border-emerald-500/50 opacity-60"
+                            }`}
+                          >
                             ✓ {batchTemplate.summary.ok}
-                          </span>
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500 text-white">
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => toggleBatchLevel("warn")}
+                            title={batchLevelFilter.has("warn") ? "إخفاء التنبيهات" : "إظهار التنبيهات"}
+                            className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold border transition-opacity ${
+                              batchLevelFilter.has("warn")
+                                ? "bg-amber-500 text-white border-amber-500"
+                                : "bg-transparent text-amber-600 border-amber-500/50 opacity-60"
+                            }`}
+                          >
                             ⚠ {batchTemplate.summary.warn}
-                          </span>
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-destructive text-destructive-foreground">
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => toggleBatchLevel("error")}
+                            title={batchLevelFilter.has("error") ? "إخفاء الأخطاء" : "إظهار الأخطاء"}
+                            className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold border transition-opacity ${
+                              batchLevelFilter.has("error")
+                                ? "bg-destructive text-destructive-foreground border-destructive"
+                                : "bg-transparent text-destructive border-destructive/50 opacity-60"
+                            }`}
+                          >
                             ✕ {batchTemplate.summary.error}
-                          </span>
+                          </button>
+                          {batchLevelFilter.size < 3 && (
+                            <button
+                              type="button"
+                              onClick={() => setBatchLevelFilter(new Set(["ok", "warn", "error"]))}
+                              className="text-[10px] px-1.5 py-0.5 rounded border border-border/70 text-muted-foreground hover:text-foreground hover:bg-muted"
+                              title="عرض كل الحالات"
+                            >
+                              الكل
+                            </button>
+                          )}
+
                           <button
                             type="button"
                             className="text-[10.5px] px-1.5 py-0.5 rounded border border-primary/40 text-primary hover:bg-primary/10 disabled:opacity-50 disabled:cursor-not-allowed"
