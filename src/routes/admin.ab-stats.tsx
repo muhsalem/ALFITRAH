@@ -45,6 +45,19 @@ function slugify(v: string): string {
     .slice(0, 40) || "unknown";
 }
 
+function sanitizeFilename(name: string, ext: string, fallback: string): string {
+  const cleaned = (name || "")
+    .replace(/[\\/:*?"<>|\r\n\t]+/g, "-")
+    .replace(/\s+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 180);
+  if (!cleaned) return fallback;
+  const lower = cleaned.toLowerCase();
+  const suffix = "." + ext.toLowerCase();
+  return lower.endsWith(suffix) ? cleaned : `${cleaned}.${ext}`;
+}
+
+
 function fmtStampCompact(d = new Date()): string {
   const pad = (n: number) => String(n).padStart(2, "0");
   return (
