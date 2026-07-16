@@ -314,6 +314,34 @@ function downloadBlob(filename: string, blob: Blob) {
   URL.revokeObjectURL(url);
 }
 
+// ---------- Export history (localStorage) ----------
+type ExportHistoryEntry = {
+  at: string; // ISO
+  format: "csv" | "xlsx";
+  filename: string;
+  experiment: string;
+  from?: string;
+  to?: string;
+  variants?: string[];
+  events?: string[];
+  hiddenColumns?: string[];
+  segments?: Record<string, string[]>;
+  source: "quick-xlsx" | "export-dialog";
+};
+const EXPORT_HISTORY_KEY = "ab_export_history_v1";
+const EXPORT_HISTORY_MAX = 20;
+function loadExportHistory(): ExportHistoryEntry[] {
+  try {
+    const raw = localStorage.getItem(EXPORT_HISTORY_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as ExportHistoryEntry[]).slice(0, EXPORT_HISTORY_MAX) : [];
+  } catch { return []; }
+}
+function saveExportHistory(entries: ExportHistoryEntry[]) {
+  try { localStorage.setItem(EXPORT_HISTORY_KEY, JSON.stringify(entries.slice(0, EXPORT_HISTORY_MAX))); } catch {}
+}
+
 function downloadCsv(filename: string, csv: string) {
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
