@@ -41,20 +41,33 @@ function buildSummaryCsv(
   primaryEvent: string,
   from: string,
   to: string,
+  opts?: { events?: string[]; variants?: string[] },
 ): { filename: string; csv: string; rowCount: number; columns: string[] } | null {
   if (!stats) return null;
-  const variants = Object.keys(stats.conversion).sort();
-  const allEvents = new Set<string>();
+  const allVariants = Object.keys(stats.conversion).sort();
+  const variantFilter = opts?.variants && opts.variants.length > 0
+    ? new Set(opts.variants)
+    : null;
+  const variants = variantFilter
+    ? allVariants.filter((v) => variantFilter.has(v))
+    : allVariants;
+
+  const discovered = new Set<string>();
   for (const v of Object.keys(stats.totals)) {
-    for (const e of Object.keys(stats.totals[v])) allEvents.add(e);
+    for (const e of Object.keys(stats.totals[v])) discovered.add(e);
   }
-  const eventList = Array.from(allEvents).sort();
+  const eventFilter = opts?.events && opts.events.length > 0
+    ? opts.events.filter((e) => discovered.has(e))
+    : Array.from(discovered).sort();
+  const eventList = eventFilter;
 
   const rows: string[] = [];
   rows.push(`# experiment,${csvEscape(experimentKey)}`);
   rows.push(`# primary_event,${csvEscape(primaryEvent)}`);
   rows.push(`# from,${csvEscape(from || "")}`);
   rows.push(`# to,${csvEscape(to || "")}`);
+  rows.push(`# variants,${csvEscape(variants.join("|") || "all")}`);
+  rows.push(`# events,${csvEscape(eventList.join("|") || "none")}`);
   rows.push(`# generated_at,${new Date().toISOString()}`);
   rows.push("");
 
@@ -73,9 +86,9 @@ function buildSummaryCsv(
     const row = [
       v,
       stats.visitors[v] ?? 0,
-      c.impressions,
-      c.conversions,
-      (c.rate * 100).toFixed(2) + "%",
+      c?.impressions ?? 0,
+      c?.conversions ?? 0,
+      ((c?.rate ?? 0) * 100).toFixed(2) + "%",
       ...eventList.map((e) => t[e] ?? 0),
     ];
     rows.push(row.map(csvEscape).join(","));
