@@ -234,6 +234,7 @@ function buildSummaryXlsx(
     ["variants", variants.join("|") || "all"],
     ["events", eventList.join("|") || "none"],
     ["hidden_columns", (opts?.hiddenColumns ?? []).join("|") || "none"],
+    ["segments", Object.entries(opts?.segments ?? {}).filter(([, v]) => v && v.length > 0).map(([k, v]) => `${k}=${v.join("|")}`).join(";") || "none"],
     ["generated_at", new Date().toISOString()],
   ];
   const allColumns = [
