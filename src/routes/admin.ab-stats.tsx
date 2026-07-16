@@ -2860,6 +2860,70 @@ function AbStatsPage() {
                           >
                             نسخ
                           </button>
+                          <button
+                            type="button"
+                            className="text-[10.5px] px-1.5 py-0.5 rounded border border-border/70 text-foreground/80 hover:bg-muted"
+                            title="تنزيل تقرير الدفعة CSV"
+                            onClick={() => {
+                              const esc = (s: string) => {
+                                const v = s ?? "";
+                                return /[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+                              };
+                              const header = ["key", "filename", "level", "message"].join(",");
+                              const body = batchTemplate.rows
+                                .map((r) => [r.key, `${r.filename}.csv`, r.level, r.message ?? ""].map(esc).join(","))
+                                .join("\n");
+                              const csv = "\uFEFF" + header + "\n" + body + "\n";
+                              const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+                              const url = URL.createObjectURL(blob);
+                              const a = document.createElement("a");
+                              const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+                              const slug = batchTemplate.name.replace(/[^a-zA-Z0-9\u0600-\u06FF_-]+/g, "_").slice(0, 40);
+                              a.href = url;
+                              a.download = `batch-report_${slug}_${stamp}.csv`;
+                              document.body.appendChild(a); a.click(); a.remove();
+                              URL.revokeObjectURL(url);
+                              toast.success("تم تنزيل تقرير الدفعة (CSV)");
+                            }}
+                          >
+                            تقرير CSV
+                          </button>
+                          <button
+                            type="button"
+                            className="text-[10.5px] px-1.5 py-0.5 rounded border border-border/70 text-foreground/80 hover:bg-muted"
+                            title="تنزيل تقرير الدفعة JSON"
+                            onClick={() => {
+                              const payload = {
+                                name: batchTemplate.name,
+                                template: batchTemplate.template,
+                                mode: batchTemplate.mode,
+                                summary: batchTemplate.summary,
+                                generatedAt: new Date().toISOString(),
+                                rows: batchTemplate.rows.map((r) => ({
+                                  key: r.key,
+                                  filename: `${r.filename}.csv`,
+                                  level: r.level,
+                                  message: r.message ?? null,
+                                })),
+                              };
+                              const blob = new Blob([JSON.stringify(payload, null, 2)], {
+                                type: "application/json;charset=utf-8",
+                              });
+                              const url = URL.createObjectURL(blob);
+                              const a = document.createElement("a");
+                              const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+                              const slug = batchTemplate.name.replace(/[^a-zA-Z0-9\u0600-\u06FF_-]+/g, "_").slice(0, 40);
+                              a.href = url;
+                              a.download = `batch-report_${slug}_${stamp}.json`;
+                              document.body.appendChild(a); a.click(); a.remove();
+                              URL.revokeObjectURL(url);
+                              toast.success("تم تنزيل تقرير الدفعة (JSON)");
+                            }}
+                          >
+                            تقرير JSON
+                          </button>
+
+
 
                           <button
                             type="button"
