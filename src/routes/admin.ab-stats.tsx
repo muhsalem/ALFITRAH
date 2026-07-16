@@ -266,13 +266,18 @@ function AbStatsPage() {
             <Button
               variant="outline"
               onClick={() => {
-                const built = buildSummaryCsv(stats, selectedKey, primaryEvent, fromIso ?? "", toIsoStr ?? "");
-                if (built) setPreviewCsv(built);
+                setExportExperiment(selectedKey);
+                setExportFrom(fromDate);
+                setExportTo(toDate);
+                setExportVariants(new Set(variants));
+                setExportEvents(new Set(eventList));
+                setExportStats(stats);
+                setExportOpen(true);
               }}
               disabled={!stats || variants.length === 0}
             >
               <Eye className="h-4 w-4 me-1" />
-              معاينة CSV
+              تصدير CSV مع فلاتر
             </Button>
           </div>
         </div>
