@@ -57,6 +57,27 @@ function sanitizeFilename(name: string, ext: string, fallback: string): string {
   return lower.endsWith(suffix) ? cleaned : `${cleaned}.${ext}`;
 }
 
+function truncateCsvForPreview(
+  csv: string,
+  limit: number,
+): { text: string; totalLines: number; shownLines: number; truncated: boolean } {
+  const clean = csv.replace(/^\uFEFF/, "");
+  const lines = clean.split("\n");
+  const totalLines = lines.length;
+  if (totalLines <= limit) {
+    return { text: clean, totalLines, shownLines: totalLines, truncated: false };
+  }
+  return {
+    text: lines.slice(0, limit).join("\n"),
+    totalLines,
+    shownLines: limit,
+    truncated: true,
+  };
+}
+
+
+
+
 
 function fmtStampCompact(d = new Date()): string {
   const pad = (n: number) => String(n).padStart(2, "0");
@@ -289,6 +310,10 @@ function AbStatsPage() {
   >(null);
   const [previewFilenameOverride, setPreviewFilenameOverride] = useState<string>("");
   const [exportFilenameOverride, setExportFilenameOverride] = useState<string>("");
+  const [previewShowAll, setPreviewShowAll] = useState(false);
+  const [exportShowAll, setExportShowAll] = useState(false);
+  const PREVIEW_ROW_LIMIT = 200;
+
 
   const [exportOpen, setExportOpen] = useState(false);
   const [exportExperiment, setExportExperiment] = useState<string>("");
@@ -905,12 +930,42 @@ function AbStatsPage() {
                   </span>
                 ))}
               </div>
-              <pre
-                dir="ltr"
-                className="text-xs bg-muted/40 border border-border/40 rounded-md p-3 overflow-auto max-h-[45vh] whitespace-pre font-mono leading-relaxed"
-              >
-                {previewCsv.csv.replace(/^\uFEFF/, "")}
-              </pre>
+              {(() => {
+                const prev = truncateCsvForPreview(
+                  previewCsv.csv,
+                  previewShowAll ? Number.MAX_SAFE_INTEGER : PREVIEW_ROW_LIMIT,
+                );
+                return (
+                  <>
+                    <div className="flex items-center justify-between text-[11px] text-muted-foreground mb-1">
+                      <span>
+                        عرض {prev.shownLines.toLocaleString("ar-EG")} من{" "}
+                        {prev.totalLines.toLocaleString("ar-EG")} سطر
+                        {prev.truncated ? " (مقطوع للأداء)" : ""}
+                      </span>
+                      {prev.totalLines > PREVIEW_ROW_LIMIT && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="h-6 text-[11px]"
+                          onClick={() => setPreviewShowAll((v) => !v)}
+                        >
+                          {previewShowAll
+                            ? `اقتصر على أول ${PREVIEW_ROW_LIMIT}`
+                            : "عرض كل البيانات"}
+                        </Button>
+                      )}
+                    </div>
+                    <pre
+                      dir="ltr"
+                      className="text-xs bg-muted/40 border border-border/40 rounded-md p-3 overflow-auto max-h-[45vh] whitespace-pre font-mono leading-relaxed"
+                    >
+                      {prev.text}
+                    </pre>
+                  </>
+                );
+              })()}
+
             </div>
 
             <div className="flex items-center justify-end gap-2 p-4 border-t border-border/60">
@@ -1158,9 +1213,39 @@ function AbStatsPage() {
                           <span key={c} dir="ltr" className="text-[11px] px-2 py-0.5 rounded bg-muted border border-border/40 font-mono">{c}</span>
                         ))}
                       </div>
-                      <pre dir="ltr" className="text-xs bg-muted/40 border border-border/40 rounded-md p-3 overflow-auto max-h-[30vh] whitespace-pre font-mono leading-relaxed">
-                        {built.csv.replace(/^\uFEFF/, "")}
-                      </pre>
+                      {(() => {
+                        const prev = truncateCsvForPreview(
+                          built.csv,
+                          exportShowAll ? Number.MAX_SAFE_INTEGER : PREVIEW_ROW_LIMIT,
+                        );
+                        return (
+                          <>
+                            <div className="flex items-center justify-between text-[11px] text-muted-foreground mb-1">
+                              <span>
+                                عرض {prev.shownLines.toLocaleString("ar-EG")} من{" "}
+                                {prev.totalLines.toLocaleString("ar-EG")} سطر
+                                {prev.truncated ? " (مقطوع للأداء)" : ""}
+                              </span>
+                              {prev.totalLines > PREVIEW_ROW_LIMIT && (
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  className="h-6 text-[11px]"
+                                  onClick={() => setExportShowAll((v) => !v)}
+                                >
+                                  {exportShowAll
+                                    ? `اقتصر على أول ${PREVIEW_ROW_LIMIT}`
+                                    : "عرض كل البيانات"}
+                                </Button>
+                              )}
+                            </div>
+                            <pre dir="ltr" className="text-xs bg-muted/40 border border-border/40 rounded-md p-3 overflow-auto max-h-[30vh] whitespace-pre font-mono leading-relaxed">
+                              {prev.text}
+                            </pre>
+                          </>
+                        );
+                      })()}
+
                     </>
                   )}
                 </div>
