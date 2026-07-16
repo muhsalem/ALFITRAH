@@ -331,6 +331,78 @@ function AbStatsPage() {
   const [outerXlsxLoading, setOuterXlsxLoading] = useState(false);
   const [openingExport, setOpeningExport] = useState(false);
 
+  // Export filter presets (persisted in localStorage)
+  type ExportPreset = {
+    name: string;
+    experiment: string;
+    from: string;
+    to: string;
+    variants: string[];
+    events: string[];
+    filenameOverride: string;
+    savedAt: string;
+  };
+  const PRESETS_KEY = "bayyinah:ab:export-presets:v1";
+  const [presets, setPresets] = useState<ExportPreset[]>([]);
+  const [selectedPreset, setSelectedPreset] = useState<string>("");
+  const [presetNameInput, setPresetNameInput] = useState<string>("");
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(PRESETS_KEY);
+      if (raw) setPresets(JSON.parse(raw));
+    } catch {}
+  }, []);
+
+  const persistPresets = (list: ExportPreset[]) => {
+    setPresets(list);
+    try { localStorage.setItem(PRESETS_KEY, JSON.stringify(list)); } catch {}
+  };
+
+  const saveCurrentPreset = () => {
+    const name = presetNameInput.trim();
+    if (!name) { toast.error("أدخل اسمًا للـ Preset أولًا"); return; }
+    const preset: ExportPreset = {
+      name,
+      experiment: exportExperiment,
+      from: exportFrom,
+      to: exportTo,
+      variants: Array.from(exportVariants),
+      events: Array.from(exportEvents),
+      filenameOverride: exportFilenameOverride,
+      savedAt: new Date().toISOString(),
+    };
+    const next = [...presets.filter((p) => p.name !== name), preset].sort((a, b) => a.name.localeCompare(b.name));
+    persistPresets(next);
+    setSelectedPreset(name);
+    setPresetNameInput("");
+    toast.success(`تم حفظ الـ Preset «${name}»`);
+  };
+
+  const applyPreset = (name: string) => {
+    setSelectedPreset(name);
+    if (!name) return;
+    const p = presets.find((x) => x.name === name);
+    if (!p) return;
+    setExportExperiment(p.experiment);
+    setExportFrom(p.from);
+    setExportTo(p.to);
+    setExportVariants(new Set(p.variants));
+    setExportEvents(new Set(p.events));
+    setExportFilenameOverride(p.filenameOverride || "");
+    toast.success(`تم تحميل الـ Preset «${name}»`);
+  };
+
+  const deletePreset = (name: string) => {
+    if (!name) return;
+    const next = presets.filter((p) => p.name !== name);
+    persistPresets(next);
+    if (selectedPreset === name) setSelectedPreset("");
+    toast.success(`تم حذف الـ Preset «${name}»`);
+  };
+
+
+
 
   const toIso = (v: string) => {
     if (!v) return undefined;
@@ -1104,6 +1176,55 @@ function AbStatsPage() {
               </div>
 
               <div className="p-4 overflow-auto flex-1 space-y-4">
+                {/* Presets bar */}
+                <div className="rounded-lg border border-border/60 bg-muted/30 p-3 space-y-2">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="text-xs font-semibold text-muted-foreground">Presets — إعدادات محفوظة</div>
+                    <div className="text-[10px] text-muted-foreground">تُحفظ محليًا في هذا المتصفح</div>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    <div className="flex items-center gap-2">
+                      <select
+                        value={selectedPreset}
+                        onChange={(e) => applyPreset(e.target.value)}
+                        dir="ltr"
+                        className="h-9 flex-1 rounded-md border bg-background px-2 text-sm"
+                      >
+                        <option value="">— اختر Preset محفوظ —</option>
+                        {presets.map((p) => (
+                          <option key={p.name} value={p.name}>{p.name}</option>
+                        ))}
+                      </select>
+                      <button
+                        type="button"
+                        onClick={() => deletePreset(selectedPreset)}
+                        disabled={!selectedPreset}
+                        className="h-9 px-3 rounded-md border border-destructive/40 text-destructive text-xs hover:bg-destructive/10 disabled:opacity-40"
+                      >
+                        حذف
+                      </button>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={presetNameInput}
+                        onChange={(e) => setPresetNameInput(e.target.value)}
+                        placeholder="اسم Preset جديد (أو موجود للاستبدال)"
+                        className="h-9 flex-1 rounded-md border bg-background px-2 text-sm"
+                      />
+                      <button
+                        type="button"
+                        onClick={saveCurrentPreset}
+                        disabled={!presetNameInput.trim()}
+                        className="h-9 px-3 rounded-md bg-primary text-primary-foreground text-xs hover:opacity-90 disabled:opacity-40"
+                      >
+                        حفظ الإعدادات الحالية
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+
                 {/* Row 1: experiment + dates */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <div className="flex flex-col gap-1">
