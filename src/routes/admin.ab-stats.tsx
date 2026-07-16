@@ -289,6 +289,10 @@ function AbStatsPage() {
   >(null);
   const [previewFilenameOverride, setPreviewFilenameOverride] = useState<string>("");
   const [exportFilenameOverride, setExportFilenameOverride] = useState<string>("");
+  const [previewShowAll, setPreviewShowAll] = useState(false);
+  const [exportShowAll, setExportShowAll] = useState(false);
+  const PREVIEW_ROW_LIMIT = 200;
+
 
   const [exportOpen, setExportOpen] = useState(false);
   const [exportExperiment, setExportExperiment] = useState<string>("");
