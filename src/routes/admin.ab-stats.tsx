@@ -2757,7 +2757,100 @@ function AbStatsPage() {
                       )}
                     </div>
                   )}
+
+                  {historyTemplate && (
+                    <div className="mt-2 rounded-lg border border-border/70 bg-muted/20 p-3 space-y-2">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div className="text-[11.5px] font-semibold text-foreground">
+                          سجل تغييرات القالب: <span className="text-primary">«{historyTemplate.name}»</span>
+                          {historyTemplate.entries.length > 0 && (
+                            <span className="text-muted-foreground font-normal">
+                              {" "}({historyTemplate.entries.length} نسخة سابقة)
+                            </span>
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          aria-label="إغلاق السجل"
+                          className="text-muted-foreground hover:text-foreground transition-colors"
+                          onClick={() => setHistoryTemplate(null)}
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+
+                      {historyTemplate.loading && (
+                        <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" /> جاري التحميل...
+                        </div>
+                      )}
+                      {historyTemplate.error && (
+                        <div className="text-[11px] text-destructive">{historyTemplate.error}</div>
+                      )}
+                      {!historyTemplate.loading && !historyTemplate.error && historyTemplate.entries.length === 0 && (
+                        <div className="text-[11px] text-muted-foreground">
+                          لا توجد نسخ سابقة بعد — يُسجَّل تلقائيًا عند كل تعديل للقالب.
+                        </div>
+                      )}
+                      {historyTemplate.entries.length > 0 && (
+                        <div className="max-h-64 overflow-auto rounded border border-border/60 bg-background/60 divide-y divide-border/60">
+                          {historyTemplate.entries.map((h) => (
+                            <div key={h.id} className="flex items-start justify-between gap-2 px-2 py-1.5 text-[11px]">
+                              <div className="min-w-0 flex-1 space-y-0.5">
+                                <div className="text-muted-foreground text-[10px]">
+                                  {new Date(h.createdAt).toLocaleString("ar", { hour12: false })}
+                                </div>
+                                <code className="font-mono text-[11px] break-all block">{h.template}</code>
+                              </div>
+                              <button
+                                type="button"
+                                className="text-[10.5px] px-1.5 py-0.5 rounded border border-primary/60 text-primary hover:bg-primary/10 transition-colors whitespace-nowrap"
+                                title="إعادة القالب إلى هذه النسخة"
+                                onClick={async () => {
+                                  if (!window.confirm(`استرجاع القالب «${historyTemplate.name}» إلى:\n\n${h.template}`)) return;
+                                  try {
+                                    setTemplatesSyncStatus("syncing");
+                                    const reverted = await revertFilenameTemplate({
+                                      data: { name: historyTemplate.name, historyId: h.id },
+                                    });
+                                    setTemplatesSyncStatus("synced");
+                                    setFilenameTemplates((prev) => {
+                                      const next = prev.map((t) =>
+                                        t.name === reverted.name ? { ...t, template: reverted.template } : t,
+                                      );
+                                      saveFilenameTemplatesToStorage(next);
+                                      return next;
+                                    });
+                                    // Refresh history list.
+                                    try {
+                                      const entries = await listFilenameTemplateHistory({
+                                        data: { name: historyTemplate.name },
+                                      });
+                                      setHistoryTemplate({ name: historyTemplate.name, loading: false, entries });
+                                    } catch {
+                                      /* ignore refresh error */
+                                    }
+                                    toast.success("تم استرجاع القالب", {
+                                      description: `«${reverted.name}» ← ${reverted.template}`,
+                                    });
+                                  } catch (e) {
+                                    setTemplatesSyncStatus("local");
+                                    toast.error("تعذّر الاسترجاع", {
+                                      description: e instanceof Error ? e.message : historyTemplate.name,
+                                    });
+                                  }
+                                }}
+                              >
+                                استرجع
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
+
 
 
 
