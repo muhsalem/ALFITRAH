@@ -44,12 +44,35 @@ export const logAbEvent = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+const metaFiltersSchema = z
+  .record(z.string().max(32), z.array(z.string().max(64)).max(50))
+  .optional();
+
 const statsSchema = z.object({
   experiment: z.string().trim().max(64).default(EXPERIMENT),
   primaryEvent: z.string().trim().min(1).max(64).optional(),
   from: z.string().datetime().optional(),
   to: z.string().datetime().optional(),
+  metaFilters: metaFiltersSchema,
 });
+
+/** Match a row's meta against selected values per key (AND across keys, OR within). */
+function matchMeta(
+  meta: unknown,
+  filters?: Record<string, string[]>,
+): boolean {
+  if (!filters) return true;
+  const entries = Object.entries(filters).filter(([, v]) => v && v.length > 0);
+  if (entries.length === 0) return true;
+  const m = (meta && typeof meta === "object" ? meta : {}) as Record<string, unknown>;
+  for (const [k, vals] of entries) {
+    const raw = m[k];
+    const v = raw == null ? "" : String(raw);
+    if (!vals.includes(v)) return false;
+  }
+  return true;
+}
+
 
 export type AbTimelinePoint = {
   bucket: string; // ISO hour bucket
