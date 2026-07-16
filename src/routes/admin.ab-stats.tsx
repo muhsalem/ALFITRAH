@@ -36,6 +36,53 @@ function csvEscape(v: string | number): string {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
+function slugify(v: string): string {
+  return (v || "unknown")
+    .toString()
+    .trim()
+    .replace(/[^a-zA-Z0-9_-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40) || "unknown";
+}
+
+function fmtStampCompact(d = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return (
+    d.getFullYear() +
+    pad(d.getMonth() + 1) +
+    pad(d.getDate()) +
+    "-" +
+    pad(d.getHours()) +
+    pad(d.getMinutes()) +
+    pad(d.getSeconds())
+  );
+}
+
+function fmtRangePart(from: string, to: string): string {
+  const iso = (s: string) => {
+    if (!s) return "";
+    const d = new Date(s);
+    if (isNaN(d.getTime())) return "";
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+  };
+  const f = iso(from);
+  const t = iso(to);
+  if (!f && !t) return "all-time";
+  return `${f || "start"}_to_${t || "now"}`;
+}
+
+function buildExportFilename(
+  report: string,
+  experimentKey: string,
+  from: string,
+  to: string,
+  ext: string,
+): string {
+  return `bayyinah-ab-${report}_${slugify(experimentKey)}_${fmtRangePart(from, to)}_gen-${fmtStampCompact()}.${ext}`;
+}
+
+
 function buildSummaryCsv(
   stats: AbStats | null,
   experimentKey: string,
@@ -96,13 +143,18 @@ function buildSummaryCsv(
   }
 
   const csv = "\uFEFF" + rows.join("\n");
-  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  const hasFilters = Boolean(
+    (opts?.events && opts.events.length > 0) ||
+      (opts?.variants && opts.variants.length > 0),
+  );
+  const report = hasFilters ? "summary-filtered" : "summary";
   return {
-    filename: `ab-summary-${experimentKey}-${stamp}.csv`,
+    filename: buildExportFilename(report, experimentKey, from, to, "csv"),
     csv,
     rowCount: variants.length,
     columns: header,
   };
+
 }
 
 function buildSummaryXlsx(
@@ -174,8 +226,16 @@ function buildSummaryXlsx(
   const blob = new Blob([out], {
     type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   });
-  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-  return { filename: `ab-summary-${experimentKey}-${stamp}.xlsx`, blob };
+  const hasFilters = Boolean(
+    (opts?.events && opts.events.length > 0) ||
+      (opts?.variants && opts.variants.length > 0),
+  );
+  const report = hasFilters ? "summary-filtered" : "summary";
+  return {
+    filename: buildExportFilename(report, experimentKey, from, to, "xlsx"),
+    blob,
+  };
+
 }
 
 function downloadBlob(filename: string, blob: Blob) {
