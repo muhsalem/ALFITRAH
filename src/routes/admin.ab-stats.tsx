@@ -274,6 +274,9 @@ function AbStatsPage() {
     | { filename: string; csv: string; rowCount: number; columns: string[] }
     | null
   >(null);
+  const [previewFilenameOverride, setPreviewFilenameOverride] = useState<string>("");
+  const [exportFilenameOverride, setExportFilenameOverride] = useState<string>("");
+
   const [exportOpen, setExportOpen] = useState(false);
   const [exportExperiment, setExportExperiment] = useState<string>("");
   const [exportFrom, setExportFrom] = useState<string>("");
