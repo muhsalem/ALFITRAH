@@ -127,7 +127,7 @@ function buildSummaryCsv(
   primaryEvent: string,
   from: string,
   to: string,
-  opts?: { events?: string[]; variants?: string[]; hiddenColumns?: string[] },
+  opts?: { events?: string[]; variants?: string[]; hiddenColumns?: string[]; segments?: Record<string, string[]> },
 ): { filename: string; csv: string; rowCount: number; columns: string[]; allColumns: string[] } | null {
   if (!stats) return null;
   const allVariants = Object.keys(stats.conversion).sort();
