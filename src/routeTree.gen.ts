@@ -12,10 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as ZhRouteImport } from './routes/zh'
 import { Route as WomenInIslamRouteImport } from './routes/women-in-islam'
 import { Route as WomenRouteImport } from './routes/women'
+import { Route as WaqfRouteImport } from './routes/waqf'
+import { Route as UrRouteImport } from './routes/ur'
 import { Route as TrustedSourcesRouteImport } from './routes/trusted-sources'
 import { Route as TransparencyRouteImport } from './routes/transparency'
+import { Route as TrRouteImport } from './routes/tr'
 import { Route as TerrorismIslamRouteImport } from './routes/terrorism-islam'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as SwRouteImport } from './routes/sw'
 import { Route as SlaveryIslamRouteImport } from './routes/slavery-islam'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShariaMythsRouteImport } from './routes/sharia-myths'
@@ -30,10 +34,12 @@ import { Route as PrivacyTrackingRouteImport } from './routes/privacy-tracking'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as OldTestamentViolenceRouteImport } from './routes/old-testament-violence'
+import { Route as KoRouteImport } from './routes/ko'
 import { Route as JudaismIslamRouteImport } from './routes/judaism-islam'
 import { Route as JourneyRouteImport } from './routes/journey'
 import { Route as JihadRouteImport } from './routes/jihad'
 import { Route as JaRouteImport } from './routes/ja'
+import { Route as IdRouteImport } from './routes/id'
 import { Route as HinduismIslamRouteImport } from './routes/hinduism-islam'
 import { Route as HiRouteImport } from './routes/hi'
 import { Route as HereafterRouteImport } from './routes/hereafter'
@@ -111,6 +117,7 @@ import { Route as DeScienceQuranRouteImport } from './routes/de.science-quran'
 import { Route as DeJihadRouteImport } from './routes/de.jihad'
 import { Route as DeAtheismResponseRouteImport } from './routes/de.atheism-response'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as AdminKpisRouteImport } from './routes/admin.kpis'
 import { Route as AdminExperimentsRouteImport } from './routes/admin.experiments'
 import { Route as AdminAbStatsRouteImport } from './routes/admin.ab-stats'
 import { Route as NewMuslimDayDayRouteImport } from './routes/new-muslim.day.$day'
@@ -131,6 +138,16 @@ const WomenRoute = WomenRouteImport.update({
   path: '/women',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WaqfRoute = WaqfRouteImport.update({
+  id: '/waqf',
+  path: '/waqf',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UrRoute = UrRouteImport.update({
+  id: '/ur',
+  path: '/ur',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrustedSourcesRoute = TrustedSourcesRouteImport.update({
   id: '/trusted-sources',
   path: '/trusted-sources',
@@ -141,6 +158,11 @@ const TransparencyRoute = TransparencyRouteImport.update({
   path: '/transparency',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrRoute = TrRouteImport.update({
+  id: '/tr',
+  path: '/tr',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TerrorismIslamRoute = TerrorismIslamRouteImport.update({
   id: '/terrorism-islam',
   path: '/terrorism-islam',
@@ -149,6 +171,11 @@ const TerrorismIslamRoute = TerrorismIslamRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SwRoute = SwRouteImport.update({
+  id: '/sw',
+  path: '/sw',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SlaveryIslamRoute = SlaveryIslamRouteImport.update({
@@ -221,6 +248,11 @@ const OldTestamentViolenceRoute = OldTestamentViolenceRouteImport.update({
   path: '/old-testament-violence',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KoRoute = KoRouteImport.update({
+  id: '/ko',
+  path: '/ko',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JudaismIslamRoute = JudaismIslamRouteImport.update({
   id: '/judaism-islam',
   path: '/judaism-islam',
@@ -239,6 +271,11 @@ const JihadRoute = JihadRouteImport.update({
 const JaRoute = JaRouteImport.update({
   id: '/ja',
   path: '/ja',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IdRoute = IdRouteImport.update({
+  id: '/id',
+  path: '/id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HinduismIslamRoute = HinduismIslamRouteImport.update({
@@ -626,6 +663,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminKpisRoute = AdminKpisRouteImport.update({
+  id: '/admin/kpis',
+  path: '/admin/kpis',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminExperimentsRoute = AdminExperimentsRouteImport.update({
   id: '/admin/experiments',
   path: '/admin/experiments',
@@ -670,10 +712,12 @@ export interface FileRoutesByFullPath {
   '/hereafter': typeof HereafterRoute
   '/hi': typeof HiRouteWithChildren
   '/hinduism-islam': typeof HinduismIslamRoute
+  '/id': typeof IdRoute
   '/ja': typeof JaRouteWithChildren
   '/jihad': typeof JihadRoute
   '/journey': typeof JourneyRoute
   '/judaism-islam': typeof JudaismIslamRoute
+  '/ko': typeof KoRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/privacy': typeof PrivacyRoute
@@ -688,15 +732,20 @@ export interface FileRoutesByFullPath {
   '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slavery-islam': typeof SlaveryIslamRoute
+  '/sw': typeof SwRoute
   '/terms': typeof TermsRoute
   '/terrorism-islam': typeof TerrorismIslamRoute
+  '/tr': typeof TrRoute
   '/transparency': typeof TransparencyRoute
   '/trusted-sources': typeof TrustedSourcesRoute
+  '/ur': typeof UrRoute
+  '/waqf': typeof WaqfRoute
   '/women': typeof WomenRoute
   '/women-in-islam': typeof WomenInIslamRoute
   '/zh': typeof ZhRouteWithChildren
   '/admin/ab-stats': typeof AdminAbStatsRoute
   '/admin/experiments': typeof AdminExperimentsRoute
+  '/admin/kpis': typeof AdminKpisRoute
   '/api/chat': typeof ApiChatRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
   '/de/jihad': typeof DeJihadRoute
@@ -778,10 +827,12 @@ export interface FileRoutesByTo {
   '/hereafter': typeof HereafterRoute
   '/hi': typeof HiRouteWithChildren
   '/hinduism-islam': typeof HinduismIslamRoute
+  '/id': typeof IdRoute
   '/ja': typeof JaRouteWithChildren
   '/jihad': typeof JihadRoute
   '/journey': typeof JourneyRoute
   '/judaism-islam': typeof JudaismIslamRoute
+  '/ko': typeof KoRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/privacy': typeof PrivacyRoute
@@ -796,15 +847,20 @@ export interface FileRoutesByTo {
   '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slavery-islam': typeof SlaveryIslamRoute
+  '/sw': typeof SwRoute
   '/terms': typeof TermsRoute
   '/terrorism-islam': typeof TerrorismIslamRoute
+  '/tr': typeof TrRoute
   '/transparency': typeof TransparencyRoute
   '/trusted-sources': typeof TrustedSourcesRoute
+  '/ur': typeof UrRoute
+  '/waqf': typeof WaqfRoute
   '/women': typeof WomenRoute
   '/women-in-islam': typeof WomenInIslamRoute
   '/zh': typeof ZhRouteWithChildren
   '/admin/ab-stats': typeof AdminAbStatsRoute
   '/admin/experiments': typeof AdminExperimentsRoute
+  '/admin/kpis': typeof AdminKpisRoute
   '/api/chat': typeof ApiChatRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
   '/de/jihad': typeof DeJihadRoute
@@ -887,10 +943,12 @@ export interface FileRoutesById {
   '/hereafter': typeof HereafterRoute
   '/hi': typeof HiRouteWithChildren
   '/hinduism-islam': typeof HinduismIslamRoute
+  '/id': typeof IdRoute
   '/ja': typeof JaRouteWithChildren
   '/jihad': typeof JihadRoute
   '/journey': typeof JourneyRoute
   '/judaism-islam': typeof JudaismIslamRoute
+  '/ko': typeof KoRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/privacy': typeof PrivacyRoute
@@ -905,15 +963,20 @@ export interface FileRoutesById {
   '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slavery-islam': typeof SlaveryIslamRoute
+  '/sw': typeof SwRoute
   '/terms': typeof TermsRoute
   '/terrorism-islam': typeof TerrorismIslamRoute
+  '/tr': typeof TrRoute
   '/transparency': typeof TransparencyRoute
   '/trusted-sources': typeof TrustedSourcesRoute
+  '/ur': typeof UrRoute
+  '/waqf': typeof WaqfRoute
   '/women': typeof WomenRoute
   '/women-in-islam': typeof WomenInIslamRoute
   '/zh': typeof ZhRouteWithChildren
   '/admin/ab-stats': typeof AdminAbStatsRoute
   '/admin/experiments': typeof AdminExperimentsRoute
+  '/admin/kpis': typeof AdminKpisRoute
   '/api/chat': typeof ApiChatRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
   '/de/jihad': typeof DeJihadRoute
@@ -997,10 +1060,12 @@ export interface FileRouteTypes {
     | '/hereafter'
     | '/hi'
     | '/hinduism-islam'
+    | '/id'
     | '/ja'
     | '/jihad'
     | '/journey'
     | '/judaism-islam'
+    | '/ko'
     | '/old-testament-violence'
     | '/order-status'
     | '/privacy'
@@ -1015,15 +1080,20 @@ export interface FileRouteTypes {
     | '/sharia-myths'
     | '/sitemap.xml'
     | '/slavery-islam'
+    | '/sw'
     | '/terms'
     | '/terrorism-islam'
+    | '/tr'
     | '/transparency'
     | '/trusted-sources'
+    | '/ur'
+    | '/waqf'
     | '/women'
     | '/women-in-islam'
     | '/zh'
     | '/admin/ab-stats'
     | '/admin/experiments'
+    | '/admin/kpis'
     | '/api/chat'
     | '/de/atheism-response'
     | '/de/jihad'
@@ -1105,10 +1175,12 @@ export interface FileRouteTypes {
     | '/hereafter'
     | '/hi'
     | '/hinduism-islam'
+    | '/id'
     | '/ja'
     | '/jihad'
     | '/journey'
     | '/judaism-islam'
+    | '/ko'
     | '/old-testament-violence'
     | '/order-status'
     | '/privacy'
@@ -1123,15 +1195,20 @@ export interface FileRouteTypes {
     | '/sharia-myths'
     | '/sitemap.xml'
     | '/slavery-islam'
+    | '/sw'
     | '/terms'
     | '/terrorism-islam'
+    | '/tr'
     | '/transparency'
     | '/trusted-sources'
+    | '/ur'
+    | '/waqf'
     | '/women'
     | '/women-in-islam'
     | '/zh'
     | '/admin/ab-stats'
     | '/admin/experiments'
+    | '/admin/kpis'
     | '/api/chat'
     | '/de/atheism-response'
     | '/de/jihad'
@@ -1213,10 +1290,12 @@ export interface FileRouteTypes {
     | '/hereafter'
     | '/hi'
     | '/hinduism-islam'
+    | '/id'
     | '/ja'
     | '/jihad'
     | '/journey'
     | '/judaism-islam'
+    | '/ko'
     | '/old-testament-violence'
     | '/order-status'
     | '/privacy'
@@ -1231,15 +1310,20 @@ export interface FileRouteTypes {
     | '/sharia-myths'
     | '/sitemap.xml'
     | '/slavery-islam'
+    | '/sw'
     | '/terms'
     | '/terrorism-islam'
+    | '/tr'
     | '/transparency'
     | '/trusted-sources'
+    | '/ur'
+    | '/waqf'
     | '/women'
     | '/women-in-islam'
     | '/zh'
     | '/admin/ab-stats'
     | '/admin/experiments'
+    | '/admin/kpis'
     | '/api/chat'
     | '/de/atheism-response'
     | '/de/jihad'
@@ -1322,10 +1406,12 @@ export interface RootRouteChildren {
   HereafterRoute: typeof HereafterRoute
   HiRoute: typeof HiRouteWithChildren
   HinduismIslamRoute: typeof HinduismIslamRoute
+  IdRoute: typeof IdRoute
   JaRoute: typeof JaRouteWithChildren
   JihadRoute: typeof JihadRoute
   JourneyRoute: typeof JourneyRoute
   JudaismIslamRoute: typeof JudaismIslamRoute
+  KoRoute: typeof KoRoute
   OldTestamentViolenceRoute: typeof OldTestamentViolenceRoute
   OrderStatusRoute: typeof OrderStatusRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -1340,15 +1426,20 @@ export interface RootRouteChildren {
   ShariaMythsRoute: typeof ShariaMythsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SlaveryIslamRoute: typeof SlaveryIslamRoute
+  SwRoute: typeof SwRoute
   TermsRoute: typeof TermsRoute
   TerrorismIslamRoute: typeof TerrorismIslamRoute
+  TrRoute: typeof TrRoute
   TransparencyRoute: typeof TransparencyRoute
   TrustedSourcesRoute: typeof TrustedSourcesRoute
+  UrRoute: typeof UrRoute
+  WaqfRoute: typeof WaqfRoute
   WomenRoute: typeof WomenRoute
   WomenInIslamRoute: typeof WomenInIslamRoute
   ZhRoute: typeof ZhRouteWithChildren
   AdminAbStatsRoute: typeof AdminAbStatsRoute
   AdminExperimentsRoute: typeof AdminExperimentsRoute
+  AdminKpisRoute: typeof AdminKpisRoute
   ApiChatRoute: typeof ApiChatRoute
   GiftTokenRoute: typeof GiftTokenRoute
   NewMuslimManageRoute: typeof NewMuslimManageRoute
@@ -1380,6 +1471,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WomenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/waqf': {
+      id: '/waqf'
+      path: '/waqf'
+      fullPath: '/waqf'
+      preLoaderRoute: typeof WaqfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ur': {
+      id: '/ur'
+      path: '/ur'
+      fullPath: '/ur'
+      preLoaderRoute: typeof UrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/trusted-sources': {
       id: '/trusted-sources'
       path: '/trusted-sources'
@@ -1394,6 +1499,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TransparencyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tr': {
+      id: '/tr'
+      path: '/tr'
+      fullPath: '/tr'
+      preLoaderRoute: typeof TrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terrorism-islam': {
       id: '/terrorism-islam'
       path: '/terrorism-islam'
@@ -1406,6 +1518,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sw': {
+      id: '/sw'
+      path: '/sw'
+      fullPath: '/sw'
+      preLoaderRoute: typeof SwRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/slavery-islam': {
@@ -1506,6 +1625,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OldTestamentViolenceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ko': {
+      id: '/ko'
+      path: '/ko'
+      fullPath: '/ko'
+      preLoaderRoute: typeof KoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/judaism-islam': {
       id: '/judaism-islam'
       path: '/judaism-islam'
@@ -1532,6 +1658,13 @@ declare module '@tanstack/react-router' {
       path: '/ja'
       fullPath: '/ja'
       preLoaderRoute: typeof JaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/id': {
+      id: '/id'
+      path: '/id'
+      fullPath: '/id'
+      preLoaderRoute: typeof IdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hinduism-islam': {
@@ -2073,6 +2206,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/kpis': {
+      id: '/admin/kpis'
+      path: '/admin/kpis'
+      fullPath: '/admin/kpis'
+      preLoaderRoute: typeof AdminKpisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/experiments': {
       id: '/admin/experiments'
       path: '/admin/experiments'
@@ -2310,10 +2450,12 @@ const rootRouteChildren: RootRouteChildren = {
   HereafterRoute: HereafterRoute,
   HiRoute: HiRouteWithChildren,
   HinduismIslamRoute: HinduismIslamRoute,
+  IdRoute: IdRoute,
   JaRoute: JaRouteWithChildren,
   JihadRoute: JihadRoute,
   JourneyRoute: JourneyRoute,
   JudaismIslamRoute: JudaismIslamRoute,
+  KoRoute: KoRoute,
   OldTestamentViolenceRoute: OldTestamentViolenceRoute,
   OrderStatusRoute: OrderStatusRoute,
   PrivacyRoute: PrivacyRoute,
@@ -2328,15 +2470,20 @@ const rootRouteChildren: RootRouteChildren = {
   ShariaMythsRoute: ShariaMythsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SlaveryIslamRoute: SlaveryIslamRoute,
+  SwRoute: SwRoute,
   TermsRoute: TermsRoute,
   TerrorismIslamRoute: TerrorismIslamRoute,
+  TrRoute: TrRoute,
   TransparencyRoute: TransparencyRoute,
   TrustedSourcesRoute: TrustedSourcesRoute,
+  UrRoute: UrRoute,
+  WaqfRoute: WaqfRoute,
   WomenRoute: WomenRoute,
   WomenInIslamRoute: WomenInIslamRoute,
   ZhRoute: ZhRouteWithChildren,
   AdminAbStatsRoute: AdminAbStatsRoute,
   AdminExperimentsRoute: AdminExperimentsRoute,
+  AdminKpisRoute: AdminKpisRoute,
   ApiChatRoute: ApiChatRoute,
   GiftTokenRoute: GiftTokenRoute,
   NewMuslimManageRoute: NewMuslimManageRoute,
