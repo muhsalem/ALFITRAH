@@ -143,13 +143,18 @@ function buildSummaryCsv(
   }
 
   const csv = "\uFEFF" + rows.join("\n");
-  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  const hasFilters = Boolean(
+    (opts?.events && opts.events.length > 0) ||
+      (opts?.variants && opts.variants.length > 0),
+  );
+  const report = hasFilters ? "summary-filtered" : "summary";
   return {
-    filename: `ab-summary-${experimentKey}-${stamp}.csv`,
+    filename: buildExportFilename(report, experimentKey, from, to, "csv"),
     csv,
     rowCount: variants.length,
     columns: header,
   };
+
 }
 
 function buildSummaryXlsx(
