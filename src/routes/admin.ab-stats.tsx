@@ -41,20 +41,33 @@ function buildSummaryCsv(
   primaryEvent: string,
   from: string,
   to: string,
+  opts?: { events?: string[]; variants?: string[] },
 ): { filename: string; csv: string; rowCount: number; columns: string[] } | null {
   if (!stats) return null;
-  const variants = Object.keys(stats.conversion).sort();
-  const allEvents = new Set<string>();
+  const allVariants = Object.keys(stats.conversion).sort();
+  const variantFilter = opts?.variants && opts.variants.length > 0
+    ? new Set(opts.variants)
+    : null;
+  const variants = variantFilter
+    ? allVariants.filter((v) => variantFilter.has(v))
+    : allVariants;
+
+  const discovered = new Set<string>();
   for (const v of Object.keys(stats.totals)) {
-    for (const e of Object.keys(stats.totals[v])) allEvents.add(e);
+    for (const e of Object.keys(stats.totals[v])) discovered.add(e);
   }
-  const eventList = Array.from(allEvents).sort();
+  const eventFilter = opts?.events && opts.events.length > 0
+    ? opts.events.filter((e) => discovered.has(e))
+    : Array.from(discovered).sort();
+  const eventList = eventFilter;
 
   const rows: string[] = [];
   rows.push(`# experiment,${csvEscape(experimentKey)}`);
   rows.push(`# primary_event,${csvEscape(primaryEvent)}`);
   rows.push(`# from,${csvEscape(from || "")}`);
   rows.push(`# to,${csvEscape(to || "")}`);
+  rows.push(`# variants,${csvEscape(variants.join("|") || "all")}`);
+  rows.push(`# events,${csvEscape(eventList.join("|") || "none")}`);
   rows.push(`# generated_at,${new Date().toISOString()}`);
   rows.push("");
 
@@ -73,9 +86,9 @@ function buildSummaryCsv(
     const row = [
       v,
       stats.visitors[v] ?? 0,
-      c.impressions,
-      c.conversions,
-      (c.rate * 100).toFixed(2) + "%",
+      c?.impressions ?? 0,
+      c?.conversions ?? 0,
+      ((c?.rate ?? 0) * 100).toFixed(2) + "%",
       ...eventList.map((e) => t[e] ?? 0),
     ];
     rows.push(row.map(csvEscape).join(","));
@@ -116,6 +129,14 @@ function AbStatsPage() {
     | { filename: string; csv: string; rowCount: number; columns: string[] }
     | null
   >(null);
+  const [exportOpen, setExportOpen] = useState(false);
+  const [exportExperiment, setExportExperiment] = useState<string>("");
+  const [exportFrom, setExportFrom] = useState<string>("");
+  const [exportTo, setExportTo] = useState<string>("");
+  const [exportVariants, setExportVariants] = useState<Set<string>>(new Set());
+  const [exportEvents, setExportEvents] = useState<Set<string>>(new Set());
+  const [exportStats, setExportStats] = useState<AbStats | null>(null);
+  const [exportLoading, setExportLoading] = useState(false);
 
   const toIso = (v: string) => {
     if (!v) return undefined;
@@ -163,6 +184,34 @@ function AbStatsPage() {
     if (authed) load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authed, selectedKey, fromIso, toIsoStr]);
+
+  const exportFromIso = toIso(exportFrom);
+  const exportToIso = toIso(exportTo);
+
+  useEffect(() => {
+    if (!exportOpen || !exportExperiment) return;
+    let cancelled = false;
+    setExportLoading(true);
+    getAbStats({
+      data: { experiment: exportExperiment, from: exportFromIso, to: exportToIso },
+    })
+      .then((s) => {
+        if (cancelled) return;
+        setExportStats(s);
+        setExportVariants((prev) =>
+          prev.size === 0 ? new Set(Object.keys(s.conversion)) : prev,
+        );
+        const ev = new Set<string>();
+        for (const v of Object.keys(s.totals)) for (const e of Object.keys(s.totals[v])) ev.add(e);
+        setExportEvents((prev) => (prev.size === 0 ? ev : prev));
+      })
+      .catch(() => {})
+      .finally(() => { if (!cancelled) setExportLoading(false); });
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [exportOpen, exportExperiment, exportFromIso, exportToIso]);
+
+
 
 
   if (authed === null) return null;
@@ -245,13 +294,18 @@ function AbStatsPage() {
             <Button
               variant="outline"
               onClick={() => {
-                const built = buildSummaryCsv(stats, selectedKey, primaryEvent, fromIso ?? "", toIsoStr ?? "");
-                if (built) setPreviewCsv(built);
+                setExportExperiment(selectedKey);
+                setExportFrom(fromDate);
+                setExportTo(toDate);
+                setExportVariants(new Set(variants));
+                setExportEvents(new Set(eventList));
+                setExportStats(stats);
+                setExportOpen(true);
               }}
               disabled={!stats || variants.length === 0}
             >
               <Eye className="h-4 w-4 me-1" />
-              معاينة CSV
+              تصدير CSV مع فلاتر
             </Button>
           </div>
         </div>
@@ -675,6 +729,219 @@ function AbStatsPage() {
           </div>
         </div>
       )}
+
+      {exportOpen && (() => {
+        const expVariants = exportStats ? Object.keys(exportStats.conversion).sort() : [];
+        const expAllEvents = new Set<string>();
+        if (exportStats) {
+          for (const v of Object.keys(exportStats.totals)) {
+            for (const e of Object.keys(exportStats.totals[v])) expAllEvents.add(e);
+          }
+        }
+        const expEventList = Array.from(expAllEvents).sort();
+        const expPrimary = exportStats?.primaryEvent ?? "journey_start";
+        const built = buildSummaryCsv(
+          exportStats,
+          exportExperiment,
+          expPrimary,
+          exportFromIso ?? "",
+          exportToIso ?? "",
+          {
+            variants: expVariants.filter((v) => exportVariants.has(v)),
+            events: expEventList.filter((e) => exportEvents.has(e)),
+          },
+        );
+        const toggle = (set: Set<string>, key: string, updater: (s: Set<string>) => void) => {
+          const next = new Set(set);
+          if (next.has(key)) next.delete(key); else next.add(key);
+          updater(next);
+        };
+        return (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+            onClick={() => setExportOpen(false)}
+          >
+            <div
+              dir="rtl"
+              className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl border border-border/60 bg-card shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between p-4 border-b border-border/60">
+                <div>
+                  <h3 className="font-bold text-lg">تصدير CSV مع فلاتر متقدّمة</h3>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    اختر التجربة، النطاق الزمني، والمتغيّرات/الأحداث المطلوبة قبل التنزيل.
+                  </p>
+                </div>
+                <button onClick={() => setExportOpen(false)} className="p-2 rounded-md hover:bg-muted" aria-label="إغلاق">
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="p-4 overflow-auto flex-1 space-y-4">
+                {/* Row 1: experiment + dates */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <div className="flex flex-col gap-1">
+                    <label className="text-xs text-muted-foreground">التجربة</label>
+                    <select
+                      value={exportExperiment}
+                      onChange={(e) => { setExportExperiment(e.target.value); setExportVariants(new Set()); setExportEvents(new Set()); }}
+                      dir="ltr"
+                      className="h-9 rounded-md border bg-background px-2 text-sm"
+                    >
+                      {(experiments.length > 0 ? experiments : [{ key: exportExperiment || "first_impression_v1", name: exportExperiment, primary_event: null } as Experiment]).map((exp) => (
+                        <option key={exp.key} value={exp.key}>{exp.name || exp.key}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <label className="text-xs text-muted-foreground">من (دقة بالثانية)</label>
+                    <input
+                      type="datetime-local"
+                      step={1}
+                      value={exportFrom}
+                      onChange={(e) => setExportFrom(e.target.value)}
+                      className="h-9 rounded-md border bg-background px-2 text-sm"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <label className="text-xs text-muted-foreground">إلى (دقة بالثانية)</label>
+                    <input
+                      type="datetime-local"
+                      step={1}
+                      value={exportTo}
+                      onChange={(e) => setExportTo(e.target.value)}
+                      className="h-9 rounded-md border bg-background px-2 text-sm"
+                    />
+                  </div>
+                </div>
+
+                {/* Quick range presets */}
+                <div className="flex flex-wrap gap-2 text-xs">
+                  {[
+                    { label: "آخر ساعة", ms: 60 * 60 * 1000 },
+                    { label: "٢٤ ساعة", ms: 24 * 60 * 60 * 1000 },
+                    { label: "٧ أيام", ms: 7 * 24 * 60 * 60 * 1000 },
+                    { label: "٣٠ يوم", ms: 30 * 24 * 60 * 60 * 1000 },
+                  ].map((p) => (
+                    <button
+                      key={p.label}
+                      onClick={() => {
+                        const now = new Date();
+                        const from = new Date(now.getTime() - p.ms);
+                        const fmt = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 19);
+                        setExportFrom(fmt(from));
+                        setExportTo(fmt(now));
+                      }}
+                      className="px-2 py-1 rounded-md border border-border/60 hover:bg-muted"
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                  <button
+                    onClick={() => { setExportFrom(""); setExportTo(""); }}
+                    className="px-2 py-1 rounded-md border border-border/60 hover:bg-muted text-muted-foreground"
+                  >
+                    مسح
+                  </button>
+                </div>
+
+                {/* Row 2: variants + events */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <label className="text-xs text-muted-foreground">المتغيّرات ({exportVariants.size}/{expVariants.length})</label>
+                      <div className="flex gap-2 text-[11px]">
+                        <button className="underline" onClick={() => setExportVariants(new Set(expVariants))}>الكل</button>
+                        <button className="underline" onClick={() => setExportVariants(new Set())}>لا شيء</button>
+                      </div>
+                    </div>
+                    <div className="max-h-40 overflow-auto rounded-md border border-border/60 bg-muted/20 p-2 space-y-1">
+                      {expVariants.length === 0 && (
+                        <p className="text-xs text-muted-foreground">لا توجد بيانات لهذه التجربة.</p>
+                      )}
+                      {expVariants.map((v) => (
+                        <label key={v} className="flex items-center gap-2 text-sm cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={exportVariants.has(v)}
+                            onChange={() => toggle(exportVariants, v, setExportVariants)}
+                          />
+                          <span dir="ltr" className="font-mono">{v}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <label className="text-xs text-muted-foreground">الأحداث ({exportEvents.size}/{expEventList.length})</label>
+                      <div className="flex gap-2 text-[11px]">
+                        <button className="underline" onClick={() => setExportEvents(new Set(expEventList))}>الكل</button>
+                        <button className="underline" onClick={() => setExportEvents(new Set())}>لا شيء</button>
+                        <button className="underline" onClick={() => setExportEvents(new Set([expPrimary]))}>الأساسي فقط</button>
+                      </div>
+                    </div>
+                    <div className="max-h-40 overflow-auto rounded-md border border-border/60 bg-muted/20 p-2 space-y-1">
+                      {expEventList.length === 0 && (
+                        <p className="text-xs text-muted-foreground">لا توجد أحداث مسجّلة.</p>
+                      )}
+                      {expEventList.map((e) => (
+                        <label key={e} className="flex items-center gap-2 text-sm cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={exportEvents.has(e)}
+                            onChange={() => toggle(exportEvents, e, setExportEvents)}
+                          />
+                          <span dir="ltr" className="font-mono">{e}</span>
+                          {e === expPrimary && <span className="text-[10px] px-1 rounded bg-primary/20 text-primary">أساسي</span>}
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Preview */}
+                <div>
+                  <div className="text-xs text-muted-foreground mb-2">
+                    {exportLoading ? "جاري تحميل البيانات..." : built ? (
+                      <>
+                        <code dir="ltr">{built.filename}</code> · {built.rowCount} صف · {built.columns.length} عمود
+                      </>
+                    ) : "لا توجد بيانات للمعاينة."}
+                  </div>
+                  {built && (
+                    <>
+                      <div className="flex flex-wrap gap-1 mb-2">
+                        {built.columns.map((c) => (
+                          <span key={c} dir="ltr" className="text-[11px] px-2 py-0.5 rounded bg-muted border border-border/40 font-mono">{c}</span>
+                        ))}
+                      </div>
+                      <pre dir="ltr" className="text-xs bg-muted/40 border border-border/40 rounded-md p-3 overflow-auto max-h-[30vh] whitespace-pre font-mono leading-relaxed">
+                        {built.csv.replace(/^\uFEFF/, "")}
+                      </pre>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2 p-4 border-t border-border/60">
+                <Button variant="ghost" onClick={() => setExportOpen(false)}>إلغاء</Button>
+                <Button
+                  disabled={!built || exportVariants.size === 0}
+                  onClick={() => {
+                    if (!built) return;
+                    downloadCsv(built.filename, built.csv);
+                    setExportOpen(false);
+                  }}
+                >
+                  <Download className="h-4 w-4 me-1" />
+                  تنزيل الملف
+                </Button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }
