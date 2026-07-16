@@ -325,8 +325,6 @@ function AbStatsPage() {
   const [exportEvents, setExportEvents] = useState<Set<string>>(new Set());
   const [exportStats, setExportStats] = useState<AbStats | null>(null);
   const [exportLoading, setExportLoading] = useState(false);
-  const [openingPreview, _setOpeningPreview] = useState(false);
-  void openingPreview;
 
   const [downloadingCsv, setDownloadingCsv] = useState(false);
   const [downloadingXlsx, setDownloadingXlsx] = useState(false);
