@@ -1484,7 +1484,9 @@ function AbStatsPage() {
                         {
                           variants: expVariants.filter((v) => exportVariants.has(v)),
                           events: expEventList.filter((e) => exportEvents.has(e)),
+                          hiddenColumns: Array.from(exportHiddenColumns),
                         },
+
                       );
                       if (!xlsx) {
                         toast.error("لا توجد بيانات مطابقة للفلاتر لتوليد XLSX");
