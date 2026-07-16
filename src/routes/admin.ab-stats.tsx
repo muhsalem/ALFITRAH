@@ -286,15 +286,18 @@ function buildSummaryXlsx(
   const blob = new Blob([out], {
     type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   });
+  const segEntriesX = Object.entries(opts?.segments ?? {}).filter(([, v]) => v && v.length > 0);
   const hasFilters = Boolean(
     (opts?.events && opts.events.length > 0) ||
       (opts?.variants && opts.variants.length > 0) ||
-      (opts?.hiddenColumns && opts.hiddenColumns.length > 0),
+      (opts?.hiddenColumns && opts.hiddenColumns.length > 0) ||
+      segEntriesX.length > 0,
   );
 
   const report = hasFilters ? "summary-filtered" : "summary";
+  const segSlug = segEntriesX.map(([k, v]) => `${k}-${v.join("-")}`).join("_");
   return {
-    filename: buildExportFilename(report, experimentKey, from, to, "xlsx"),
+    filename: buildExportFilename(report, experimentKey, from, to, "xlsx", segSlug || undefined),
     blob,
   };
 
