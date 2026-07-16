@@ -194,6 +194,63 @@ function PersonaGateModal({
 }) {
   const c = COPY[lang];
   const isAr = lang === "ar";
+  const [aiText, setAiText] = useState("");
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
+  const [aiResult, setAiResult] = useState<{
+    persona: Persona;
+    reason: string;
+    confidence: number;
+  } | null>(null);
+
+  const aiCopy = isAr
+    ? {
+        title: "أو اكتب بكلماتك — سنختار المسار لك",
+        placeholder:
+          "مثال: أنا مسيحي وأشعر أنّ هناك حقًّا لكن أخاف من ردّ فعل عائلتي…",
+        button: "حلّل حالتي",
+        loading: "جارٍ التحليل…",
+        suggest: "المسار المقترح لك:",
+        accept: "ابدأ هذا المسار",
+        redo: "غيّر النص وأعد التحليل",
+        error: "تعذّر التحليل. اختر يدويًا من الأعلى.",
+        short: "اكتب جملة أوضح (٢+ أحرف).",
+      }
+    : {
+        title: "Or describe yourself — we'll pick the path",
+        placeholder:
+          "Example: I'm a Christian and feel there's truth here but I'm scared of my family…",
+        button: "Analyze me",
+        loading: "Analyzing…",
+        suggest: "Suggested path for you:",
+        accept: "Start this path",
+        redo: "Edit and re-analyze",
+        error: "Analysis failed. Please pick manually above.",
+        short: "Write a clearer sentence (2+ chars).",
+      };
+
+  async function runClassify() {
+    const text = aiText.trim();
+    if (text.length < 2) {
+      setAiError(aiCopy.short);
+      return;
+    }
+    setAiError(null);
+    setAiLoading(true);
+    try {
+      const res = await classifyVisitor({ data: { text, lang } });
+      setAiResult(res);
+    } catch {
+      setAiError(aiCopy.error);
+    } finally {
+      setAiLoading(false);
+    }
+  }
+
+  const suggestedLabel =
+    aiResult && c.options.find((o) => o.id === aiResult.persona)?.title;
+
+
   return (
     <div
       role="dialog"
