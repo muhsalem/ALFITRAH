@@ -479,9 +479,14 @@ function AbStatsPage() {
   const [previewFilenameOverride, setPreviewFilenameOverride] = useState<string>("");
   const [exportFilenameOverride, setExportFilenameOverride] = useState<string>("");
   const [filenameTemplates, setFilenameTemplates] = useState<FilenameTemplate[]>([]);
+  // "local" = only localStorage (not signed-in or sync failed).
+  // "syncing" = talking to server. "synced" = mirrored to account.
+  const [templatesSyncStatus, setTemplatesSyncStatus] = useState<"local" | "syncing" | "synced">("local");
   useEffect(() => {
+    // Instant cache load from localStorage; server sync happens after auth.
     setFilenameTemplates(loadFilenameTemplates());
   }, []);
+
   const [previewShowAll, setPreviewShowAll] = useState(false);
   const [exportShowAll, setExportShowAll] = useState(false);
   const PREVIEW_ROW_LIMIT = 200;
