@@ -114,8 +114,10 @@ function buildExportFilename(
   from: string,
   to: string,
   ext: string,
+  extra?: string,
 ): string {
-  return `bayyinah-ab-${report}_${slugify(experimentKey)}_${fmtRangePart(from, to)}_gen-${fmtStampCompact()}.${ext}`;
+  const extraPart = extra ? `_${slugify(extra)}` : "";
+  return `bayyinah-ab-${report}_${slugify(experimentKey)}_${fmtRangePart(from, to)}${extraPart}_gen-${fmtStampCompact()}.${ext}`;
 }
 
 
