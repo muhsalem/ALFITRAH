@@ -496,6 +496,7 @@ function AbStatsPage() {
     rows: { key: string; filename: string; level: "ok" | "warn" | "error"; message?: string }[];
     summary: { ok: number; warn: number; error: number };
   } | null>(null);
+  const [multiBatchSelected, setMultiBatchSelected] = useState<Set<string>>(new Set());
   useEffect(() => {
     // Instant cache load from localStorage; server sync happens after auth.
     setFilenameTemplates(loadFilenameTemplates());
@@ -2247,7 +2248,146 @@ function AbStatsPage() {
                       لا توجد قوالب محفوظة بعد. اكتب اسمًا في الحقل أعلاه ثم اضغط «حفظ الحالي كقالب».
                     </p>
                   ) : (
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2 flex-wrap rounded-md border border-dashed border-border/60 bg-background/40 px-2 py-1.5">
+                        <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+                          <label className="inline-flex items-center gap-1 cursor-pointer">
+                            <input
+                              type="checkbox"
+                              className="h-3 w-3 accent-primary"
+                              checked={
+                                filenameTemplates.length > 0 &&
+                                multiBatchSelected.size === filenameTemplates.length
+                              }
+                              ref={(el) => {
+                                if (el)
+                                  el.indeterminate =
+                                    multiBatchSelected.size > 0 &&
+                                    multiBatchSelected.size < filenameTemplates.length;
+                              }}
+                              onChange={(e) => {
+                                if (e.target.checked)
+                                  setMultiBatchSelected(new Set(filenameTemplates.map((t) => t.name)));
+                                else setMultiBatchSelected(new Set());
+                              }}
+                            />
+                            <span>تحديد الكل</span>
+                          </label>
+                          <span className="text-foreground/70">
+                            المحدد: <b>{multiBatchSelected.size}</b> / {filenameTemplates.length}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            disabled={multiBatchSelected.size === 0}
+                            className="text-[10.5px] px-2 py-0.5 rounded border border-primary/40 text-primary hover:bg-primary/10 disabled:opacity-40 disabled:cursor-not-allowed"
+                            onClick={() => {
+                              const selectedTpls = filenameTemplates.filter((t) =>
+                                multiBatchSelected.has(t.name),
+                              );
+                              if (selectedTpls.length === 0) return;
+                              const selectedVariants = expVariants.filter((v) =>
+                                exportVariants.has(v),
+                              );
+                              const selectedEvents = expEventList.filter((e) =>
+                                exportEvents.has(e),
+                              );
+                              const mode: "variants" | "events" =
+                                selectedVariants.length >= 2
+                                  ? "variants"
+                                  : selectedEvents.length >= 2
+                                    ? "events"
+                                    : selectedVariants.length >= 1
+                                      ? "variants"
+                                      : "events";
+                              const keys = mode === "variants" ? selectedVariants : selectedEvents;
+                              const effectiveKeys = keys.length > 0 ? keys : ["(all)"];
+                              const esc = (s: string) => {
+                                const v = String(s ?? "");
+                                return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+                              };
+                              const header = [
+                                "template_name",
+                                "template",
+                                "dimension",
+                                "key",
+                                "filename",
+                                "status",
+                                "message",
+                              ];
+                              const lines: string[] = [header.join(",")];
+                              const summary = { ok: 0, warn: 0, error: 0 };
+                              for (const tpl of selectedTpls) {
+                                for (const key of effectiveKeys) {
+                                  const fname = expandFilenameTemplate(tpl.template, {
+                                    experiment: exportExperiment,
+                                    from: exportFrom,
+                                    to: exportTo,
+                                    variants:
+                                      mode === "variants" && key !== "(all)"
+                                        ? [key]
+                                        : selectedVariants,
+                                    events:
+                                      mode === "events" && key !== "(all)"
+                                        ? [key]
+                                        : selectedEvents,
+                                  });
+                                  const v = validateFilenameInput(fname);
+                                  const level: "ok" | "warn" | "error" =
+                                    v.level === "error"
+                                      ? "error"
+                                      : v.level === "warn"
+                                        ? "warn"
+                                        : "ok";
+                                  summary[level] += 1;
+                                  lines.push(
+                                    [
+                                      esc(tpl.name),
+                                      esc(tpl.template),
+                                      mode,
+                                      esc(key),
+                                      esc(`${fname}.csv`),
+                                      level,
+                                      esc(v.message ?? ""),
+                                    ].join(","),
+                                  );
+                                }
+                              }
+                              const csv = "\uFEFF" + lines.join("\n");
+                              const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+                              const url = URL.createObjectURL(blob);
+                              const a = document.createElement("a");
+                              const stamp = fmtStampCompact();
+                              a.href = url;
+                              a.download = `bayyinah_templates-batch_${selectedTpls.length}tpls_${stamp}.csv`;
+                              document.body.appendChild(a);
+                              a.click();
+                              document.body.removeChild(a);
+                              URL.revokeObjectURL(url);
+                              toast.success(
+                                `تم تصدير ${selectedTpls.length} قالب × ${effectiveKeys.length}`,
+                                {
+                                  description: `✓ ${summary.ok} · ⚠ ${summary.warn} · ✕ ${summary.error}`,
+                                },
+                              );
+                            }}
+                            title="تصدير أسماء الملفات لكل القوالب المحددة كملف CSV واحد"
+                          >
+                            تصدير CSV دفعة
+                          </button>
+                          <button
+                            type="button"
+                            disabled={multiBatchSelected.size === 0}
+                            className="text-[10.5px] px-2 py-0.5 rounded border border-border/70 text-foreground/80 hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed"
+                            onClick={() => setMultiBatchSelected(new Set())}
+                          >
+                            مسح التحديد
+                          </button>
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+
                       {filenameTemplates.map((tpl) => {
                         const preview = expandFilenameTemplate(tpl.template, {
                           experiment: exportExperiment,
@@ -2261,6 +2401,21 @@ function AbStatsPage() {
                             key={tpl.name}
                             className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/60 pl-1 pr-2 py-0.5"
                           >
+                            <input
+                              type="checkbox"
+                              className="h-3 w-3 accent-primary cursor-pointer"
+                              checked={multiBatchSelected.has(tpl.name)}
+                              onChange={(e) => {
+                                setMultiBatchSelected((prev) => {
+                                  const next = new Set(prev);
+                                  if (e.target.checked) next.add(tpl.name);
+                                  else next.delete(tpl.name);
+                                  return next;
+                                });
+                              }}
+                              title={`اختر «${tpl.name}» للتصدير الدفعي`}
+                              aria-label={`تحديد ${tpl.name} للتصدير الدفعي`}
+                            />
                             <button
                               type="button"
                               className="text-[11px] font-medium text-foreground hover:text-primary transition-colors px-1.5 py-0.5 rounded"
@@ -2397,6 +2552,7 @@ function AbStatsPage() {
                           </span>
                         );
                       })}
+                    </div>
                     </div>
                   )}
 
