@@ -496,6 +496,7 @@ function AbStatsPage() {
     rows: { key: string; filename: string; level: "ok" | "warn" | "error"; message?: string }[];
     summary: { ok: number; warn: number; error: number };
   } | null>(null);
+  const [multiBatchSelected, setMultiBatchSelected] = useState<Set<string>>(new Set());
   useEffect(() => {
     // Instant cache load from localStorage; server sync happens after auth.
     setFilenameTemplates(loadFilenameTemplates());
