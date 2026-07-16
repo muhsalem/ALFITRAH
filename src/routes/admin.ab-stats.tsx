@@ -185,6 +185,34 @@ function AbStatsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authed, selectedKey, fromIso, toIsoStr]);
 
+  const exportFromIso = toIso(exportFrom);
+  const exportToIso = toIso(exportTo);
+
+  useEffect(() => {
+    if (!exportOpen || !exportExperiment) return;
+    let cancelled = false;
+    setExportLoading(true);
+    getAbStats({
+      data: { experiment: exportExperiment, from: exportFromIso, to: exportToIso },
+    })
+      .then((s) => {
+        if (cancelled) return;
+        setExportStats(s);
+        setExportVariants((prev) =>
+          prev.size === 0 ? new Set(Object.keys(s.conversion)) : prev,
+        );
+        const ev = new Set<string>();
+        for (const v of Object.keys(s.totals)) for (const e of Object.keys(s.totals[v])) ev.add(e);
+        setExportEvents((prev) => (prev.size === 0 ? ev : prev));
+      })
+      .catch(() => {})
+      .finally(() => { if (!cancelled) setExportLoading(false); });
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [exportOpen, exportExperiment, exportFromIso, exportToIso]);
+
+
+
 
   if (authed === null) return null;
 
