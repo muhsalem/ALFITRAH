@@ -732,6 +732,7 @@ function AbStatsPage() {
                     return;
                   }
                   downloadBlob(built.filename, built.blob);
+                  recordExport({ format: "xlsx", filename: built.filename, experiment: selectedKey, from: fromIso ?? "", to: toIsoStr ?? "", segments: activeSegments, source: "quick-xlsx" });
                   toast.success("تم تنزيل ملف XLSX", { description: built.filename });
                 } catch (err) {
                   console.error(err);
