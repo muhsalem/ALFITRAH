@@ -2897,20 +2897,27 @@ function AbStatsPage() {
                           </button>
                           <button
                             type="button"
-                            className="text-[10.5px] px-1.5 py-0.5 rounded border border-border/70 text-foreground/80 hover:bg-muted"
+                            className="text-[10.5px] px-1.5 py-0.5 rounded border border-border/70 text-foreground/80 hover:bg-muted disabled:opacity-50"
+                            disabled={batchTemplate.rows.filter((r) => batchLevelFilter.has(r.level)).length === 0}
                             onClick={() => {
-                              const lines = batchTemplate.rows
+                              const selected = batchTemplate.rows.filter((r) => batchLevelFilter.has(r.level));
+                              if (selected.length === 0) {
+                                toast.error("لا توجد صفوف محددة للنسخ");
+                                return;
+                              }
+                              const lines = selected
                                 .map((r) => `${r.filename}.csv\t${r.level}${r.message ? "\t" + r.message : ""}`)
                                 .join("\n");
                               navigator.clipboard.writeText(lines).then(
-                                () => toast.success("تم نسخ نتائج الدفعة"),
+                                () => toast.success(`تم نسخ ${selected.length} من النتائج المحددة`),
                                 () => toast.error("تعذّر النسخ"),
                               );
                             }}
-                            title="نسخ كل نتائج الدفعة إلى الحافظة"
+                            title="نسخ النتائج المحددة حسب فلتر الحالة فقط"
                           >
-                            نسخ
+                            نسخ المحدد
                           </button>
+
                           <button
                             type="button"
                             className="text-[10.5px] px-1.5 py-0.5 rounded border border-border/70 text-foreground/80 hover:bg-muted"
