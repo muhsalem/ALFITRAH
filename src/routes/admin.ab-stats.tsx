@@ -1385,10 +1385,6 @@ function AbStatsPage() {
                   {downloadingCsv ? "جارٍ التنزيل…" : "تنزيل CSV"}
                 </Button>
 
-                >
-                  <Download className="h-4 w-4 me-1" />
-                  تنزيل CSV
-                </Button>
               </div>
 
             </div>
