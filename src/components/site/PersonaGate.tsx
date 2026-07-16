@@ -5,7 +5,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { Search, HelpCircle, Heart, Sparkles, Eye, X } from "lucide-react";
+import { Search, HelpCircle, Heart, Sparkles, Eye, X, Wand2, Loader2 } from "lucide-react";
+import { classifyVisitor } from "@/lib/persona-classify.functions";
 
 export type Persona =
   | "all"
