@@ -416,6 +416,7 @@ function AbStatsPage() {
       events: Array.from(exportEvents),
       filenameOverride: exportFilenameOverride,
       hiddenColumns: Array.from(exportHiddenColumns),
+      segments: activeSegments,
       savedAt: new Date().toISOString(),
     };
 
