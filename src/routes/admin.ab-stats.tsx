@@ -59,6 +59,56 @@ function sanitizeFilename(name: string, ext: string, fallback: string): string {
   return lower.endsWith(suffix) ? cleaned : `${cleaned}.${ext}`;
 }
 
+function validateFilenameInput(
+  raw: string,
+): { level: "idle" | "ok" | "warn" | "error"; message: string; preview: string } {
+  const value = (raw || "").trim();
+  if (!value) {
+    return { level: "idle", message: "سيُستخدم الاسم الافتراضي.", preview: "" };
+  }
+  if (value.length > 180) {
+    return {
+      level: "error",
+      message: `الاسم طويل جدًا (${value.length}/180 حرفًا). قصّره قبل التنزيل.`,
+      preview: "",
+    };
+  }
+  const forbidden = /[\\/:*?"<>|\r\n\t]/;
+  if (forbidden.test(value)) {
+    return {
+      level: "error",
+      message: "الاسم يحتوي على رموز غير مسموح بها: \\ / : * ? \" < > | أو أسطر جديدة.",
+      preview: "",
+    };
+  }
+  const reserved = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i;
+  if (reserved.test(value)) {
+    return {
+      level: "error",
+      message: "هذا الاسم محجوز في نظام التشغيل. اختر اسمًا مختلفًا.",
+      preview: "",
+    };
+  }
+  const cleaned = value
+    .replace(/\s+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  if (!cleaned) {
+    return {
+      level: "error",
+      message: "الاسم يحتوي على مسافات/شرطات فقط. أدخل حروفًا أو أرقامًا.",
+      preview: "",
+    };
+  }
+  const changed = cleaned !== value;
+  return {
+    level: changed ? "warn" : "ok",
+    message: changed
+      ? "المسافات ستتحول إلى شرطات (-) عند التنزيل."
+      : "الاسم صالح — سيُضاف الامتداد تلقائيًا.",
+    preview: cleaned,
+  };
+}
+
 function truncateCsvForPreview(
   csv: string,
   limit: number,
@@ -1734,9 +1784,32 @@ function AbStatsPage() {
                       الافتراضي
                     </Button>
                   </div>
-                  <span className="block text-[11px] text-muted-foreground mt-1">
-                    الافتراضي يعتمد على التجربة والمدة الزمنية. يُضاف الامتداد المناسب تلقائيًا (<code>.csv</code> أو <code>.xlsx</code>).
-                  </span>
+                  {(() => {
+                    const v = validateFilenameInput(exportFilenameOverride);
+                    const cls =
+                      v.level === "error"
+                        ? "text-destructive"
+                        : v.level === "warn"
+                        ? "text-amber-500"
+                        : v.level === "ok"
+                        ? "text-emerald-500"
+                        : "text-muted-foreground";
+                    return (
+                      <div className="mt-1 space-y-0.5">
+                        <span className={`block text-[11px] ${cls}`} role={v.level === "error" ? "alert" : undefined}>
+                          {v.message}
+                        </span>
+                        {v.preview && v.level === "warn" && (
+                          <span className="block text-[11px] text-muted-foreground font-mono" dir="ltr">
+                            المعاينة: {v.preview}
+                          </span>
+                        )}
+                        <span className="block text-[11px] text-muted-foreground">
+                          الافتراضي يعتمد على التجربة والمدة الزمنية. يُضاف الامتداد المناسب تلقائيًا (<code>.csv</code> أو <code>.xlsx</code>).
+                        </span>
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {/* Column visibility control */}
@@ -1892,7 +1965,7 @@ function AbStatsPage() {
                 </Button>
                 <Button
                   variant="outline"
-                  disabled={!exportStats || exportVariants.size === 0 || downloadingXlsx || downloadingCsv}
+                  disabled={!exportStats || exportVariants.size === 0 || downloadingXlsx || downloadingCsv || validateFilenameInput(exportFilenameOverride).level === "error"}
                   onClick={async () => {
                     setDownloadingXlsx(true);
                     try {
@@ -1943,7 +2016,7 @@ function AbStatsPage() {
                   {downloadingXlsx ? "جارٍ التوليد…" : "تنزيل XLSX"}
                 </Button>
                 <Button
-                  disabled={!built || exportVariants.size === 0 || downloadingCsv || downloadingXlsx}
+                  disabled={!built || exportVariants.size === 0 || downloadingCsv || downloadingXlsx || validateFilenameInput(exportFilenameOverride).level === "error"}
                   onClick={async () => {
                     if (!built) return;
                     setDownloadingCsv(true);
