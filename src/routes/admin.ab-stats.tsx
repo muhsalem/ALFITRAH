@@ -400,6 +400,16 @@ function AbStatsPage() {
   };
   const [facets, setFacets] = useState<MetaFacets>({});
   const [segments, setSegments] = useState<Record<string, string[]>>({});
+  const [exportHistory, setExportHistory] = useState<ExportHistoryEntry[]>([]);
+  useEffect(() => { setExportHistory(loadExportHistory()); }, []);
+  const recordExport = (entry: Omit<ExportHistoryEntry, "at">) => {
+    setExportHistory((prev) => {
+      const next = [{ ...entry, at: new Date().toISOString() }, ...prev].slice(0, EXPORT_HISTORY_MAX);
+      saveExportHistory(next);
+      return next;
+    });
+  };
+  const clearExportHistory = () => { saveExportHistory([]); setExportHistory([]); };
   const cleanSegments = (s: Record<string, string[]>) => {
     const out: Record<string, string[]> = {};
     for (const [k, v] of Object.entries(s)) if (v && v.length > 0) out[k] = v;
