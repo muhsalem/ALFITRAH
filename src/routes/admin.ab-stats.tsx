@@ -339,8 +339,10 @@ function AbStatsPage() {
   const [exportTo, setExportTo] = useState<string>("");
   const [exportVariants, setExportVariants] = useState<Set<string>>(new Set());
   const [exportEvents, setExportEvents] = useState<Set<string>>(new Set());
+  const [exportHiddenColumns, setExportHiddenColumns] = useState<Set<string>>(new Set());
   const [exportStats, setExportStats] = useState<AbStats | null>(null);
   const [exportLoading, setExportLoading] = useState(false);
+
 
   const [downloadingCsv, setDownloadingCsv] = useState(false);
   const [downloadingXlsx, setDownloadingXlsx] = useState(false);
