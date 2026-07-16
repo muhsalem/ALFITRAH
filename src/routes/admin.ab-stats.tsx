@@ -2814,6 +2814,38 @@ function AbStatsPage() {
                           </span>
                           <button
                             type="button"
+                            className="text-[10.5px] px-1.5 py-0.5 rounded border border-primary/40 text-primary hover:bg-primary/10 disabled:opacity-50 disabled:cursor-not-allowed"
+                            disabled={batchTemplate.rows.every((r) => r.level === "error")}
+                            onClick={() => {
+                              const valid = batchTemplate.rows.filter((r) => r.level !== "error");
+                              if (valid.length === 0) {
+                                toast.warning("لا توجد أسماء صالحة في هذه الدفعة");
+                                return;
+                              }
+                              // Record all valid rows into tried history (oldest first so newest ends up on top).
+                              for (const r of [...valid].reverse()) {
+                                recordTried({
+                                  name: `${batchTemplate.name} · ${r.key}`,
+                                  template: batchTemplate.template,
+                                  preview: r.filename,
+                                  level: r.level,
+                                  message: r.message,
+                                });
+                              }
+                              // Apply the first valid row as the active export filename.
+                              const first = valid[0];
+                              setExportFilenameOverride(first.filename);
+                              toast.success(
+                                `تم تحديد ${valid.length} اسمًا صالحًا`,
+                                { description: `الاسم النشط: ${first.filename}.csv` },
+                              );
+                            }}
+                            title="تسجيل كل الأسماء الصالحة (ok/warn) في السجل واعتماد أول اسم صالح للتصدير"
+                          >
+                            تحديد الكل (الصالحة)
+                          </button>
+                          <button
+                            type="button"
                             className="text-[10.5px] px-1.5 py-0.5 rounded border border-border/70 text-foreground/80 hover:bg-muted"
                             onClick={() => {
                               const lines = batchTemplate.rows
@@ -2828,6 +2860,7 @@ function AbStatsPage() {
                           >
                             نسخ
                           </button>
+
                           <button
                             type="button"
                             aria-label="إغلاق الدفعة"
