@@ -864,6 +864,35 @@ function AbStatsPage() {
             </div>
 
             <div className="p-4 overflow-auto flex-1">
+              <label className="block mb-4">
+                <span className="block text-xs text-muted-foreground mb-1">
+                  اسم الملف عند التنزيل:
+                </span>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    dir="ltr"
+                    value={previewFilenameOverride || previewCsv.filename}
+                    onChange={(e) => setPreviewFilenameOverride(e.target.value)}
+                    className="flex-1 text-xs font-mono px-3 py-2 rounded-md bg-background border border-border/60 focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    placeholder={previewCsv.filename}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setPreviewFilenameOverride("")}
+                    disabled={!previewFilenameOverride}
+                    title="استعادة الاسم الافتراضي"
+                  >
+                    الافتراضي
+                  </Button>
+                </div>
+                <span className="block text-[11px] text-muted-foreground mt-1">
+                  الافتراضي يعتمد على التجربة والمدة الزمنية. يُضاف الامتداد <code>.csv</code> تلقائيًا.
+                </span>
+              </label>
+
               <div className="mb-2 text-xs text-muted-foreground">الأعمدة:</div>
               <div className="flex flex-wrap gap-1 mb-4">
                 {previewCsv.columns.map((c) => (
@@ -890,7 +919,13 @@ function AbStatsPage() {
               </Button>
               <Button
                 onClick={() => {
-                  downloadCsv(previewCsv.filename, previewCsv.csv);
+                  const finalName = sanitizeFilename(
+                    previewFilenameOverride || previewCsv.filename,
+                    "csv",
+                    previewCsv.filename,
+                  );
+                  downloadCsv(finalName, previewCsv.csv);
+                  setPreviewFilenameOverride("");
                   setPreviewCsv(null);
                 }}
               >
@@ -898,6 +933,7 @@ function AbStatsPage() {
                 تنزيل الملف
               </Button>
             </div>
+
           </div>
         </div>
       )}
