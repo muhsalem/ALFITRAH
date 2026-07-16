@@ -2271,15 +2271,22 @@ function AbStatsPage() {
                               onClick={() => {
                                 setExportFilenameOverride(preview);
                                 const v = validateFilenameInput(preview);
-                                if (v.level === "error") {
+                                const level = v.level === "error" ? "error" : v.level === "warn" ? "warn" : "ok";
+                                setTriedTemplate({
+                                  name: tpl.name,
+                                  template: tpl.template,
+                                  preview,
+                                  level,
+                                  message: v.message,
+                                });
+                                if (level === "error") {
                                   toast.error("القالب مطبَّق — لكن الاسم غير صالح", {
                                     description: v.message,
                                   });
-                                } else if (v.level === "warn") {
+                                } else if (level === "warn") {
                                   toast.warning("القالب مطبَّق مع تنبيه", {
                                     description: v.message ?? preview,
                                   });
-
                                 } else {
                                   toast.success("القالب مطبَّق وجاهز للتصدير", {
                                     description: preview,
