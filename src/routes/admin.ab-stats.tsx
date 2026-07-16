@@ -390,8 +390,10 @@ function AbStatsPage() {
       variants: Array.from(exportVariants),
       events: Array.from(exportEvents),
       filenameOverride: exportFilenameOverride,
+      hiddenColumns: Array.from(exportHiddenColumns),
       savedAt: new Date().toISOString(),
     };
+
     const next = [...presets.filter((p) => p.name !== name), preset].sort((a, b) => a.name.localeCompare(b.name));
     persistPresets(next);
     setSelectedPreset(name);
