@@ -1023,6 +1023,29 @@ function AbStatsPage() {
               <div className="flex items-center justify-end gap-2 p-4 border-t border-border/60">
                 <Button variant="ghost" onClick={() => setExportOpen(false)}>إلغاء</Button>
                 <Button
+                  variant="outline"
+                  disabled={!exportStats || exportVariants.size === 0}
+                  onClick={() => {
+                    const xlsx = buildSummaryXlsx(
+                      exportStats,
+                      exportExperiment,
+                      expPrimary,
+                      exportFromIso ?? "",
+                      exportToIso ?? "",
+                      {
+                        variants: expVariants.filter((v) => exportVariants.has(v)),
+                        events: expEventList.filter((e) => exportEvents.has(e)),
+                      },
+                    );
+                    if (!xlsx) return;
+                    downloadBlob(xlsx.filename, xlsx.blob);
+                    setExportOpen(false);
+                  }}
+                >
+                  <FileSpreadsheet className="h-4 w-4 me-1" />
+                  تنزيل XLSX
+                </Button>
+                <Button
                   disabled={!built || exportVariants.size === 0}
                   onClick={() => {
                     if (!built) return;
@@ -1031,7 +1054,7 @@ function AbStatsPage() {
                   }}
                 >
                   <Download className="h-4 w-4 me-1" />
-                  تنزيل الملف
+                  تنزيل CSV
                 </Button>
               </div>
             </div>
