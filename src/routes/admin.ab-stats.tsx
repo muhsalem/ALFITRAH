@@ -470,6 +470,10 @@ function AbStatsPage() {
   >(null);
   const [previewFilenameOverride, setPreviewFilenameOverride] = useState<string>("");
   const [exportFilenameOverride, setExportFilenameOverride] = useState<string>("");
+  const [filenameTemplates, setFilenameTemplates] = useState<FilenameTemplate[]>([]);
+  useEffect(() => {
+    setFilenameTemplates(loadFilenameTemplates());
+  }, []);
   const [previewShowAll, setPreviewShowAll] = useState(false);
   const [exportShowAll, setExportShowAll] = useState(false);
   const PREVIEW_ROW_LIMIT = 200;
