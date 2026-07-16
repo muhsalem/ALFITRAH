@@ -188,14 +188,17 @@ function buildSummaryCsv(
   }
 
   const csv = "\uFEFF" + rows.join("\n");
+  const segEntriesF = Object.entries(opts?.segments ?? {}).filter(([, v]) => v && v.length > 0);
   const hasFilters = Boolean(
     (opts?.events && opts.events.length > 0) ||
       (opts?.variants && opts.variants.length > 0) ||
-      (opts?.hiddenColumns && opts.hiddenColumns.length > 0),
+      (opts?.hiddenColumns && opts.hiddenColumns.length > 0) ||
+      segEntriesF.length > 0,
   );
   const report = hasFilters ? "summary-filtered" : "summary";
+  const segSlug = segEntriesF.map(([k, v]) => `${k}-${v.join("-")}`).join("_");
   return {
-    filename: buildExportFilename(report, experimentKey, from, to, "csv"),
+    filename: buildExportFilename(report, experimentKey, from, to, "csv", segSlug || undefined),
     csv,
     rowCount: variants.length,
     columns: header,
