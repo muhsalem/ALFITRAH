@@ -287,6 +287,9 @@ export const listEvents = createServerFn({ method: "GET" })
         from: z.string().datetime().optional(),
         to: z.string().datetime().optional(),
         limit: z.number().int().min(1).max(50000).optional().default(10000),
+        metaFilters: z
+          .record(z.string().max(32), z.array(z.string().max(64)).max(50))
+          .optional(),
       })
       .parse(data),
   )
@@ -305,13 +308,29 @@ export const listEvents = createServerFn({ method: "GET" })
     if (data.to) q = q.lte("created_at", data.to);
     const { data: rows, error } = await q;
     if (error) throw new Error(error.message);
-    return (rows ?? []).map((r) => ({
-      id: String(r.id),
-      visitor_id: String(r.visitor_id),
-      experiment: String(r.experiment),
-      variant: String(r.variant),
-      event: String(r.event),
-      meta: r.meta == null ? null : JSON.stringify(r.meta),
-      created_at: String(r.created_at),
-    }));
+    const filters = data.metaFilters;
+    const entries = filters
+      ? Object.entries(filters).filter(([, v]) => v && v.length > 0)
+      : [];
+    const matches = (meta: unknown): boolean => {
+      if (entries.length === 0) return true;
+      const m = (meta && typeof meta === "object" ? meta : {}) as Record<string, unknown>;
+      for (const [k, vals] of entries) {
+        const raw = m[k];
+        const v = raw == null ? "" : String(raw);
+        if (!vals.includes(v)) return false;
+      }
+      return true;
+    };
+    return (rows ?? [])
+      .filter((r) => matches(r.meta))
+      .map((r) => ({
+        id: String(r.id),
+        visitor_id: String(r.visitor_id),
+        experiment: String(r.experiment),
+        variant: String(r.variant),
+        event: String(r.event),
+        meta: r.meta == null ? null : JSON.stringify(r.meta),
+        created_at: String(r.created_at),
+      }));
   });
