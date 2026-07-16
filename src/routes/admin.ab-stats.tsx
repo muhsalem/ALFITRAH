@@ -1784,9 +1784,32 @@ function AbStatsPage() {
                       الافتراضي
                     </Button>
                   </div>
-                  <span className="block text-[11px] text-muted-foreground mt-1">
-                    الافتراضي يعتمد على التجربة والمدة الزمنية. يُضاف الامتداد المناسب تلقائيًا (<code>.csv</code> أو <code>.xlsx</code>).
-                  </span>
+                  {(() => {
+                    const v = validateFilenameInput(exportFilenameOverride);
+                    const cls =
+                      v.level === "error"
+                        ? "text-destructive"
+                        : v.level === "warn"
+                        ? "text-amber-500"
+                        : v.level === "ok"
+                        ? "text-emerald-500"
+                        : "text-muted-foreground";
+                    return (
+                      <div className="mt-1 space-y-0.5">
+                        <span className={`block text-[11px] ${cls}`} role={v.level === "error" ? "alert" : undefined}>
+                          {v.message}
+                        </span>
+                        {v.preview && v.level === "warn" && (
+                          <span className="block text-[11px] text-muted-foreground font-mono" dir="ltr">
+                            المعاينة: {v.preview}
+                          </span>
+                        )}
+                        <span className="block text-[11px] text-muted-foreground">
+                          الافتراضي يعتمد على التجربة والمدة الزمنية. يُضاف الامتداد المناسب تلقائيًا (<code>.csv</code> أو <code>.xlsx</code>).
+                        </span>
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {/* Column visibility control */}
