@@ -493,6 +493,53 @@ function AbStatsPage() {
     level: "ok" | "warn" | "error";
     message?: string;
   } | null>(null);
+  type TriedHistoryEntry = {
+    at: string;
+    name: string;
+    template: string;
+    preview: string;
+    level: "ok" | "warn" | "error";
+    message?: string;
+  };
+  const TRIED_HISTORY_KEY = "ab-stats.tried-history.v1";
+  const TRIED_HISTORY_MAX = 10;
+  const [triedHistory, setTriedHistory] = useState<TriedHistoryEntry[]>([]);
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(TRIED_HISTORY_KEY);
+      if (raw) setTriedHistory(JSON.parse(raw));
+    } catch {
+      // ignore
+    }
+  }, []);
+  const recordTried = (
+    entry: Omit<TriedHistoryEntry, "at">,
+  ) => {
+    setTriedTemplate({
+      name: entry.name,
+      template: entry.template,
+      preview: entry.preview,
+      level: entry.level,
+      message: entry.message,
+    });
+    setTriedHistory((prev) => {
+      const next = [{ ...entry, at: new Date().toISOString() }, ...prev].slice(
+        0,
+        TRIED_HISTORY_MAX,
+      );
+      try {
+        localStorage.setItem(TRIED_HISTORY_KEY, JSON.stringify(next));
+      } catch {
+        // ignore quota errors
+      }
+      return next;
+    });
+  };
+  const clearTriedHistory = () => {
+    try { localStorage.removeItem(TRIED_HISTORY_KEY); } catch { /* ignore */ }
+    setTriedHistory([]);
+  };
+
   const [batchTemplate, setBatchTemplate] = useState<{
     name: string;
     template: string;
@@ -2445,13 +2492,14 @@ function AbStatsPage() {
                                 setExportFilenameOverride(preview);
                                 const v = validateFilenameInput(preview);
                                 const level = v.level === "error" ? "error" : v.level === "warn" ? "warn" : "ok";
-                                setTriedTemplate({
+                                recordTried({
                                   name: tpl.name,
                                   template: tpl.template,
                                   preview,
                                   level,
                                   message: v.message,
                                 });
+
                                 if (level === "error") {
                                   toast.error("القالب مطبَّق — لكن الاسم غير صالح", {
                                     description: v.message,
@@ -2675,6 +2723,76 @@ function AbStatsPage() {
                     </div>
                   )}
 
+                  {triedHistory.length > 0 && (
+                    <div className="mt-2 rounded-lg border border-border/60 bg-muted/10 p-3 space-y-2">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div className="text-[11.5px] font-semibold text-foreground">
+                          آخر عمليات «جرّب»
+                          <span className="text-muted-foreground font-normal">
+                            {" "}({triedHistory.length}/{TRIED_HISTORY_MAX})
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className="text-[10.5px] px-1.5 py-0.5 rounded border border-border/70 text-muted-foreground hover:text-destructive hover:border-destructive/50 transition-colors"
+                          onClick={clearTriedHistory}
+                          title="مسح السجل"
+                        >
+                          مسح
+                        </button>
+                      </div>
+                      <div className="space-y-1 max-h-56 overflow-y-auto">
+                        {triedHistory.map((h, idx) => (
+                          <div
+                            key={`${h.at}-${idx}`}
+                            className="flex items-center gap-2 rounded border border-border/50 bg-background/60 px-2 py-1"
+                          >
+                            <span
+                              className={`inline-flex items-center justify-center w-4 h-4 rounded-full text-[9px] font-bold text-white flex-shrink-0 ${
+                                h.level === "error"
+                                  ? "bg-destructive"
+                                  : h.level === "warn"
+                                    ? "bg-amber-500"
+                                    : "bg-emerald-500"
+                              }`}
+                              title={h.level === "error" ? "خطأ" : h.level === "warn" ? "تنبيه" : "صالح"}
+                            >
+                              {h.level === "error" ? "✕" : h.level === "warn" ? "⚠" : "✓"}
+                            </span>
+                            <span className="text-[10px] text-muted-foreground font-medium truncate max-w-[110px]" title={h.name}>
+                              {h.name}
+                            </span>
+                            <code className="font-mono text-[11px] truncate flex-1" title={`${h.preview}.csv`}>
+                              {h.preview}.csv
+                            </code>
+                            <span className="text-[9.5px] text-muted-foreground/80 flex-shrink-0 tabular-nums">
+                              {new Date(h.at).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}
+                            </span>
+                            <button
+                              type="button"
+                              className="text-[10px] px-1.5 py-0.5 rounded border border-primary/40 text-primary hover:bg-primary/10 flex-shrink-0"
+                              onClick={() => {
+                                setExportFilenameOverride(h.preview);
+                                setTriedTemplate({
+                                  name: h.name,
+                                  template: h.template,
+                                  preview: h.preview,
+                                  level: h.level,
+                                  message: h.message,
+                                });
+                                toast.success("تم استرجاع النتيجة", { description: `${h.preview}.csv` });
+                              }}
+                              title={`استرجاع «${h.preview}.csv» إلى المعاينة`}
+                            >
+                              استرجع
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+
                   {batchTemplate && (
                     <div className="mt-2 rounded-lg border border-primary/40 bg-primary/5 p-3 space-y-2">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -2755,13 +2873,14 @@ function AbStatsPage() {
                               disabled={r.level === "error"}
                               onClick={() => {
                                 setExportFilenameOverride(r.filename);
-                                setTriedTemplate({
+                                recordTried({
                                   name: `${batchTemplate.name} · ${r.key}`,
                                   template: batchTemplate.template,
                                   preview: r.filename,
                                   level: r.level,
                                   message: r.message,
                                 });
+
                                 toast.success("تم اختيار الاسم للتصدير", { description: r.filename });
                               }}
                               title={r.level === "error" ? "غير صالح — لا يمكن اختياره" : `استخدم «${r.filename}»`}
