@@ -1785,6 +1785,7 @@ function AbStatsPage() {
                         xlsx.filename,
                       );
                       downloadBlob(finalName, xlsx.blob);
+                      recordExport({ format: "xlsx", filename: finalName, experiment: exportExperiment, from: exportFrom, to: exportTo, variants: Array.from(exportVariants), events: Array.from(exportEvents), hiddenColumns: Array.from(exportHiddenColumns), segments: activeSegments, source: "export-dialog" });
                       toast.success("تم تنزيل ملف XLSX", { description: finalName });
                       setExportFilenameOverride("");
                       setExportOpen(false);
