@@ -107,6 +107,75 @@ export function getStoredVariant(experiment: string): AbVariant | null {
   return v === "A" || v === "B" ? v : null;
 }
 
+/** Detect device class from UA. Server-safe fallback = "unknown". */
+function detectDevice(): "mobile" | "tablet" | "desktop" | "unknown" {
+  try {
+    if (typeof navigator === "undefined") return "unknown";
+    const ua = navigator.userAgent || "";
+    if (/iPad|Tablet|PlayBook|Silk/i.test(ua)) return "tablet";
+    if (/Mobi|Android|iPhone|iPod|Opera Mini|IEMobile/i.test(ua)) return "mobile";
+    return "desktop";
+  } catch {
+    return "unknown";
+  }
+}
+
+/** Best-effort channel from utm_source / referrer. Persisted to sessionStorage. */
+function detectChannel(): string {
+  try {
+    if (typeof window === "undefined") return "direct";
+    const KEY = "ab_channel_v1";
+    const cached = window.sessionStorage?.getItem(KEY);
+    if (cached) return cached;
+    const params = new URLSearchParams(window.location.search);
+    const utm = params.get("utm_source") || params.get("ref");
+    let channel = "direct";
+    if (utm) channel = utm.toLowerCase().slice(0, 40);
+    else if (document.referrer) {
+      try {
+        const host = new URL(document.referrer).hostname.replace(/^www\./, "");
+        if (host && host !== window.location.hostname) channel = host.slice(0, 40);
+      } catch {}
+    }
+    try { window.sessionStorage?.setItem(KEY, channel); } catch {}
+    return channel;
+  } catch {
+    return "direct";
+  }
+}
+
+/** IANA timezone as a proxy for country/region (privacy-safe, no IP lookup). */
+function detectTimezone(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || "unknown";
+  } catch {
+    return "unknown";
+  }
+}
+
+/** UI language from <html lang> or navigator. */
+function detectLang(): string {
+  try {
+    if (typeof document !== "undefined") {
+      const l = document.documentElement.getAttribute("lang");
+      if (l) return l.toLowerCase().slice(0, 8);
+    }
+    if (typeof navigator !== "undefined") {
+      return (navigator.language || "").toLowerCase().slice(0, 8) || "unknown";
+    }
+  } catch {}
+  return "unknown";
+}
+
+function buildDefaultMeta(): Record<string, string> {
+  return {
+    device: detectDevice(),
+    channel: detectChannel(),
+    tz: detectTimezone(),
+    lang: detectLang(),
+  };
+}
+
 export function trackAb(
   experiment: string,
   variant: AbVariant,
@@ -120,14 +189,14 @@ export function trackAb(
   void primeActiveExperiments();
   if (isExperimentDisabled(experiment)) return;
   try {
-
+    const enriched = { ...buildDefaultMeta(), ...(meta ?? {}) };
     void logAbEvent({
       data: {
         visitorId: getVisitorId(),
         experiment,
         variant,
         event: event as never,
-        meta,
+        meta: enriched,
       },
     }).catch(() => {});
   } catch {

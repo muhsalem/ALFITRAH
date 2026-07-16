@@ -44,12 +44,35 @@ export const logAbEvent = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+const metaFiltersSchema = z
+  .record(z.string().max(32), z.array(z.string().max(64)).max(50))
+  .optional();
+
 const statsSchema = z.object({
   experiment: z.string().trim().max(64).default(EXPERIMENT),
   primaryEvent: z.string().trim().min(1).max(64).optional(),
   from: z.string().datetime().optional(),
   to: z.string().datetime().optional(),
+  metaFilters: metaFiltersSchema,
 });
+
+/** Match a row's meta against selected values per key (AND across keys, OR within). */
+function matchMeta(
+  meta: unknown,
+  filters?: Record<string, string[]>,
+): boolean {
+  if (!filters) return true;
+  const entries = Object.entries(filters).filter(([, v]) => v && v.length > 0);
+  if (entries.length === 0) return true;
+  const m = (meta && typeof meta === "object" ? meta : {}) as Record<string, unknown>;
+  for (const [k, vals] of entries) {
+    const raw = m[k];
+    const v = raw == null ? "" : String(raw);
+    if (!vals.includes(v)) return false;
+  }
+  return true;
+}
+
 
 export type AbTimelinePoint = {
   bucket: string; // ISO hour bucket
@@ -94,7 +117,7 @@ export const getAbStats = createServerFn({ method: "GET" })
 
     let q = supabaseAdmin
       .from("ab_events")
-      .select("variant,event,visitor_id,created_at")
+      .select("variant,event,visitor_id,created_at,meta")
       .eq("experiment", data.experiment)
       .limit(50000);
     if (data.from) q = q.gte("created_at", data.from);
@@ -109,6 +132,7 @@ export const getAbStats = createServerFn({ method: "GET" })
     const buckets = new Map<string, Record<string, number>>();
     const trackedEvents = new Set(["assigned", "impression", primaryEvent]);
     for (const r of rows ?? []) {
+      if (!matchMeta((r as { meta?: unknown }).meta, data.metaFilters)) continue;
       const v = String(r.variant);
       const e = String(r.event);
       totals[v] = totals[v] || {};
@@ -160,6 +184,7 @@ const seriesSchema = z.object({
   days: z.number().int().min(1).max(180).optional().default(30),
   from: z.string().datetime().optional(),
   to: z.string().datetime().optional(),
+  metaFilters: metaFiltersSchema,
 });
 
 export type ConversionSeriesPoint = {
@@ -209,7 +234,7 @@ export const getConversionSeries = createServerFn({ method: "GET" })
     const since = data.from ?? new Date(Date.now() - data.days * 86400000).toISOString();
     let q = supabaseAdmin
       .from("ab_events")
-      .select("variant,event,created_at")
+      .select("variant,event,created_at,meta")
       .eq("experiment", data.experiment)
       .in("event", ["impression", primaryEvent])
       .gte("created_at", since)
@@ -233,6 +258,7 @@ export const getConversionSeries = createServerFn({ method: "GET" })
     >();
     const variantSet = new Set<string>();
     for (const r of rows ?? []) {
+      if (!matchMeta((r as { meta?: unknown }).meta, data.metaFilters)) continue;
       const bucket = bucketOf(String(r.created_at));
       const variant = String(r.variant);
       variantSet.add(variant);
@@ -277,3 +303,63 @@ export const getConversionSeries = createServerFn({ method: "GET" })
 
 
 
+
+/* -------- Meta facets (segment discovery) -------- */
+
+const facetsSchema = z.object({
+  experiment: z.string().trim().max(64),
+  from: z.string().datetime().optional(),
+  to: z.string().datetime().optional(),
+  keys: z.array(z.string().max(32)).max(10).optional().default([
+    "device",
+    "channel",
+    "tz",
+    "lang",
+  ]),
+  maxValuesPerKey: z.number().int().min(1).max(200).optional().default(50),
+});
+
+export type MetaFacetValue = { value: string; count: number };
+export type MetaFacets = Record<string, MetaFacetValue[]>;
+
+export const getMetaFacets = createServerFn({ method: "GET" })
+  .inputValidator((data: unknown) => facetsSchema.parse(data))
+  .handler(async ({ data }): Promise<MetaFacets> => {
+    const { supabaseAdmin } = await import(
+      "@/integrations/supabase/client.server"
+    );
+    let q = supabaseAdmin
+      .from("ab_events")
+      .select("meta")
+      .eq("experiment", data.experiment)
+      .not("meta", "is", null)
+      .limit(50000);
+    if (data.from) q = q.gte("created_at", data.from);
+    if (data.to) q = q.lte("created_at", data.to);
+    const { data: rows, error } = await q;
+    if (error) throw new Error(error.message);
+
+    const counts: Record<string, Map<string, number>> = {};
+    for (const k of data.keys) counts[k] = new Map();
+
+    for (const r of rows ?? []) {
+      const m = (r as { meta?: unknown }).meta;
+      if (!m || typeof m !== "object") continue;
+      const obj = m as Record<string, unknown>;
+      for (const k of data.keys) {
+        const raw = obj[k];
+        if (raw == null || raw === "") continue;
+        const v = String(raw).slice(0, 64);
+        counts[k].set(v, (counts[k].get(v) ?? 0) + 1);
+      }
+    }
+
+    const out: MetaFacets = {};
+    for (const k of data.keys) {
+      out[k] = Array.from(counts[k].entries())
+        .map(([value, count]) => ({ value, count }))
+        .sort((a, b) => b.count - a.count)
+        .slice(0, data.maxValuesPerKey);
+    }
+    return out;
+  });

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { RefreshCw, TrendingUp, Download, Eye, X, FileSpreadsheet, Loader2 } from "lucide-react";
 import * as XLSX from "xlsx";
 import { toast } from "sonner";
-import { getAbStats, getConversionSeries, type AbStats, type AbTimelinePoint, type ConversionSeries } from "@/lib/ab.functions";
+import { getAbStats, getConversionSeries, getMetaFacets, type AbStats, type AbTimelinePoint, type ConversionSeries, type MetaFacets } from "@/lib/ab.functions";
 import { listExperiments, type Experiment } from "@/lib/experiments.functions";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -114,8 +114,10 @@ function buildExportFilename(
   from: string,
   to: string,
   ext: string,
+  extra?: string,
 ): string {
-  return `bayyinah-ab-${report}_${slugify(experimentKey)}_${fmtRangePart(from, to)}_gen-${fmtStampCompact()}.${ext}`;
+  const extraPart = extra ? `_${slugify(extra)}` : "";
+  return `bayyinah-ab-${report}_${slugify(experimentKey)}_${fmtRangePart(from, to)}${extraPart}_gen-${fmtStampCompact()}.${ext}`;
 }
 
 
@@ -125,7 +127,7 @@ function buildSummaryCsv(
   primaryEvent: string,
   from: string,
   to: string,
-  opts?: { events?: string[]; variants?: string[]; hiddenColumns?: string[] },
+  opts?: { events?: string[]; variants?: string[]; hiddenColumns?: string[]; segments?: Record<string, string[]> },
 ): { filename: string; csv: string; rowCount: number; columns: string[]; allColumns: string[] } | null {
   if (!stats) return null;
   const allVariants = Object.keys(stats.conversion).sort();
@@ -152,6 +154,10 @@ function buildSummaryCsv(
   rows.push(`# to,${csvEscape(to || "")}`);
   rows.push(`# variants,${csvEscape(variants.join("|") || "all")}`);
   rows.push(`# events,${csvEscape(eventList.join("|") || "none")}`);
+  const segEntries = Object.entries(opts?.segments ?? {}).filter(([, v]) => v && v.length > 0);
+  if (segEntries.length > 0) {
+    rows.push(`# segments,${csvEscape(segEntries.map(([k, v]) => `${k}=${v.join("|")}`).join(";"))}`);
+  }
   rows.push(`# generated_at,${new Date().toISOString()}`);
   rows.push("");
 
@@ -182,14 +188,17 @@ function buildSummaryCsv(
   }
 
   const csv = "\uFEFF" + rows.join("\n");
+  const segEntriesF = Object.entries(opts?.segments ?? {}).filter(([, v]) => v && v.length > 0);
   const hasFilters = Boolean(
     (opts?.events && opts.events.length > 0) ||
       (opts?.variants && opts.variants.length > 0) ||
-      (opts?.hiddenColumns && opts.hiddenColumns.length > 0),
+      (opts?.hiddenColumns && opts.hiddenColumns.length > 0) ||
+      segEntriesF.length > 0,
   );
   const report = hasFilters ? "summary-filtered" : "summary";
+  const segSlug = segEntriesF.map(([k, v]) => `${k}-${v.join("-")}`).join("_");
   return {
-    filename: buildExportFilename(report, experimentKey, from, to, "csv"),
+    filename: buildExportFilename(report, experimentKey, from, to, "csv", segSlug || undefined),
     csv,
     rowCount: variants.length,
     columns: header,
@@ -205,7 +214,7 @@ function buildSummaryXlsx(
   primaryEvent: string,
   from: string,
   to: string,
-  opts?: { events?: string[]; variants?: string[]; hiddenColumns?: string[] },
+  opts?: { events?: string[]; variants?: string[]; hiddenColumns?: string[]; segments?: Record<string, string[]> },
 ): { filename: string; blob: Blob } | null {
   if (!stats) return null;
   const allVariants = Object.keys(stats.conversion).sort();
@@ -225,6 +234,7 @@ function buildSummaryXlsx(
     ["variants", variants.join("|") || "all"],
     ["events", eventList.join("|") || "none"],
     ["hidden_columns", (opts?.hiddenColumns ?? []).join("|") || "none"],
+    ["segments", Object.entries(opts?.segments ?? {}).filter(([, v]) => v && v.length > 0).map(([k, v]) => `${k}=${v.join("|")}`).join(";") || "none"],
     ["generated_at", new Date().toISOString()],
   ];
   const allColumns = [
@@ -276,15 +286,18 @@ function buildSummaryXlsx(
   const blob = new Blob([out], {
     type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   });
+  const segEntriesX = Object.entries(opts?.segments ?? {}).filter(([, v]) => v && v.length > 0);
   const hasFilters = Boolean(
     (opts?.events && opts.events.length > 0) ||
       (opts?.variants && opts.variants.length > 0) ||
-      (opts?.hiddenColumns && opts.hiddenColumns.length > 0),
+      (opts?.hiddenColumns && opts.hiddenColumns.length > 0) ||
+      segEntriesX.length > 0,
   );
 
   const report = hasFilters ? "summary-filtered" : "summary";
+  const segSlug = segEntriesX.map(([k, v]) => `${k}-${v.join("-")}`).join("_");
   return {
-    filename: buildExportFilename(report, experimentKey, from, to, "xlsx"),
+    filename: buildExportFilename(report, experimentKey, from, to, "xlsx", segSlug || undefined),
     blob,
   };
 
@@ -349,6 +362,30 @@ function AbStatsPage() {
   const [outerXlsxLoading, setOuterXlsxLoading] = useState(false);
   const [openingExport, setOpeningExport] = useState(false);
 
+  // Segment filters (device / channel / tz / lang from meta)
+  const SEGMENT_KEYS = ["device", "channel", "tz", "lang"] as const;
+  const SEGMENT_LABELS: Record<string, string> = {
+    device: "الجهاز",
+    channel: "القناة",
+    tz: "المنطقة الزمنية",
+    lang: "اللغة",
+  };
+  const [facets, setFacets] = useState<MetaFacets>({});
+  const [segments, setSegments] = useState<Record<string, string[]>>({});
+  const cleanSegments = (s: Record<string, string[]>) => {
+    const out: Record<string, string[]> = {};
+    for (const [k, v] of Object.entries(s)) if (v && v.length > 0) out[k] = v;
+    return out;
+  };
+  const activeSegments = cleanSegments(segments);
+  const hasSegments = Object.keys(activeSegments).length > 0;
+  const segmentsSlug = hasSegments
+    ? Object.entries(activeSegments)
+        .map(([k, vs]) => `${k}-${vs.join("+")}`)
+        .join("_")
+        .slice(0, 60)
+    : "";
+
   // Export filter presets (persisted in localStorage)
   type ExportPreset = {
     name: string;
@@ -359,6 +396,7 @@ function AbStatsPage() {
     events: string[];
     filenameOverride: string;
     hiddenColumns?: string[];
+    segments?: Record<string, string[]>;
     savedAt: string;
   };
 
@@ -391,6 +429,7 @@ function AbStatsPage() {
       events: Array.from(exportEvents),
       filenameOverride: exportFilenameOverride,
       hiddenColumns: Array.from(exportHiddenColumns),
+      segments: activeSegments,
       savedAt: new Date().toISOString(),
     };
 
@@ -413,6 +452,8 @@ function AbStatsPage() {
     setExportEvents(new Set(p.events));
     setExportFilenameOverride(p.filenameOverride || "");
     setExportHiddenColumns(new Set(p.hiddenColumns ?? []));
+    setSegments(p.segments ?? {});
+
 
     toast.success(`تم تحميل الـ Preset «${name}»`);
   };
@@ -460,7 +501,12 @@ function AbStatsPage() {
     setErr(null);
     try {
       const s = await getAbStats({
-        data: { experiment: selectedKey, from: fromIso, to: toIsoStr },
+        data: {
+          experiment: selectedKey,
+          from: fromIso,
+          to: toIsoStr,
+          metaFilters: hasSegments ? activeSegments : undefined,
+        },
       });
       setStats(s);
     } catch (e) {
@@ -470,8 +516,27 @@ function AbStatsPage() {
     }
   }
 
+  const segmentsKey = JSON.stringify(activeSegments);
   useEffect(() => {
     if (authed) load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authed, selectedKey, fromIso, toIsoStr, segmentsKey]);
+
+  // Load facets (available segment values) whenever experiment/date changes
+  useEffect(() => {
+    if (!authed) return;
+    let cancelled = false;
+    getMetaFacets({
+      data: {
+        experiment: selectedKey,
+        from: fromIso,
+        to: toIsoStr,
+        keys: [...SEGMENT_KEYS],
+      },
+    })
+      .then((f) => { if (!cancelled) setFacets(f); })
+      .catch(() => { if (!cancelled) setFacets({}); });
+    return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authed, selectedKey, fromIso, toIsoStr]);
 
@@ -483,7 +548,12 @@ function AbStatsPage() {
     let cancelled = false;
     setExportLoading(true);
     getAbStats({
-      data: { experiment: exportExperiment, from: exportFromIso, to: exportToIso },
+      data: {
+        experiment: exportExperiment,
+        from: exportFromIso,
+        to: exportToIso,
+        metaFilters: hasSegments ? activeSegments : undefined,
+      },
     })
       .then((s) => {
         if (cancelled) return;
@@ -499,7 +569,7 @@ function AbStatsPage() {
       .finally(() => { if (!cancelled) setExportLoading(false); });
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [exportOpen, exportExperiment, exportFromIso, exportToIso]);
+  }, [exportOpen, exportExperiment, exportFromIso, exportToIso, segmentsKey]);
 
 
 
@@ -618,7 +688,7 @@ function AbStatsPage() {
                 setOuterXlsxLoading(true);
                 try {
                   await new Promise((r) => setTimeout(r, 0));
-                  const built = buildSummaryXlsx(stats, selectedKey, primaryEvent, fromIso ?? "", toIsoStr ?? "");
+                  const built = buildSummaryXlsx(stats, selectedKey, primaryEvent, fromIso ?? "", toIsoStr ?? "", { segments: activeSegments });
                   if (!built) {
                     toast.error("لا توجد بيانات كافية لتوليد ملف XLSX");
                     return;
@@ -708,6 +778,95 @@ function AbStatsPage() {
           </div>
         </div>
 
+
+        {/* Segment filters — device / channel / tz / lang */}
+        <div className="mb-6 rounded-xl border border-border/60 bg-card/40 p-3">
+          <div className="flex items-center justify-between mb-2 flex-wrap gap-2">
+            <div>
+              <div className="text-sm font-semibold">تقسيم البيانات — Segments</div>
+              <div className="text-[11px] text-muted-foreground">
+                فلاتر تعتمد على خصائص الحدث (جهاز/قناة/منطقة/لغة). تُطبَّق على المخططات والتصدير.
+              </div>
+            </div>
+            {hasSegments && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setSegments({})}
+                className="text-xs"
+              >
+                مسح كل الفلاتر
+              </Button>
+            )}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {SEGMENT_KEYS.map((k) => {
+              const vals = facets[k] ?? [];
+              const selected = new Set(segments[k] ?? []);
+              return (
+                <div key={k} className="rounded-lg border border-border/50 bg-muted/20 p-2">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <div className="text-xs font-medium">
+                      {SEGMENT_LABELS[k]} <span className="text-muted-foreground">({selected.size}/{vals.length})</span>
+                    </div>
+                    {selected.size > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setSegments((prev) => { const n = { ...prev }; delete n[k]; return n; })}
+                        className="text-[10px] underline text-muted-foreground"
+                      >
+                        مسح
+                      </button>
+                    )}
+                  </div>
+                  {vals.length === 0 ? (
+                    <p className="text-[11px] text-muted-foreground">لا توجد بيانات لهذا البُعد في النطاق المحدد.</p>
+                  ) : (
+                    <div className="flex flex-wrap gap-1.5 max-h-24 overflow-auto">
+                      {vals.map((f) => {
+                        const on = selected.has(f.value);
+                        return (
+                          <button
+                            key={f.value}
+                            type="button"
+                            onClick={() => setSegments((prev) => {
+                              const cur = new Set(prev[k] ?? []);
+                              if (cur.has(f.value)) cur.delete(f.value);
+                              else cur.add(f.value);
+                              const next = { ...prev };
+                              if (cur.size === 0) delete next[k];
+                              else next[k] = Array.from(cur);
+                              return next;
+                            })}
+                            className={`px-2 py-0.5 rounded-full text-[11px] border transition ${
+                              on
+                                ? "bg-primary text-primary-foreground border-primary"
+                                : "bg-background border-border/60 hover:border-primary/60"
+                            }`}
+                            dir="ltr"
+                            title={`${f.value} — ${f.count}`}
+                          >
+                            {f.value} <span className="opacity-60">({f.count})</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          {hasSegments && (
+            <div className="mt-2 text-[11px] text-muted-foreground">
+              فلاتر نشطة:{" "}
+              {Object.entries(activeSegments).map(([k, vs]) => (
+                <code key={k} dir="ltr" className="me-2">
+                  {k}={vs.join("|")}
+                </code>
+              ))}
+            </div>
+          )}
+        </div>
 
         {selectedExp?.description && (
           <p className="text-xs text-muted-foreground mb-4">{selectedExp.description}</p>
@@ -1171,6 +1330,7 @@ function AbStatsPage() {
             variants: expVariants.filter((v) => exportVariants.has(v)),
             events: expEventList.filter((e) => exportEvents.has(e)),
             hiddenColumns: Array.from(exportHiddenColumns),
+            segments: activeSegments,
           },
 
         );
@@ -1571,6 +1731,7 @@ function AbStatsPage() {
                           variants: expVariants.filter((v) => exportVariants.has(v)),
                           events: expEventList.filter((e) => exportEvents.has(e)),
                           hiddenColumns: Array.from(exportHiddenColumns),
+                          segments: activeSegments,
                         },
 
                       );
