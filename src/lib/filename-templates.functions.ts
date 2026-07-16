@@ -9,7 +9,16 @@ export type StoredFilenameTemplate = {
   updatedAt: string;
 };
 
+export type FilenameTemplateHistoryEntry = {
+  id: string;
+  name: string;
+  template: string;
+  createdAt: string;
+};
+
 const TEMPLATE_LIMIT = 20;
+const HISTORY_LIMIT_PER_NAME = 20;
+
 
 const templateSchema = z.object({
   name: z.string().trim().min(1).max(64),
