@@ -1935,7 +1935,7 @@ function AbStatsPage() {
                           !exportFilenameOverride.trim() ||
                           validateFilenameInput(exportFilenameOverride).level === "error"
                         }
-                        onClick={() => {
+                        onClick={async () => {
                           const tpl = exportFilenameOverride.trim();
                           if (!tpl) return;
                           const defaultName = tpl
@@ -1945,16 +1945,35 @@ function AbStatsPage() {
                           if (!name) return;
                           const trimmed = name.trim().slice(0, 60);
                           if (!trimmed) return;
+                          // Optimistic local update
+                          const optimistic: FilenameTemplate = {
+                            name: trimmed,
+                            template: tpl,
+                            createdAt: new Date().toISOString(),
+                          };
                           setFilenameTemplates((prev) => {
-                            const filtered = prev.filter((t) => t.name !== trimmed);
-                            const next: FilenameTemplate[] = [
-                              { name: trimmed, template: tpl, createdAt: new Date().toISOString() },
-                              ...filtered,
+                            const next = [
+                              optimistic,
+                              ...prev.filter((t) => t.name !== trimmed),
                             ].slice(0, FILENAME_TEMPLATE_LIMIT);
                             saveFilenameTemplatesToStorage(next);
                             return next;
                           });
-                          toast.success("تم حفظ القالب", { description: trimmed });
+                          if (authed) {
+                            try {
+                              setTemplatesSyncStatus("syncing");
+                              await upsertFilenameTemplate({ data: { name: trimmed, template: tpl } });
+                              setTemplatesSyncStatus("synced");
+                              toast.success("تم حفظ القالب في حسابك", { description: trimmed });
+                            } catch (e) {
+                              setTemplatesSyncStatus("local");
+                              toast.error("تعذّر المزامنة — حُفظ محليًا فقط", {
+                                description: e instanceof Error ? e.message : trimmed,
+                              });
+                            }
+                          } else {
+                            toast.success("تم حفظ القالب محليًا", { description: trimmed });
+                          }
                         }}
                         title="حفظ الاسم الحالي كقالب قابل لإعادة الاستخدام"
                       >
@@ -1966,16 +1985,31 @@ function AbStatsPage() {
                           size="sm"
                           variant="ghost"
                           className="h-7 text-[11px] text-muted-foreground"
-                          onClick={() => {
+                          onClick={async () => {
                             if (!window.confirm("حذف جميع القوالب المحفوظة؟")) return;
                             setFilenameTemplates([]);
                             saveFilenameTemplatesToStorage([]);
-                            toast.success("تم مسح كل القوالب");
+                            if (authed) {
+                              try {
+                                setTemplatesSyncStatus("syncing");
+                                await clearFilenameTemplates();
+                                setTemplatesSyncStatus("synced");
+                                toast.success("تم مسح كل القوالب من حسابك");
+                              } catch (e) {
+                                setTemplatesSyncStatus("local");
+                                toast.error("تعذّر المسح من الحساب", {
+                                  description: e instanceof Error ? e.message : undefined,
+                                });
+                              }
+                            } else {
+                              toast.success("تم مسح كل القوالب محليًا");
+                            }
                           }}
                         >
                           مسح الكل
                         </Button>
                       )}
+
                     </div>
                   </div>
 
