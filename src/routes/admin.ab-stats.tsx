@@ -1296,49 +1296,95 @@ function AbStatsPage() {
               </div>
 
               <div className="flex items-center justify-end gap-2 p-4 border-t border-border/60">
-                <Button variant="ghost" onClick={() => setExportOpen(false)}>إلغاء</Button>
                 <Button
-                  variant="outline"
-                  disabled={!exportStats || exportVariants.size === 0}
-                  onClick={() => {
-                    const xlsx = buildSummaryXlsx(
-                      exportStats,
-                      exportExperiment,
-                      expPrimary,
-                      exportFromIso ?? "",
-                      exportToIso ?? "",
-                      {
-                        variants: expVariants.filter((v) => exportVariants.has(v)),
-                        events: expEventList.filter((e) => exportEvents.has(e)),
-                      },
-                    );
-                    if (!xlsx) return;
-                    const finalName = sanitizeFilename(
-                      exportFilenameOverride || xlsx.filename,
-                      "xlsx",
-                      xlsx.filename,
-                    );
-                    downloadBlob(finalName, xlsx.blob);
-                    setExportFilenameOverride("");
-                    setExportOpen(false);
-                  }}
+                  variant="ghost"
+                  onClick={() => setExportOpen(false)}
+                  disabled={downloadingCsv || downloadingXlsx}
                 >
-                  <FileSpreadsheet className="h-4 w-4 me-1" />
-                  تنزيل XLSX
+                  إلغاء
                 </Button>
                 <Button
-                  disabled={!built || exportVariants.size === 0}
-                  onClick={() => {
-                    if (!built) return;
-                    const finalName = sanitizeFilename(
-                      exportFilenameOverride || built.filename,
-                      "csv",
-                      built.filename,
-                    );
-                    downloadCsv(finalName, built.csv);
-                    setExportFilenameOverride("");
-                    setExportOpen(false);
+                  variant="outline"
+                  disabled={!exportStats || exportVariants.size === 0 || downloadingXlsx || downloadingCsv}
+                  onClick={async () => {
+                    setDownloadingXlsx(true);
+                    try {
+                      await new Promise((r) => setTimeout(r, 0));
+                      const xlsx = buildSummaryXlsx(
+                        exportStats,
+                        exportExperiment,
+                        expPrimary,
+                        exportFromIso ?? "",
+                        exportToIso ?? "",
+                        {
+                          variants: expVariants.filter((v) => exportVariants.has(v)),
+                          events: expEventList.filter((e) => exportEvents.has(e)),
+                        },
+                      );
+                      if (!xlsx) {
+                        toast.error("لا توجد بيانات مطابقة للفلاتر لتوليد XLSX");
+                        return;
+                      }
+                      const finalName = sanitizeFilename(
+                        exportFilenameOverride || xlsx.filename,
+                        "xlsx",
+                        xlsx.filename,
+                      );
+                      downloadBlob(finalName, xlsx.blob);
+                      toast.success("تم تنزيل ملف XLSX", { description: finalName });
+                      setExportFilenameOverride("");
+                      setExportOpen(false);
+                    } catch (err) {
+                      console.error(err);
+                      toast.error("فشل توليد ملف XLSX", {
+                        description: err instanceof Error ? err.message : "خطأ غير متوقع أثناء التوليد",
+                      });
+                    } finally {
+                      setDownloadingXlsx(false);
+                    }
                   }}
+                >
+                  {downloadingXlsx ? (
+                    <Loader2 className="h-4 w-4 me-1 animate-spin" />
+                  ) : (
+                    <FileSpreadsheet className="h-4 w-4 me-1" />
+                  )}
+                  {downloadingXlsx ? "جارٍ التوليد…" : "تنزيل XLSX"}
+                </Button>
+                <Button
+                  disabled={!built || exportVariants.size === 0 || downloadingCsv || downloadingXlsx}
+                  onClick={async () => {
+                    if (!built) return;
+                    setDownloadingCsv(true);
+                    try {
+                      await new Promise((r) => setTimeout(r, 0));
+                      const finalName = sanitizeFilename(
+                        exportFilenameOverride || built.filename,
+                        "csv",
+                        built.filename,
+                      );
+                      downloadCsv(finalName, built.csv);
+                      toast.success("تم تنزيل ملف CSV", { description: finalName });
+                      setExportFilenameOverride("");
+                      setExportOpen(false);
+                    } catch (err) {
+                      console.error(err);
+                      toast.error("فشل تنزيل ملف CSV", {
+                        description: err instanceof Error ? err.message : "خطأ غير متوقع أثناء التنزيل",
+                      });
+                    } finally {
+                      setDownloadingCsv(false);
+                    }
+                  }}
+                >
+                  {downloadingCsv ? (
+                    <Loader2 className="h-4 w-4 me-1 animate-spin" />
+                  ) : (
+                    <Download className="h-4 w-4 me-1" />
+                  )}
+                  {downloadingCsv ? "جارٍ التنزيل…" : "تنزيل CSV"}
+                </Button>
+
                 >
                   <Download className="h-4 w-4 me-1" />
                   تنزيل CSV
