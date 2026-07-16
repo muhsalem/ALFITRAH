@@ -775,6 +775,7 @@ function AbStatsPage() {
                 <Download className="h-4 w-4 me-1" />
               )}
               {downloadingCsv ? "جارٍ التنزيل…" : "تنزيل CSV سريع"}
+            </Button>
             <Button
               variant="outline"
               onClick={async () => {
