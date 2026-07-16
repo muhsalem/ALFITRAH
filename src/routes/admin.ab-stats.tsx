@@ -109,6 +109,49 @@ function validateFilenameInput(
   };
 }
 
+type FilenameTemplate = { name: string; template: string; createdAt: string };
+const FILENAME_TEMPLATES_KEY = "bayyinah_ab_filename_templates_v1";
+const FILENAME_TEMPLATE_LIMIT = 20;
+
+function loadFilenameTemplates(): FilenameTemplate[] {
+  try {
+    const raw = localStorage.getItem(FILENAME_TEMPLATES_KEY);
+    if (!raw) return [];
+    const arr = JSON.parse(raw);
+    if (!Array.isArray(arr)) return [];
+    return arr.filter((t) => t && typeof t.name === "string" && typeof t.template === "string");
+  } catch {
+    return [];
+  }
+}
+
+function saveFilenameTemplatesToStorage(list: FilenameTemplate[]) {
+  try {
+    localStorage.setItem(
+      FILENAME_TEMPLATES_KEY,
+      JSON.stringify(list.slice(0, FILENAME_TEMPLATE_LIMIT)),
+    );
+  } catch {
+    /* quota — ignore */
+  }
+}
+
+function expandFilenameTemplate(
+  tpl: string,
+  ctx: { experiment: string; from: string; to: string; variants: string[]; events: string[] },
+): string {
+  const stamp = fmtStampCompact();
+  return (tpl || "")
+    .replace(/\{experiment\}/g, slugify(ctx.experiment || "experiment"))
+    .replace(/\{from\}/g, ctx.from ? ctx.from.slice(0, 10).replace(/-/g, "") : "start")
+    .replace(/\{to\}/g, ctx.to ? ctx.to.slice(0, 10).replace(/-/g, "") : "now")
+    .replace(/\{range\}/g, fmtRangePart(ctx.from, ctx.to))
+    .replace(/\{stamp\}/g, stamp)
+    .replace(/\{date\}/g, stamp.slice(0, 8))
+    .replace(/\{variants\}/g, ctx.variants.map(slugify).join("-") || "all")
+    .replace(/\{events\}/g, ctx.events.map(slugify).join("-") || "all");
+}
+
 function truncateCsvForPreview(
   csv: string,
   limit: number,
@@ -427,6 +470,10 @@ function AbStatsPage() {
   >(null);
   const [previewFilenameOverride, setPreviewFilenameOverride] = useState<string>("");
   const [exportFilenameOverride, setExportFilenameOverride] = useState<string>("");
+  const [filenameTemplates, setFilenameTemplates] = useState<FilenameTemplate[]>([]);
+  useEffect(() => {
+    setFilenameTemplates(loadFilenameTemplates());
+  }, []);
   const [previewShowAll, setPreviewShowAll] = useState(false);
   const [exportShowAll, setExportShowAll] = useState(false);
   const PREVIEW_ROW_LIMIT = 200;
@@ -1811,6 +1858,122 @@ function AbStatsPage() {
                     );
                   })()}
                 </div>
+
+                {/* Filename templates */}
+                <div className="rounded-lg border border-border/60 bg-muted/10 p-3 space-y-2">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="text-xs font-semibold text-muted-foreground">
+                      قوالب اسم الملف — إعدادات مسبقة
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        className="h-7 text-[11px]"
+                        disabled={
+                          !exportFilenameOverride.trim() ||
+                          validateFilenameInput(exportFilenameOverride).level === "error"
+                        }
+                        onClick={() => {
+                          const tpl = exportFilenameOverride.trim();
+                          if (!tpl) return;
+                          const defaultName = tpl
+                            .replace(/\{[^}]+\}/g, "")
+                            .slice(0, 32) || `قالب ${filenameTemplates.length + 1}`;
+                          const name = window.prompt("اسم القالب:", defaultName);
+                          if (!name) return;
+                          const trimmed = name.trim().slice(0, 60);
+                          if (!trimmed) return;
+                          setFilenameTemplates((prev) => {
+                            const filtered = prev.filter((t) => t.name !== trimmed);
+                            const next: FilenameTemplate[] = [
+                              { name: trimmed, template: tpl, createdAt: new Date().toISOString() },
+                              ...filtered,
+                            ].slice(0, FILENAME_TEMPLATE_LIMIT);
+                            saveFilenameTemplatesToStorage(next);
+                            return next;
+                          });
+                          toast.success("تم حفظ القالب", { description: trimmed });
+                        }}
+                        title="حفظ الاسم الحالي كقالب قابل لإعادة الاستخدام"
+                      >
+                        حفظ الحالي كقالب
+                      </Button>
+                      {filenameTemplates.length > 0 && (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="ghost"
+                          className="h-7 text-[11px] text-muted-foreground"
+                          onClick={() => {
+                            if (!window.confirm("حذف جميع القوالب المحفوظة؟")) return;
+                            setFilenameTemplates([]);
+                            saveFilenameTemplatesToStorage([]);
+                            toast.success("تم مسح كل القوالب");
+                          }}
+                        >
+                          مسح الكل
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+
+                  <p className="text-[11px] text-muted-foreground leading-relaxed">
+                    الرموز المتاحة داخل القالب: <code>{"{experiment}"}</code> <code>{"{from}"}</code> <code>{"{to}"}</code> <code>{"{range}"}</code> <code>{"{date}"}</code> <code>{"{stamp}"}</code> <code>{"{variants}"}</code> <code>{"{events}"}</code> — تُستبدل تلقائيًا عند الاستدعاء بحسب التجربة والفلاتر الحالية.
+                  </p>
+
+                  {filenameTemplates.length === 0 ? (
+                    <p className="text-[11px] text-muted-foreground italic">
+                      لا توجد قوالب محفوظة بعد. اكتب اسمًا في الحقل أعلاه ثم اضغط «حفظ الحالي كقالب».
+                    </p>
+                  ) : (
+                    <div className="flex flex-wrap gap-1.5">
+                      {filenameTemplates.map((tpl) => {
+                        const preview = expandFilenameTemplate(tpl.template, {
+                          experiment: exportExperiment,
+                          from: exportFrom,
+                          to: exportTo,
+                          variants: expVariants.filter((v) => exportVariants.has(v)),
+                          events: expEventList.filter((e) => exportEvents.has(e)),
+                        });
+                        return (
+                          <span
+                            key={tpl.name}
+                            className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/60 pl-1 pr-2 py-0.5"
+                          >
+                            <button
+                              type="button"
+                              className="text-[11px] font-medium text-foreground hover:text-primary transition-colors px-1.5 py-0.5 rounded"
+                              onClick={() => {
+                                setExportFilenameOverride(preview);
+                                toast.success("تم تطبيق القالب", { description: tpl.name });
+                              }}
+                              title={`القالب: ${tpl.template}\nالمعاينة: ${preview}`}
+                            >
+                              {tpl.name}
+                            </button>
+                            <button
+                              type="button"
+                              aria-label={`حذف القالب ${tpl.name}`}
+                              className="text-muted-foreground hover:text-destructive transition-colors"
+                              onClick={() => {
+                                setFilenameTemplates((prev) => {
+                                  const next = prev.filter((t) => t.name !== tpl.name);
+                                  saveFilenameTemplatesToStorage(next);
+                                  return next;
+                                });
+                              }}
+                            >
+                              <X className="h-3 w-3" />
+                            </button>
+                          </span>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+
 
                 {/* Column visibility control */}
                 {built && (
