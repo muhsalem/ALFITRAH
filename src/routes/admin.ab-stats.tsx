@@ -2401,6 +2401,21 @@ function AbStatsPage() {
                             key={tpl.name}
                             className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/60 pl-1 pr-2 py-0.5"
                           >
+                            <input
+                              type="checkbox"
+                              className="h-3 w-3 accent-primary cursor-pointer"
+                              checked={multiBatchSelected.has(tpl.name)}
+                              onChange={(e) => {
+                                setMultiBatchSelected((prev) => {
+                                  const next = new Set(prev);
+                                  if (e.target.checked) next.add(tpl.name);
+                                  else next.delete(tpl.name);
+                                  return next;
+                                });
+                              }}
+                              title={`اختر «${tpl.name}» للتصدير الدفعي`}
+                              aria-label={`تحديد ${tpl.name} للتصدير الدفعي`}
+                            />
                             <button
                               type="button"
                               className="text-[11px] font-medium text-foreground hover:text-primary transition-colors px-1.5 py-0.5 rounded"
