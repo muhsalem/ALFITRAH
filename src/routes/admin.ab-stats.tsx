@@ -205,7 +205,7 @@ function buildSummaryXlsx(
   primaryEvent: string,
   from: string,
   to: string,
-  opts?: { events?: string[]; variants?: string[] },
+  opts?: { events?: string[]; variants?: string[]; hiddenColumns?: string[] },
 ): { filename: string; blob: Blob } | null {
   if (!stats) return null;
   const allVariants = Object.keys(stats.conversion).sort();
@@ -224,9 +224,10 @@ function buildSummaryXlsx(
     ["to", to || ""],
     ["variants", variants.join("|") || "all"],
     ["events", eventList.join("|") || "none"],
+    ["hidden_columns", (opts?.hiddenColumns ?? []).join("|") || "none"],
     ["generated_at", new Date().toISOString()],
   ];
-  const header = [
+  const allColumns = [
     "variant",
     "visitors",
     "impressions",
@@ -234,27 +235,34 @@ function buildSummaryXlsx(
     "conversion_rate",
     ...eventList.map((e) => `event_${e}`),
   ];
+  const hidden = new Set(opts?.hiddenColumns ?? []);
+  const keepIdx = allColumns.map((c, i) => (hidden.has(c) ? -1 : i)).filter((i) => i >= 0);
+  const header = keepIdx.map((i) => allColumns[i]);
   const dataAoa: (string | number)[][] = [header];
   for (const v of variants) {
     const c = stats.conversion[v];
     const t = stats.totals[v] ?? {};
-    dataAoa.push([
+    const full: (string | number)[] = [
       v,
       stats.visitors[v] ?? 0,
       c?.impressions ?? 0,
       c?.conversions ?? 0,
       Number(((c?.rate ?? 0) * 100).toFixed(2)) / 100,
       ...eventList.map((e) => (t[e] ?? 0) as number),
-    ]);
+    ];
+    dataAoa.push(keepIdx.map((i) => full[i]));
   }
 
   const wb = XLSX.utils.book_new();
   const summarySheet = XLSX.utils.aoa_to_sheet(dataAoa);
-  // Format conversion_rate column as percentage
-  const rateColLetter = XLSX.utils.encode_col(4);
-  for (let r = 1; r < dataAoa.length; r++) {
-    const cell = summarySheet[`${rateColLetter}${r + 1}`];
-    if (cell) cell.z = "0.00%";
+  // Format conversion_rate column as percentage (if it's still visible)
+  const rateVisibleIdx = header.indexOf("conversion_rate");
+  if (rateVisibleIdx >= 0) {
+    const rateColLetter = XLSX.utils.encode_col(rateVisibleIdx);
+    for (let r = 1; r < dataAoa.length; r++) {
+      const cell = summarySheet[`${rateColLetter}${r + 1}`];
+      if (cell) cell.z = "0.00%";
+    }
   }
   // Column widths
   summarySheet["!cols"] = header.map((h) => ({ wch: Math.max(12, h.length + 2) }));
@@ -270,8 +278,10 @@ function buildSummaryXlsx(
   });
   const hasFilters = Boolean(
     (opts?.events && opts.events.length > 0) ||
-      (opts?.variants && opts.variants.length > 0),
+      (opts?.variants && opts.variants.length > 0) ||
+      (opts?.hiddenColumns && opts.hiddenColumns.length > 0),
   );
+
   const report = hasFilters ? "summary-filtered" : "summary";
   return {
     filename: buildExportFilename(report, experimentKey, from, to, "xlsx"),
