@@ -214,7 +214,7 @@ function buildSummaryXlsx(
   primaryEvent: string,
   from: string,
   to: string,
-  opts?: { events?: string[]; variants?: string[]; hiddenColumns?: string[] },
+  opts?: { events?: string[]; variants?: string[]; hiddenColumns?: string[]; segments?: Record<string, string[]> },
 ): { filename: string; blob: Blob } | null {
   if (!stats) return null;
   const allVariants = Object.keys(stats.conversion).sort();
