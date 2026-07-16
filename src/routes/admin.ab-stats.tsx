@@ -36,6 +36,53 @@ function csvEscape(v: string | number): string {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
+function slugify(v: string): string {
+  return (v || "unknown")
+    .toString()
+    .trim()
+    .replace(/[^a-zA-Z0-9_-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40) || "unknown";
+}
+
+function fmtStampCompact(d = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return (
+    d.getFullYear() +
+    pad(d.getMonth() + 1) +
+    pad(d.getDate()) +
+    "-" +
+    pad(d.getHours()) +
+    pad(d.getMinutes()) +
+    pad(d.getSeconds())
+  );
+}
+
+function fmtRangePart(from: string, to: string): string {
+  const iso = (s: string) => {
+    if (!s) return "";
+    const d = new Date(s);
+    if (isNaN(d.getTime())) return "";
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+  };
+  const f = iso(from);
+  const t = iso(to);
+  if (!f && !t) return "all-time";
+  return `${f || "start"}_to_${t || "now"}`;
+}
+
+function buildExportFilename(
+  report: string,
+  experimentKey: string,
+  from: string,
+  to: string,
+  ext: string,
+): string {
+  return `bayyinah-ab-${report}_${slugify(experimentKey)}_${fmtRangePart(from, to)}_gen-${fmtStampCompact()}.${ext}`;
+}
+
+
 function buildSummaryCsv(
   stats: AbStats | null,
   experimentKey: string,
