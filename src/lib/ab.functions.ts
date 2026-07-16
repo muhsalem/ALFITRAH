@@ -184,6 +184,7 @@ const seriesSchema = z.object({
   days: z.number().int().min(1).max(180).optional().default(30),
   from: z.string().datetime().optional(),
   to: z.string().datetime().optional(),
+  metaFilters: metaFiltersSchema,
 });
 
 export type ConversionSeriesPoint = {
