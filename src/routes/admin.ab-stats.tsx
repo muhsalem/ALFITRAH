@@ -731,6 +731,54 @@ function AbStatsPage() {
             <Button
               variant="outline"
               onClick={async () => {
+                setDownloadingCsv(true);
+                try {
+                  await new Promise((r) => setTimeout(r, 0));
+                  const vSet = exportVariants.size > 0 ? exportVariants : new Set(variants);
+                  const eSet = exportEvents.size > 0 ? exportEvents : new Set(eventList);
+                  const built = buildSummaryCsv(
+                    stats,
+                    selectedKey,
+                    primaryEvent,
+                    fromIso ?? "",
+                    toIsoStr ?? "",
+                    {
+                      variants: variants.filter((v) => vSet.has(v)),
+                      events: eventList.filter((e) => eSet.has(e)),
+                      hiddenColumns: Array.from(exportHiddenColumns),
+                      segments: activeSegments,
+                    },
+                  );
+                  if (!built) {
+                    toast.error("لا توجد بيانات كافية لتوليد CSV");
+                    return;
+                  }
+                  const finalName = sanitizeFilename(exportFilenameOverride || built.filename, "csv", built.filename);
+                  downloadCsv(finalName, built.csv);
+                  recordExport({ format: "csv", filename: finalName, experiment: selectedKey, from: fromIso ?? "", to: toIsoStr ?? "", variants: Array.from(vSet), events: Array.from(eSet), hiddenColumns: Array.from(exportHiddenColumns), segments: activeSegments, source: "export-dialog" });
+                  toast.success("تم تنزيل ملف CSV", { description: finalName });
+                } catch (err) {
+                  console.error(err);
+                  toast.error("فشل تنزيل ملف CSV", {
+                    description: err instanceof Error ? err.message : "خطأ غير متوقع أثناء التنزيل",
+                  });
+                } finally {
+                  setDownloadingCsv(false);
+                }
+              }}
+              disabled={!stats || variants.length === 0 || downloadingCsv}
+              title="تنزيل CSV مباشرة بنفس إعدادات نافذة التصدير الحالية"
+            >
+              {downloadingCsv ? (
+                <Loader2 className="h-4 w-4 me-1 animate-spin" />
+              ) : (
+                <Download className="h-4 w-4 me-1" />
+              )}
+              {downloadingCsv ? "جارٍ التنزيل…" : "تنزيل CSV سريع"}
+            </Button>
+            <Button
+              variant="outline"
+              onClick={async () => {
                 setOuterXlsxLoading(true);
                 try {
                   await new Promise((r) => setTimeout(r, 0));
