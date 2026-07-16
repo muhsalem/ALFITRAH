@@ -89,6 +89,30 @@ export type Database = {
         }
         Relationships: []
       }
+      admin_filename_template_history: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          template: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          template: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          template?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       admin_filename_templates: {
         Row: {
           created_at: string
