@@ -2260,6 +2260,31 @@ function AbStatsPage() {
                             </button>
                             <button
                               type="button"
+                              className="text-[10.5px] px-1.5 py-0.5 rounded border border-primary/30 text-primary hover:bg-primary/10 transition-colors"
+                              onClick={() => {
+                                setExportFilenameOverride(preview);
+                                const v = validateFilenameInput(preview);
+                                if (v.level === "error") {
+                                  toast.error("القالب مطبَّق — لكن الاسم غير صالح", {
+                                    description: v.message,
+                                  });
+                                } else if (v.level === "warning") {
+                                  toast.warning("القالب مطبَّق مع تنبيه", {
+                                    description: v.message ?? preview,
+                                  });
+                                } else {
+                                  toast.success("القالب مطبَّق وجاهز للتصدير", {
+                                    description: preview,
+                                  });
+                                }
+                              }}
+                              title={`تطبيق «${tpl.name}» على اسم الملف الآن وإعادة التحقق`}
+                            >
+                              جرّب
+                            </button>
+
+                            <button
+                              type="button"
                               aria-label={`حذف القالب ${tpl.name}`}
                               className="text-muted-foreground hover:text-destructive transition-colors"
                               onClick={async () => {
