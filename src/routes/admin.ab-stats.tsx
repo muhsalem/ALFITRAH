@@ -2016,7 +2016,7 @@ function AbStatsPage() {
                   {downloadingXlsx ? "جارٍ التوليد…" : "تنزيل XLSX"}
                 </Button>
                 <Button
-                  disabled={!built || exportVariants.size === 0 || downloadingCsv || downloadingXlsx}
+                  disabled={!built || exportVariants.size === 0 || downloadingCsv || downloadingXlsx || validateFilenameInput(exportFilenameOverride).level === "error"}
                   onClick={async () => {
                     if (!built) return;
                     setDownloadingCsv(true);
