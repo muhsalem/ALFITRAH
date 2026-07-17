@@ -32,6 +32,7 @@ import { Route as QadarRouteImport } from './routes/qadar'
 import { Route as PtRouteImport } from './routes/pt'
 import { Route as PrivacyTrackingRouteImport } from './routes/privacy-tracking'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as OsoulBooksRouteImport } from './routes/osoul-books'
 import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as OldTestamentViolenceRouteImport } from './routes/old-testament-violence'
 import { Route as KoRouteImport } from './routes/ko'
@@ -236,6 +237,11 @@ const PrivacyTrackingRoute = PrivacyTrackingRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OsoulBooksRoute = OsoulBooksRouteImport.update({
+  id: '/osoul-books',
+  path: '/osoul-books',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrderStatusRoute = OrderStatusRouteImport.update({
@@ -720,6 +726,7 @@ export interface FileRoutesByFullPath {
   '/ko': typeof KoRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
+  '/osoul-books': typeof OsoulBooksRoute
   '/privacy': typeof PrivacyRoute
   '/privacy-tracking': typeof PrivacyTrackingRoute
   '/pt': typeof PtRouteWithChildren
@@ -835,6 +842,7 @@ export interface FileRoutesByTo {
   '/ko': typeof KoRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
+  '/osoul-books': typeof OsoulBooksRoute
   '/privacy': typeof PrivacyRoute
   '/privacy-tracking': typeof PrivacyTrackingRoute
   '/pt': typeof PtRouteWithChildren
@@ -951,6 +959,7 @@ export interface FileRoutesById {
   '/ko': typeof KoRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
+  '/osoul-books': typeof OsoulBooksRoute
   '/privacy': typeof PrivacyRoute
   '/privacy-tracking': typeof PrivacyTrackingRoute
   '/pt': typeof PtRouteWithChildren
@@ -1068,6 +1077,7 @@ export interface FileRouteTypes {
     | '/ko'
     | '/old-testament-violence'
     | '/order-status'
+    | '/osoul-books'
     | '/privacy'
     | '/privacy-tracking'
     | '/pt'
@@ -1183,6 +1193,7 @@ export interface FileRouteTypes {
     | '/ko'
     | '/old-testament-violence'
     | '/order-status'
+    | '/osoul-books'
     | '/privacy'
     | '/privacy-tracking'
     | '/pt'
@@ -1298,6 +1309,7 @@ export interface FileRouteTypes {
     | '/ko'
     | '/old-testament-violence'
     | '/order-status'
+    | '/osoul-books'
     | '/privacy'
     | '/privacy-tracking'
     | '/pt'
@@ -1414,6 +1426,7 @@ export interface RootRouteChildren {
   KoRoute: typeof KoRoute
   OldTestamentViolenceRoute: typeof OldTestamentViolenceRoute
   OrderStatusRoute: typeof OrderStatusRoute
+  OsoulBooksRoute: typeof OsoulBooksRoute
   PrivacyRoute: typeof PrivacyRoute
   PrivacyTrackingRoute: typeof PrivacyTrackingRoute
   PtRoute: typeof PtRouteWithChildren
@@ -1609,6 +1622,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/osoul-books': {
+      id: '/osoul-books'
+      path: '/osoul-books'
+      fullPath: '/osoul-books'
+      preLoaderRoute: typeof OsoulBooksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/order-status': {
@@ -2458,6 +2478,7 @@ const rootRouteChildren: RootRouteChildren = {
   KoRoute: KoRoute,
   OldTestamentViolenceRoute: OldTestamentViolenceRoute,
   OrderStatusRoute: OrderStatusRoute,
+  OsoulBooksRoute: OsoulBooksRoute,
   PrivacyRoute: PrivacyRoute,
   PrivacyTrackingRoute: PrivacyTrackingRoute,
   PtRoute: PtRouteWithChildren,
