@@ -44,7 +44,7 @@ const SOURCES: Source[] = [
   {
 
     name: { ar: "مؤسّسة أصول — Osoul Store", en: "Osoul Global Foundation" },
-    url: "https://osoulstore.com/ar/book-list/textbook",
+    url: "/osoul-books",
     desc: {
       ar: "مكتبة كتب دعويّة معتمدة من مؤسّسة أصول العالميّة — مناهج ومقرّرات للتعريف بالإسلام بلغاتٍ متعدّدة، مطبوعة ورقميّة.",
       en: "Curated dawah textbook library from Osoul Global Foundation — introductory Islamic curricula in multiple languages, print and digital.",
