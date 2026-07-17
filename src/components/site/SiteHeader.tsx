@@ -78,6 +78,7 @@ const GROUPS: Record<Lang, NavGroup[]> = {
       items: [
         { href: "/resources", label: "المصادر" },
         { href: "/trusted-sources", label: "شركاء موثوقون" },
+        { href: "/osoul-books", label: "مكتبة أصول" },
         { href: "/advisory-board", label: "المجلس الاستشاريّ" },
         { href: "/#downloads", label: "تنزيلات" },
         { href: "/order-status", label: "تتبّع الطلب" },
