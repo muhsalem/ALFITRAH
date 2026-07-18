@@ -17,6 +17,11 @@ import {
   Printer,
   ArrowRight,
   Download,
+  BookOpen,
+  Globe2,
+  Users,
+  HeartHandshake,
+
 } from "lucide-react";
 
 
