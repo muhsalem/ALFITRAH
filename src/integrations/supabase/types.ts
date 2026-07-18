@@ -273,7 +273,10 @@ export type Database = {
           lang: string
           last_notified_status: string | null
           notify_channel: string
+          notify_email_enabled: boolean
+          notify_sms_enabled: boolean
           notify_stages: string[]
+          notify_whatsapp_enabled: boolean
           purpose: string | null
           receipt_number: string
           receipt_sent_at: string | null
@@ -293,7 +296,10 @@ export type Database = {
           lang?: string
           last_notified_status?: string | null
           notify_channel?: string
+          notify_email_enabled?: boolean
+          notify_sms_enabled?: boolean
           notify_stages?: string[]
+          notify_whatsapp_enabled?: boolean
           purpose?: string | null
           receipt_number: string
           receipt_sent_at?: string | null
@@ -313,7 +319,10 @@ export type Database = {
           lang?: string
           last_notified_status?: string | null
           notify_channel?: string
+          notify_email_enabled?: boolean
+          notify_sms_enabled?: boolean
           notify_stages?: string[]
+          notify_whatsapp_enabled?: boolean
           purpose?: string | null
           receipt_number?: string
           receipt_sent_at?: string | null
