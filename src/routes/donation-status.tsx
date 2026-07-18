@@ -216,21 +216,35 @@ function DonationStatusPage() {
         toggleLang: "العربية",
         waqf: "Permanent Waqf",
         sj: "Sadaqah Jariyah",
+        liveOn: "Auto-updating",
+        liveOff: "Auto-update paused",
+        lastUpdate: "Last update",
+        refresh: "Refresh now",
+        justUpdated: "Status just updated!",
       };
 
-  async function run(refValue: string, emailValue: string) {
+  async function run(refValue: string, emailValue: string, silent = false) {
     if (!refValue.trim()) return;
-    setLoading(true);
+    if (!silent) setLoading(true);
     setError(null);
     try {
       const res = await lookup({ data: { receipt_number: refValue.trim(), email: emailValue.trim() } });
-      setResult(res);
-      if (!res.found) setError("not_found");
+      setResult((prev) => {
+        const prevStatus = prev && prev.found ? prev.donation.status : null;
+        const newStatus = res.found ? res.donation.status : null;
+        if (silent && prevStatus && newStatus && prevStatus !== newStatus) {
+          setStatusChanged(true);
+          setTimeout(() => setStatusChanged(false), 4000);
+        }
+        return res;
+      });
+      if (res.found) setLastUpdated(new Date());
+      if (!res.found && !silent) setError("not_found");
     } catch (e) {
       console.error(e);
-      setError("network");
+      if (!silent) setError("network");
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }
 
@@ -245,6 +259,44 @@ function DonationStatusPage() {
       setLang(result.donation.lang);
     }
   }, [result]);
+
+  // Live auto-refresh: poll every 15s while the donation is not in a terminal state
+  // and the tab is visible. Pauses on hidden tabs and stops after impact_reported/cancelled.
+  const currentStatus = result?.found ? result.donation.status : null;
+  const isTerminal = currentStatus === "impact_reported" || currentStatus === "cancelled";
+  useEffect(() => {
+    if (!result?.found || isTerminal) return;
+    const trackedRef = result.donation.receipt_number;
+    const trackedEmail = email;
+    let timer: ReturnType<typeof setInterval> | null = null;
+    const start = () => {
+      if (timer) return;
+      timer = setInterval(() => {
+        if (document.visibilityState === "visible") {
+          run(trackedRef, trackedEmail, true);
+        }
+      }, 15000);
+    };
+    const stop = () => {
+      if (timer) { clearInterval(timer); timer = null; }
+    };
+    const onVis = () => {
+      if (document.visibilityState === "visible") {
+        run(trackedRef, trackedEmail, true);
+        start();
+      } else {
+        stop();
+      }
+    };
+    start();
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      stop();
+      document.removeEventListener("visibilitychange", onVis);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [result?.found, currentStatus, isTerminal]);
+
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
