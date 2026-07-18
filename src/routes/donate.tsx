@@ -95,8 +95,10 @@ const T = {
     emailOk: "تم إرسال إيصالك إلى بريدك (سيصلك خلال دقائق)",
     fail: "حدث خطأ، حاول مرة أخرى",
     receiptTitle: "تقبّل الله منك",
-    receiptSub: "May Allah accept your charity.",
+    receiptSub: "إيصال تبرّعك — احتفظ به للمرجع",
+    thankYou: "جزاك الله خيرًا على كرمك — نسأل الله أن يجعله في ميزان حسناتك وصدقةً جاريةً لا تنقطع.",
     rNumber: "رقم الإيصال", rDonor: "المتبرّع", rType: "النوع", rAmount: "المبلغ", rStatus: "الحالة",
+    rDate: "التاريخ", rPay: "طريقة الدفع",
     pending: "بانتظار إتمام الدفع",
     print: "طباعة الإيصال",
     again: "تبرّع جديد",
@@ -138,8 +140,10 @@ const T = {
     emailOk: "Receipt sent to your email (arrives in a few minutes)",
     fail: "Something went wrong, please try again",
     receiptTitle: "May Allah accept from you",
-    receiptSub: "تقبّل الله منك",
+    receiptSub: "Your donation receipt — keep it for your records",
+    thankYou: "Thank you for your generosity — may Allah accept this from you and make it a continuous charity whose reward never ends.",
     rNumber: "Receipt #", rDonor: "Donor", rType: "Type", rAmount: "Amount", rStatus: "Status",
+    rDate: "Date", rPay: "Payment method",
     pending: "Awaiting payment",
     print: "Print receipt",
     again: "Make another donation",
@@ -172,7 +176,7 @@ function DonatePage() {
   const [payMethod, setPayMethod] = useState<PayMethod>("card");
   const [website, setWebsite] = useState("");
   const [loading, setLoading] = useState(false);
-  const [receipt, setReceipt] = useState<{ number: string; amount: number; currency: string; type: DonationType; name: string } | null>(null);
+  const [receipt, setReceipt] = useState<{ number: string; amount: number; currency: string; type: DonationType; name: string; pay: PayMethod; date: string } | null>(null);
 
   const t = T[lang];
   const isAr = lang === "ar";
@@ -188,7 +192,7 @@ function DonatePage() {
       const res = await submit({
         data: { name, email, amount, currency, donation_type: type, purpose, payment_method: payMethod, lang, website },
       });
-      setReceipt({ number: res.receipt_number, amount, currency, type, name });
+      setReceipt({ number: res.receipt_number, amount, currency, type, name, pay: payMethod, date: new Date().toISOString() });
       toast.success(t.ok);
       if (email) toast.message(t.emailOk);
     } catch (err) {
@@ -224,17 +228,20 @@ function DonatePage() {
               <svg viewBox="0 0 24 24" className="w-10 h-10 text-white" fill="none" stroke="currentColor" strokeWidth="3"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
             </div>
             <h1 className={`text-3xl md:text-4xl font-bold text-primary mb-3 ${arFont}`}>{t.receiptTitle}</h1>
-            <p className="text-muted-foreground mb-8" dir={isAr ? "ltr" : "rtl"}>{t.receiptSub}</p>
+            <p className={`text-muted-foreground mb-8 ${arFont}`}>{t.receiptSub}</p>
 
-            <div className={`text-start bg-background/50 border border-border rounded-2xl p-6 space-y-3 ${arFont}`}>
+            <div dir={dir} className={`text-start bg-background/50 border border-border rounded-2xl p-6 space-y-3 ${arFont}`}>
               <Row k={t.rNumber} v={receipt.number} mono />
               <Row k={t.rDonor} v={receipt.name} />
               <Row k={t.rType} v={receipt.type === "waqf" ? t.waqf : t.sj} />
-              <Row k={t.rAmount} v={`${receipt.amount.toFixed(2)} ${receipt.currency}`} />
+              <Row k={t.rAmount} v={`${new Intl.NumberFormat(isAr ? "ar" : "en", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(receipt.amount)} ${receipt.currency}`} numeric />
+              <Row k={t.rPay} v={(PAY_METHODS.find(p => p.id === receipt.pay)?.[lang]) ?? receipt.pay} />
+              <Row k={t.rDate} v={new Date(receipt.date).toLocaleString(isAr ? "ar" : "en", { dateStyle: "medium", timeStyle: "short" })} />
               <Row k={t.rStatus} v={t.pending} />
             </div>
 
-            <p className={`mt-6 text-sm text-muted-foreground leading-loose ${arFont}`}>{t.saveNote}</p>
+            <p className={`mt-6 text-base text-foreground/80 leading-loose ${arFont}`}>{t.thankYou}</p>
+            <p className={`mt-3 text-sm text-muted-foreground leading-loose ${arFont}`}>{t.saveNote}</p>
 
             <div className="mt-8 flex flex-wrap gap-3 justify-center">
               <Button onClick={() => window.print()} variant="outline">{t.print}</Button>
@@ -374,11 +381,11 @@ function TypeCard({ active, onClick, title, desc, arFont }: { active: boolean; o
   );
 }
 
-function Row({ k, v, mono }: { k: string; v: string; mono?: boolean }) {
+function Row({ k, v, mono, numeric }: { k: string; v: string; mono?: boolean; numeric?: boolean }) {
   return (
     <div className="flex justify-between items-center gap-4 border-b border-border/50 pb-2 last:border-0">
       <span className="text-sm text-muted-foreground">{k}</span>
-      <span className={`font-semibold ${mono ? "font-mono text-sm" : ""}`} dir={mono ? "ltr" : undefined}>{v}</span>
+      <span className={`font-semibold ${mono ? "font-mono text-sm" : ""}`} dir={mono || numeric ? "ltr" : undefined}>{v}</span>
     </div>
   );
 }
