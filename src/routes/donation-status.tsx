@@ -981,6 +981,12 @@ function NotificationPrefs({
       setPhone(c.e164);
       setPhoneError(null);
     }
+    if (action === "update" && ch === "whatsapp" && !waOptIn) {
+      setMsg({ kind: "err", text: isAr
+        ? "لتفعيل واتساب، يرجى الموافقة على استلام التحديثات عبر واتساب."
+        : "To enable WhatsApp, please opt in to receive updates via WhatsApp." });
+      return;
+    }
     setSaving(true);
     setMsg(null);
     try {
@@ -992,6 +998,7 @@ function NotificationPrefs({
           phone: phoneToSend,
           notify_channel: action === "update" ? ch : "none",
           notify_stages: action === "update" ? stages : ["pending", "confirmed", "allocated", "impact_reported"],
+          whatsapp_opt_in: action === "update" && ch === "whatsapp" && waOptIn,
         },
       });
       if (!res.ok) {
@@ -999,7 +1006,11 @@ function NotificationPrefs({
         const txt =
           reason === "email_mismatch"
             ? t.errEmail
-            : reason === "invalid_input"
+            : reason === "whatsapp_opt_in_required"
+              ? (isAr
+                  ? "يتطلب واتساب موافقة صريحة قبل التفعيل."
+                  : "WhatsApp requires an explicit opt-in.")
+              : reason === "invalid_input"
               ? t.errInput
               : t.errGeneric;
         setMsg({ kind: "err", text: txt });
