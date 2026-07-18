@@ -609,7 +609,7 @@ function DonationStatusPage() {
               emailOnFile={(donation as { donor_email_on_file?: boolean }).donor_email_on_file ?? false}
               isAr={isAr}
               arFont={arFont}
-              refreshKey={donation.status}
+              refreshKey={`${donation.status}|${(donation as { notify_channel?: string }).notify_channel ?? "none"}|${(donation as { phone_masked?: string | null }).phone_masked ?? ""}`}
             />
 
 
