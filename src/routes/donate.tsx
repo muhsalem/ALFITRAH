@@ -1095,7 +1095,7 @@ function DonatePage() {
             <p id="pay-note" className={`text-[11px] text-muted-foreground mt-2 ${arFont}`}>{t.payNote}</p>
           </fieldset>
 
-          <PayFAQ isAr={isAr} arFont={arFont} />
+          <PayFAQ isAr={isAr} arFont={arFont} country={country} payMethod={payMethod} currency={currency} />
 
 
           <input type="text" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off"
@@ -1140,102 +1140,192 @@ function Row({ k, v, mono, numeric }: { k: string; v: string; mono?: boolean; nu
   );
 }
 
-function PayFAQ({ isAr, arFont }: { isAr: boolean; arFont: string }) {
-  const faqs = isAr
-    ? [
-        {
-          q: "هل يلزمني حساب بنكي أو تسجيل مسبق؟",
-          a: "لا يلزم إنشاء حساب على المنصة للتبرّع. البطاقة الائتمانية/المدينة تعمل مباشرة، ومحافظ مثل Apple Pay وGoogle Pay وPayPal تكفي بحساباتها المعتادة. التحويل البنكي وحده يتطلب حسابًا في بلدك ترسل منه، والعملات الرقمية تحتاج محفظة (Trust Wallet/Exodus/Binance…).",
-        },
-        {
-          q: "هل هناك رسوم على التبرّع؟",
-          a: "لا نأخذ أي عمولة. مزوّد الدفع قد يخصم رسوم شبكة صغيرة تختلف بحسب الوسيلة: البطاقات ≈ 1.5–3٪ + رسوم صغيرة، Apple/Google Pay مثل البطاقة، PayPal ≈ 3.4٪ + رسم ثابت، التحويل البنكي المحلي غالبًا مجاني أو رسم رمزي، التحويل الدولي (SWIFT) قد يصل إلى 10–30 دولار، والعملات الرقمية رسوم شبكة فقط (سنتات على TRC20).",
-        },
-        {
-          q: "هل هناك حد أدنى أو أقصى للتحويل؟",
-          a: "الحد الأدنى على المنصة 1 وحدة عملة (1 USD/EUR/SAR…). البطاقات والمحافظ الرقمية تسمح عادة حتى 5,000–10,000 دولار للعملية الواحدة. التحويل البنكي بلا حد أقصى عمليًا لكنه قد يستدعي مستندات KYC فوق مبلغ معيّن في بلدك. العملات الرقمية بلا سقف تقني.",
-        },
-        {
-          q: "كم يستغرق وصول التبرّع؟",
-          a: "البطاقات والمحافظ الرقمية وPayPal: فوري (ثوانٍ). التحويل البنكي المحلي: نفس اليوم أو خلال 24 ساعة. التحويل الدولي (SWIFT): 1–5 أيام عمل. العملات الرقمية: من ثوانٍ إلى بضع دقائق حسب الشبكة.",
-        },
-        {
-          q: "هل يمكن التبرّع بأي عملة؟",
-          a: "نعم. تختار عملتك من القائمة، ونعرض تحويلًا تقريبيًا. الفوترة الفعلية تتم بعملتك المحلية عبر مزوّد الدفع بسعر الصرف اليومي، دون رسوم تحويل إضافية من طرفنا.",
-        },
-        {
-          q: "هل بياناتي وبطاقتي آمنة؟",
-          a: "نحن لا نخزّن أرقام البطاقات إطلاقًا. جميع الدفعات تمر عبر مزوّدين معتمدين (PCI-DSS Level 1) بتشفير TLS. لا نطلب رقم هوية أو معلومات حساسة، فقط اسمك وبريدك لإرسال الإيصال.",
-        },
-        {
-          q: "هل هذه صدقة جارية شرعًا؟",
-          a: "نعم — التبرّع يُوجَّه لطباعة مصاحف، ترجمة محتوى دعوي، دعم مسلمين جدد وموارد تعليم مستمرة. هذه من أوجه الوقف والصدقة الجارية التي يستمر أجرها بإذن الله بعد وفاة المتبرّع.",
-        },
-        {
-          q: "هل أحصل على إيصال؟ وهل يخصم من الضرائب؟",
-          a: "تحصل على إيصال إلكتروني فوري بعد التبرّع مع رقم مرجعي، ونسخة على بريدك. الخصم الضريبي يعتمد على قوانين بلدك — نوفّر عند الطلب إفادة رسمية للمانحين في الدول التي تعترف بالمنظمات الخيرية الدولية.",
-        },
-        {
-          q: "هل يمكنني التبرّع بشكل شهري متكرر؟",
-          a: "نعم، يمكنك اختيار «شهري» في نوع التبرّع. تُخصم القيمة تلقائيًا كل شهر بنفس الوسيلة، ويمكنك الإيقاف في أي وقت من رابط داخل بريد التأكيد.",
-        },
-        {
-          q: "هل يمكنني التبرّع باسم شخص متوفى؟",
-          a: "نعم، اكتب اسمه في حقل «الغرض/الملاحظة» ليُسجَّل ضمن الوقف باسمه، ويصل إليك إيصال يذكر ذلك. نية النية عليك وأجر السعي بإذن الله يشمله.",
-        },
-      ]
-    : [
-        {
-          q: "Do I need an account or prior registration?",
-          a: "No account is required on our platform. Credit/debit cards work directly, and wallets like Apple Pay, Google Pay, and PayPal use your existing accounts. Only bank transfers need a bank account in your country to send from; crypto needs a wallet (Trust Wallet, Exodus, Binance…).",
-        },
-        {
-          q: "Are there any fees?",
-          a: "We take zero commission. Payment processors may charge small network fees that vary by method: cards ≈ 1.5–3% + small fixed fee, Apple/Google Pay same as card, PayPal ≈ 3.4% + fixed fee, local bank transfer usually free or minimal, international SWIFT $10–$30, crypto only network fees (cents on TRC20).",
-        },
-        {
-          q: "Is there a minimum or maximum amount?",
-          a: "Minimum on the platform is 1 unit (1 USD/EUR/SAR…). Cards and digital wallets typically allow up to $5,000–$10,000 per transaction. Bank transfers have no practical cap but may require KYC docs above a threshold in your country. Crypto has no technical ceiling.",
-        },
-        {
-          q: "How long does the donation take to arrive?",
-          a: "Cards, digital wallets, and PayPal: instant (seconds). Local bank transfer: same day or within 24 hours. International SWIFT: 1–5 business days. Crypto: seconds to a few minutes depending on the network.",
-        },
-        {
-          q: "Can I donate in any currency?",
-          a: "Yes. Pick your currency from the list and we show an approximate conversion. Actual billing happens in your local currency through the processor at the daily FX rate, with no extra conversion fee from us.",
-        },
-        {
-          q: "Is my card and personal data safe?",
-          a: "We never store card numbers. All payments go through certified processors (PCI-DSS Level 1) with TLS encryption. We don't ask for national ID or sensitive info — only your name and email to send the receipt.",
-        },
-        {
-          q: "Is this a valid Sadaqah Jariyah (ongoing charity)?",
-          a: "Yes — donations fund Qur'an printing, translation of da'wah content, support for new Muslims, and ongoing educational resources. These are recognized forms of Waqf and Sadaqah Jariyah whose reward continues, by Allah's permission, after the donor's death.",
-        },
-        {
-          q: "Do I get a receipt? Is it tax-deductible?",
-          a: "You receive an instant electronic receipt with a reference number, plus a copy in your email. Tax deductibility depends on your country's laws — on request we can provide an official donor statement for jurisdictions that recognize international charities.",
-        },
-        {
-          q: "Can I set up a monthly recurring donation?",
-          a: "Yes — select 'Monthly' as the donation type. The same amount is charged automatically each month using the same method, and you can cancel anytime from a link inside your confirmation email.",
-        },
-        {
-          q: "Can I donate on behalf of a deceased person?",
-          a: "Yes — write their name in the 'Purpose/Note' field so it is registered in their name within the endowment, and your receipt will reflect it. The intention is yours, and by Allah's permission the reward of the effort reaches them.",
-        },
-      ];
+function PayFAQ({
+  isAr,
+  arFont,
+  country,
+  payMethod,
+  currency,
+}: {
+  isAr: boolean;
+  arFont: string;
+  country: CountryCode;
+  payMethod: PayMethod;
+  currency: Currency;
+}) {
+  const c = COUNTRIES[country];
+  const m = PAY_METHODS.find((p) => p.id === payMethod)!;
+  const methodName = isAr ? m.ar : m.en;
+  const countryName = isAr ? c.name.ar : c.name.en;
+  const localHint = c.methods[payMethod];
+  const localHintText = localHint ? (isAr ? localHint.ar : localHint.en) : "";
+
+  // Per-method facts
+  const facts: Record<PayMethod, {
+    account: [string, string];
+    fees: [string, string];
+    min: [string, string];
+    max: [string, string];
+    speed: [string, string];
+    kyc: [string, string];
+    safe: [string, string];
+    refund: [string, string];
+  }> = {
+    card: {
+      account: ["لا يلزم حساب. تحتاج فقط بطاقة سارية.", "No account needed. Just a valid card."],
+      fees: ["≈ 1.5–3٪ + رسم ثابت صغير يخصمه مزوّد الدفع (نحن لا نأخذ عمولة).", "≈ 1.5–3% + small fixed processor fee (we take zero commission)."],
+      min: [`1 ${currency}`, `1 ${currency}`],
+      max: ["حتى ~10,000 دولار للعملية (يعتمد على بنك بطاقتك).", "Up to ~$10,000 per transaction (depends on your card issuer)."],
+      speed: ["فوري — ثوانٍ.", "Instant — seconds."],
+      kyc: ["لا نطلب هوية. البنك قد يطلب رمز 3-D Secure للتحقق.", "No ID required. Your bank may request a 3-D Secure code."],
+      safe: ["البطاقة تُعالج عبر مزوّد PCI-DSS Level 1؛ لا نخزّن رقمها.", "Card is processed by a PCI-DSS Level 1 provider; we don't store the number."],
+      refund: ["يمكن طلب استرداد خلال 14 يومًا عبر البريد + رقم الإيصال.", "Refund possible within 14 days via email + receipt number."],
+    },
+    paypal: {
+      account: ["يلزم حساب PayPal (مجاني).", "A free PayPal account is required."],
+      fees: ["≈ 3.4٪ + رسم ثابت يخصمه PayPal.", "≈ 3.4% + fixed fee charged by PayPal."],
+      min: [`1 ${currency}`, `1 ${currency}`],
+      max: ["حتى 10,000 دولار للعملية غير الموثّقة، أعلى بعد التوثيق.", "Up to $10,000 unverified, higher after verification."],
+      speed: ["فوري — ثوانٍ.", "Instant — seconds."],
+      kyc: ["PayPal يتحقق من هويتك عنده، نحن لا نطلب شيئًا إضافيًا.", "PayPal handles KYC; we ask for nothing extra."],
+      safe: ["نحن لا نرى بيانات بطاقتك؛ الدفع يتم داخل PayPal.", "We never see your card data; payment happens inside PayPal."],
+      refund: ["يمكن فتح نزاع داخل PayPal لاسترداد التبرّع.", "You can open a dispute inside PayPal to refund."],
+    },
+    apple_pay: {
+      account: ["يلزم iPhone/iPad مع بطاقة مضافة في Wallet.", "Requires iPhone/iPad with a card added to Wallet."],
+      fees: ["نفس رسوم البطاقة (≈ 1.5–3٪)، دون أي رسم إضافي من Apple.", "Same as card (≈ 1.5–3%); no extra fee from Apple."],
+      min: [`1 ${currency}`, `1 ${currency}`],
+      max: ["حسب حد بطاقتك الأصلية.", "Depends on the underlying card limit."],
+      speed: ["فوري — بصمة/Face ID.", "Instant — Touch/Face ID."],
+      kyc: ["لا نطلب هوية. Apple يتحقق من الجهاز والبصمة.", "No ID needed. Apple verifies device + biometrics."],
+      safe: ["رقم بطاقتك مُخفى برمز جهاز فريد (tokenization).", "Card number is hidden by a per-device token."],
+      refund: ["الاسترداد يعود إلى نفس البطاقة الأصلية.", "Refund returns to the original card."],
+    },
+    google_pay: {
+      account: ["يلزم Android مع بطاقة مضافة في Google Wallet.", "Requires Android with a card in Google Wallet."],
+      fees: ["نفس رسوم البطاقة (≈ 1.5–3٪)، بلا رسوم Google.", "Same as card (≈ 1.5–3%); no Google fees."],
+      min: [`1 ${currency}`, `1 ${currency}`],
+      max: ["حسب حد بطاقتك.", "Depends on your card limit."],
+      speed: ["فوري.", "Instant."],
+      kyc: ["لا نطلب هوية.", "No ID required."],
+      safe: ["رقم افتراضي (DPAN) يُستخدم بدل رقم البطاقة.", "A virtual number (DPAN) replaces your real card number."],
+      refund: ["الاسترداد إلى نفس البطاقة الأصلية.", "Refund returns to the original card."],
+    },
+    bank_transfer: {
+      account: ["يلزم حساب بنكي في بلدك ترسل منه.", "You need a bank account in your country to send from."],
+      fees: [
+        c.currency === "EUR"
+          ? "SEPA داخل أوروبا مجاني عادةً؛ SWIFT الدولي 10–30 دولار."
+          : "التحويل المحلي غالبًا مجاني/رمزي؛ SWIFT الدولي 10–30 دولار.",
+        c.currency === "EUR"
+          ? "SEPA inside Europe is usually free; international SWIFT $10–$30."
+          : "Local transfer is usually free/minimal; international SWIFT $10–$30.",
+      ],
+      min: [`1 ${currency}`, `1 ${currency}`],
+      max: ["لا يوجد حد أقصى عمليًا؛ فوق مبلغ معيّن قد يطلب البنك مستندات KYC.", "No practical cap; above a threshold your bank may ask for KYC docs."],
+      speed: [
+        c.currency === "EUR" ? "SEPA: يوم عمل واحد. Instant: ثوانٍ." :
+        country === "GB" ? "Faster Payments: فوري." :
+        country === "IN" ? "IMPS/NEFT/UPI: من دقائق إلى ساعات." :
+        country === "BR" ? "PIX: ثوانٍ (مجاني)." :
+        "المحلي: نفس اليوم أو 24 ساعة. الدولي (SWIFT): 1–5 أيام عمل.",
+        c.currency === "EUR" ? "SEPA: 1 business day. Instant SEPA: seconds." :
+        country === "GB" ? "Faster Payments: instant." :
+        country === "IN" ? "IMPS/NEFT/UPI: minutes to hours." :
+        country === "BR" ? "PIX: seconds (free)." :
+        "Local: same day or within 24h. International SWIFT: 1–5 business days.",
+      ],
+      kyc: ["البنك يتحقق منك؛ نحن نحتاج فقط اسم المرسِل ورقم Reference من الإيصال.", "Your bank handles KYC; we only need sender name + reference from your receipt."],
+      safe: ["الأموال تنتقل بين بنكين معتمدين مباشرة، دون طرف وسيط يرى أرقامك.", "Funds move directly between regulated banks; no third party sees your details."],
+      refund: ["الاسترداد ممكن بتحويل عكسي؛ راسلنا بالرقم المرجعي.", "Refund by reverse transfer; email us with the reference."],
+    },
+    crypto: {
+      account: ["تحتاج محفظة (Trust Wallet / Exodus / Binance…).", "You need a wallet (Trust Wallet / Exodus / Binance…)."],
+      fees: ["رسوم شبكة فقط: سنتات على TRC20، ودولارات على ERC-20 حسب الازدحام.", "Network fees only: cents on TRC20, dollars on ERC-20 depending on congestion."],
+      min: [`1 ${currency} (تعادل)`, `1 ${currency} equivalent`],
+      max: ["لا يوجد سقف تقني.", "No technical ceiling."],
+      speed: ["من ثوانٍ إلى بضع دقائق حسب الشبكة.", "Seconds to a few minutes depending on network."],
+      kyc: ["لا نطلب هوية. المنصة التي تشتري منها قد تشترط KYC.", "We ask for no ID. Your exchange may require KYC on its side."],
+      safe: ["نستخدم عناوين مخصّصة لكل تبرّع لتسهيل التتبّع.", "We use dedicated addresses per donation for easy tracking."],
+      refund: ["الاسترداد يتم إلى نفس عنوان الإرسال عند الطلب.", "Refund is sent back to your originating address on request."],
+    },
+  };
+
+  const f = facts[payMethod];
+  const idx = isAr ? 0 : 1;
+
+  const contextLine = isAr
+    ? `الإجابات أدناه مخصّصة لـ ${countryName} ${c.flag} + ${methodName}${localHintText ? ` — ${localHintText}` : ""}`
+    : `Answers below are tailored to ${countryName} ${c.flag} + ${methodName}${localHintText ? ` — ${localHintText}` : ""}`;
+
+  const faqs: { q: string; a: string }[] = [
+    {
+      q: isAr ? `هل يلزمني حساب أو تسجيل لاستخدام ${methodName} في ${countryName}؟` : `Do I need an account to use ${methodName} in ${countryName}?`,
+      a: f.account[idx],
+    },
+    {
+      q: isAr ? `هل توجد رسوم على ${methodName}؟` : `Are there any fees on ${methodName}?`,
+      a: f.fees[idx],
+    },
+    {
+      q: isAr ? `ما الحد الأدنى والأقصى للتبرّع عبر ${methodName}؟` : `What's the minimum and maximum via ${methodName}?`,
+      a: (isAr ? "الحد الأدنى: " : "Minimum: ") + f.min[idx] + " · " + (isAr ? "الحد الأقصى: " : "Maximum: ") + f.max[idx],
+    },
+    {
+      q: isAr ? `كم يستغرق وصول التبرّع عبر ${methodName} في ${countryName}؟` : `How fast does ${methodName} settle in ${countryName}?`,
+      a: f.speed[idx],
+    },
+    {
+      q: isAr ? `هل سيُخصم المبلغ بعملة ${countryName} (${c.currency ?? currency})؟` : `Will I be charged in ${countryName}'s currency (${c.currency ?? currency})?`,
+      a: isAr
+        ? `نعم، الفوترة الفعلية تتم بعملتك المحلية (${c.currency ?? currency}) بسعر الصرف اليومي لمزوّد الدفع، دون رسوم تحويل إضافية منّا.`
+        : `Yes — you're actually billed in your local currency (${c.currency ?? currency}) at the processor's daily FX rate, with no extra conversion fee from us.`,
+    },
+    {
+      q: isAr ? `هل تطلبون بيانات هوية أو مستندات KYC؟` : `Do you require ID or KYC documents?`,
+      a: f.kyc[idx],
+    },
+    {
+      q: isAr ? `هل ${methodName} آمن لبياناتي؟` : `Is ${methodName} safe for my data?`,
+      a: f.safe[idx],
+    },
+    {
+      q: isAr ? `هل يمكنني استرداد التبرّع لاحقًا عبر ${methodName}؟` : `Can I get a refund later on ${methodName}?`,
+      a: f.refund[idx],
+    },
+    {
+      q: isAr ? "هل يمكنني التبرّع الشهري بنفس هذه الطريقة؟" : `Can I set up a monthly recurring donation on ${methodName}?`,
+      a: (payMethod === "bank_transfer"
+        ? [
+            "التحويل البنكي المتكرّر يحتاج إعدادًا يدويًا عبر بنكك (Standing Order). للراحة نوصي بالبطاقة أو PayPal للتبرّع الشهري.",
+            "Recurring bank transfers need a manual Standing Order at your bank. For convenience we recommend card or PayPal for monthly donations.",
+          ]
+        : [
+            "نعم، اختر «شهري» في نوع التبرّع؛ يُخصم المبلغ تلقائيًا كل شهر بنفس الوسيلة، ويمكنك الإيقاف من رابط داخل بريد التأكيد.",
+            `Yes — select 'Monthly' as the donation type; ${methodName} charges the same amount automatically each month, and you can cancel from a link inside your confirmation email.`,
+          ])[idx],
+    },
+    {
+      q: isAr ? "هل هذه صدقة جارية شرعًا؟ وهل أحصل على إيصال؟" : "Is this a valid Sadaqah Jariyah? Do I get a receipt?",
+      a: isAr
+        ? "نعم — التبرّع يُوجَّه لطباعة مصاحف وترجمة محتوى دعوي ودعم مسلمين جدد وموارد تعليم مستمرة، وهي من أوجه الوقف والصدقة الجارية. وتحصل فورًا على إيصال إلكتروني برقم مرجعي ونسخة إلى بريدك."
+        : "Yes — donations fund Qur'an printing, translation of da'wah content, support for new Muslims, and ongoing education — all recognized as Waqf / Sadaqah Jariyah. You instantly get an electronic receipt with a reference number, plus a copy in your email.",
+    },
+  ];
+
   return (
     <section aria-labelledby="pay-faq-title" className="mt-6 rounded-2xl border border-border/60 bg-card p-4 sm:p-5">
       <h3 id="pay-faq-title" className={`text-lg font-bold text-primary mb-1 flex items-center gap-2 ${arFont}`}>
         <span aria-hidden="true">❓</span>
         {isAr ? "أسئلة شائعة حول الدفع والتبرّع" : "Payment & Donation FAQ"}
       </h3>
-      <p className={`text-xs text-muted-foreground mb-2 ${arFont}`}>
-        {isAr
-          ? "إجابات مبسّطة عن أكثر ما يسأل عنه غير المسلمين والمتبرّعون الجدد."
-          : "Simple answers to the most common questions from non-Muslims and first-time donors."}
+      <p
+        key={`${country}-${payMethod}`}
+        className={`text-xs mb-2 rounded-md border border-gold/30 bg-gold/5 px-2 py-1.5 text-foreground/80 ${arFont}`}
+        aria-live="polite"
+      >
+        <span className="font-semibold text-gold">{isAr ? "مخصّص لك: " : "Tailored for you: "}</span>
+        {contextLine}
       </p>
       <p className={`text-[11px] text-muted-foreground/80 mb-3 ${arFont}`} role="note">
         <span aria-hidden="true">⌨️ </span>
@@ -1244,10 +1334,11 @@ function PayFAQ({ isAr, arFont }: { isAr: boolean; arFont: string }) {
           : "Keyboard: Tab to move focus, ↑/↓ to move between questions, Home/End for first/last, Enter or Space to expand/collapse."}
       </p>
       <Accordion
+        key={`${country}-${payMethod}`}
         type="single"
         collapsible
         className="w-full space-y-1"
-        aria-label={isAr ? "أسئلة شائعة حول الدفع" : "Payment FAQ"}
+        aria-label={isAr ? `أسئلة شائعة عن ${methodName} في ${countryName}` : `FAQ about ${methodName} in ${countryName}`}
       >
         {faqs.map((f, i) => (
           <AccordionItem key={i} value={`faq-${i}`}>
@@ -1263,8 +1354,8 @@ function PayFAQ({ isAr, arFont }: { isAr: boolean; arFont: string }) {
           </AccordionItem>
         ))}
       </Accordion>
-
     </section>
   );
 }
+
 
