@@ -14,6 +14,8 @@ const schema = z.object({
   email: z.string().trim().email().max(255).optional().or(z.literal("")),
   phone: phoneSchema.optional().or(z.literal("")),
   notify_channel: z.enum(["none", "sms", "whatsapp"]).default("none"),
+  notify_stages: z.array(z.enum(["pending", "confirmed", "allocated", "impact_reported"]))
+    .default(["pending", "confirmed", "allocated", "impact_reported"]),
   amount: z.number().positive().max(1_000_000),
   currency: z.enum(["USD", "EUR", "SAR", "EGP", "GBP", "AED"]).default("USD"),
   donation_type: z.enum(["waqf", "sadaqah_jariyah"]),
