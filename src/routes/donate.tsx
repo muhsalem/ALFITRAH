@@ -804,7 +804,7 @@ function DonatePage() {
     setLoading(true);
     try {
       const res = await submit({
-        data: { name, email, phone, notify_channel: notifyChannel, amount, currency, donation_type: type, purpose, payment_method: payMethod, lang, website },
+        data: { name, email, phone, notify_channel: notifyChannel, notify_stages: notifyStages, amount, currency, donation_type: type, purpose, payment_method: payMethod, lang, website },
       });
       setReceipt({ number: res.receipt_number, amount, currency, type, name, pay: payMethod, date: new Date().toISOString() });
       toast.success(t.ok);
