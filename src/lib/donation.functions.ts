@@ -213,3 +213,54 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
     if (upErr) return { ok: false as const, reason: "update_failed" as const };
     return { ok: true as const, action: "updated" as const };
   });
+
+// List SMS/WhatsApp notification attempts for a donation.
+// Verified with receipt_number, and email match when the donation has an email on file.
+const logsSchema = z.object({
+  receipt_number: z.string().trim().min(4).max(120),
+  email: z.string().trim().max(255).optional().or(z.literal("")),
+});
+
+export type DonationNotificationLog = {
+  id: string;
+  channel: "sms" | "whatsapp";
+  status: string;
+  to_masked: string | null;
+  success: boolean;
+  skipped: string | null;
+  error: string | null;
+  provider_status: number | null;
+  provider_sid: string | null;
+  created_at: string;
+};
+
+export const listDonationNotificationLogs = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => logsSchema.parse(data))
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    const { data: row, error } = await supabaseAdmin
+      .from("donations")
+      .select("receipt_number, donor_email")
+      .eq("receipt_number", data.receipt_number.trim())
+      .maybeSingle();
+    if (error || !row) return { ok: false as const, reason: "not_found" as const };
+
+    const emailOnFile = (row.donor_email as string | null) ?? null;
+    if (emailOnFile) {
+      const provided = (data.email ?? "").trim().toLowerCase();
+      if (!provided || provided !== emailOnFile.toLowerCase()) {
+        return { ok: false as const, reason: "email_mismatch" as const };
+      }
+    }
+
+    const { data: logs, error: logErr } = await supabaseAdmin
+      .from("donation_notification_logs")
+      .select("id, channel, status, to_masked, success, skipped, error, provider_status, provider_sid, created_at")
+      .eq("receipt_number", row.receipt_number)
+      .order("created_at", { ascending: false })
+      .limit(50);
+    if (logErr) return { ok: false as const, reason: "query_failed" as const };
+
+    return { ok: true as const, logs: (logs ?? []) as unknown as DonationNotificationLog[] };
+  });
