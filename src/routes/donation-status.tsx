@@ -1554,6 +1554,8 @@ function NotificationLog({
           cancelled: "Cancelled",
           paid: "Paid",
           failed: "Payment failed",
+          consent_withdrawn: "Consent withdrawn",
+          preferences_updated: "Preferences updated",
         } as Record<string, string>,
         skippedReasons: {
           invalid_phone: "Invalid phone number",
@@ -1561,6 +1563,8 @@ function NotificationLog({
           missing_from_number: "No sender number configured",
           same_status: "Status hadn't changed",
           stage_opted_out: "Stage disabled in your preferences",
+          consent_withdrawn: "Consent withdrawn — all notifications stopped",
+          preferences_updated: "Notification preferences updated",
         } as Record<string, string>,
       };
 
