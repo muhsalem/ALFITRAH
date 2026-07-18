@@ -924,6 +924,22 @@ function DonatePage() {
                         : `⚠️ ${sel.en} is not common in ${c.name.en}. Try Card, Bank Transfer, or Crypto instead.`}
                     </p>
                   )}
+
+                  <div className="mt-2 rounded-lg bg-background/60 border border-border/50 p-3">
+                    <div className={`text-[12px] font-semibold text-primary mb-2 flex items-center gap-2 ${arFont}`}>
+                      <span>📋</span>
+                      <span>{isAr ? "كيف تستخدم هذه الطريقة؟" : "How to use this method?"}</span>
+                    </div>
+                    <ol className={`text-[12px] leading-relaxed text-foreground/85 space-y-1 ${isAr ? "pr-5" : "pl-5"} list-decimal ${arFont}`}>
+                      {(isAr ? sel.stepsAr : sel.stepsEn).map((step, i) => (
+                        <li key={i}>{step}</li>
+                      ))}
+                    </ol>
+                    <div className={`mt-2 text-[11px] rounded-md bg-gold/10 border border-gold/30 px-2 py-1.5 text-foreground/80 ${arFont}`}>
+                      <span className="font-semibold text-gold">{isAr ? "مثال جاهز:" : "Ready example:"} </span>
+                      {isAr ? sel.sampleAr : sel.sampleEn}
+                    </div>
+                  </div>
                 </div>
               );
             })()}
