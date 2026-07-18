@@ -45,7 +45,7 @@ export const Route = createFileRoute("/donate")({
 });
 
 type DonationType = "waqf" | "sadaqah_jariyah";
-type Currency = "USD" | "EUR" | "SAR" | "EGP" | "GBP" | "AED";
+type Currency = "USD" | "EUR" | "GBP" | "SAR" | "AED" | "EGP" | "TRY" | "IDR" | "PKR" | "INR" | "MYR" | "NGN" | "KES" | "JPY" | "CNY" | "KRW" | "CAD" | "AUD";
 type PayMethod = "card" | "paypal" | "bank_transfer" | "apple_pay" | "google_pay" | "crypto";
 type Lang = "ar" | "en";
 
@@ -57,6 +57,95 @@ const PAY_METHODS: { id: PayMethod; ar: string; en: string; icon: string }[] = [
   { id: "bank_transfer", ar: "تحويل بنكي", en: "Bank Transfer", icon: "🏦" },
   { id: "crypto", ar: "عملات رقمية", en: "Crypto", icon: "₿" },
 ];
+
+// Approximate FX rates: units of currency per 1 USD (updated 2026-07, static reference only)
+const RATES: Record<Currency, number> = {
+  USD: 1, EUR: 0.92, GBP: 0.78, SAR: 3.75, AED: 3.67, EGP: 48.5,
+  TRY: 33, IDR: 16250, PKR: 278, INR: 84, MYR: 4.7, NGN: 1580,
+  KES: 129, JPY: 156, CNY: 7.2, KRW: 1370, CAD: 1.36, AUD: 1.5,
+};
+const CURRENCIES = Object.keys(RATES) as Currency[];
+
+// Sensible preset ladders per currency (native units)
+const PRESETS: Partial<Record<Currency, number[]>> = {
+  USD: [10, 25, 50, 100, 500, 1000],
+  EUR: [10, 25, 50, 100, 500, 1000],
+  GBP: [10, 25, 50, 100, 500, 1000],
+  CAD: [10, 25, 50, 100, 500, 1000],
+  AUD: [10, 25, 50, 100, 500, 1000],
+  SAR: [25, 50, 100, 250, 500, 1000],
+  AED: [25, 50, 100, 250, 500, 1000],
+  EGP: [100, 250, 500, 1000, 2500, 5000],
+  TRY: [100, 250, 500, 1000, 2500, 5000],
+  IDR: [50000, 100000, 250000, 500000, 1000000, 2500000],
+  PKR: [500, 1000, 2500, 5000, 10000, 25000],
+  INR: [200, 500, 1000, 2500, 5000, 10000],
+  MYR: [25, 50, 100, 250, 500, 1000],
+  NGN: [1000, 2500, 5000, 10000, 25000, 50000],
+  KES: [500, 1000, 2500, 5000, 10000, 25000],
+  JPY: [1000, 2500, 5000, 10000, 25000, 50000],
+  CNY: [50, 100, 250, 500, 1000, 2500],
+  KRW: [10000, 25000, 50000, 100000, 250000, 500000],
+};
+
+// Timezone / language → default currency
+const TZ_CURRENCY: Record<string, Currency> = {
+  "Asia/Riyadh": "SAR", "Asia/Mecca": "SAR",
+  "Asia/Dubai": "AED", "Asia/Muscat": "AED", "Asia/Qatar": "AED", "Asia/Bahrain": "AED", "Asia/Kuwait": "AED",
+  "Africa/Cairo": "EGP",
+  "Europe/Istanbul": "TRY",
+  "Asia/Jakarta": "IDR", "Asia/Makassar": "IDR", "Asia/Jayapura": "IDR",
+  "Asia/Karachi": "PKR",
+  "Asia/Kolkata": "INR", "Asia/Calcutta": "INR",
+  "Asia/Kuala_Lumpur": "MYR", "Asia/Singapore": "MYR",
+  "Africa/Lagos": "NGN",
+  "Africa/Nairobi": "KES",
+  "Asia/Tokyo": "JPY",
+  "Asia/Shanghai": "CNY", "Asia/Hong_Kong": "CNY",
+  "Asia/Seoul": "KRW",
+  "America/Toronto": "CAD", "America/Vancouver": "CAD",
+  "Australia/Sydney": "AUD", "Australia/Melbourne": "AUD",
+  "Europe/London": "GBP",
+};
+
+function detectCurrency(lang: Lang): Currency {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (tz && TZ_CURRENCY[tz]) return TZ_CURRENCY[tz];
+    const locale = (navigator.language || "").toLowerCase();
+    if (locale.includes("-sa")) return "SAR";
+    if (locale.includes("-ae")) return "AED";
+    if (locale.includes("-eg")) return "EGP";
+    if (locale.includes("-gb")) return "GBP";
+    if (locale.includes("-tr") || locale.startsWith("tr")) return "TRY";
+    if (locale.includes("-id") || locale.startsWith("id")) return "IDR";
+    if (locale.includes("-pk") || locale.startsWith("ur")) return "PKR";
+    if (locale.includes("-in") || locale.startsWith("hi")) return "INR";
+    if (locale.includes("-my")) return "MYR";
+    if (locale.includes("-ng")) return "NGN";
+    if (locale.includes("-ke") || locale.startsWith("sw")) return "KES";
+    if (locale.startsWith("ja")) return "JPY";
+    if (locale.startsWith("zh")) return "CNY";
+    if (locale.startsWith("ko")) return "KRW";
+    if (locale.startsWith("fr") || locale.startsWith("de") || locale.startsWith("es") || locale.startsWith("pt") || locale.startsWith("it")) return "EUR";
+  } catch {}
+  return lang === "ar" ? "SAR" : "USD";
+}
+
+function fmt(amount: number, currency: Currency, lang: Lang) {
+  try {
+    return new Intl.NumberFormat(lang === "ar" ? "ar" : "en", {
+      style: "currency", currency, maximumFractionDigits: ["JPY","KRW","IDR"].includes(currency) ? 0 : 2,
+    }).format(amount);
+  } catch {
+    return `${amount.toFixed(2)} ${currency}`;
+  }
+}
+
+function convert(amount: number, from: Currency, to: Currency) {
+  const usd = amount / RATES[from];
+  return usd * RATES[to];
+}
 
 const T = {
   ar: {
