@@ -963,6 +963,70 @@ function DonatePage() {
             </div>
           </div>
 
+          <div className="rounded-xl border border-border/60 bg-muted/20 p-4">
+            <div className="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <Label htmlFor="phone" className={`block font-semibold ${arFont}`}>
+                  {isAr ? "رقم الهاتف" : "Phone number"}{" "}
+                  <span className="text-xs text-muted-foreground">
+                    {isAr ? "(اختياري — لتحديثات فورية)" : "(optional — for live updates)"}
+                  </span>
+                </Label>
+                <p className={`text-[11px] text-muted-foreground mt-1 ${arFont}`}>
+                  {isAr
+                    ? "سنرسل لك إشعارًا عند كل مرحلة: بانتظار الدفع، تأكيد، توجيه للمشروع، تقرير الأثر."
+                    : "You'll get a note at every stage: pending, confirmed, allocated, and when the impact report is out."}
+                </p>
+              </div>
+            </div>
+            <div className="grid md:grid-cols-2 gap-3">
+              <Input
+                id="phone"
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+201234567890"
+                dir="ltr"
+                inputMode="tel"
+                autoComplete="tel"
+              />
+              <div className="flex items-center gap-2" role="radiogroup" aria-label={isAr ? "قناة التحديثات" : "Update channel"}>
+                {(["none", "sms", "whatsapp"] as const).map((c) => {
+                  const active = notifyChannel === c;
+                  const label = c === "none"
+                    ? (isAr ? "بدون" : "None")
+                    : c === "sms"
+                    ? "SMS"
+                    : "WhatsApp";
+                  return (
+                    <button
+                      key={c}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setNotifyChannel(c)}
+                      className={`flex-1 rounded-full border px-3 py-2 text-sm font-semibold transition ${
+                        active
+                          ? "border-gold bg-gold-gradient text-white shadow-elegant"
+                          : "border-border bg-card text-muted-foreground hover:text-primary hover:border-gold/60"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            {phone && notifyChannel !== "none" && (
+              <p className={`text-[11px] text-gold mt-2 ${arFont}`}>
+                {isAr
+                  ? `سنرسل التحديثات عبر ${notifyChannel === "whatsapp" ? "واتساب" : "الرسائل النصية"}.`
+                  : `We'll send updates via ${notifyChannel === "whatsapp" ? "WhatsApp" : "SMS"}.`}
+              </p>
+            )}
+          </div>
+
+
           <div>
             <Label htmlFor="purpose" className={`mb-2 block ${arFont}`}>
               {t.purpose} <span className="text-xs text-muted-foreground">{t.purposeHint}</span>
