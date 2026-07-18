@@ -41,6 +41,7 @@ import { Route as JudaismIslamRouteImport } from './routes/judaism-islam'
 import { Route as JourneyRouteImport } from './routes/journey'
 import { Route as JihadRouteImport } from './routes/jihad'
 import { Route as JaRouteImport } from './routes/ja'
+import { Route as ImpactRouteImport } from './routes/impact'
 import { Route as IdRouteImport } from './routes/id'
 import { Route as HinduismIslamRouteImport } from './routes/hinduism-islam'
 import { Route as HiRouteImport } from './routes/hi'
@@ -284,6 +285,11 @@ const JihadRoute = JihadRouteImport.update({
 const JaRoute = JaRouteImport.update({
   id: '/ja',
   path: '/ja',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImpactRoute = ImpactRouteImport.update({
+  id: '/impact',
+  path: '/impact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IdRoute = IdRouteImport.update({
@@ -732,6 +738,7 @@ export interface FileRoutesByFullPath {
   '/hi': typeof HiRouteWithChildren
   '/hinduism-islam': typeof HinduismIslamRoute
   '/id': typeof IdRoute
+  '/impact': typeof ImpactRoute
   '/ja': typeof JaRouteWithChildren
   '/jihad': typeof JihadRoute
   '/journey': typeof JourneyRoute
@@ -850,6 +857,7 @@ export interface FileRoutesByTo {
   '/hi': typeof HiRouteWithChildren
   '/hinduism-islam': typeof HinduismIslamRoute
   '/id': typeof IdRoute
+  '/impact': typeof ImpactRoute
   '/ja': typeof JaRouteWithChildren
   '/jihad': typeof JihadRoute
   '/journey': typeof JourneyRoute
@@ -969,6 +977,7 @@ export interface FileRoutesById {
   '/hi': typeof HiRouteWithChildren
   '/hinduism-islam': typeof HinduismIslamRoute
   '/id': typeof IdRoute
+  '/impact': typeof ImpactRoute
   '/ja': typeof JaRouteWithChildren
   '/jihad': typeof JihadRoute
   '/journey': typeof JourneyRoute
@@ -1089,6 +1098,7 @@ export interface FileRouteTypes {
     | '/hi'
     | '/hinduism-islam'
     | '/id'
+    | '/impact'
     | '/ja'
     | '/jihad'
     | '/journey'
@@ -1207,6 +1217,7 @@ export interface FileRouteTypes {
     | '/hi'
     | '/hinduism-islam'
     | '/id'
+    | '/impact'
     | '/ja'
     | '/jihad'
     | '/journey'
@@ -1325,6 +1336,7 @@ export interface FileRouteTypes {
     | '/hi'
     | '/hinduism-islam'
     | '/id'
+    | '/impact'
     | '/ja'
     | '/jihad'
     | '/journey'
@@ -1444,6 +1456,7 @@ export interface RootRouteChildren {
   HiRoute: typeof HiRouteWithChildren
   HinduismIslamRoute: typeof HinduismIslamRoute
   IdRoute: typeof IdRoute
+  ImpactRoute: typeof ImpactRoute
   JaRoute: typeof JaRouteWithChildren
   JihadRoute: typeof JihadRoute
   JourneyRoute: typeof JourneyRoute
@@ -1711,6 +1724,13 @@ declare module '@tanstack/react-router' {
       path: '/ja'
       fullPath: '/ja'
       preLoaderRoute: typeof JaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/impact': {
+      id: '/impact'
+      path: '/impact'
+      fullPath: '/impact'
+      preLoaderRoute: typeof ImpactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/id': {
@@ -2512,6 +2532,7 @@ const rootRouteChildren: RootRouteChildren = {
   HiRoute: HiRouteWithChildren,
   HinduismIslamRoute: HinduismIslamRoute,
   IdRoute: IdRoute,
+  ImpactRoute: ImpactRoute,
   JaRoute: JaRouteWithChildren,
   JihadRoute: JihadRoute,
   JourneyRoute: JourneyRoute,
