@@ -1034,3 +1034,117 @@ function Row({ k, v, mono, numeric }: { k: string; v: string; mono?: boolean; nu
     </div>
   );
 }
+
+function PayFAQ({ isAr, arFont }: { isAr: boolean; arFont: string }) {
+  const faqs = isAr
+    ? [
+        {
+          q: "هل يلزمني حساب بنكي أو تسجيل مسبق؟",
+          a: "لا يلزم إنشاء حساب على المنصة للتبرّع. البطاقة الائتمانية/المدينة تعمل مباشرة، ومحافظ مثل Apple Pay وGoogle Pay وPayPal تكفي بحساباتها المعتادة. التحويل البنكي وحده يتطلب حسابًا في بلدك ترسل منه، والعملات الرقمية تحتاج محفظة (Trust Wallet/Exodus/Binance…).",
+        },
+        {
+          q: "هل هناك رسوم على التبرّع؟",
+          a: "لا نأخذ أي عمولة. مزوّد الدفع قد يخصم رسوم شبكة صغيرة تختلف بحسب الوسيلة: البطاقات ≈ 1.5–3٪ + رسوم صغيرة، Apple/Google Pay مثل البطاقة، PayPal ≈ 3.4٪ + رسم ثابت، التحويل البنكي المحلي غالبًا مجاني أو رسم رمزي، التحويل الدولي (SWIFT) قد يصل إلى 10–30 دولار، والعملات الرقمية رسوم شبكة فقط (سنتات على TRC20).",
+        },
+        {
+          q: "هل هناك حد أدنى أو أقصى للتحويل؟",
+          a: "الحد الأدنى على المنصة 1 وحدة عملة (1 USD/EUR/SAR…). البطاقات والمحافظ الرقمية تسمح عادة حتى 5,000–10,000 دولار للعملية الواحدة. التحويل البنكي بلا حد أقصى عمليًا لكنه قد يستدعي مستندات KYC فوق مبلغ معيّن في بلدك. العملات الرقمية بلا سقف تقني.",
+        },
+        {
+          q: "كم يستغرق وصول التبرّع؟",
+          a: "البطاقات والمحافظ الرقمية وPayPal: فوري (ثوانٍ). التحويل البنكي المحلي: نفس اليوم أو خلال 24 ساعة. التحويل الدولي (SWIFT): 1–5 أيام عمل. العملات الرقمية: من ثوانٍ إلى بضع دقائق حسب الشبكة.",
+        },
+        {
+          q: "هل يمكن التبرّع بأي عملة؟",
+          a: "نعم. تختار عملتك من القائمة، ونعرض تحويلًا تقريبيًا. الفوترة الفعلية تتم بعملتك المحلية عبر مزوّد الدفع بسعر الصرف اليومي، دون رسوم تحويل إضافية من طرفنا.",
+        },
+        {
+          q: "هل بياناتي وبطاقتي آمنة؟",
+          a: "نحن لا نخزّن أرقام البطاقات إطلاقًا. جميع الدفعات تمر عبر مزوّدين معتمدين (PCI-DSS Level 1) بتشفير TLS. لا نطلب رقم هوية أو معلومات حساسة، فقط اسمك وبريدك لإرسال الإيصال.",
+        },
+        {
+          q: "هل هذه صدقة جارية شرعًا؟",
+          a: "نعم — التبرّع يُوجَّه لطباعة مصاحف، ترجمة محتوى دعوي، دعم مسلمين جدد وموارد تعليم مستمرة. هذه من أوجه الوقف والصدقة الجارية التي يستمر أجرها بإذن الله بعد وفاة المتبرّع.",
+        },
+        {
+          q: "هل أحصل على إيصال؟ وهل يخصم من الضرائب؟",
+          a: "تحصل على إيصال إلكتروني فوري بعد التبرّع مع رقم مرجعي، ونسخة على بريدك. الخصم الضريبي يعتمد على قوانين بلدك — نوفّر عند الطلب إفادة رسمية للمانحين في الدول التي تعترف بالمنظمات الخيرية الدولية.",
+        },
+        {
+          q: "هل يمكنني التبرّع بشكل شهري متكرر؟",
+          a: "نعم، يمكنك اختيار «شهري» في نوع التبرّع. تُخصم القيمة تلقائيًا كل شهر بنفس الوسيلة، ويمكنك الإيقاف في أي وقت من رابط داخل بريد التأكيد.",
+        },
+        {
+          q: "هل يمكنني التبرّع باسم شخص متوفى؟",
+          a: "نعم، اكتب اسمه في حقل «الغرض/الملاحظة» ليُسجَّل ضمن الوقف باسمه، ويصل إليك إيصال يذكر ذلك. نية النية عليك وأجر السعي بإذن الله يشمله.",
+        },
+      ]
+    : [
+        {
+          q: "Do I need an account or prior registration?",
+          a: "No account is required on our platform. Credit/debit cards work directly, and wallets like Apple Pay, Google Pay, and PayPal use your existing accounts. Only bank transfers need a bank account in your country to send from; crypto needs a wallet (Trust Wallet, Exodus, Binance…).",
+        },
+        {
+          q: "Are there any fees?",
+          a: "We take zero commission. Payment processors may charge small network fees that vary by method: cards ≈ 1.5–3% + small fixed fee, Apple/Google Pay same as card, PayPal ≈ 3.4% + fixed fee, local bank transfer usually free or minimal, international SWIFT $10–$30, crypto only network fees (cents on TRC20).",
+        },
+        {
+          q: "Is there a minimum or maximum amount?",
+          a: "Minimum on the platform is 1 unit (1 USD/EUR/SAR…). Cards and digital wallets typically allow up to $5,000–$10,000 per transaction. Bank transfers have no practical cap but may require KYC docs above a threshold in your country. Crypto has no technical ceiling.",
+        },
+        {
+          q: "How long does the donation take to arrive?",
+          a: "Cards, digital wallets, and PayPal: instant (seconds). Local bank transfer: same day or within 24 hours. International SWIFT: 1–5 business days. Crypto: seconds to a few minutes depending on the network.",
+        },
+        {
+          q: "Can I donate in any currency?",
+          a: "Yes. Pick your currency from the list and we show an approximate conversion. Actual billing happens in your local currency through the processor at the daily FX rate, with no extra conversion fee from us.",
+        },
+        {
+          q: "Is my card and personal data safe?",
+          a: "We never store card numbers. All payments go through certified processors (PCI-DSS Level 1) with TLS encryption. We don't ask for national ID or sensitive info — only your name and email to send the receipt.",
+        },
+        {
+          q: "Is this a valid Sadaqah Jariyah (ongoing charity)?",
+          a: "Yes — donations fund Qur'an printing, translation of da'wah content, support for new Muslims, and ongoing educational resources. These are recognized forms of Waqf and Sadaqah Jariyah whose reward continues, by Allah's permission, after the donor's death.",
+        },
+        {
+          q: "Do I get a receipt? Is it tax-deductible?",
+          a: "You receive an instant electronic receipt with a reference number, plus a copy in your email. Tax deductibility depends on your country's laws — on request we can provide an official donor statement for jurisdictions that recognize international charities.",
+        },
+        {
+          q: "Can I set up a monthly recurring donation?",
+          a: "Yes — select 'Monthly' as the donation type. The same amount is charged automatically each month using the same method, and you can cancel anytime from a link inside your confirmation email.",
+        },
+        {
+          q: "Can I donate on behalf of a deceased person?",
+          a: "Yes — write their name in the 'Purpose/Note' field so it is registered in their name within the endowment, and your receipt will reflect it. The intention is yours, and by Allah's permission the reward of the effort reaches them.",
+        },
+      ];
+  return (
+    <section aria-labelledby="pay-faq-title" className="mt-6 rounded-2xl border border-border/60 bg-card p-4 sm:p-5">
+      <h3 id="pay-faq-title" className={`text-lg font-bold text-primary mb-1 flex items-center gap-2 ${arFont}`}>
+        <span aria-hidden="true">❓</span>
+        {isAr ? "أسئلة شائعة حول الدفع والتبرّع" : "Payment & Donation FAQ"}
+      </h3>
+      <p className={`text-xs text-muted-foreground mb-3 ${arFont}`}>
+        {isAr
+          ? "إجابات مبسّطة عن أكثر ما يسأل عنه غير المسلمين والمتبرّعون الجدد."
+          : "Simple answers to the most common questions from non-Muslims and first-time donors."}
+      </p>
+      <Accordion type="single" collapsible className="w-full">
+        {faqs.map((f, i) => (
+          <AccordionItem key={i} value={`faq-${i}`}>
+            <AccordionTrigger className={`text-start text-sm font-semibold ${arFont}`}>
+              {f.q}
+            </AccordionTrigger>
+            <AccordionContent className={`text-sm text-foreground/80 leading-relaxed ${arFont}`}>
+              {f.a}
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </section>
+  );
+}
+
