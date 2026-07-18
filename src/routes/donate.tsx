@@ -49,13 +49,49 @@ type Currency = "USD" | "EUR" | "GBP" | "SAR" | "AED" | "EGP" | "TRY" | "IDR" | 
 type PayMethod = "card" | "paypal" | "bank_transfer" | "apple_pay" | "google_pay" | "crypto";
 type Lang = "ar" | "en";
 
-const PAY_METHODS: { id: PayMethod; ar: string; en: string; icon: string }[] = [
-  { id: "card", ar: "بطاقة ائتمان/خصم", en: "Credit / Debit Card", icon: "💳" },
-  { id: "paypal", ar: "باي بال", en: "PayPal", icon: "🅿️" },
-  { id: "apple_pay", ar: "Apple Pay", en: "Apple Pay", icon: "" },
-  { id: "google_pay", ar: "Google Pay", en: "Google Pay", icon: "G" },
-  { id: "bank_transfer", ar: "تحويل بنكي", en: "Bank Transfer", icon: "🏦" },
-  { id: "crypto", ar: "عملات رقمية", en: "Crypto", icon: "₿" },
+const PAY_METHODS: { id: PayMethod; ar: string; en: string; icon: string; descAr: string; descEn: string; examplesAr: string; examplesEn: string }[] = [
+  {
+    id: "card", ar: "بطاقة ائتمان/خصم", en: "Credit / Debit Card", icon: "💳",
+    descAr: "الأسرع عالميًا: أدخل رقم البطاقة وتاريخ الانتهاء وCVV. يعمل بأي عملة تقريبًا ويحوّلها بنكك تلقائيًا.",
+    descEn: "Fastest worldwide: enter card number, expiry and CVV. Works in almost any currency; your bank converts automatically.",
+    examplesAr: "🇺🇸 Visa/Mastercard · 🇬🇧 Barclaycard · 🇩🇪 Girocard/Visa · 🇯🇵 JCB · 🇮🇳 RuPay/Visa",
+    examplesEn: "🇺🇸 Visa/Mastercard · 🇬🇧 Barclaycard · 🇩🇪 Girocard/Visa · 🇯🇵 JCB · 🇮🇳 RuPay/Visa",
+  },
+  {
+    id: "paypal", ar: "باي بال", en: "PayPal", icon: "🅿️",
+    descAr: "ادفع بحسابك في PayPal دون كشف بيانات بطاقتك. مثالي إن لم تكن تملك بطاقة دولية.",
+    descEn: "Pay from your PayPal balance or linked bank without sharing card details. Great if you don't have an international card.",
+    examplesAr: "🇺🇸 الولايات المتحدة · 🇨🇦 كندا · 🇬🇧 المملكة المتحدة · 🇦🇺 أستراليا · 🇩🇪 ألمانيا · 🇫🇷 فرنسا",
+    examplesEn: "🇺🇸 USA · 🇨🇦 Canada · 🇬🇧 UK · 🇦🇺 Australia · 🇩🇪 Germany · 🇫🇷 France",
+  },
+  {
+    id: "apple_pay", ar: "Apple Pay", en: "Apple Pay", icon: "",
+    descAr: "على iPhone/iPad/Mac: انقر مرة واحدة وأكد ببصمتك أو Face ID. لا تحتاج لإدخال أي بيانات.",
+    descEn: "On iPhone/iPad/Mac: one tap + Face ID / Touch ID. No card details to type.",
+    examplesAr: "🇺🇸 · 🇬🇧 · 🇦🇪 · 🇸🇦 · 🇯🇵 · 🇸🇬 · 🇨🇦 (يتطلب جهاز Apple)",
+    examplesEn: "🇺🇸 · 🇬🇧 · 🇦🇪 · 🇸🇦 · 🇯🇵 · 🇸🇬 · 🇨🇦 (requires an Apple device)",
+  },
+  {
+    id: "google_pay", ar: "Google Pay", en: "Google Pay", icon: "G",
+    descAr: "على هواتف Android: اختر البطاقة المحفوظة وأكد بقفل الشاشة. سريع وآمن.",
+    descEn: "On Android phones: pick a saved card and confirm with your screen lock. Fast and secure.",
+    examplesAr: "🇺🇸 · 🇮🇳 (UPI) · 🇬🇧 · 🇩🇪 · 🇧🇷 · 🇸🇬",
+    examplesEn: "🇺🇸 · 🇮🇳 (UPI) · 🇬🇧 · 🇩🇪 · 🇧🇷 · 🇸🇬",
+  },
+  {
+    id: "bank_transfer", ar: "تحويل بنكي", en: "Bank Transfer", icon: "🏦",
+    descAr: "الأنسب للمبالغ الكبيرة أو الوقف. سنرسل لك IBAN/SWIFT عبر البريد بعد الإرسال.",
+    descEn: "Best for larger gifts or Waqf. We'll email you the IBAN / SWIFT / local account after you submit.",
+    examplesAr: "🇪🇺 SEPA (أوروبا) · 🇬🇧 Faster Payments · 🇺🇸 ACH/Wire · 🇸🇦🇦🇪 IBAN · 🇯🇵 Furikomi · 🇮🇳 NEFT/IMPS",
+    examplesEn: "🇪🇺 SEPA (EU) · 🇬🇧 Faster Payments · 🇺🇸 ACH/Wire · 🇸🇦🇦🇪 IBAN · 🇯🇵 Furikomi · 🇮🇳 NEFT/IMPS",
+  },
+  {
+    id: "crypto", ar: "عملات رقمية", en: "Crypto", icon: "₿",
+    descAr: "متاح عالميًا حتى في الدول التي لا تدعمها البطاقات. سنرسل لك عنوان محفظة مخصص لطلبك.",
+    descEn: "Works globally, even where cards aren't supported. We'll email a dedicated wallet address for your donation.",
+    examplesAr: "₿ Bitcoin (BTC) · Ξ Ethereum (ETH) · ₮ USDT (TRC20/ERC20) · USDC",
+    examplesEn: "₿ Bitcoin (BTC) · Ξ Ethereum (ETH) · ₮ USDT (TRC20/ERC20) · USDC",
+  },
 ];
 
 // Approximate FX rates: units of currency per 1 USD (updated 2026-07, static reference only)
@@ -480,12 +516,31 @@ function DonatePage() {
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
               {PAY_METHODS.map((m) => (
                 <button type="button" key={m.id} onClick={() => setPayMethod(m.id)}
-                  className={`flex items-center gap-2 px-3 py-3 rounded-xl border-2 text-sm transition ${payMethod === m.id ? "border-gold bg-gold/10 text-primary" : "border-border hover:border-gold/50"}`}>
-                  <span className="text-lg">{m.icon}</span>
-                  <span className={`font-semibold ${arFont}`}>{isAr ? m.ar : m.en}</span>
+                  className={`flex flex-col items-start gap-1 px-3 py-3 rounded-xl border-2 text-sm transition text-start ${payMethod === m.id ? "border-gold bg-gold/10 text-primary" : "border-border hover:border-gold/50"}`}>
+                  <span className="flex items-center gap-2">
+                    <span className="text-lg">{m.icon}</span>
+                    <span className={`font-semibold ${arFont}`}>{isAr ? m.ar : m.en}</span>
+                  </span>
+                  <span className={`text-[11px] leading-snug text-muted-foreground ${arFont}`}>{isAr ? m.descAr : m.descEn}</span>
                 </button>
               ))}
             </div>
+            {(() => {
+              const sel = PAY_METHODS.find((p) => p.id === payMethod);
+              if (!sel) return null;
+              return (
+                <div className="mt-3 rounded-xl border border-gold/30 bg-gold/5 p-3 space-y-1">
+                  <div className={`text-xs font-semibold text-primary ${arFont}`}>
+                    {sel.icon} {isAr ? sel.ar : sel.en}
+                  </div>
+                  <p className={`text-xs text-muted-foreground leading-relaxed ${arFont}`}>{isAr ? sel.descAr : sel.descEn}</p>
+                  <p className="text-[11px] text-muted-foreground" dir="ltr">
+                    <span className={`font-semibold ${arFont}`} dir={isAr ? "rtl" : "ltr"}>{isAr ? "أمثلة الدول: " : "Country examples: "}</span>
+                    {isAr ? sel.examplesAr : sel.examplesEn}
+                  </p>
+                </div>
+              );
+            })()}
             <p className={`text-[11px] text-muted-foreground mt-2 ${arFont}`}>{t.payNote}</p>
           </div>
 
