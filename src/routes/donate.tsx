@@ -1095,7 +1095,7 @@ function DonatePage() {
             <p id="pay-note" className={`text-[11px] text-muted-foreground mt-2 ${arFont}`}>{t.payNote}</p>
           </fieldset>
 
-          <PayFAQ isAr={isAr} arFont={arFont} />
+          <PayFAQ isAr={isAr} arFont={arFont} country={country} payMethod={payMethod} currency={currency} />
 
 
           <input type="text" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off"
