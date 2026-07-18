@@ -187,6 +187,12 @@ const T = {
     close: "إغلاق",
     copy: "نسخ الاقتباس",
     copied: "تم النسخ",
+    checking: "جارٍ التحقّق…",
+    reachable: "الرابط متاح",
+    unreachable: "الرابط غير متاح حاليًّا",
+    unreachableDesc:
+      "تعذّر الوصول إلى هذا المصدر الآن. قد تكون المشكلة مؤقّتة أو أنّ الموقع محجوب في بلدك — جرّب لاحقًا أو تواصل معنا للإبلاغ.",
+    recheck: "إعادة الفحص",
   },
   en: {
     eyebrow: "TRUSTED SOURCES",
@@ -202,6 +208,12 @@ const T = {
     close: "Close",
     copy: "Copy citation",
     copied: "Copied",
+    checking: "Checking…",
+    reachable: "Link is reachable",
+    unreachable: "Link is currently unreachable",
+    unreachableDesc:
+      "We couldn't reach this source right now. It may be temporary or blocked in your region — try again later or let us know.",
+    recheck: "Re-check",
   },
 } as const;
 
