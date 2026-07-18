@@ -541,6 +541,7 @@ function DonatePage() {
   const [email, setEmail] = useState("");
   const [purpose, setPurpose] = useState("");
   const [payMethod, setPayMethod] = useState<PayMethod>("card");
+  const [country, setCountry] = useState<CountryCode>("OTHER");
   const [website, setWebsite] = useState("");
   const [loading, setLoading] = useState(false);
   const [receipt, setReceipt] = useState<{ number: string; amount: number; currency: string; type: DonationType; name: string; pay: PayMethod; date: string } | null>(null);
