@@ -196,7 +196,13 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
     if (data.action === "unsubscribe") {
       const { error: upErr } = await supabaseAdmin
         .from("donations")
-        .update({ notify_channel: "none", donor_phone: null, last_notified_status: null })
+        .update({
+          notify_channel: "none",
+          donor_phone: null,
+          last_notified_status: null,
+          whatsapp_opt_in_at: null,
+          whatsapp_opt_in_source: null,
+        })
         .eq("receipt_number", row.receipt_number);
       if (upErr) return { ok: false as const, reason: "update_failed" as const };
       return { ok: true as const, action: "unsubscribed" as const };
