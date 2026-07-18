@@ -43,7 +43,11 @@ export const submitDonation = createServerFn({ method: "POST" })
     const receipt_number = makeReceipt();
 
     const phone = data.phone ? String(data.phone) : null;
-    const channel = phone && data.notify_channel !== "none" ? data.notify_channel : "none";
+    let channel = phone && data.notify_channel !== "none" ? data.notify_channel : "none";
+    // WhatsApp channel requires explicit opt-in — silently downgrade to none if missing.
+    if (channel === "whatsapp" && !data.whatsapp_opt_in) channel = "none";
+    const whatsappOptInAt =
+      channel === "whatsapp" && data.whatsapp_opt_in ? new Date().toISOString() : null;
     // Dedupe + keep only the 4 timeline stages
     const stages = Array.from(new Set(data.notify_stages)).filter(
       (s): s is "pending" | "confirmed" | "allocated" | "impact_reported" =>
@@ -57,6 +61,8 @@ export const submitDonation = createServerFn({ method: "POST" })
       donor_phone: phone,
       notify_channel: channel,
       notify_stages: stages,
+      whatsapp_opt_in_at: whatsappOptInAt,
+      whatsapp_opt_in_source: whatsappOptInAt ? "donate_form" : null,
       amount: data.amount,
       currency: data.currency,
       donation_type: data.donation_type,
@@ -82,6 +88,7 @@ export const submitDonation = createServerFn({ method: "POST" })
           status: "pending",
           receipt_number,
           lang: data.lang,
+          whatsapp_opt_in_at: whatsappOptInAt,
         });
         if (r.sent) {
           await supabaseAdmin
