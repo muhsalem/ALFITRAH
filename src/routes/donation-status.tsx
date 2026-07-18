@@ -237,6 +237,8 @@ function DonationStatusPage() {
         if (silent && prevStatus && newStatus && prevStatus !== newStatus) {
           setStatusChanged(true);
           setTimeout(() => setStatusChanged(false), 4000);
+          // Fire-and-forget SMS/WhatsApp notification (server-side idempotent)
+          notify({ data: { receipt_number: refValue.trim() } }).catch(() => {});
         }
         return res;
       });
