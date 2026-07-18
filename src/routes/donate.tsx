@@ -516,12 +516,31 @@ function DonatePage() {
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
               {PAY_METHODS.map((m) => (
                 <button type="button" key={m.id} onClick={() => setPayMethod(m.id)}
-                  className={`flex items-center gap-2 px-3 py-3 rounded-xl border-2 text-sm transition ${payMethod === m.id ? "border-gold bg-gold/10 text-primary" : "border-border hover:border-gold/50"}`}>
-                  <span className="text-lg">{m.icon}</span>
-                  <span className={`font-semibold ${arFont}`}>{isAr ? m.ar : m.en}</span>
+                  className={`flex flex-col items-start gap-1 px-3 py-3 rounded-xl border-2 text-sm transition text-start ${payMethod === m.id ? "border-gold bg-gold/10 text-primary" : "border-border hover:border-gold/50"}`}>
+                  <span className="flex items-center gap-2">
+                    <span className="text-lg">{m.icon}</span>
+                    <span className={`font-semibold ${arFont}`}>{isAr ? m.ar : m.en}</span>
+                  </span>
+                  <span className={`text-[11px] leading-snug text-muted-foreground ${arFont}`}>{isAr ? m.descAr : m.descEn}</span>
                 </button>
               ))}
             </div>
+            {(() => {
+              const sel = PAY_METHODS.find((p) => p.id === payMethod);
+              if (!sel) return null;
+              return (
+                <div className="mt-3 rounded-xl border border-gold/30 bg-gold/5 p-3 space-y-1">
+                  <div className={`text-xs font-semibold text-primary ${arFont}`}>
+                    {sel.icon} {isAr ? sel.ar : sel.en}
+                  </div>
+                  <p className={`text-xs text-muted-foreground leading-relaxed ${arFont}`}>{isAr ? sel.descAr : sel.descEn}</p>
+                  <p className="text-[11px] text-muted-foreground" dir="ltr">
+                    <span className={`font-semibold ${arFont}`} dir={isAr ? "rtl" : "ltr"}>{isAr ? "أمثلة الدول: " : "Country examples: "}</span>
+                    {isAr ? sel.examplesAr : sel.examplesEn}
+                  </p>
+                </div>
+              );
+            })()}
             <p className={`text-[11px] text-muted-foreground mt-2 ${arFont}`}>{t.payNote}</p>
           </div>
 
