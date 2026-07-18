@@ -20,6 +20,7 @@ import { Route as TrRouteImport } from './routes/tr'
 import { Route as TerrorismIslamRouteImport } from './routes/terrorism-islam'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as SwRouteImport } from './routes/sw'
+import { Route as StartRouteImport } from './routes/start'
 import { Route as SlaveryIslamRouteImport } from './routes/slavery-islam'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShariaMythsRouteImport } from './routes/sharia-myths'
@@ -177,6 +178,11 @@ const TermsRoute = TermsRouteImport.update({
 const SwRoute = SwRouteImport.update({
   id: '/sw',
   path: '/sw',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StartRoute = StartRouteImport.update({
+  id: '/start',
+  path: '/start',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SlaveryIslamRoute = SlaveryIslamRouteImport.update({
@@ -739,6 +745,7 @@ export interface FileRoutesByFullPath {
   '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slavery-islam': typeof SlaveryIslamRoute
+  '/start': typeof StartRoute
   '/sw': typeof SwRoute
   '/terms': typeof TermsRoute
   '/terrorism-islam': typeof TerrorismIslamRoute
@@ -855,6 +862,7 @@ export interface FileRoutesByTo {
   '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slavery-islam': typeof SlaveryIslamRoute
+  '/start': typeof StartRoute
   '/sw': typeof SwRoute
   '/terms': typeof TermsRoute
   '/terrorism-islam': typeof TerrorismIslamRoute
@@ -972,6 +980,7 @@ export interface FileRoutesById {
   '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slavery-islam': typeof SlaveryIslamRoute
+  '/start': typeof StartRoute
   '/sw': typeof SwRoute
   '/terms': typeof TermsRoute
   '/terrorism-islam': typeof TerrorismIslamRoute
@@ -1090,6 +1099,7 @@ export interface FileRouteTypes {
     | '/sharia-myths'
     | '/sitemap.xml'
     | '/slavery-islam'
+    | '/start'
     | '/sw'
     | '/terms'
     | '/terrorism-islam'
@@ -1206,6 +1216,7 @@ export interface FileRouteTypes {
     | '/sharia-myths'
     | '/sitemap.xml'
     | '/slavery-islam'
+    | '/start'
     | '/sw'
     | '/terms'
     | '/terrorism-islam'
@@ -1322,6 +1333,7 @@ export interface FileRouteTypes {
     | '/sharia-myths'
     | '/sitemap.xml'
     | '/slavery-islam'
+    | '/start'
     | '/sw'
     | '/terms'
     | '/terrorism-islam'
@@ -1439,6 +1451,7 @@ export interface RootRouteChildren {
   ShariaMythsRoute: typeof ShariaMythsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SlaveryIslamRoute: typeof SlaveryIslamRoute
+  StartRoute: typeof StartRoute
   SwRoute: typeof SwRoute
   TermsRoute: typeof TermsRoute
   TerrorismIslamRoute: typeof TerrorismIslamRoute
@@ -1538,6 +1551,13 @@ declare module '@tanstack/react-router' {
       path: '/sw'
       fullPath: '/sw'
       preLoaderRoute: typeof SwRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/start': {
+      id: '/start'
+      path: '/start'
+      fullPath: '/start'
+      preLoaderRoute: typeof StartRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/slavery-islam': {
@@ -2491,6 +2511,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShariaMythsRoute: ShariaMythsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SlaveryIslamRoute: SlaveryIslamRoute,
+  StartRoute: StartRoute,
   SwRoute: SwRoute,
   TermsRoute: TermsRoute,
   TerrorismIslamRoute: TerrorismIslamRoute,
