@@ -632,6 +632,8 @@ function DonatePage() {
   const [currencyAuto, setCurrencyAuto] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [notifyChannel, setNotifyChannel] = useState<"none" | "sms" | "whatsapp">("none");
   const [purpose, setPurpose] = useState("");
   const [payMethod, setPayMethod] = useState<PayMethod>("card");
   const [country, setCountry] = useState<CountryCode>("OTHER");
