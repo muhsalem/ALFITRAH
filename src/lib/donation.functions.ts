@@ -248,7 +248,7 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
     };
     const { error: upErr } = await supabaseAdmin
       .from("donations")
-      .update(patch)
+      .update(patch as never)
       .eq("receipt_number", row.receipt_number);
     if (upErr) return { ok: false as const, reason: "update_failed" as const };
     // Audit: record consent grant / preference update in the notification log.
@@ -264,6 +264,114 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
       provider_sid: null,
     });
     return { ok: true as const, action: "updated" as const };
+  });
+
+// ---- Per-channel toggle (SMS / WhatsApp / Email) ----
+// Each call flips exactly ONE channel on this donation, requires independent
+// confirmation on the client (AlertDialog), and writes a per-channel entry to
+// donation_notification_logs (status = preferences_updated | consent_withdrawn,
+// channel = 'sms' | 'whatsapp' | 'email') so the audit trail is per-channel.
+const toggleSchema = z.object({
+  receipt_number: z.string().trim().min(4).max(120),
+  email: z.string().trim().max(255).optional().or(z.literal("")),
+  channel: z.enum(["sms", "whatsapp", "email"]),
+  enable: z.boolean(),
+  phone: phoneSchema.optional().or(z.literal("")),
+  whatsapp_opt_in: z.boolean().optional().default(false),
+});
+
+export const toggleDonationChannel = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => toggleSchema.parse(data))
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    const { data: row, error } = await supabaseAdmin
+      .from("donations")
+      .select("receipt_number, donor_email, donor_phone, notify_sms_enabled, notify_whatsapp_enabled, notify_email_enabled")
+      .eq("receipt_number", data.receipt_number.trim())
+      .maybeSingle();
+    if (error || !row) return { ok: false as const, reason: "not_found" as const };
+
+    const emailOnFile = (row.donor_email as string | null) ?? null;
+    if (emailOnFile) {
+      const provided = (data.email ?? "").trim().toLowerCase();
+      if (!provided || provided !== emailOnFile.toLowerCase()) {
+        return { ok: false as const, reason: "email_mismatch" as const };
+      }
+    }
+
+    const nowIso = new Date().toISOString();
+    const patch: Record<string, unknown> = {};
+    let toMasked: string | null = null;
+
+    if (data.channel === "email") {
+      if (data.enable && !emailOnFile) {
+        return { ok: false as const, reason: "no_email_on_file" as const };
+      }
+      patch.notify_email_enabled = data.enable;
+      toMasked = emailOnFile;
+    } else if (data.channel === "sms" || data.channel === "whatsapp") {
+      if (data.enable) {
+        // Need a phone: either provided now, or already on file.
+        const existingPhone = (row.donor_phone as string | null) ?? null;
+        const phoneToUse = data.phone ? String(data.phone) : existingPhone;
+        if (!phoneToUse) return { ok: false as const, reason: "phone_required" as const };
+        if (data.channel === "whatsapp" && !data.whatsapp_opt_in) {
+          return { ok: false as const, reason: "whatsapp_opt_in_required" as const };
+        }
+        patch.donor_phone = phoneToUse;
+        if (data.channel === "sms") {
+          patch.notify_sms_enabled = true;
+        } else {
+          patch.notify_whatsapp_enabled = true;
+          patch.whatsapp_opt_in_at = nowIso;
+          patch.whatsapp_opt_in_source = "status_page";
+        }
+        // Keep legacy single-channel field pointing at an active channel so
+        // notifyDonationStatus (legacy path) still fires.
+        patch.notify_channel = data.channel;
+        patch.last_notified_status = null;
+        toMasked = phoneToUse.length > 4
+          ? `${phoneToUse.slice(0, phoneToUse.length - 4).replace(/\d/g, "•")}${phoneToUse.slice(-4)}`
+          : phoneToUse;
+      } else {
+        if (data.channel === "sms") patch.notify_sms_enabled = false;
+        else {
+          patch.notify_whatsapp_enabled = false;
+          patch.whatsapp_opt_in_at = null;
+          patch.whatsapp_opt_in_source = null;
+        }
+        // If BOTH sms/whatsapp end up off, clear phone + legacy channel.
+        const smsAfter = data.channel === "sms" ? false : !!row.notify_sms_enabled;
+        const waAfter = data.channel === "whatsapp" ? false : !!row.notify_whatsapp_enabled;
+        if (!smsAfter && !waAfter) {
+          patch.donor_phone = null;
+          patch.notify_channel = "none";
+        } else {
+          patch.notify_channel = smsAfter ? "sms" : "whatsapp";
+        }
+      }
+    }
+
+    const { error: upErr } = await supabaseAdmin
+      .from("donations")
+      .update(patch as never)
+      .eq("receipt_number", row.receipt_number);
+    if (upErr) return { ok: false as const, reason: "update_failed" as const };
+
+    await supabaseAdmin.from("donation_notification_logs").insert({
+      receipt_number: row.receipt_number,
+      channel: data.channel,
+      status: data.enable ? "preferences_updated" : "consent_withdrawn",
+      to_masked: toMasked,
+      success: data.enable,
+      skipped: data.enable ? "preferences_updated" : "consent_withdrawn",
+      error: null,
+      provider_status: null,
+      provider_sid: null,
+    });
+
+    return { ok: true as const, action: (data.enable ? "enabled" : "disabled") as "enabled" | "disabled" };
   });
 
 // List SMS/WhatsApp notification attempts for a donation.

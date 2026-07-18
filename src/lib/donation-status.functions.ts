@@ -20,7 +20,7 @@ export const lookupDonation = createServerFn({ method: "POST" })
 
     const { data: row, error } = await supabaseAdmin
       .from("donations")
-      .select("receipt_number, donor_name, donor_email, donor_phone, notify_channel, notify_stages, amount, currency, donation_type, purpose, status, lang, receipt_sent_at, created_at")
+      .select("receipt_number, donor_name, donor_email, donor_phone, notify_channel, notify_stages, notify_sms_enabled, notify_whatsapp_enabled, notify_email_enabled, amount, currency, donation_type, purpose, status, lang, receipt_sent_at, created_at")
       .eq("receipt_number", data.receipt_number.trim())
       .maybeSingle();
 
@@ -40,6 +40,15 @@ export const lookupDonation = createServerFn({ method: "POST" })
       ? phone.length > 4
         ? `${phone.slice(0, phone.length - 4).replace(/\d/g, "•")}${phone.slice(-4)}`
         : phone
+      : null;
+    const emailOnFile = (row.donor_email as string | null) ?? null;
+    const maskedEmail = emailOnFile
+      ? (() => {
+          const [u, d] = emailOnFile.split("@");
+          if (!d) return emailOnFile;
+          const head = u.length <= 2 ? u[0] ?? "" : `${u.slice(0, 2)}${"•".repeat(Math.max(1, u.length - 2))}`;
+          return `${head}@${d}`;
+        })()
       : null;
 
     return {
@@ -61,6 +70,10 @@ export const lookupDonation = createServerFn({ method: "POST" })
           "pending", "confirmed", "allocated", "impact_reported",
         ]) as Array<"pending" | "confirmed" | "allocated" | "impact_reported">,
         phone_masked: maskedPhone,
+        email_masked: maskedEmail,
+        notify_sms_enabled: !!row.notify_sms_enabled,
+        notify_whatsapp_enabled: !!row.notify_whatsapp_enabled,
+        notify_email_enabled: !!row.notify_email_enabled,
       },
     };
   });
