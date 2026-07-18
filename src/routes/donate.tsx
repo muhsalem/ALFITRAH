@@ -639,6 +639,101 @@ function DonatePage() {
   const [website, setWebsite] = useState("");
   const [loading, setLoading] = useState(false);
   const [receipt, setReceipt] = useState<{ number: string; amount: number; currency: string; type: DonationType; name: string; pay: PayMethod; date: string } | null>(null);
+  const pdfRef = useRef<HTMLDivElement | null>(null);
+  const [pdfLoading, setPdfLoading] = useState(false);
+
+  async function downloadReceiptPdf() {
+    if (!receipt) return;
+    setPdfLoading(true);
+    try {
+      const [{ default: html2canvas }, jspdfMod] = await Promise.all([
+        import("html2canvas"),
+        import("jspdf"),
+      ]);
+      const JsPDF = jspdfMod.jsPDF;
+      const node = buildReceiptNode(receipt);
+      document.body.appendChild(node);
+      const canvas = await html2canvas(node, { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+      document.body.removeChild(node);
+      const img = canvas.toDataURL("image/png");
+      const pdf = new JsPDF({ unit: "pt", format: "a4" });
+      const pageW = pdf.internal.pageSize.getWidth();
+      const pageH = pdf.internal.pageSize.getHeight();
+      const margin = 32;
+      const w = pageW - margin * 2;
+      const h = (canvas.height * w) / canvas.width;
+      pdf.addImage(img, "PNG", margin, margin, w, Math.min(h, pageH - margin * 2));
+      pdf.save(`Al-Bayyinah-Receipt-${receipt.number}.pdf`);
+      toast.success(t.pdfDone);
+    } catch (e) {
+      console.error(e);
+      toast.error(t.pdfFail);
+    } finally {
+      setPdfLoading(false);
+    }
+  }
+
+  function buildReceiptNode(r: NonNullable<typeof receipt>) {
+    const el = document.createElement("div");
+    el.style.cssText = "position:fixed;left:-10000px;top:0;width:800px;padding:40px;background:#ffffff;color:#111;font-family:'Segoe UI',Tahoma,Arial,sans-serif;";
+    const payMethodObj = PAY_METHODS.find((p) => p.id === r.pay);
+    const payAr = payMethodObj?.ar ?? r.pay;
+    const payEn = payMethodObj?.en ?? r.pay;
+    const typeAr = r.type === "waqf" ? "وقف دائم" : "صدقة جارية";
+    const typeEn = r.type === "waqf" ? "Permanent Waqf" : "Sadaqah Jariyah";
+    const dateAr = new Date(r.date).toLocaleString("ar", { dateStyle: "long", timeStyle: "short" });
+    const dateEn = new Date(r.date).toLocaleString("en", { dateStyle: "long", timeStyle: "short" });
+    const amountFmt = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(r.amount);
+    const amountStr = `${amountFmt} ${r.currency}`;
+    const gold = "#b8860b";
+    const rowStyle = "display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:10px 0;border-bottom:1px solid #eee;";
+    const labelAr = "font-weight:600;color:#333;text-align:right;flex:1;";
+    const labelEn = "font-weight:600;color:#333;text-align:left;flex:1;font-size:12px;color:#666;";
+    const valStyle = "font-weight:700;color:#111;text-align:center;flex:1.2;";
+    el.innerHTML = `
+      <div style="text-align:center;border-bottom:3px solid ${gold};padding-bottom:20px;margin-bottom:24px;">
+        <div style="font-size:28px;font-weight:800;color:${gold};letter-spacing:1px;">البيّنة · Al-Bayyinah</div>
+        <div style="font-size:13px;color:#666;margin-top:6px;">إيصال تبرّع رسمي · Official Donation Receipt</div>
+      </div>
+      <div style="text-align:center;margin-bottom:28px;">
+        <div style="font-size:22px;font-weight:700;color:${gold};" dir="rtl">تقبّل الله منك</div>
+        <div style="font-size:16px;color:#333;margin-top:4px;">May Allah accept from you</div>
+      </div>
+      <div style="border:1px solid #e5e5e5;border-radius:12px;padding:20px;background:#fafafa;">
+        ${row("رقم الإيصال", "Receipt #", r.number, true)}
+        ${row("المتبرّع", "Donor", r.name)}
+        ${row("نوع التبرّع", "Donation type", `${typeAr} / ${typeEn}`)}
+        ${row("المبلغ", "Amount", amountStr, true)}
+        ${row("العملة", "Currency", r.currency, true)}
+        ${row("طريقة الدفع", "Payment method", `${payAr} / ${payEn}`)}
+        ${row("التاريخ (ميلادي)", "Date", dateEn, true)}
+        ${row("التاريخ (بالعربية)", "Date (Arabic)", dateAr)}
+        ${row("الحالة", "Status", "بانتظار الدفع · Awaiting payment")}
+      </div>
+      <div style="margin-top:24px;padding:16px;background:#fff8e6;border:1px solid ${gold}33;border-radius:10px;">
+        <div dir="rtl" style="font-size:13px;color:#333;line-height:1.9;text-align:right;">
+          جزاك الله خيرًا على كرمك — نسأل الله أن يجعله في ميزان حسناتك وصدقةً جاريةً لا تنقطع.
+        </div>
+        <div style="font-size:12px;color:#555;line-height:1.7;margin-top:8px;">
+          Thank you for your generosity — may Allah accept this from you and make it a continuous charity whose reward never ends.
+        </div>
+      </div>
+      <div style="margin-top:24px;text-align:center;font-size:11px;color:#888;line-height:1.7;">
+        هذا الإيصال حجّة على استلام تبرّعك · This receipt confirms your donation pledge.<br/>
+        بريد التأكيد سيصلك خلال دقائق · A confirmation email will arrive shortly.<br/>
+        <span style="color:${gold};font-weight:600;">bayyinah.org</span>
+      </div>
+    `;
+    function row(kAr: string, kEn: string, v: string, mono = false) {
+      return `<div style="${rowStyle}">
+        <div style="${labelAr}" dir="rtl">${kAr}</div>
+        <div style="${valStyle}${mono ? "font-family:'Courier New',monospace;" : ""}" dir="ltr">${v}</div>
+        <div style="${labelEn}">${kEn}</div>
+      </div>`;
+    }
+    return el;
+  }
+
 
   // Auto-detect currency on first mount (respect user override in localStorage)
   useEffect(() => {
