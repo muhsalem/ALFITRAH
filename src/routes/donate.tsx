@@ -494,7 +494,7 @@ function DonatePage() {
 
           <Button type="submit" disabled={loading}
             className="w-full bg-gold-gradient text-white font-semibold text-lg py-6 rounded-xl hover:shadow-glow">
-            {loading ? t.submitting : t.submit(amount, currency)}
+            {loading ? t.submitting : t.submit(fmt(amount, currency, lang))}
           </Button>
 
           <p className={`text-xs text-center text-muted-foreground leading-loose ${arFont}`}>{t.disclaimer}</p>
