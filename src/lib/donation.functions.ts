@@ -43,6 +43,11 @@ export const submitDonation = createServerFn({ method: "POST" })
 
     const phone = data.phone ? String(data.phone) : null;
     const channel = phone && data.notify_channel !== "none" ? data.notify_channel : "none";
+    // Dedupe + keep only the 4 timeline stages
+    const stages = Array.from(new Set(data.notify_stages)).filter(
+      (s): s is "pending" | "confirmed" | "allocated" | "impact_reported" =>
+        ["pending", "confirmed", "allocated", "impact_reported"].includes(s),
+    );
 
     const { error } = await supabaseAdmin.from("donations").insert({
       receipt_number,
@@ -50,6 +55,7 @@ export const submitDonation = createServerFn({ method: "POST" })
       donor_email: data.email || null,
       donor_phone: phone,
       notify_channel: channel,
+      notify_stages: stages,
       amount: data.amount,
       currency: data.currency,
       donation_type: data.donation_type,
@@ -63,10 +69,10 @@ export const submitDonation = createServerFn({ method: "POST" })
       throw new Error("Failed to record donation");
     }
 
-    console.log("[donation] pledge recorded", { receipt_number, email: data.email, channel });
+    console.log("[donation] pledge recorded", { receipt_number, email: data.email, channel, stages });
 
-    // Fire-and-forget initial notification
-    if (phone && channel !== "none") {
+    // Fire-and-forget initial notification — only if donor opted in to "pending"
+    if (phone && channel !== "none" && stages.includes("pending")) {
       try {
         const { sendDonationNotification } = await import("./donation-notify.server");
         const r = await sendDonationNotification({
