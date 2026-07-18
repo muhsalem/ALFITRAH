@@ -82,7 +82,7 @@ function DonatePage() {
     setLoading(true);
     try {
       const res = await submit({
-        data: { name, email, amount, currency, donation_type: type, purpose, lang: "ar", website },
+        data: { name, email, amount, currency, donation_type: type, purpose, payment_method: payMethod, lang: "ar", website },
       });
       setReceipt({ number: res.receipt_number, amount, currency, type, name });
       toast.success("تم تسجيل تبرّعك — جزاك الله خيرًا");
