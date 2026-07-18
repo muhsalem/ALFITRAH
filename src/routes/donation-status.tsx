@@ -583,6 +583,7 @@ function DonationStatusPage() {
               email={email}
               emailOnFile={(donation as { donor_email_on_file?: boolean }).donor_email_on_file ?? false}
               channel={(donation as { notify_channel?: "none" | "sms" | "whatsapp" }).notify_channel ?? "none"}
+              stages={(donation as { notify_stages?: Array<"pending" | "confirmed" | "allocated" | "impact_reported"> }).notify_stages ?? ["pending", "confirmed", "allocated", "impact_reported"]}
               phoneMasked={(donation as { phone_masked?: string | null }).phone_masked ?? null}
               isAr={isAr}
               arFont={arFont}
