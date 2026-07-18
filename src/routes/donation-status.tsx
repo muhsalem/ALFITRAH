@@ -946,6 +946,7 @@ function NotificationPrefs({
           action,
           phone: action === "update" ? phone : "",
           notify_channel: action === "update" ? ch : "none",
+          notify_stages: action === "update" ? stages : ["pending", "confirmed", "allocated", "impact_reported"],
         },
       });
       if (!res.ok) {
