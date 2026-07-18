@@ -14,7 +14,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { lookupDonation, type DonationStatus } from "@/lib/donation-status.functions";
-import { notifyDonationStatus, manageDonationNotifications, listDonationNotificationLogs, type DonationNotificationLog } from "@/lib/donation.functions";
+import { notifyDonationStatus, manageDonationNotifications, listDonationNotificationLogs, toggleDonationChannel, type DonationNotificationLog } from "@/lib/donation.functions";
 import { generateImpactDraft } from "@/lib/impact-draft.functions";
 import { toE164, phoneErrorMessage, phoneExample, phoneHint } from "@/lib/phone";
 import {
