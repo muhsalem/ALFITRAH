@@ -81,11 +81,12 @@ export const submitDonation = createServerFn({ method: "POST" })
 
     // Fire-and-forget initial notification — only if donor opted in to "pending"
     if (phone && channel !== "none" && stages.includes("pending")) {
+      const activeChannel: "sms" | "whatsapp" = channel;
       try {
         const { sendDonationNotification } = await import("./donation-notify.server");
         const r = await sendDonationNotification({
           phone,
-          channel,
+          channel: activeChannel,
           status: "pending",
           receipt_number,
           lang: data.lang,
