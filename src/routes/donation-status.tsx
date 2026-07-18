@@ -595,9 +595,13 @@ function DonationStatusPage() {
               receipt={donation.receipt_number}
               email={email}
               emailOnFile={(donation as { donor_email_on_file?: boolean }).donor_email_on_file ?? false}
+              emailMasked={(donation as { email_masked?: string | null }).email_masked ?? null}
               channel={(donation as { notify_channel?: "none" | "sms" | "whatsapp" }).notify_channel ?? "none"}
               stages={(donation as { notify_stages?: Array<"pending" | "confirmed" | "allocated" | "impact_reported"> }).notify_stages ?? ["pending", "confirmed", "allocated", "impact_reported"]}
               phoneMasked={(donation as { phone_masked?: string | null }).phone_masked ?? null}
+              smsEnabled={(donation as { notify_sms_enabled?: boolean }).notify_sms_enabled ?? false}
+              whatsappEnabled={(donation as { notify_whatsapp_enabled?: boolean }).notify_whatsapp_enabled ?? false}
+              emailEnabled={(donation as { notify_email_enabled?: boolean }).notify_email_enabled ?? false}
               isAr={isAr}
               arFont={arFont}
               onChanged={() => run(donation.receipt_number, email, true)}
@@ -609,7 +613,7 @@ function DonationStatusPage() {
               emailOnFile={(donation as { donor_email_on_file?: boolean }).donor_email_on_file ?? false}
               isAr={isAr}
               arFont={arFont}
-              refreshKey={`${donation.status}|${(donation as { notify_channel?: string }).notify_channel ?? "none"}|${(donation as { phone_masked?: string | null }).phone_masked ?? ""}`}
+              refreshKey={`${donation.status}|${(donation as { notify_channel?: string }).notify_channel ?? "none"}|${(donation as { phone_masked?: string | null }).phone_masked ?? ""}|${(donation as { notify_sms_enabled?: boolean }).notify_sms_enabled ? 1 : 0}${(donation as { notify_whatsapp_enabled?: boolean }).notify_whatsapp_enabled ? 1 : 0}${(donation as { notify_email_enabled?: boolean }).notify_email_enabled ? 1 : 0}`}
             />
 
 
