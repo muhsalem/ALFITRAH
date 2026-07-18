@@ -318,7 +318,42 @@ export function TrustedSources({ lang = "ar", compact = false }: { lang?: Lang; 
                   >
                     {s.tag[lang]}
                   </span>
+                  {(() => {
+                    const st = statuses[s.url];
+                    if (!st || !isExternal) return null;
+                    if (st.state === "checking") {
+                      return (
+                        <span
+                          className="inline-flex items-center gap-1 text-[10px] text-foreground/50"
+                          title={t.checking}
+                        >
+                          <Loader2 className="w-3 h-3 animate-spin" />
+                        </span>
+                      );
+                    }
+                    if (st.state === "broken") {
+                      return (
+                        <span
+                          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border bg-destructive/10 text-destructive border-destructive/30 text-[10px] font-bold ${isAr ? "font-arabic" : ""}`}
+                          title={t.unreachable}
+                        >
+                          <AlertTriangle className="w-3 h-3" />
+                          <span>{t.unreachable}</span>
+                        </span>
+                      );
+                    }
+                    return (
+                      <span
+                        className="inline-flex items-center text-emerald/80"
+                        title={t.reachable}
+                        aria-label={t.reachable}
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                      </span>
+                    );
+                  })()}
                 </div>
+
 
                 <h3 className={`text-lg font-bold text-primary mb-2 ${isAr ? "font-arabic" : "font-display"}`}>
                   {s.name[lang]}
