@@ -591,6 +591,16 @@ function DonationStatusPage() {
               onChanged={() => run(donation.receipt_number, email, true)}
             />
 
+            <NotificationLog
+              receipt={donation.receipt_number}
+              email={email}
+              emailOnFile={(donation as { donor_email_on_file?: boolean }).donor_email_on_file ?? false}
+              isAr={isAr}
+              arFont={arFont}
+              refreshKey={donation.status}
+            />
+
+
             {/* Actions */}
             <div className="flex flex-wrap gap-3 justify-center">
               <button
