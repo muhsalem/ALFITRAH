@@ -148,7 +148,32 @@ function DonatePage() {
         </p>
       </section>
 
+      {/* Explanation: Waqf vs Sadaqah Jariyah */}
+      <section className="max-w-4xl mx-auto px-6 pb-12">
+        <div className="grid md:grid-cols-2 gap-5">
+          <article className="rounded-3xl border border-gold/30 bg-card p-7">
+            <div className="text-xs tracking-[0.3em] text-gold font-display uppercase mb-2">SADAQAH JARIYAH</div>
+            <h2 className="font-arabic text-2xl font-bold text-primary mb-3">الصدقة الجارية</h2>
+            <p className="font-arabic text-foreground/80 leading-loose text-sm">
+              عطاءٌ لا ينقطع ثوابه ما دام أثره باقيًا: مصحفٌ يُقرأ، علمٌ يُنشر، دعوةٌ توصِل قلبًا إلى ربّه.
+              كلّ إنسان يهتدي بسبب تبرّعك يجري لك أجرُه — حتى بعد رحيلك.
+            </p>
+            <div className="mt-4 text-xs text-muted-foreground" dir="ltr">"…a continuous charity, knowledge benefited from, or a righteous child…" — Muslim 1631</div>
+          </article>
+          <article className="rounded-3xl border border-gold/30 bg-card p-7">
+            <div className="text-xs tracking-[0.3em] text-gold font-display uppercase mb-2">PERMANENT WAQF</div>
+            <h2 className="font-arabic text-2xl font-bold text-primary mb-3">الوقف الدائم</h2>
+            <p className="font-arabic text-foreground/80 leading-loose text-sm">
+              أصلٌ محبوسٌ لا يُباع ولا يُوهب، تُصرف ثمرتُه في الدعوة: خوادم، ترجمات، هدايا للمسلمين الجدد،
+              ومحتوى شرعيّ موثّق. يعمل ما بقيت المنصّة — سنينَ بعد سنين.
+            </p>
+            <div className="mt-4 text-xs text-muted-foreground font-arabic">التفاصيل الكاملة في <a href="/waqf" className="text-gold underline">صفحة الوقف</a>.</div>
+          </article>
+        </div>
+      </section>
+
       <section className="max-w-3xl mx-auto px-6 pb-24">
+
         <form onSubmit={onSubmit} className="bg-card border border-border/60 rounded-3xl p-8 md:p-10 space-y-7 shadow-elegant">
           {/* Type */}
           <div>
