@@ -1276,6 +1276,23 @@ function NotificationPrefs({
         </div>
       )}
 
+      <ChannelToggles
+        receipt={receipt}
+        email={email}
+        emailOnFile={emailOnFile}
+        emailMasked={emailMasked}
+        phoneMasked={phoneMasked}
+        smsEnabled={smsEnabled}
+        whatsappEnabled={whatsappEnabled}
+        emailEnabled={emailEnabled}
+        isAr={isAr}
+        arFont={arFont}
+        toggle={toggleChannel}
+        onChanged={onChanged}
+        setMsg={setMsg}
+        openManage={() => { setOpen(true); setMsg(null); }}
+      />
+
       {open && (
         <div className="space-y-3 pt-2 border-t border-border/60">
           {emailOnFile && (
