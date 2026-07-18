@@ -424,17 +424,35 @@ function DonatePage() {
               {presets.map((p) => (
                 <button type="button" key={p} onClick={() => setAmount(p)}
                   className={`px-4 py-2 rounded-full border text-sm transition ${amount === p ? "bg-gold-gradient text-white border-transparent" : "border-border hover:border-gold/60"}`}>
-                  {p}
+                  <span dir="ltr" className="inline-block">{new Intl.NumberFormat(isAr ? "ar" : "en").format(p)}</span>
                 </button>
               ))}
             </div>
             <div className="flex gap-3">
-              <Input type="number" min={1} step="any" value={amount} onChange={(e) => setAmount(Number(e.target.value))} className="text-lg font-semibold" />
-              <select value={currency} onChange={(e) => setCurrency(e.target.value as Currency)}
-                className="bg-background border border-border rounded-md px-3 text-sm">
-                {(["USD","EUR","SAR","EGP","GBP","AED"] as const).map((c) => <option key={c} value={c}>{c}</option>)}
+              <Input type="number" min={1} step="any" value={amount} onChange={(e) => setAmount(Number(e.target.value))} className="text-lg font-semibold" dir="ltr" />
+              <select value={currency} onChange={(e) => onCurrencyChange(e.target.value as Currency)}
+                className="bg-background border border-border rounded-md px-3 text-sm min-w-[90px]" dir="ltr">
+                {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
+
+            {/* Approximate conversion preview */}
+            {amount > 0 && (
+              <div className={`mt-3 rounded-xl border border-gold/20 bg-gold/5 p-3 text-sm ${arFont}`}>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="text-muted-foreground">{t.approx}:</span>
+                  {equivalents.map((c) => (
+                    <span key={c} dir="ltr" className="font-semibold text-primary">
+                      ≈ {fmt(convert(amount, currency, c), c, lang)}
+                    </span>
+                  ))}
+                </div>
+                <p className={`text-[11px] text-muted-foreground mt-1 ${arFont}`}>{t.fxNote}</p>
+                {currencyAuto && (
+                  <p className={`text-[11px] text-gold mt-1 ${arFont}`}>🌍 {t.autoDetected}</p>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="grid md:grid-cols-2 gap-4">
