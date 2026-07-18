@@ -224,19 +224,15 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
       return { ok: false as const, reason: "invalid_input" as const };
     }
     const nowIso = new Date().toISOString();
-    const patch: Record<string, unknown> = {
+    const isWa = data.notify_channel === "whatsapp";
+    const patch = {
       donor_phone: String(data.phone),
       notify_channel: data.notify_channel,
       notify_stages: stages,
       last_notified_status: null, // allow next status to notify again
+      whatsapp_opt_in_at: isWa ? nowIso : null,
+      whatsapp_opt_in_source: isWa ? "status_page" : null,
     };
-    if (data.notify_channel === "whatsapp") {
-      patch.whatsapp_opt_in_at = nowIso;
-      patch.whatsapp_opt_in_source = "status_page";
-    } else {
-      patch.whatsapp_opt_in_at = null;
-      patch.whatsapp_opt_in_source = null;
-    }
     const { error: upErr } = await supabaseAdmin
       .from("donations")
       .update(patch)
