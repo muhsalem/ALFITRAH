@@ -1084,11 +1084,47 @@ function NotificationPrefs({
               ))}
             </div>
           </div>
+          <fieldset className="rounded-lg border border-border p-3">
+            <legend className={`px-1 text-xs font-semibold text-primary ${arFont}`}>
+              {isAr ? "المراحل التي تريد إشعارًا عنها" : "Stages you want to be notified about"}
+            </legend>
+            <div className="grid grid-cols-2 gap-2 mt-1">
+              {([
+                { key: "pending", ar: "بانتظار الدفع", en: "Pending" },
+                { key: "confirmed", ar: "تأكيد التبرّع", en: "Confirmed" },
+                { key: "allocated", ar: "تم التوجيه للمشروع", en: "Allocated" },
+                { key: "impact_reported", ar: "تقرير الأثر", en: "Impact report" },
+              ] as { key: NotifyStage; ar: string; en: string }[]).map((s) => {
+                const checked = stages.includes(s.key);
+                return (
+                  <label
+                    key={s.key}
+                    className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm cursor-pointer transition ${
+                      checked ? "border-gold bg-gold/10 text-primary" : "border-border bg-card text-muted-foreground hover:border-gold/60"
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      className="accent-[hsl(var(--gold))]"
+                      checked={checked}
+                      onChange={() => toggleStage(s.key)}
+                    />
+                    <span className={arFont}>{isAr ? s.ar : s.en}</span>
+                  </label>
+                );
+              })}
+            </div>
+            {stages.length === 0 && (
+              <p className={`text-[11px] text-destructive mt-2 ${arFont}`}>
+                {isAr ? "اختر مرحلة واحدة على الأقل." : "Pick at least one stage."}
+              </p>
+            )}
+          </fieldset>
           <div className="flex flex-wrap gap-2 pt-1">
             <button
               type="button"
               onClick={() => submit("update")}
-              disabled={saving || !phone.trim()}
+              disabled={saving || !phone.trim() || stages.length === 0}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-gradient text-white text-sm font-semibold disabled:opacity-60"
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
