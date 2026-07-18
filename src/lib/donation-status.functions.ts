@@ -20,7 +20,7 @@ export const lookupDonation = createServerFn({ method: "POST" })
 
     const { data: row, error } = await supabaseAdmin
       .from("donations")
-      .select("receipt_number, donor_name, donor_email, amount, currency, donation_type, purpose, status, lang, receipt_sent_at, created_at")
+      .select("receipt_number, donor_name, donor_email, donor_phone, notify_channel, amount, currency, donation_type, purpose, status, lang, receipt_sent_at, created_at")
       .eq("receipt_number", data.receipt_number.trim())
       .maybeSingle();
 
@@ -35,11 +35,19 @@ export const lookupDonation = createServerFn({ method: "POST" })
       return { found: false as const };
     }
 
+    const phone = (row.donor_phone as string | null) ?? null;
+    const maskedPhone = phone
+      ? phone.length > 4
+        ? `${phone.slice(0, phone.length - 4).replace(/\d/g, "•")}${phone.slice(-4)}`
+        : phone
+      : null;
+
     return {
       found: true as const,
       donation: {
         receipt_number: row.receipt_number as string,
         donor_name: row.donor_name as string,
+        donor_email_on_file: !!row.donor_email,
         amount: Number(row.amount),
         currency: row.currency as string,
         donation_type: row.donation_type as string,
@@ -48,6 +56,8 @@ export const lookupDonation = createServerFn({ method: "POST" })
         lang: (row.lang as "ar" | "en") ?? "ar",
         receipt_sent_at: (row.receipt_sent_at as string | null) ?? null,
         created_at: row.created_at as string,
+        notify_channel: (row.notify_channel as "none" | "sms" | "whatsapp") ?? "none",
+        phone_masked: maskedPhone,
       },
     };
   });
