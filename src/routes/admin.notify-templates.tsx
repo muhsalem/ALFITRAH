@@ -158,7 +158,7 @@ function NotifyTemplatesPage() {
 
   const trackUrl = `https://al-bayyinah.org/donation-status?receipt=${encodeURIComponent(sample.receipt)}`;
   const vars = { ...sample, track_url: trackUrl };
-  const currentTpl = templates[status][lang];
+  const currentTpl = templates[channel][status][lang];
   const preview = useMemo(() => render(currentTpl, vars), [currentTpl, vars]);
   const charCount = preview.length;
   const smsSegments = Math.ceil(charCount / (lang === "ar" ? 70 : 160));
