@@ -43,7 +43,8 @@ export const submitDonation = createServerFn({ method: "POST" })
     const receipt_number = makeReceipt();
 
     const phone = data.phone ? String(data.phone) : null;
-    let channel = phone && data.notify_channel !== "none" ? data.notify_channel : "none";
+    let channel: "none" | "sms" | "whatsapp" =
+      phone && data.notify_channel !== "none" ? data.notify_channel : "none";
     // WhatsApp channel requires explicit opt-in — silently downgrade to none if missing.
     if (channel === "whatsapp" && !data.whatsapp_opt_in) channel = "none";
     const whatsappOptInAt =
