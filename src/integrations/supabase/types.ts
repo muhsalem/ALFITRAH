@@ -226,8 +226,11 @@ export type Database = {
           donation_type: string
           donor_email: string | null
           donor_name: string
+          donor_phone: string | null
           id: string
           lang: string
+          last_notified_status: string | null
+          notify_channel: string
           purpose: string | null
           receipt_number: string
           receipt_sent_at: string | null
@@ -240,8 +243,11 @@ export type Database = {
           donation_type: string
           donor_email?: string | null
           donor_name: string
+          donor_phone?: string | null
           id?: string
           lang?: string
+          last_notified_status?: string | null
+          notify_channel?: string
           purpose?: string | null
           receipt_number: string
           receipt_sent_at?: string | null
@@ -254,8 +260,11 @@ export type Database = {
           donation_type?: string
           donor_email?: string | null
           donor_name?: string
+          donor_phone?: string | null
           id?: string
           lang?: string
+          last_notified_status?: string | null
+          notify_channel?: string
           purpose?: string | null
           receipt_number?: string
           receipt_sent_at?: string | null

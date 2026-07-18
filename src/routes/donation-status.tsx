@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { lookupDonation, type DonationStatus } from "@/lib/donation-status.functions";
+import { notifyDonationStatus } from "@/lib/donation.functions";
 import {
   CheckCircle2,
   Clock,
@@ -133,6 +134,7 @@ function fmtMoney(a: number, c: string, lang: "ar" | "en") {
 function DonationStatusPage() {
   const search = useSearch({ from: "/donation-status" });
   const lookup = useServerFn(lookupDonation);
+  const notify = useServerFn(notifyDonationStatus);
   const initialLang: "ar" | "en" = search.lang === "en" ? "en" : "ar";
   const [lang, setLang] = useState<"ar" | "en">(initialLang);
   const isAr = lang === "ar";
@@ -235,6 +237,8 @@ function DonationStatusPage() {
         if (silent && prevStatus && newStatus && prevStatus !== newStatus) {
           setStatusChanged(true);
           setTimeout(() => setStatusChanged(false), 4000);
+          // Fire-and-forget SMS/WhatsApp notification (server-side idempotent)
+          notify({ data: { receipt_number: refValue.trim() } }).catch(() => {});
         }
         return res;
       });

@@ -1,9 +1,19 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
+const phoneSchema = z
+  .string()
+  .trim()
+  .regex(/^\+?[0-9\s\-()]{7,20}$/i, "Invalid phone")
+  .transform((s) => s.replace(/[\s\-()]/g, ""))
+  .refine((s) => /^\+?[1-9]\d{6,14}$/.test(s), "Invalid phone")
+  .transform((s) => (s.startsWith("+") ? s : `+${s}`));
+
 const schema = z.object({
   name: z.string().trim().min(2).max(120),
   email: z.string().trim().email().max(255).optional().or(z.literal("")),
+  phone: phoneSchema.optional().or(z.literal("")),
+  notify_channel: z.enum(["none", "sms", "whatsapp"]).default("none"),
   amount: z.number().positive().max(1_000_000),
   currency: z.enum(["USD", "EUR", "SAR", "EGP", "GBP", "AED"]).default("USD"),
   donation_type: z.enum(["waqf", "sadaqah_jariyah"]),
@@ -29,10 +39,15 @@ export const submitDonation = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const receipt_number = makeReceipt();
 
+    const phone = data.phone ? String(data.phone) : null;
+    const channel = phone && data.notify_channel !== "none" ? data.notify_channel : "none";
+
     const { error } = await supabaseAdmin.from("donations").insert({
       receipt_number,
       donor_name: data.name,
       donor_email: data.email || null,
+      donor_phone: phone,
+      notify_channel: channel,
       amount: data.amount,
       currency: data.currency,
       donation_type: data.donation_type,
@@ -46,9 +61,68 @@ export const submitDonation = createServerFn({ method: "POST" })
       throw new Error("Failed to record donation");
     }
 
-    // TODO: integrate payment gateway (Stripe/Paddle) and email receipt via Lovable Emails.
-    // For now we log; receipt page is shown to the user immediately.
-    console.log("[donation] pledge recorded", { receipt_number, email: data.email });
+    console.log("[donation] pledge recorded", { receipt_number, email: data.email, channel });
+
+    // Fire-and-forget initial notification
+    if (phone && channel !== "none") {
+      try {
+        const { sendDonationNotification } = await import("./donation-notify.server");
+        const r = await sendDonationNotification({
+          phone,
+          channel,
+          status: "pending",
+          receipt_number,
+          lang: data.lang,
+        });
+        if (r.sent) {
+          await supabaseAdmin
+            .from("donations")
+            .update({ last_notified_status: "pending" })
+            .eq("receipt_number", receipt_number);
+        }
+      } catch (e) {
+        console.error("[donation] initial notify failed", e);
+      }
+    }
 
     return { ok: true, receipt_number };
+  });
+
+// Called by the status page when it detects a change; server-side idempotent
+// (only fires when the new status differs from last_notified_status).
+const notifySchema = z.object({
+  receipt_number: z.string().trim().min(4).max(120),
+});
+
+export const notifyDonationStatus = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => notifySchema.parse(data))
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: row, error } = await supabaseAdmin
+      .from("donations")
+      .select("receipt_number, donor_phone, notify_channel, status, lang, last_notified_status")
+      .eq("receipt_number", data.receipt_number.trim())
+      .maybeSingle();
+
+    if (error || !row) return { ok: false as const, reason: "not_found" };
+    if (!row.donor_phone || row.notify_channel === "none") return { ok: false as const, reason: "no_channel" };
+    if (row.last_notified_status === row.status) return { ok: true as const, skipped: "same_status" };
+
+    const { sendDonationNotification } = await import("./donation-notify.server");
+    const res = await sendDonationNotification({
+      phone: row.donor_phone as string,
+      channel: row.notify_channel as "sms" | "whatsapp",
+      status: row.status as never,
+      receipt_number: row.receipt_number as string,
+      lang: (row.lang as "ar" | "en") ?? "ar",
+    });
+
+    if (res.sent) {
+      await supabaseAdmin
+        .from("donations")
+        .update({ last_notified_status: row.status })
+        .eq("receipt_number", row.receipt_number);
+      return { ok: true as const, sent: true };
+    }
+    return { ok: true as const, sent: false, skipped: res.skipped, error: res.error };
   });
