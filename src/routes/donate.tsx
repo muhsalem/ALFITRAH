@@ -1220,7 +1220,7 @@ function DonatePage() {
           <input type="text" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off"
             className="hidden" aria-hidden="true" />
 
-          <Button type="submit" disabled={loading}
+          <Button type="submit" disabled={loading || (notifyChannel !== "none" && !!phone && notifyStages.length === 0)}
             className="w-full bg-gold-gradient text-white font-semibold text-lg py-6 rounded-xl hover:shadow-glow">
             {loading ? t.submitting : t.submit(fmt(amount, currency, lang))}
           </Button>
