@@ -134,6 +134,7 @@ function fmtMoney(a: number, c: string, lang: "ar" | "en") {
 function DonationStatusPage() {
   const search = useSearch({ from: "/donation-status" });
   const lookup = useServerFn(lookupDonation);
+  const notify = useServerFn(notifyDonationStatus);
   const initialLang: "ar" | "en" = search.lang === "en" ? "en" : "ar";
   const [lang, setLang] = useState<"ar" | "en">(initialLang);
   const isAr = lang === "ar";
