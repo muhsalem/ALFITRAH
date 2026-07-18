@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { Languages } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { toE164, phoneErrorMessage } from "@/lib/phone";
 
 export const Route = createFileRoute("/donate")({
   head: () => ({
@@ -633,6 +634,7 @@ function DonatePage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [phoneError, setPhoneError] = useState<string | null>(null);
   const [notifyChannel, setNotifyChannel] = useState<"none" | "sms" | "whatsapp">("none");
   type NotifyStage = "pending" | "confirmed" | "allocated" | "impact_reported";
   const [notifyStages, setNotifyStages] = useState<NotifyStage[]>([
@@ -801,10 +803,28 @@ function DonatePage() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim() || amount <= 0) { toast.error(t.err); return; }
+
+    // Phone is optional overall, but required + must be E.164 if a channel is selected.
+    let normalizedPhone = "";
+    if (phone.trim() || notifyChannel !== "none") {
+      const check = toE164(phone);
+      if (!check.ok) {
+        if (notifyChannel !== "none" || phone.trim()) {
+          const msg = phoneErrorMessage(check.code, lang);
+          setPhoneError(msg);
+          toast.error(msg);
+          return;
+        }
+      } else {
+        normalizedPhone = check.e164;
+        setPhoneError(null);
+      }
+    }
+
     setLoading(true);
     try {
       const res = await submit({
-        data: { name, email, phone, notify_channel: notifyChannel, notify_stages: notifyStages, amount, currency, donation_type: type, purpose, payment_method: payMethod, lang, website },
+        data: { name, email, phone: normalizedPhone, notify_channel: normalizedPhone ? notifyChannel : "none", notify_stages: notifyStages, amount, currency, donation_type: type, purpose, payment_method: payMethod, lang, website },
       });
       setReceipt({ number: res.receipt_number, amount, currency, type, name, pay: payMethod, date: new Date().toISOString() });
       toast.success(t.ok);
@@ -986,16 +1006,32 @@ function DonatePage() {
               </div>
             </div>
             <div className="grid md:grid-cols-2 gap-3">
-              <Input
-                id="phone"
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+201234567890"
-                dir="ltr"
-                inputMode="tel"
-                autoComplete="tel"
-              />
+              <div className="flex flex-col gap-1">
+                <Input
+                  id="phone"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => { setPhone(e.target.value); if (phoneError) setPhoneError(null); }}
+                  onBlur={() => {
+                    if (!phone.trim()) { setPhoneError(null); return; }
+                    const c = toE164(phone);
+                    if (c.ok) { setPhone(c.e164); setPhoneError(null); }
+                    else setPhoneError(phoneErrorMessage(c.code, lang));
+                  }}
+                  placeholder="+201234567890"
+                  dir="ltr"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  aria-invalid={!!phoneError}
+                  aria-describedby={phoneError ? "phone-error" : undefined}
+                  className={phoneError ? "border-destructive focus-visible:ring-destructive" : ""}
+                />
+                {phoneError && (
+                  <p id="phone-error" role="alert" className={`text-[11px] text-destructive ${arFont}`}>
+                    {phoneError}
+                  </p>
+                )}
+              </div>
               <div className="flex items-center gap-2" role="radiogroup" aria-label={isAr ? "قناة التحديثات" : "Update channel"}>
                 {(["none", "sms", "whatsapp"] as const).map((c) => {
                   const active = notifyChannel === c;
@@ -1220,7 +1256,7 @@ function DonatePage() {
           <input type="text" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off"
             className="hidden" aria-hidden="true" />
 
-          <Button type="submit" disabled={loading || (notifyChannel !== "none" && !!phone && notifyStages.length === 0)}
+          <Button type="submit" disabled={loading || !!phoneError || (notifyChannel !== "none" && !!phone && notifyStages.length === 0)}
             className="w-full bg-gold-gradient text-white font-semibold text-lg py-6 rounded-xl hover:shadow-glow">
             {loading ? t.submitting : t.submit(fmt(amount, currency, lang))}
           </Button>
