@@ -228,17 +228,20 @@ function DonatePage() {
               <svg viewBox="0 0 24 24" className="w-10 h-10 text-white" fill="none" stroke="currentColor" strokeWidth="3"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
             </div>
             <h1 className={`text-3xl md:text-4xl font-bold text-primary mb-3 ${arFont}`}>{t.receiptTitle}</h1>
-            <p className="text-muted-foreground mb-8" dir={isAr ? "ltr" : "rtl"}>{t.receiptSub}</p>
+            <p className={`text-muted-foreground mb-8 ${arFont}`}>{t.receiptSub}</p>
 
-            <div className={`text-start bg-background/50 border border-border rounded-2xl p-6 space-y-3 ${arFont}`}>
+            <div dir={dir} className={`text-start bg-background/50 border border-border rounded-2xl p-6 space-y-3 ${arFont}`}>
               <Row k={t.rNumber} v={receipt.number} mono />
               <Row k={t.rDonor} v={receipt.name} />
               <Row k={t.rType} v={receipt.type === "waqf" ? t.waqf : t.sj} />
-              <Row k={t.rAmount} v={`${receipt.amount.toFixed(2)} ${receipt.currency}`} />
+              <Row k={t.rAmount} v={`${new Intl.NumberFormat(isAr ? "ar" : "en", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(receipt.amount)} ${receipt.currency}`} numeric />
+              <Row k={t.rPay} v={(PAY_METHODS.find(p => p.id === receipt.pay)?.[lang]) ?? receipt.pay} />
+              <Row k={t.rDate} v={new Date(receipt.date).toLocaleString(isAr ? "ar" : "en", { dateStyle: "medium", timeStyle: "short" })} />
               <Row k={t.rStatus} v={t.pending} />
             </div>
 
-            <p className={`mt-6 text-sm text-muted-foreground leading-loose ${arFont}`}>{t.saveNote}</p>
+            <p className={`mt-6 text-base text-foreground/80 leading-loose ${arFont}`}>{t.thankYou}</p>
+            <p className={`mt-3 text-sm text-muted-foreground leading-loose ${arFont}`}>{t.saveNote}</p>
 
             <div className="mt-8 flex flex-wrap gap-3 justify-center">
               <Button onClick={() => window.print()} variant="outline">{t.print}</Button>
