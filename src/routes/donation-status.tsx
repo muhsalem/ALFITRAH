@@ -1179,11 +1179,32 @@ function NotificationPrefs({
               </p>
             )}
           </fieldset>
+          <div className="rounded-lg border border-gold/30 bg-gold/5 p-3 space-y-2">
+            <div className={`text-sm font-semibold text-primary ${arFont}`}>{t.privacyTitle}</div>
+            <p className={`text-xs leading-relaxed text-foreground/80 ${arFont}`}>{t.privacyBody}</p>
+            <a
+              href="/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-block text-xs font-semibold text-gold underline underline-offset-2 ${arFont}`}
+            >
+              {t.privacyLink} ↗
+            </a>
+            <label className="flex items-start gap-2 pt-1 cursor-pointer">
+              <input
+                type="checkbox"
+                className="mt-0.5 accent-[hsl(var(--gold))]"
+                checked={consent}
+                onChange={(e) => setConsent(e.target.checked)}
+              />
+              <span className={`text-xs text-foreground/90 ${arFont}`}>{t.consentLabel}</span>
+            </label>
+          </div>
           <div className="flex flex-wrap gap-2 pt-1">
             <button
               type="button"
               onClick={() => submit("update")}
-              disabled={saving || !phone.trim() || !!phoneError || stages.length === 0}
+              disabled={saving || !phone.trim() || !!phoneError || stages.length === 0 || !consent}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-gradient text-white text-sm font-semibold disabled:opacity-60"
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
