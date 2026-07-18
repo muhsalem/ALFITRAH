@@ -49,13 +49,27 @@ type Currency = "USD" | "EUR" | "GBP" | "SAR" | "AED" | "EGP" | "TRY" | "IDR" | 
 type PayMethod = "card" | "paypal" | "bank_transfer" | "apple_pay" | "google_pay" | "crypto";
 type Lang = "ar" | "en";
 
-const PAY_METHODS: { id: PayMethod; ar: string; en: string; icon: string; descAr: string; descEn: string; examplesAr: string; examplesEn: string }[] = [
+const PAY_METHODS: { id: PayMethod; ar: string; en: string; icon: string; descAr: string; descEn: string; examplesAr: string; examplesEn: string; stepsAr: string[]; stepsEn: string[]; sampleAr: string; sampleEn: string }[] = [
   {
     id: "card", ar: "بطاقة ائتمان/خصم", en: "Credit / Debit Card", icon: "💳",
     descAr: "الأسرع عالميًا: أدخل رقم البطاقة وتاريخ الانتهاء وCVV. يعمل بأي عملة تقريبًا ويحوّلها بنكك تلقائيًا.",
     descEn: "Fastest worldwide: enter card number, expiry and CVV. Works in almost any currency; your bank converts automatically.",
     examplesAr: "🇺🇸 Visa/Mastercard · 🇬🇧 Barclaycard · 🇩🇪 Girocard/Visa · 🇯🇵 JCB · 🇮🇳 RuPay/Visa",
     examplesEn: "🇺🇸 Visa/Mastercard · 🇬🇧 Barclaycard · 🇩🇪 Girocard/Visa · 🇯🇵 JCB · 🇮🇳 RuPay/Visa",
+    stepsAr: [
+      "اختر المبلغ والعملة أعلاه ثم اضغط زر التبرّع.",
+      "أدخل رقم البطاقة (16 رقمًا) وتاريخ الانتهاء (MM/YY) وCVV (3 أرقام خلف البطاقة).",
+      "قد يرسل بنكك رمز تحقّق SMS/OTP — أدخله لإتمام العملية.",
+      "تصلك صفحة إيصال فورية + بريد بتفاصيل التبرّع.",
+    ],
+    stepsEn: [
+      "Pick the amount and currency above, then click the donate button.",
+      "Enter your 16-digit card number, expiry (MM/YY), and CVV (3 digits on the back).",
+      "Your bank may send an SMS/OTP verification code — enter it to complete.",
+      "You'll see an instant receipt page and get a confirmation email.",
+    ],
+    sampleAr: "مثال: بطاقة Visa رقمها 4111 1111 1111 1111 — تاريخ 12/28 — CVV 123.",
+    sampleEn: "Example: Visa card 4111 1111 1111 1111 — expiry 12/28 — CVV 123.",
   },
   {
     id: "paypal", ar: "باي بال", en: "PayPal", icon: "🅿️",
@@ -63,6 +77,20 @@ const PAY_METHODS: { id: PayMethod; ar: string; en: string; icon: string; descAr
     descEn: "Pay from your PayPal balance or linked bank without sharing card details. Great if you don't have an international card.",
     examplesAr: "🇺🇸 الولايات المتحدة · 🇨🇦 كندا · 🇬🇧 المملكة المتحدة · 🇦🇺 أستراليا · 🇩🇪 ألمانيا · 🇫🇷 فرنسا",
     examplesEn: "🇺🇸 USA · 🇨🇦 Canada · 🇬🇧 UK · 🇦🇺 Australia · 🇩🇪 Germany · 🇫🇷 France",
+    stepsAr: [
+      "اضغط زر التبرّع — ستُحوَّل إلى صفحة PayPal الرسميّة.",
+      "سجّل الدخول ببريدك وكلمة مرور PayPal (أو Face ID/بصمة على الجوّال).",
+      "اختر المصدر: رصيد PayPal، أو بطاقة/بنك مربوط.",
+      "اضغط Pay Now — تعود تلقائيًا إلى صفحة الإيصال.",
+    ],
+    stepsEn: [
+      "Click the donate button — you'll be redirected to the official PayPal page.",
+      "Sign in with your PayPal email and password (or Face ID / fingerprint on mobile).",
+      "Pick the source: PayPal balance, or a linked card / bank.",
+      "Click Pay Now — you'll return automatically to the receipt page.",
+    ],
+    sampleAr: "مثال: john.doe@gmail.com يدفع 50 USD من رصيد PayPal.",
+    sampleEn: "Example: john.doe@gmail.com pays $50 from PayPal balance.",
   },
   {
     id: "apple_pay", ar: "Apple Pay", en: "Apple Pay", icon: "",
@@ -70,6 +98,20 @@ const PAY_METHODS: { id: PayMethod; ar: string; en: string; icon: string; descAr
     descEn: "On iPhone/iPad/Mac: one tap + Face ID / Touch ID. No card details to type.",
     examplesAr: "🇺🇸 · 🇬🇧 · 🇦🇪 · 🇸🇦 · 🇯🇵 · 🇸🇬 · 🇨🇦 (يتطلب جهاز Apple)",
     examplesEn: "🇺🇸 · 🇬🇧 · 🇦🇪 · 🇸🇦 · 🇯🇵 · 🇸🇬 · 🇨🇦 (requires an Apple device)",
+    stepsAr: [
+      "افتح الصفحة من متصفّح Safari على iPhone/iPad/Mac.",
+      "اضغط زر  Pay الأسود.",
+      "اختر البطاقة المحفوظة في Wallet ثم أكّد بـ Face ID / Touch ID / كلمة السر.",
+      "تظهر علامة صح وتُحوَّل فورًا إلى صفحة الإيصال.",
+    ],
+    stepsEn: [
+      "Open this page in Safari on iPhone / iPad / Mac.",
+      "Tap the black  Pay button.",
+      "Pick your saved Wallet card, then confirm with Face ID / Touch ID / passcode.",
+      "You'll see a checkmark and land on the receipt page instantly.",
+    ],
+    sampleAr: "مثال: iPhone 15 + بطاقة mada في Wallet — ضغطة زر واحدة + Face ID.",
+    sampleEn: "Example: iPhone 15 + mada card in Wallet — one tap + Face ID.",
   },
   {
     id: "google_pay", ar: "Google Pay", en: "Google Pay", icon: "G",
@@ -77,6 +119,20 @@ const PAY_METHODS: { id: PayMethod; ar: string; en: string; icon: string; descAr
     descEn: "On Android phones: pick a saved card and confirm with your screen lock. Fast and secure.",
     examplesAr: "🇺🇸 · 🇮🇳 (UPI) · 🇬🇧 · 🇩🇪 · 🇧🇷 · 🇸🇬",
     examplesEn: "🇺🇸 · 🇮🇳 (UPI) · 🇬🇧 · 🇩🇪 · 🇧🇷 · 🇸🇬",
+    stepsAr: [
+      "افتح الصفحة على Chrome في هاتف Android.",
+      "اضغط زر Pay with G Pay.",
+      "اختر البطاقة/الحساب المحفوظ (أو UPI ID في الهند).",
+      "أكّد بقفل الشاشة (بصمة/نمط/PIN) — يتم التبرّع فورًا.",
+    ],
+    stepsEn: [
+      "Open the page in Chrome on an Android phone.",
+      "Tap the Pay with G Pay button.",
+      "Pick a saved card / bank (or your UPI ID in India).",
+      "Confirm with your screen lock (fingerprint / pattern / PIN) — done instantly.",
+    ],
+    sampleAr: "مثال: Pixel 8 + UPI ID: name@okhdfcbank يدفع 500 INR.",
+    sampleEn: "Example: Pixel 8 + UPI ID name@okhdfcbank pays ₹500.",
   },
   {
     id: "bank_transfer", ar: "تحويل بنكي", en: "Bank Transfer", icon: "🏦",
@@ -84,6 +140,20 @@ const PAY_METHODS: { id: PayMethod; ar: string; en: string; icon: string; descAr
     descEn: "Best for larger gifts or Waqf. We'll email you the IBAN / SWIFT / local account after you submit.",
     examplesAr: "🇪🇺 SEPA (أوروبا) · 🇬🇧 Faster Payments · 🇺🇸 ACH/Wire · 🇸🇦🇦🇪 IBAN · 🇯🇵 Furikomi · 🇮🇳 NEFT/IMPS",
     examplesEn: "🇪🇺 SEPA (EU) · 🇬🇧 Faster Payments · 🇺🇸 ACH/Wire · 🇸🇦🇦🇪 IBAN · 🇯🇵 Furikomi · 🇮🇳 NEFT/IMPS",
+    stepsAr: [
+      "اضغط زر التبرّع لتسجيل نيّتك ورقم الإيصال.",
+      "افتح بريدك — ستجد رسالة تحوي IBAN/SWIFT أو الحساب المحلّي المناسب لدولتك.",
+      "افتح تطبيق البنك، أضف المستفيد، ثم حوّل المبلغ واكتب رقم الإيصال في خانة «المرجع/Reference».",
+      "بعد وصول التحويل (دقائق داخل الدولة، 1–3 أيام دوليًا) نُحدّث الحالة إلى «مكتمل».",
+    ],
+    stepsEn: [
+      "Click the donate button to lock in your pledge and receipt number.",
+      "Check your email — we'll send the IBAN / SWIFT or the local account for your country.",
+      "Open your banking app, add the beneficiary, transfer the amount, and paste the receipt number in the «Reference» field.",
+      "Once the transfer arrives (minutes domestically, 1–3 days internationally) we mark it «Completed».",
+    ],
+    sampleAr: "مثال: تحويل SEPA بمبلغ 100 EUR إلى IBAN: DE89 3704 0044 0532 0130 00 — Reference: BYN-2026-000123.",
+    sampleEn: "Example: SEPA transfer of €100 to IBAN DE89 3704 0044 0532 0130 00 — Reference: BYN-2026-000123.",
   },
   {
     id: "crypto", ar: "عملات رقمية", en: "Crypto", icon: "₿",
@@ -91,6 +161,20 @@ const PAY_METHODS: { id: PayMethod; ar: string; en: string; icon: string; descAr
     descEn: "Works globally, even where cards aren't supported. We'll email a dedicated wallet address for your donation.",
     examplesAr: "₿ Bitcoin (BTC) · Ξ Ethereum (ETH) · ₮ USDT (TRC20/ERC20) · USDC",
     examplesEn: "₿ Bitcoin (BTC) · Ξ Ethereum (ETH) · ₮ USDT (TRC20/ERC20) · USDC",
+    stepsAr: [
+      "اضغط زر التبرّع — سيصلك بريد فيه عنوان محفظة مخصّص لطلبك مع الشبكة (Network).",
+      "افتح محفظتك (Binance / Trust Wallet / MetaMask…) واختر Send.",
+      "الصق العنوان بدقّة، اختر نفس الشبكة (مثلاً USDT-TRC20)، وأدخل المبلغ.",
+      "بعد تأكيد الشبكة (دقائق) يتحوّل الإيصال إلى «مكتمل» تلقائيًا.",
+    ],
+    stepsEn: [
+      "Click the donate button — we'll email a dedicated wallet address and network for your donation.",
+      "Open your wallet (Binance / Trust Wallet / MetaMask…) and choose Send.",
+      "Paste the address exactly, pick the same network (e.g. USDT-TRC20), and enter the amount.",
+      "Once the network confirms (a few minutes) your receipt flips to «Completed» automatically.",
+    ],
+    sampleAr: "مثال: إرسال 25 USDT على شبكة TRC20 إلى العنوان TXYZ…abc123 (الرسوم ≈ 1 USDT فقط).",
+    sampleEn: "Example: Send 25 USDT on TRC20 network to TXYZ…abc123 (fees ≈ $1 only).",
   },
 ];
 
