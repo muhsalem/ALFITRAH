@@ -47,6 +47,16 @@ export const Route = createFileRoute("/donate")({
 
 type DonationType = "waqf" | "sadaqah_jariyah";
 type Currency = "USD" | "EUR" | "SAR" | "EGP" | "GBP" | "AED";
+type PayMethod = "card" | "paypal" | "bank_transfer" | "apple_pay" | "google_pay" | "crypto";
+
+const PAY_METHODS: { id: PayMethod; ar: string; en: string; icon: string }[] = [
+  { id: "card", ar: "بطاقة ائتمان/خصم", en: "Card", icon: "💳" },
+  { id: "paypal", ar: "باي بال", en: "PayPal", icon: "🅿️" },
+  { id: "apple_pay", ar: "Apple Pay", en: "Apple Pay", icon: "" },
+  { id: "google_pay", ar: "Google Pay", en: "Google Pay", icon: "G" },
+  { id: "bank_transfer", ar: "تحويل بنكي", en: "Bank Transfer", icon: "🏦" },
+  { id: "crypto", ar: "عملات رقمية", en: "Crypto", icon: "₿" },
+];
 
 function DonatePage() {
   const submit = useServerFn(submitDonation);
@@ -56,6 +66,7 @@ function DonatePage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [purpose, setPurpose] = useState("");
+  const [payMethod, setPayMethod] = useState<PayMethod>("card");
   const [website, setWebsite] = useState("");
   const [loading, setLoading] = useState(false);
   const [receipt, setReceipt] = useState<{ number: string; amount: number; currency: string; type: DonationType; name: string } | null>(null);
@@ -71,7 +82,7 @@ function DonatePage() {
     setLoading(true);
     try {
       const res = await submit({
-        data: { name, email, amount, currency, donation_type: type, purpose, lang: "ar", website },
+        data: { name, email, amount, currency, donation_type: type, purpose, payment_method: payMethod, lang: "ar", website },
       });
       setReceipt({ number: res.receipt_number, amount, currency, type, name });
       toast.success("تم تسجيل تبرّعك — جزاك الله خيرًا");
@@ -137,7 +148,32 @@ function DonatePage() {
         </p>
       </section>
 
+      {/* Explanation: Waqf vs Sadaqah Jariyah */}
+      <section className="max-w-4xl mx-auto px-6 pb-12">
+        <div className="grid md:grid-cols-2 gap-5">
+          <article className="rounded-3xl border border-gold/30 bg-card p-7">
+            <div className="text-xs tracking-[0.3em] text-gold font-display uppercase mb-2">SADAQAH JARIYAH</div>
+            <h2 className="font-arabic text-2xl font-bold text-primary mb-3">الصدقة الجارية</h2>
+            <p className="font-arabic text-foreground/80 leading-loose text-sm">
+              عطاءٌ لا ينقطع ثوابه ما دام أثره باقيًا: مصحفٌ يُقرأ، علمٌ يُنشر، دعوةٌ توصِل قلبًا إلى ربّه.
+              كلّ إنسان يهتدي بسبب تبرّعك يجري لك أجرُه — حتى بعد رحيلك.
+            </p>
+            <div className="mt-4 text-xs text-muted-foreground" dir="ltr">"…a continuous charity, knowledge benefited from, or a righteous child…" — Muslim 1631</div>
+          </article>
+          <article className="rounded-3xl border border-gold/30 bg-card p-7">
+            <div className="text-xs tracking-[0.3em] text-gold font-display uppercase mb-2">PERMANENT WAQF</div>
+            <h2 className="font-arabic text-2xl font-bold text-primary mb-3">الوقف الدائم</h2>
+            <p className="font-arabic text-foreground/80 leading-loose text-sm">
+              أصلٌ محبوسٌ لا يُباع ولا يُوهب، تُصرف ثمرتُه في الدعوة: خوادم، ترجمات، هدايا للمسلمين الجدد،
+              ومحتوى شرعيّ موثّق. يعمل ما بقيت المنصّة — سنينَ بعد سنين.
+            </p>
+            <div className="mt-4 text-xs text-muted-foreground font-arabic">التفاصيل الكاملة في <a href="/waqf" className="text-gold underline">صفحة الوقف</a>.</div>
+          </article>
+        </div>
+      </section>
+
       <section className="max-w-3xl mx-auto px-6 pb-24">
+
         <form onSubmit={onSubmit} className="bg-card border border-border/60 rounded-3xl p-8 md:p-10 space-y-7 shadow-elegant">
           {/* Type */}
           <div>
@@ -185,9 +221,31 @@ function DonatePage() {
             <Textarea id="purpose" value={purpose} onChange={(e) => setPurpose(e.target.value)} rows={3} placeholder="مثال: عن روح والدي رحمه الله" />
           </div>
 
+          {/* Payment method */}
+          <div>
+            <Label className="font-arabic text-base mb-3 block">طريقة الدفع</Label>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+              {PAY_METHODS.map((m) => (
+                <button
+                  type="button"
+                  key={m.id}
+                  onClick={() => setPayMethod(m.id)}
+                  className={`flex items-center gap-2 px-3 py-3 rounded-xl border-2 text-sm transition ${payMethod === m.id ? "border-gold bg-gold/10 text-primary" : "border-border hover:border-gold/50"}`}
+                >
+                  <span className="text-lg">{m.icon}</span>
+                  <span className="font-arabic font-semibold">{m.ar}</span>
+                </button>
+              ))}
+            </div>
+            <p className="text-[11px] text-muted-foreground mt-2 font-arabic">
+              كلّ طرق الدفع تصدر إيصالًا فوريًّا. للتحويل البنكيّ والعملات الرقميّة تصلك التفاصيل عبر البريد.
+            </p>
+          </div>
+
           {/* honeypot */}
           <input type="text" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off"
             className="hidden" aria-hidden="true" />
+
 
           <Button type="submit" disabled={loading}
             className="w-full bg-gold-gradient text-white font-semibold text-lg py-6 rounded-xl hover:shadow-glow">

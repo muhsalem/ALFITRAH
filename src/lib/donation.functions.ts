@@ -9,6 +9,7 @@ const schema = z.object({
   donation_type: z.enum(["waqf", "sadaqah_jariyah"]),
   purpose: z.string().trim().max(500).optional().or(z.literal("")),
   lang: z.enum(["ar", "en"]).default("ar"),
+  payment_method: z.enum(["card", "paypal", "bank_transfer", "apple_pay", "google_pay", "crypto"]).default("card"),
   website: z.string().max(0).optional().or(z.literal("")), // honeypot
   turnstileToken: z.string().optional(),
 });
