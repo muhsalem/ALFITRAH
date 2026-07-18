@@ -239,18 +239,39 @@ function NotifyTemplatesPage() {
         <div className="grid md:grid-cols-2 gap-6">
           {/* Editor */}
           <div className="space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
               <h2 className="text-sm font-semibold">
                 {lang === "ar" ? "القالب" : "Template"}
               </h2>
-              <button
-                onClick={resetOne}
-                className="text-xs text-muted-foreground hover:text-primary inline-flex items-center gap-1"
-              >
-                <RotateCcw className="w-3 h-3" />
-                {lang === "ar" ? "استعادة هذا القالب" : "Reset this"}
-              </button>
+              <div className="flex items-center gap-2">
+                {savedAt && (
+                  <span className="text-[11px] text-muted-foreground inline-flex items-center gap-1">
+                    <Cloud className="w-3 h-3" />
+                    {lang === "ar" ? `محفوظ ${savedAt}` : `Saved ${savedAt}`}
+                  </span>
+                )}
+                <button
+                  onClick={saveCurrent}
+                  disabled={saving}
+                  className="text-xs px-2 py-1 rounded bg-primary text-primary-foreground disabled:opacity-50 inline-flex items-center gap-1"
+                >
+                  {saving ? <Loader2 className="w-3 h-3 animate-spin" /> : <Save className="w-3 h-3" />}
+                  {lang === "ar" ? "حفظ" : "Save"}
+                </button>
+                <button
+                  onClick={resetOne}
+                  className="text-xs text-muted-foreground hover:text-primary inline-flex items-center gap-1"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  {lang === "ar" ? "استعادة" : "Reset"}
+                </button>
+              </div>
             </div>
+            {loadErr && (
+              <p className="text-[11px] text-destructive">
+                {lang === "ar" ? "تعذّر تحميل القوالب من السحابة — تُعرض الافتراضيات." : "Could not load templates from cloud — defaults shown."}
+              </p>
+            )}
             <textarea
               value={currentTpl}
               onChange={(e) => updateTemplate(e.target.value)}
