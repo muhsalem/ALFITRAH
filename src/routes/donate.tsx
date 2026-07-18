@@ -149,7 +149,20 @@ const T = {
 
 function DonatePage() {
   const submit = useServerFn(submitDonation);
-  const [lang, setLang] = useState<Lang>("ar");
+  const [lang, setLangState] = useState<Lang>("ar");
+
+  // Hydrate saved preference after mount (SSR-safe)
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("bayyinah:lang");
+      if (saved === "ar" || saved === "en") setLangState(saved);
+    } catch {}
+  }, []);
+
+  const setLang = (v: Lang) => {
+    setLangState(v);
+    try { localStorage.setItem("bayyinah:lang", v); } catch {}
+  };
   const [type, setType] = useState<DonationType>("sadaqah_jariyah");
   const [amount, setAmount] = useState<number>(50);
   const [currency, setCurrency] = useState<Currency>("USD");
