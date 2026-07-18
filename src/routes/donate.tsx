@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import { Languages } from "lucide-react";
 
 export const Route = createFileRoute("/donate")({
   head: () => ({
@@ -18,7 +19,6 @@ export const Route = createFileRoute("/donate")({
       { property: "og:description", content: "وقف دائم وصدقة جارية لدعم دعوة الإسلام حول العالم. إيصال فوريّ." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/donate" },
-      { property: "og:locale", content: "ar_AR" },
       { property: "og:image", content: "/og-image-ar.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -35,9 +35,8 @@ export const Route = createFileRoute("/donate")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "DonateAction",
-          name: "تبرّع لمنصّة البيّنة",
+          name: "Donate to Al-Bayyinah",
           recipient: { "@type": "Organization", name: "Al-Bayyinah — البيّنة" },
-          inLanguage: "ar",
         }),
       },
     ],
@@ -48,9 +47,10 @@ export const Route = createFileRoute("/donate")({
 type DonationType = "waqf" | "sadaqah_jariyah";
 type Currency = "USD" | "EUR" | "SAR" | "EGP" | "GBP" | "AED";
 type PayMethod = "card" | "paypal" | "bank_transfer" | "apple_pay" | "google_pay" | "crypto";
+type Lang = "ar" | "en";
 
 const PAY_METHODS: { id: PayMethod; ar: string; en: string; icon: string }[] = [
-  { id: "card", ar: "بطاقة ائتمان/خصم", en: "Card", icon: "💳" },
+  { id: "card", ar: "بطاقة ائتمان/خصم", en: "Credit / Debit Card", icon: "💳" },
   { id: "paypal", ar: "باي بال", en: "PayPal", icon: "🅿️" },
   { id: "apple_pay", ar: "Apple Pay", en: "Apple Pay", icon: "" },
   { id: "google_pay", ar: "Google Pay", en: "Google Pay", icon: "G" },
@@ -58,8 +58,98 @@ const PAY_METHODS: { id: PayMethod; ar: string; en: string; icon: string }[] = [
   { id: "crypto", ar: "عملات رقمية", en: "Crypto", icon: "₿" },
 ];
 
+const T = {
+  ar: {
+    eyebrow: "SADAQAH JARIYAH · WAQF",
+    heroA: "صدقةٌ",
+    heroB: "جاريةٌ",
+    heroC: "لا تنقطع",
+    heroSub: "ساهم في إيصال نور الإسلام لغير المسلمين حول العالم. كلّ من اهتدى بسببك، لك مثل أجره.",
+    quote: "«إذا مات ابن آدم انقطع عمله إلا من ثلاث: صدقةٍ جارية…» — صحيح مسلم 1631",
+    sjTitle: "الصدقة الجارية",
+    sjBody: "عطاءٌ لا ينقطع ثوابه ما دام أثره باقيًا: مصحفٌ يُقرأ، علمٌ يُنشر، دعوةٌ توصِل قلبًا إلى ربّه. كلّ إنسان يهتدي بسبب تبرّعك يجري لك أجرُه — حتى بعد رحيلك.",
+    waqfTitle: "الوقف الدائم",
+    waqfBody: "أصلٌ محبوسٌ لا يُباع ولا يُوهب، تُصرف ثمرتُه في الدعوة: خوادم، ترجمات، هدايا للمسلمين الجدد، ومحتوى شرعيّ موثّق. يعمل ما بقيت المنصّة.",
+    waqfLink: "التفاصيل الكاملة في صفحة الوقف.",
+    typeLabel: "نوع التبرّع",
+    sj: "صدقة جارية",
+    sjDesc: "أجرٌ يجري عليك بعد الموت",
+    waqf: "وقف دائم",
+    waqfDesc: "أصلٌ محبوس، ثمرتُه دعوة",
+    amount: "المبلغ",
+    name: "الاسم",
+    namePh: "اسمك الكريم",
+    email: "البريد الإلكتروني",
+    emailHint: "(لإرسال الإيصال)",
+    purpose: "نية التبرّع",
+    purposeHint: "(اختياري)",
+    purposePh: "مثال: عن روح والدي رحمه الله",
+    payLabel: "طريقة الدفع",
+    payNote: "كلّ طرق الدفع تصدر إيصالًا فوريًّا. للتحويل البنكيّ والعملات الرقميّة تصلك التفاصيل عبر البريد.",
+    submit: (a: number, c: string) => `تبرّع بـ ${a} ${c}`,
+    submitting: "جاري التسجيل…",
+    disclaimer: "⚠️ بوابة الدفع قيد التهيئة. سيتم تسجيل تبرّعك وإرسال تفاصيل الدفع إلى بريدك. كلّ تبرّع موثّق برقم إيصال فريد.",
+    trust: [{ t: "شفافية كاملة" }, { t: "إيصال موثّق" }, { t: "تأكيد بالبريد" }],
+    err: "الرجاء إدخال الاسم ومبلغ صحيح",
+    ok: "تم تسجيل تبرّعك — جزاك الله خيرًا",
+    emailOk: "تم إرسال إيصالك إلى بريدك (سيصلك خلال دقائق)",
+    fail: "حدث خطأ، حاول مرة أخرى",
+    receiptTitle: "تقبّل الله منك",
+    receiptSub: "May Allah accept your charity.",
+    rNumber: "رقم الإيصال", rDonor: "المتبرّع", rType: "النوع", rAmount: "المبلغ", rStatus: "الحالة",
+    pending: "بانتظار إتمام الدفع",
+    print: "طباعة الإيصال",
+    again: "تبرّع جديد",
+    saveNote: "احتفظ برقم الإيصال. ستصلك رسالة بريدية بتفاصيل الدفع خلال دقائق إن أدخلت بريدك.",
+  },
+  en: {
+    eyebrow: "SADAQAH JARIYAH · WAQF",
+    heroA: "A charity",
+    heroB: "that flows",
+    heroC: "forever",
+    heroSub: "Help carry the light of Islam to non-Muslims across the world. For every heart guided through you, you receive the same reward.",
+    quote: "\"When a person dies, his deeds end except three: a continuous charity…\" — Sahih Muslim 1631",
+    sjTitle: "Sadaqah Jariyah",
+    sjBody: "A gift whose reward keeps flowing as long as its impact remains: a Qur'an read, knowledge spread, a soul guided to its Lord. Every person guided through your donation earns you the same reward — even after you are gone.",
+    waqfTitle: "Permanent Waqf",
+    waqfBody: "An endowment that is never sold nor given away. Its fruit funds da'wah: servers, translations, gifts for new Muslims, and verified scholarly content — as long as this platform lives.",
+    waqfLink: "See the full breakdown on the Waqf page.",
+    typeLabel: "Donation type",
+    sj: "Sadaqah Jariyah",
+    sjDesc: "Reward that flows to you after death",
+    waqf: "Permanent Waqf",
+    waqfDesc: "An endowment whose fruit funds da'wah",
+    amount: "Amount",
+    name: "Full name",
+    namePh: "Your name",
+    email: "Email",
+    emailHint: "(for the receipt)",
+    purpose: "Intention",
+    purposeHint: "(optional)",
+    purposePh: "e.g. on behalf of my late parents",
+    payLabel: "Payment method",
+    payNote: "Every method issues an instant receipt. For bank transfer and crypto, payment details are emailed to you.",
+    submit: (a: number, c: string) => `Donate ${a} ${c}`,
+    submitting: "Processing…",
+    disclaimer: "⚠️ The payment gateway is being finalized. Your pledge is recorded and payment details will be emailed to you. Every donation is tracked with a unique receipt number.",
+    trust: [{ t: "Full transparency" }, { t: "Verified receipt" }, { t: "Email confirmation" }],
+    err: "Please enter your name and a valid amount",
+    ok: "Your donation is recorded — may Allah reward you",
+    emailOk: "Receipt sent to your email (arrives in a few minutes)",
+    fail: "Something went wrong, please try again",
+    receiptTitle: "May Allah accept from you",
+    receiptSub: "تقبّل الله منك",
+    rNumber: "Receipt #", rDonor: "Donor", rType: "Type", rAmount: "Amount", rStatus: "Status",
+    pending: "Awaiting payment",
+    print: "Print receipt",
+    again: "Make another donation",
+    saveNote: "Save your receipt number. A payment-confirmation email will follow shortly if you entered your address.",
+  },
+} as const;
+
 function DonatePage() {
   const submit = useServerFn(submitDonation);
+  const [lang, setLang] = useState<Lang>("ar");
   const [type, setType] = useState<DonationType>("sadaqah_jariyah");
   const [amount, setAmount] = useState<number>(50);
   const [currency, setCurrency] = useState<Currency>("USD");
@@ -71,59 +161,71 @@ function DonatePage() {
   const [loading, setLoading] = useState(false);
   const [receipt, setReceipt] = useState<{ number: string; amount: number; currency: string; type: DonationType; name: string } | null>(null);
 
+  const t = T[lang];
+  const isAr = lang === "ar";
+  const dir = isAr ? "rtl" : "ltr";
+  const arFont = isAr ? "font-arabic" : "";
   const presets = [10, 25, 50, 100, 500, 1000];
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim() || amount <= 0) {
-      toast.error("الرجاء إدخال الاسم ومبلغ صحيح");
-      return;
-    }
+    if (!name.trim() || amount <= 0) { toast.error(t.err); return; }
     setLoading(true);
     try {
       const res = await submit({
-        data: { name, email, amount, currency, donation_type: type, purpose, payment_method: payMethod, lang: "ar", website },
+        data: { name, email, amount, currency, donation_type: type, purpose, payment_method: payMethod, lang, website },
       });
       setReceipt({ number: res.receipt_number, amount, currency, type, name });
-      toast.success("تم تسجيل تبرّعك — جزاك الله خيرًا");
-      if (email) toast.message("تم إرسال إيصالك إلى بريدك (سيصلك خلال دقائق)");
+      toast.success(t.ok);
+      if (email) toast.message(t.emailOk);
     } catch (err) {
       console.error(err);
-      toast.error("حدث خطأ، حاول مرة أخرى");
+      toast.error(t.fail);
     } finally {
       setLoading(false);
     }
   }
 
+  const LangToggle = (
+    <div className="fixed top-20 z-40 flex items-center gap-1 rounded-full border border-border bg-card/95 backdrop-blur px-1 py-1 shadow-elegant" style={{ [isAr ? "left" : "right"]: "1rem" } as React.CSSProperties}>
+      <Languages className="w-4 h-4 text-gold mx-1" />
+      <button type="button" onClick={() => setLang("ar")}
+        className={`px-3 py-1 rounded-full text-sm font-semibold transition ${isAr ? "bg-gold-gradient text-white" : "text-muted-foreground hover:text-primary"}`}>
+        العربية
+      </button>
+      <button type="button" onClick={() => setLang("en")}
+        className={`px-3 py-1 rounded-full text-sm font-semibold transition ${!isAr ? "bg-gold-gradient text-white" : "text-muted-foreground hover:text-primary"}`}>
+        English
+      </button>
+    </div>
+  );
+
   if (receipt) {
     return (
-      <main className="min-h-screen bg-background text-foreground">
-        <SiteHeader lang="ar" />
+      <main dir={dir} className="min-h-screen bg-background text-foreground">
+        <SiteHeader lang={lang} />
+        {LangToggle}
         <section className="max-w-2xl mx-auto px-6 pt-32 pb-24">
           <div className="rounded-3xl border border-gold/40 bg-card p-10 text-center shadow-elegant">
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gold-gradient mb-6">
               <svg viewBox="0 0 24 24" className="w-10 h-10 text-white" fill="none" stroke="currentColor" strokeWidth="3"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
             </div>
-            <h1 className="font-arabic text-3xl md:text-4xl font-bold text-primary mb-3">تقبّل الله منك</h1>
-            <p className="text-muted-foreground mb-8" dir="ltr">May Allah accept your charity.</p>
+            <h1 className={`text-3xl md:text-4xl font-bold text-primary mb-3 ${arFont}`}>{t.receiptTitle}</h1>
+            <p className="text-muted-foreground mb-8" dir={isAr ? "ltr" : "rtl"}>{t.receiptSub}</p>
 
-            <div className="text-start bg-background/50 border border-border rounded-2xl p-6 space-y-3 font-arabic">
-              <Row k="رقم الإيصال" v={receipt.number} mono />
-              <Row k="المتبرّع" v={receipt.name} />
-              <Row k="النوع" v={receipt.type === "waqf" ? "وقف دائم" : "صدقة جارية"} />
-              <Row k="المبلغ" v={`${receipt.amount.toFixed(2)} ${receipt.currency}`} />
-              <Row k="الحالة" v="بانتظار إتمام الدفع" />
+            <div className={`text-start bg-background/50 border border-border rounded-2xl p-6 space-y-3 ${arFont}`}>
+              <Row k={t.rNumber} v={receipt.number} mono />
+              <Row k={t.rDonor} v={receipt.name} />
+              <Row k={t.rType} v={receipt.type === "waqf" ? t.waqf : t.sj} />
+              <Row k={t.rAmount} v={`${receipt.amount.toFixed(2)} ${receipt.currency}`} />
+              <Row k={t.rStatus} v={t.pending} />
             </div>
 
-            <p className="mt-6 text-sm text-muted-foreground font-arabic leading-loose">
-              احتفظ برقم الإيصال. ستصلك رسالة بريدية بتفاصيل الدفع خلال دقائق إن أدخلت بريدك.
-              <br />
-              <span className="text-xs" dir="ltr">Save your receipt number. A payment-confirmation email will follow shortly.</span>
-            </p>
+            <p className={`mt-6 text-sm text-muted-foreground leading-loose ${arFont}`}>{t.saveNote}</p>
 
             <div className="mt-8 flex flex-wrap gap-3 justify-center">
-              <Button onClick={() => window.print()} variant="outline">طباعة الإيصال</Button>
-              <Button onClick={() => setReceipt(null)} className="bg-gold-gradient text-white">تبرّع جديد</Button>
+              <Button onClick={() => window.print()} variant="outline">{t.print}</Button>
+              <Button onClick={() => setReceipt(null)} className="bg-gold-gradient text-white">{t.again}</Button>
             </div>
           </div>
         </section>
@@ -132,61 +234,49 @@ function DonatePage() {
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <SiteHeader lang="ar" />
+    <main dir={dir} className="min-h-screen bg-background text-foreground">
+      <SiteHeader lang={lang} />
+      {LangToggle}
 
       <section className="max-w-4xl mx-auto px-6 pt-28 pb-16 text-center">
-        <div className="inline-block text-xs tracking-[0.4em] font-display text-gold mb-4 uppercase">SADAQAH JARIYAH · WAQF</div>
-        <h1 className="font-arabic text-4xl md:text-6xl font-bold text-primary mb-4 leading-tight">
-          صدقةٌ <span className="bg-gold-gradient bg-clip-text text-transparent">جاريةٌ</span> لا تنقطع
+        <div className="inline-block text-xs tracking-[0.4em] font-display text-gold mb-4 uppercase">{t.eyebrow}</div>
+        <h1 className={`text-4xl md:text-6xl font-bold text-primary mb-4 leading-tight ${arFont}`}>
+          {t.heroA} <span className="bg-gold-gradient bg-clip-text text-transparent">{t.heroB}</span> {t.heroC}
         </h1>
-        <p className="font-arabic text-lg text-foreground/80 max-w-2xl mx-auto leading-loose">
-          ساهم في إيصال نور الإسلام لغير المسلمين حول العالم. كلّ من اهتدى بسببك، لك مثل أجره.
-        </p>
-        <p className="text-sm text-muted-foreground mt-3" dir="ltr">
-          "When a person dies, his deeds end except three: a continuous charity…" — Muslim 1631
-        </p>
+        <p className={`text-lg text-foreground/80 max-w-2xl mx-auto leading-loose ${arFont}`}>{t.heroSub}</p>
+        <p className="text-sm text-muted-foreground mt-3">{t.quote}</p>
       </section>
 
-      {/* Explanation: Waqf vs Sadaqah Jariyah */}
       <section className="max-w-4xl mx-auto px-6 pb-12">
         <div className="grid md:grid-cols-2 gap-5">
           <article className="rounded-3xl border border-gold/30 bg-card p-7">
             <div className="text-xs tracking-[0.3em] text-gold font-display uppercase mb-2">SADAQAH JARIYAH</div>
-            <h2 className="font-arabic text-2xl font-bold text-primary mb-3">الصدقة الجارية</h2>
-            <p className="font-arabic text-foreground/80 leading-loose text-sm">
-              عطاءٌ لا ينقطع ثوابه ما دام أثره باقيًا: مصحفٌ يُقرأ، علمٌ يُنشر، دعوةٌ توصِل قلبًا إلى ربّه.
-              كلّ إنسان يهتدي بسبب تبرّعك يجري لك أجرُه — حتى بعد رحيلك.
-            </p>
-            <div className="mt-4 text-xs text-muted-foreground" dir="ltr">"…a continuous charity, knowledge benefited from, or a righteous child…" — Muslim 1631</div>
+            <h2 className={`text-2xl font-bold text-primary mb-3 ${arFont}`}>{t.sjTitle}</h2>
+            <p className={`text-foreground/80 leading-loose text-sm ${arFont}`}>{t.sjBody}</p>
           </article>
           <article className="rounded-3xl border border-gold/30 bg-card p-7">
             <div className="text-xs tracking-[0.3em] text-gold font-display uppercase mb-2">PERMANENT WAQF</div>
-            <h2 className="font-arabic text-2xl font-bold text-primary mb-3">الوقف الدائم</h2>
-            <p className="font-arabic text-foreground/80 leading-loose text-sm">
-              أصلٌ محبوسٌ لا يُباع ولا يُوهب، تُصرف ثمرتُه في الدعوة: خوادم، ترجمات، هدايا للمسلمين الجدد،
-              ومحتوى شرعيّ موثّق. يعمل ما بقيت المنصّة — سنينَ بعد سنين.
-            </p>
-            <div className="mt-4 text-xs text-muted-foreground font-arabic">التفاصيل الكاملة في <a href="/waqf" className="text-gold underline">صفحة الوقف</a>.</div>
+            <h2 className={`text-2xl font-bold text-primary mb-3 ${arFont}`}>{t.waqfTitle}</h2>
+            <p className={`text-foreground/80 leading-loose text-sm ${arFont}`}>{t.waqfBody}</p>
+            <div className={`mt-4 text-xs text-muted-foreground ${arFont}`}>
+              <a href="/waqf" className="text-gold underline">{t.waqfLink}</a>
+            </div>
           </article>
         </div>
       </section>
 
       <section className="max-w-3xl mx-auto px-6 pb-24">
-
         <form onSubmit={onSubmit} className="bg-card border border-border/60 rounded-3xl p-8 md:p-10 space-y-7 shadow-elegant">
-          {/* Type */}
           <div>
-            <Label className="font-arabic text-base mb-3 block">نوع التبرّع</Label>
+            <Label className={`text-base mb-3 block ${arFont}`}>{t.typeLabel}</Label>
             <div className="grid grid-cols-2 gap-3">
-              <TypeCard active={type === "sadaqah_jariyah"} onClick={() => setType("sadaqah_jariyah")} ar="صدقة جارية" en="Sadaqah Jariyah" desc="أجرٌ يجري عليك بعد الموت" />
-              <TypeCard active={type === "waqf"} onClick={() => setType("waqf")} ar="وقف دائم" en="Permanent Waqf" desc="أصلٌ محبوس، ثمرتُه دعوة" />
+              <TypeCard active={type === "sadaqah_jariyah"} onClick={() => setType("sadaqah_jariyah")} title={t.sj} desc={t.sjDesc} arFont={arFont} />
+              <TypeCard active={type === "waqf"} onClick={() => setType("waqf")} title={t.waqf} desc={t.waqfDesc} arFont={arFont} />
             </div>
           </div>
 
-          {/* Amount */}
           <div>
-            <Label className="font-arabic text-base mb-3 block">المبلغ</Label>
+            <Label className={`text-base mb-3 block ${arFont}`}>{t.amount}</Label>
             <div className="flex flex-wrap gap-2 mb-3">
               {presets.map((p) => (
                 <button type="button" key={p} onClick={() => setAmount(p)}
@@ -204,68 +294,55 @@ function DonatePage() {
             </div>
           </div>
 
-          {/* Donor */}
           <div className="grid md:grid-cols-2 gap-4">
             <div>
-              <Label htmlFor="name" className="font-arabic mb-2 block">الاسم</Label>
-              <Input id="name" value={name} onChange={(e) => setName(e.target.value)} required placeholder="اسمك الكريم" />
+              <Label htmlFor="name" className={`mb-2 block ${arFont}`}>{t.name}</Label>
+              <Input id="name" value={name} onChange={(e) => setName(e.target.value)} required placeholder={t.namePh} />
             </div>
             <div>
-              <Label htmlFor="email" className="font-arabic mb-2 block">البريد الإلكتروني <span className="text-xs text-muted-foreground">(لإرسال الإيصال)</span></Label>
+              <Label htmlFor="email" className={`mb-2 block ${arFont}`}>
+                {t.email} <span className="text-xs text-muted-foreground">{t.emailHint}</span>
+              </Label>
               <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" dir="ltr" />
             </div>
           </div>
 
           <div>
-            <Label htmlFor="purpose" className="font-arabic mb-2 block">نية التبرّع <span className="text-xs text-muted-foreground">(اختياري)</span></Label>
-            <Textarea id="purpose" value={purpose} onChange={(e) => setPurpose(e.target.value)} rows={3} placeholder="مثال: عن روح والدي رحمه الله" />
+            <Label htmlFor="purpose" className={`mb-2 block ${arFont}`}>
+              {t.purpose} <span className="text-xs text-muted-foreground">{t.purposeHint}</span>
+            </Label>
+            <Textarea id="purpose" value={purpose} onChange={(e) => setPurpose(e.target.value)} rows={3} placeholder={t.purposePh} />
           </div>
 
-          {/* Payment method */}
           <div>
-            <Label className="font-arabic text-base mb-3 block">طريقة الدفع</Label>
+            <Label className={`text-base mb-3 block ${arFont}`}>{t.payLabel}</Label>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
               {PAY_METHODS.map((m) => (
-                <button
-                  type="button"
-                  key={m.id}
-                  onClick={() => setPayMethod(m.id)}
-                  className={`flex items-center gap-2 px-3 py-3 rounded-xl border-2 text-sm transition ${payMethod === m.id ? "border-gold bg-gold/10 text-primary" : "border-border hover:border-gold/50"}`}
-                >
+                <button type="button" key={m.id} onClick={() => setPayMethod(m.id)}
+                  className={`flex items-center gap-2 px-3 py-3 rounded-xl border-2 text-sm transition ${payMethod === m.id ? "border-gold bg-gold/10 text-primary" : "border-border hover:border-gold/50"}`}>
                   <span className="text-lg">{m.icon}</span>
-                  <span className="font-arabic font-semibold">{m.ar}</span>
+                  <span className={`font-semibold ${arFont}`}>{isAr ? m.ar : m.en}</span>
                 </button>
               ))}
             </div>
-            <p className="text-[11px] text-muted-foreground mt-2 font-arabic">
-              كلّ طرق الدفع تصدر إيصالًا فوريًّا. للتحويل البنكيّ والعملات الرقميّة تصلك التفاصيل عبر البريد.
-            </p>
+            <p className={`text-[11px] text-muted-foreground mt-2 ${arFont}`}>{t.payNote}</p>
           </div>
 
-          {/* honeypot */}
           <input type="text" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off"
             className="hidden" aria-hidden="true" />
 
-
           <Button type="submit" disabled={loading}
             className="w-full bg-gold-gradient text-white font-semibold text-lg py-6 rounded-xl hover:shadow-glow">
-            {loading ? "جاري التسجيل…" : `تبرّع بـ ${amount} ${currency}`}
+            {loading ? t.submitting : t.submit(amount, currency)}
           </Button>
 
-          <p className="text-xs text-center text-muted-foreground font-arabic leading-loose">
-            ⚠️ بوابة الدفع قيد التهيئة. سيتم تسجيل تبرّعك وإرسال تفاصيل الدفع إلى بريدك. كلّ تبرّع موثّق برقم إيصال فريد.
-          </p>
+          <p className={`text-xs text-center text-muted-foreground leading-loose ${arFont}`}>{t.disclaimer}</p>
         </form>
 
         <div className="mt-10 grid md:grid-cols-3 gap-4 text-center">
-          {[
-            { ar: "شفافية كاملة", en: "Full Transparency" },
-            { ar: "إيصال موثّق", en: "Verified Receipt" },
-            { ar: "تأكيد بالبريد", en: "Email Confirmation" },
-          ].map((b) => (
-            <div key={b.en} className="p-5 rounded-2xl border border-border/60 bg-card">
-              <div className="font-arabic text-lg font-semibold text-primary">{b.ar}</div>
-              <div className="text-xs text-muted-foreground mt-1" dir="ltr">{b.en}</div>
+          {t.trust.map((b, i) => (
+            <div key={i} className="p-5 rounded-2xl border border-border/60 bg-card">
+              <div className={`text-lg font-semibold text-primary ${arFont}`}>{b.t}</div>
             </div>
           ))}
         </div>
@@ -274,13 +351,12 @@ function DonatePage() {
   );
 }
 
-function TypeCard({ active, onClick, ar, en, desc }: { active: boolean; onClick: () => void; ar: string; en: string; desc: string }) {
+function TypeCard({ active, onClick, title, desc, arFont }: { active: boolean; onClick: () => void; title: string; desc: string; arFont: string }) {
   return (
     <button type="button" onClick={onClick}
       className={`text-start p-5 rounded-2xl border-2 transition-all ${active ? "border-gold bg-gold/5 shadow-glow" : "border-border hover:border-gold/40"}`}>
-      <div className="font-arabic text-xl font-bold text-primary">{ar}</div>
-      <div className="text-xs text-muted-foreground mt-1" dir="ltr">{en}</div>
-      <div className="font-arabic text-sm text-foreground/70 mt-2">{desc}</div>
+      <div className={`text-xl font-bold text-primary ${arFont}`}>{title}</div>
+      <div className={`text-sm text-foreground/70 mt-2 ${arFont}`}>{desc}</div>
     </button>
   );
 }
