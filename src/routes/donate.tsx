@@ -381,11 +381,11 @@ function TypeCard({ active, onClick, title, desc, arFont }: { active: boolean; o
   );
 }
 
-function Row({ k, v, mono }: { k: string; v: string; mono?: boolean }) {
+function Row({ k, v, mono, numeric }: { k: string; v: string; mono?: boolean; numeric?: boolean }) {
   return (
     <div className="flex justify-between items-center gap-4 border-b border-border/50 pb-2 last:border-0">
       <span className="text-sm text-muted-foreground">{k}</span>
-      <span className={`font-semibold ${mono ? "font-mono text-sm" : ""}`} dir={mono ? "ltr" : undefined}>{v}</span>
+      <span className={`font-semibold ${mono ? "font-mono text-sm" : ""}`} dir={mono || numeric ? "ltr" : undefined}>{v}</span>
     </div>
   );
 }
