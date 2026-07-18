@@ -1,0 +1,460 @@
+import { createFileRoute, useSearch, Link } from "@tanstack/react-router";
+import { useState, useEffect } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { lookupDonation, type DonationStatus } from "@/lib/donation-status.functions";
+import {
+  CheckCircle2,
+  Clock,
+  Wallet,
+  Sparkles,
+  BarChart3,
+  XCircle,
+  Search,
+  Loader2,
+  Mail,
+  Printer,
+  ArrowRight,
+} from "lucide-react";
+
+const searchSchema = z.object({
+  ref: z.string().optional(),
+  email: z.string().optional(),
+  lang: z.enum(["ar", "en"]).optional(),
+});
+
+export const Route = createFileRoute("/donation-status")({
+  validateSearch: searchSchema,
+  head: () => ({
+    meta: [
+      { title: "حالة التبرّع — البيّنة | Donation Status — Al-Bayyinah" },
+      {
+        name: "description",
+        content:
+          "تابع حالة تبرّعك خطوة بخطوة وتعرّف على ما سيحدث بعد ذلك. Track your donation status step-by-step and see what happens next.",
+      },
+      { property: "og:title", content: "Donation Status — Al-Bayyinah" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+    links: [{ rel: "canonical", href: "/donation-status" }],
+  }),
+  component: DonationStatusPage,
+  errorComponent: () => <div className="p-10 text-center">Error loading page.</div>,
+  notFoundComponent: () => <div className="p-10 text-center">Not found.</div>,
+});
+
+type StepDef = {
+  key: DonationStatus;
+  ar: { title: string; desc: string; next: string };
+  en: { title: string; desc: string; next: string };
+  icon: React.ComponentType<{ className?: string }>;
+};
+
+const STEPS: StepDef[] = [
+  {
+    key: "pending",
+    ar: {
+      title: "تم استلام التبرّع",
+      desc: "سجّلنا تعهّدك بنجاح وأصدرنا رقم إيصال فريدًا. في انتظار تأكيد الدفع من مزوّد الدفع.",
+      next: "التالي: خلال دقائق إلى 24 ساعة سيصلك بريد التأكيد ثم يتحوّل الطلب إلى «مؤكَّد».",
+    },
+    en: {
+      title: "Donation received",
+      desc: "Your pledge is logged and a unique receipt was issued. Awaiting payment confirmation from the processor.",
+      next: "Next: within minutes to 24h you'll receive a confirmation email and it will move to 'Confirmed'.",
+    },
+    icon: Clock,
+  },
+  {
+    key: "confirmed",
+    ar: {
+      title: "تم تأكيد الدفع",
+      desc: "استلمنا المبلغ فعليًا وأصبح جزءًا من صندوق الوقف/الصدقة الجارية للبيّنة.",
+      next: "التالي: خلال 3–7 أيام يُخصَّص المبلغ لمشروع محدّد (طباعة مصاحف، ترجمة، دعم مسلم جديد…).",
+    },
+    en: {
+      title: "Payment confirmed",
+      desc: "We've actually received the funds; they are now part of Al-Bayyinah's Waqf / Sadaqah Jariyah pool.",
+      next: "Next: within 3–7 days it is allocated to a specific project (Qur'an printing, translation, new-Muslim kit…).",
+    },
+    icon: CheckCircle2,
+  },
+  {
+    key: "allocated",
+    ar: {
+      title: "تم تخصيص المبلغ",
+      desc: "خُصِّص تبرّعك لمشروع دعوي محدّد وبدأنا تنفيذه (طباعة، شحن، ترجمة، إرشاد…).",
+      next: "التالي: خلال 2–8 أسابيع ننشر تقرير الأثر الأوّلي ونربطه بتبرّعك.",
+    },
+    en: {
+      title: "Allocated to a project",
+      desc: "Your donation was earmarked to a specific da'wah project that has now started (printing, shipping, translation, mentorship…).",
+      next: "Next: within 2–8 weeks we publish an initial impact report linked to your donation.",
+    },
+    icon: Wallet,
+  },
+  {
+    key: "impact_reported",
+    ar: {
+      title: "تم نشر تقرير الأثر",
+      desc: "ثمرة تبرّعك ظهرت — عدد المصاحف، الترجمات، أو المستفيدين مذكور في تقرير الأثر.",
+      next: "التالي: أجرها مستمر بإذن الله. تصلك تحديثات دورية عبر البريد كصدقة جارية.",
+    },
+    en: {
+      title: "Impact report published",
+      desc: "The fruit of your donation is visible — copies printed, translations delivered, or people helped are reflected in the impact report.",
+      next: "Next: the reward continues, by Allah's permission. You'll receive periodic updates by email as ongoing charity.",
+    },
+    icon: BarChart3,
+  },
+];
+
+function fmtMoney(a: number, c: string, lang: "ar" | "en") {
+  try {
+    return new Intl.NumberFormat(lang === "ar" ? "ar" : "en-US", {
+      style: "currency",
+      currency: c,
+      maximumFractionDigits: 2,
+    }).format(a);
+  } catch {
+    return `${a} ${c}`;
+  }
+}
+
+function DonationStatusPage() {
+  const search = useSearch({ from: "/donation-status" });
+  const lookup = useServerFn(lookupDonation);
+  const initialLang: "ar" | "en" = search.lang === "en" ? "en" : "ar";
+  const [lang, setLang] = useState<"ar" | "en">(initialLang);
+  const isAr = lang === "ar";
+  const [ref, setRef] = useState(search.ref ?? "");
+  const [email, setEmail] = useState(search.email ?? "");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<Awaited<ReturnType<typeof lookup>> | null>(null);
+
+  const t = isAr
+    ? {
+        title: "حالة تبرّعك",
+        subtitle: "أدخل رقم الإيصال الذي وصلك بعد التبرّع لمتابعة حالته والخطوات التالية.",
+        refLabel: "رقم الإيصال",
+        emailLabel: "البريد الإلكتروني (اختياري للتحقّق)",
+        submit: "تتبّع الحالة",
+        notFound: "لم نعثر على تبرّع بهذا الرقم. تأكّد من الرقم أو من البريد الإلكتروني المرتبط به.",
+        network: "تعذّر الاتصال، حاول مرة أخرى.",
+        donor: "المتبرّع",
+        amount: "المبلغ",
+        type: "نوع التبرّع",
+        purpose: "الغرض / الملاحظة",
+        date: "تاريخ التسجيل",
+        receiptSent: "أُرسِل الإيصال إلى بريدك في",
+        notSent: "لم يُرسَل إيصال بعد إلى البريد.",
+        cancelled: "تم إلغاء هذا التبرّع.",
+        currentStep: "الخطوة الحالية",
+        nextSteps: "الخطوات المتوقّعة بعد ذلك",
+        supportLine: "أي سؤال؟ راسلنا مع رقم الإيصال:",
+        printReceipt: "طباعة الإيصال",
+        backHome: "الصفحة الرئيسية",
+        makeAnother: "تبرّع مرة أخرى",
+        toggleLang: "English",
+        waqf: "وقف دائم",
+        sj: "صدقة جارية",
+      }
+    : {
+        title: "Your donation status",
+        subtitle: "Enter the receipt number you got after donating to track its status and the next steps.",
+        refLabel: "Receipt number",
+        emailLabel: "Email (optional, for verification)",
+        submit: "Track status",
+        notFound: "We couldn't find a donation with that number. Double-check the receipt or the linked email.",
+        network: "Connection failed, please try again.",
+        donor: "Donor",
+        amount: "Amount",
+        type: "Donation type",
+        purpose: "Purpose / note",
+        date: "Recorded on",
+        receiptSent: "Receipt emailed on",
+        notSent: "Receipt hasn't been emailed yet.",
+        cancelled: "This donation was cancelled.",
+        currentStep: "Current step",
+        nextSteps: "What happens next",
+        supportLine: "Any question? Email us with the receipt number:",
+        printReceipt: "Print receipt",
+        backHome: "Home",
+        makeAnother: "Donate again",
+        toggleLang: "العربية",
+        waqf: "Permanent Waqf",
+        sj: "Sadaqah Jariyah",
+      };
+
+  async function run(refValue: string, emailValue: string) {
+    if (!refValue.trim()) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await lookup({ data: { receipt_number: refValue.trim(), email: emailValue.trim() } });
+      setResult(res);
+      if (!res.found) setError("not_found");
+    } catch (e) {
+      console.error(e);
+      setError("network");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    if (search.ref && !result) run(search.ref, search.email ?? "");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Prefer donation's stored language once loaded
+  useEffect(() => {
+    if (result?.found && (result.donation.lang === "ar" || result.donation.lang === "en")) {
+      setLang(result.donation.lang);
+    }
+  }, [result]);
+
+  function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    run(ref, email);
+  }
+
+  const donation = result?.found ? result.donation : null;
+  const cancelled = donation?.status === "cancelled";
+  const currentIdx = donation && !cancelled
+    ? Math.max(0, STEPS.findIndex((s) => s.key === donation.status))
+    : -1;
+
+  const arFont = isAr ? "font-arabic" : "";
+  const dir = isAr ? "rtl" : "ltr";
+
+  return (
+    <div className="min-h-screen bg-background" dir={dir}>
+      <SiteHeader lang={isAr ? "ar" : "en"} />
+      <main className="max-w-3xl mx-auto px-6 py-16 md:py-20">
+        <div className="flex justify-end mb-4">
+          <button
+            type="button"
+            onClick={() => setLang(isAr ? "en" : "ar")}
+            className="text-xs px-3 py-1.5 rounded-full border border-border hover:border-gold text-muted-foreground hover:text-primary transition-colors"
+          >
+            {t.toggleLang}
+          </button>
+        </div>
+        <div className="text-center mb-8">
+          <h1 className={`text-3xl md:text-5xl font-bold text-primary mb-3 ${arFont}`}>{t.title}</h1>
+          <p className={`text-foreground/70 ${arFont}`}>{t.subtitle}</p>
+        </div>
+
+        <form onSubmit={onSubmit}
+          className="bg-card rounded-2xl border border-gold/30 p-6 md:p-8 space-y-3 mb-8"
+        >
+          <div>
+            <label className={`text-sm font-semibold text-primary mb-1 block ${arFont}`} htmlFor="don-ref">
+              {t.refLabel}
+            </label>
+            <input
+              id="don-ref"
+              required
+              value={ref}
+              onChange={(e) => setRef(e.target.value.toUpperCase())}
+              dir="ltr"
+              placeholder="AL-BAYYINAH-XXXX-XXXX"
+              className="w-full rounded-lg border border-border bg-background px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold tracking-wider"
+            />
+          </div>
+          <div>
+            <label className={`text-sm font-semibold text-primary mb-1 block ${arFont}`} htmlFor="don-email">
+              {t.emailLabel}
+            </label>
+            <input
+              id="don-email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              type="email"
+              dir="ltr"
+              placeholder="you@example.com"
+              className="w-full rounded-lg border border-border bg-background px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            />
+          </div>
+          <button type="submit" disabled={loading}
+            className="w-full px-4 py-3 rounded-full bg-primary text-white font-bold inline-flex items-center justify-center gap-2 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          >
+            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
+            <span className={arFont}>{t.submit}</span>
+          </button>
+        </form>
+
+        {error === "not_found" && (
+          <div role="alert" className={`bg-destructive/10 border border-destructive/30 text-destructive rounded-xl p-4 text-center ${arFont}`}>
+            {t.notFound}
+          </div>
+        )}
+        {error === "network" && (
+          <div role="alert" className={`bg-destructive/10 border border-destructive/30 text-destructive rounded-xl p-4 text-center ${arFont}`}>
+            {t.network}
+          </div>
+        )}
+
+        {donation && cancelled && (
+          <div className="bg-destructive/10 border border-destructive/30 rounded-2xl p-6 text-center">
+            <XCircle className="w-8 h-8 text-destructive mx-auto mb-2" />
+            <p className={`font-bold text-destructive ${arFont}`}>{t.cancelled}</p>
+          </div>
+        )}
+
+        {donation && !cancelled && (
+          <section aria-live="polite" className="space-y-6">
+            {/* Summary */}
+            <div className="bg-card rounded-2xl border border-gold/30 p-6 md:p-8">
+              <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
+                <div>
+                  <p className={`text-xs text-muted-foreground ${arFont}`}>{t.donor}</p>
+                  <p className={`font-bold text-primary ${arFont}`}>{donation.donor_name}</p>
+                </div>
+                <div className={isAr ? "text-left" : "text-right"}>
+                  <p className="text-xs text-muted-foreground" dir="ltr">Receipt</p>
+                  <code className="font-bold text-primary tracking-wider text-sm" dir="ltr">
+                    {donation.receipt_number}
+                  </code>
+                </div>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-3 text-sm">
+                <div className="border border-border/60 rounded-lg p-3">
+                  <div className={`text-xs text-muted-foreground ${arFont}`}>{t.amount}</div>
+                  <div className="font-bold text-primary text-lg" dir="ltr">
+                    {fmtMoney(donation.amount, donation.currency, isAr ? "ar" : "en")}
+                  </div>
+                </div>
+                <div className="border border-border/60 rounded-lg p-3">
+                  <div className={`text-xs text-muted-foreground ${arFont}`}>{t.type}</div>
+                  <div className={`font-bold text-primary ${arFont}`}>
+                    {donation.donation_type === "waqf" ? t.waqf : t.sj}
+                  </div>
+                </div>
+                {donation.purpose && (
+                  <div className="border border-border/60 rounded-lg p-3 sm:col-span-2">
+                    <div className={`text-xs text-muted-foreground ${arFont}`}>{t.purpose}</div>
+                    <div className={`text-foreground/85 ${arFont}`}>{donation.purpose}</div>
+                  </div>
+                )}
+                <div className="border border-border/60 rounded-lg p-3">
+                  <div className={`text-xs text-muted-foreground ${arFont}`}>{t.date}</div>
+                  <div className="font-medium" dir="ltr">
+                    {new Date(donation.created_at).toLocaleString(isAr ? "ar" : "en-US")}
+                  </div>
+                </div>
+                <div className="border border-border/60 rounded-lg p-3">
+                  <div className={`text-xs text-muted-foreground flex items-center gap-1 ${arFont}`}>
+                    <Mail className="w-3.5 h-3.5" />
+                    {donation.receipt_sent_at ? t.receiptSent : ""}
+                  </div>
+                  <div className={`text-foreground/85 ${arFont}`}>
+                    {donation.receipt_sent_at
+                      ? new Date(donation.receipt_sent_at).toLocaleString(isAr ? "ar" : "en-US")
+                      : t.notSent}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Timeline */}
+            <div className="bg-card rounded-2xl border border-gold/30 p-6 md:p-8">
+              <h2 className={`text-lg font-bold text-primary mb-1 flex items-center gap-2 ${arFont}`}>
+                <Sparkles className="w-5 h-5 text-gold" aria-hidden="true" />
+                {t.currentStep}
+              </h2>
+              <p className={`text-xs text-muted-foreground mb-5 ${arFont}`}>
+                {isAr
+                  ? "الخطوة المضاءة بالذهبي هي حالتك الآن. الأسفل يشرح المتوقّع بعدها."
+                  : "The gold-highlighted step is where you are now. Below it shows what to expect next."}
+              </p>
+
+              <ol className={`relative space-y-6 ${isAr ? "border-r-2 mr-4 pr-6" : "border-l-2 ml-4 pl-6"} border-gold/30`}>
+                {STEPS.map((s, i) => {
+                  const Icon = s.icon;
+                  const reached = i <= currentIdx;
+                  const active = i === currentIdx;
+                  const copy = isAr ? s.ar : s.en;
+                  return (
+                    <li key={s.key} className="relative">
+                      <span
+                        aria-hidden="true"
+                        className={`absolute ${isAr ? "-right-[37px]" : "-left-[37px]"} top-0 w-8 h-8 rounded-full flex items-center justify-center border-2 ${
+                          active
+                            ? "bg-gold-gradient border-gold text-primary shadow-glow"
+                            : reached
+                              ? "bg-gold/20 border-gold text-primary"
+                              : "bg-background border-border text-muted-foreground"
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                      </span>
+                      <h3
+                        className={`font-bold ${arFont} ${
+                          active ? "text-primary text-lg" : reached ? "text-foreground" : "text-muted-foreground"
+                        }`}
+                      >
+                        {copy.title}
+                        {active && (
+                          <span className={`ms-2 text-[10px] uppercase tracking-wider bg-gold text-white px-2 py-0.5 rounded-full align-middle ${arFont}`}>
+                            {isAr ? "الآن" : "Now"}
+                          </span>
+                        )}
+                      </h3>
+                      <p className={`text-sm text-foreground/70 mt-1 ${arFont}`}>{copy.desc}</p>
+                      {active && (
+                        <div className={`mt-2 rounded-lg border border-gold/40 bg-gold/5 px-3 py-2 text-[13px] text-foreground/85 ${arFont}`}>
+                          <span className="font-semibold text-gold">
+                            {isAr ? "الخطوة التالية: " : "Next step: "}
+                          </span>
+                          {copy.next}
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+
+              <p className={`text-xs text-muted-foreground mt-6 text-center ${arFont}`}>
+                {t.supportLine}{" "}
+                <a href={`mailto:support@al-bayyinah.org?subject=${encodeURIComponent(donation.receipt_number)}`}
+                  className="text-primary underline" dir="ltr">
+                  support@al-bayyinah.org
+                </a>
+              </p>
+            </div>
+
+            {/* Actions */}
+            <div className="flex flex-wrap gap-3 justify-center">
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-border hover:border-gold text-sm font-semibold"
+              >
+                <Printer className="w-4 h-4" />
+                <span className={arFont}>{t.printReceipt}</span>
+              </button>
+              <Link
+                to="/donate"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gold-gradient text-white text-sm font-semibold hover:shadow-glow"
+              >
+                <span className={arFont}>{t.makeAnother}</span>
+                <ArrowRight className={`w-4 h-4 ${isAr ? "rotate-180" : ""}`} />
+              </Link>
+              <Link
+                to="/"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-border hover:border-gold text-sm font-semibold"
+              >
+                <span className={arFont}>{t.backHome}</span>
+              </Link>
+            </div>
+          </section>
+        )}
+      </main>
+    </div>
+  );
+}
