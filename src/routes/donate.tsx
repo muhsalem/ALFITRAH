@@ -822,10 +822,19 @@ function DonatePage() {
       }
     }
 
+    // WhatsApp requires explicit opt-in when a valid phone + WA channel is chosen.
+    if (normalizedPhone && notifyChannel === "whatsapp" && !waOptIn) {
+      const msg = lang === "ar"
+        ? "لتفعيل واتساب، يرجى الموافقة على استلام التحديثات عبر واتساب."
+        : "To enable WhatsApp, please opt in to receive updates via WhatsApp.";
+      toast.error(msg);
+      return;
+    }
+
     setLoading(true);
     try {
       const res = await submit({
-        data: { name, email, phone: normalizedPhone, notify_channel: normalizedPhone ? notifyChannel : "none", notify_stages: notifyStages, amount, currency, donation_type: type, purpose, payment_method: payMethod, lang, website },
+        data: { name, email, phone: normalizedPhone, notify_channel: normalizedPhone ? notifyChannel : "none", notify_stages: notifyStages, whatsapp_opt_in: notifyChannel === "whatsapp" && waOptIn, amount, currency, donation_type: type, purpose, payment_method: payMethod, lang, website },
       });
       setReceipt({ number: res.receipt_number, amount, currency, type, name, pay: payMethod, date: new Date().toISOString() });
       toast.success(t.ok);
