@@ -422,6 +422,31 @@ function DonationStatusPage() {
 
         {donation && !cancelled && (
           <section aria-live="polite" className="space-y-6">
+            {/* Live indicator */}
+            <div className={`flex items-center justify-between flex-wrap gap-3 rounded-xl border px-4 py-2.5 text-xs ${statusChanged ? "border-gold bg-gold/10 animate-pulse" : "border-border/60 bg-card/50"}`}>
+              <div className={`flex items-center gap-2 ${arFont}`}>
+                <span className={`inline-block w-2 h-2 rounded-full ${isTerminal ? "bg-muted-foreground" : "bg-emerald-500 animate-pulse"}`} aria-hidden="true" />
+                <span className="font-semibold text-primary">
+                  {statusChanged ? t.justUpdated : (isTerminal ? t.liveOff : t.liveOn)}
+                </span>
+                {lastUpdated && (
+                  <span className="text-muted-foreground">
+                    · {t.lastUpdate}: <span dir="ltr">{lastUpdated.toLocaleTimeString(isAr ? "ar" : "en-US")}</span>
+                  </span>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => run(donation!.receipt_number, email, true)}
+                disabled={loading}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border hover:border-gold text-primary transition-colors disabled:opacity-60 ${arFont}`}
+                aria-label={t.refresh}
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
+                {t.refresh}
+              </button>
+            </div>
+
             {/* Summary */}
             <div className="bg-card rounded-2xl border border-gold/30 p-6 md:p-8">
               <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
