@@ -75,7 +75,9 @@ function render(tpl: string, v: Record<string, string>): string {
 }
 
 function NotifyTemplatesPage() {
-  const [templates, setTemplates] = useState<Record<Status, Record<Lang, string>>>(DEFAULTS);
+  const [templates, setTemplates] = useState<Record<Channel, Record<Status, Record<Lang, string>>>>({
+    sms: DEFAULTS, whatsapp: DEFAULTS,
+  });
   const [status, setStatus] = useState<Status>("confirmed");
   const [lang, setLang] = useState<Lang>("ar");
   const [channel, setChannel] = useState<Channel>("whatsapp");
@@ -86,37 +88,72 @@ function NotifyTemplatesPage() {
     donor: "أحمد محمد",
   });
   const [copied, setCopied] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [savedAt, setSavedAt] = useState<string | null>(null);
+  const [loadErr, setLoadErr] = useState<string | null>(null);
 
+  const list = useServerFn(listNotifyTemplates);
+  const save = useServerFn(saveNotifyTemplate);
+  const reset = useServerFn(resetNotifyTemplate);
+
+  // Load DB templates on mount; DB overrides defaults per (channel,status,lang).
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        setTemplates({ ...DEFAULTS, ...parsed });
-      }
-    } catch {}
-  }, []);
+    (async () => {
+      try {
+        const res = await list();
+        if (!res.ok) { setLoadErr("load_failed"); return; }
+        setTemplates((prev) => {
+          const merged: Record<Channel, Record<Status, Record<Lang, string>>> = {
+            sms: { ...prev.sms }, whatsapp: { ...prev.whatsapp },
+          };
+          for (const row of res.rows) {
+            const c = row.channel as Channel;
+            if (!merged[c][row.status as Status]) merged[c][row.status as Status] = { ...DEFAULTS[row.status as Status] };
+            merged[c][row.status as Status] = { ...merged[c][row.status as Status], [row.lang]: row.body };
+          }
+          return merged;
+        });
+      } catch { setLoadErr("network"); }
+    })();
+  }, [list]);
 
   function updateTemplate(next: string) {
-    setTemplates((prev) => {
-      const merged = { ...prev, [status]: { ...prev[status], [lang]: next } };
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch {}
-      return merged;
-    });
+    setTemplates((prev) => ({
+      ...prev,
+      [channel]: { ...prev[channel], [status]: { ...prev[channel][status], [lang]: next } },
+    }));
   }
 
-  function resetOne() {
-    setTemplates((prev) => {
-      const merged = { ...prev, [status]: { ...prev[status], [lang]: DEFAULTS[status][lang] } };
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch {}
-      return merged;
-    });
+  async function saveCurrent() {
+    setSaving(true);
+    try {
+      const body = templates[channel][status][lang];
+      const res = await save({ data: { channel, status, lang, body } });
+      if (res.ok) setSavedAt(new Date().toLocaleTimeString());
+      else alert(lang === "ar" ? "تعذّر حفظ القالب." : "Could not save template.");
+    } catch { alert(lang === "ar" ? "خطأ في الشبكة." : "Network error."); }
+    finally { setSaving(false); }
   }
 
-  function resetAll() {
-    if (!confirm(lang === "ar" ? "استعادة كل القوالب الافتراضية؟" : "Reset all templates to defaults?")) return;
-    setTemplates(DEFAULTS);
-    try { localStorage.removeItem(STORAGE_KEY); } catch {}
+  async function resetOne() {
+    setTemplates((prev) => ({
+      ...prev,
+      [channel]: { ...prev[channel], [status]: { ...prev[channel][status], [lang]: DEFAULTS[status][lang] } },
+    }));
+    try { await reset({ data: { channel, status, lang } }); setSavedAt(new Date().toLocaleTimeString()); } catch {}
+  }
+
+  async function resetAll() {
+    if (!confirm(lang === "ar" ? "استعادة كل القوالب الافتراضية لهذه القناة؟" : "Reset all templates for this channel?")) return;
+    setTemplates((prev) => ({ ...prev, [channel]: DEFAULTS }));
+    try {
+      for (const s of STATUSES) {
+        for (const l of ["ar", "en"] as Lang[]) {
+          await reset({ data: { channel, status: s.key, lang: l } });
+        }
+      }
+      setSavedAt(new Date().toLocaleTimeString());
+    } catch {}
   }
 
   const trackUrl = `https://al-bayyinah.org/donation-status?receipt=${encodeURIComponent(sample.receipt)}`;
