@@ -45,7 +45,7 @@ export const Route = createFileRoute("/donate")({
 });
 
 type DonationType = "waqf" | "sadaqah_jariyah";
-type Currency = "USD" | "EUR" | "SAR" | "EGP" | "GBP" | "AED";
+type Currency = "USD" | "EUR" | "GBP" | "SAR" | "AED" | "EGP" | "TRY" | "IDR" | "PKR" | "INR" | "MYR" | "NGN" | "KES" | "JPY" | "CNY" | "KRW" | "CAD" | "AUD";
 type PayMethod = "card" | "paypal" | "bank_transfer" | "apple_pay" | "google_pay" | "crypto";
 type Lang = "ar" | "en";
 
@@ -57,6 +57,95 @@ const PAY_METHODS: { id: PayMethod; ar: string; en: string; icon: string }[] = [
   { id: "bank_transfer", ar: "تحويل بنكي", en: "Bank Transfer", icon: "🏦" },
   { id: "crypto", ar: "عملات رقمية", en: "Crypto", icon: "₿" },
 ];
+
+// Approximate FX rates: units of currency per 1 USD (updated 2026-07, static reference only)
+const RATES: Record<Currency, number> = {
+  USD: 1, EUR: 0.92, GBP: 0.78, SAR: 3.75, AED: 3.67, EGP: 48.5,
+  TRY: 33, IDR: 16250, PKR: 278, INR: 84, MYR: 4.7, NGN: 1580,
+  KES: 129, JPY: 156, CNY: 7.2, KRW: 1370, CAD: 1.36, AUD: 1.5,
+};
+const CURRENCIES = Object.keys(RATES) as Currency[];
+
+// Sensible preset ladders per currency (native units)
+const PRESETS: Partial<Record<Currency, number[]>> = {
+  USD: [10, 25, 50, 100, 500, 1000],
+  EUR: [10, 25, 50, 100, 500, 1000],
+  GBP: [10, 25, 50, 100, 500, 1000],
+  CAD: [10, 25, 50, 100, 500, 1000],
+  AUD: [10, 25, 50, 100, 500, 1000],
+  SAR: [25, 50, 100, 250, 500, 1000],
+  AED: [25, 50, 100, 250, 500, 1000],
+  EGP: [100, 250, 500, 1000, 2500, 5000],
+  TRY: [100, 250, 500, 1000, 2500, 5000],
+  IDR: [50000, 100000, 250000, 500000, 1000000, 2500000],
+  PKR: [500, 1000, 2500, 5000, 10000, 25000],
+  INR: [200, 500, 1000, 2500, 5000, 10000],
+  MYR: [25, 50, 100, 250, 500, 1000],
+  NGN: [1000, 2500, 5000, 10000, 25000, 50000],
+  KES: [500, 1000, 2500, 5000, 10000, 25000],
+  JPY: [1000, 2500, 5000, 10000, 25000, 50000],
+  CNY: [50, 100, 250, 500, 1000, 2500],
+  KRW: [10000, 25000, 50000, 100000, 250000, 500000],
+};
+
+// Timezone / language → default currency
+const TZ_CURRENCY: Record<string, Currency> = {
+  "Asia/Riyadh": "SAR", "Asia/Mecca": "SAR",
+  "Asia/Dubai": "AED", "Asia/Muscat": "AED", "Asia/Qatar": "AED", "Asia/Bahrain": "AED", "Asia/Kuwait": "AED",
+  "Africa/Cairo": "EGP",
+  "Europe/Istanbul": "TRY",
+  "Asia/Jakarta": "IDR", "Asia/Makassar": "IDR", "Asia/Jayapura": "IDR",
+  "Asia/Karachi": "PKR",
+  "Asia/Kolkata": "INR", "Asia/Calcutta": "INR",
+  "Asia/Kuala_Lumpur": "MYR", "Asia/Singapore": "MYR",
+  "Africa/Lagos": "NGN",
+  "Africa/Nairobi": "KES",
+  "Asia/Tokyo": "JPY",
+  "Asia/Shanghai": "CNY", "Asia/Hong_Kong": "CNY",
+  "Asia/Seoul": "KRW",
+  "America/Toronto": "CAD", "America/Vancouver": "CAD",
+  "Australia/Sydney": "AUD", "Australia/Melbourne": "AUD",
+  "Europe/London": "GBP",
+};
+
+function detectCurrency(lang: Lang): Currency {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (tz && TZ_CURRENCY[tz]) return TZ_CURRENCY[tz];
+    const locale = (navigator.language || "").toLowerCase();
+    if (locale.includes("-sa")) return "SAR";
+    if (locale.includes("-ae")) return "AED";
+    if (locale.includes("-eg")) return "EGP";
+    if (locale.includes("-gb")) return "GBP";
+    if (locale.includes("-tr") || locale.startsWith("tr")) return "TRY";
+    if (locale.includes("-id") || locale.startsWith("id")) return "IDR";
+    if (locale.includes("-pk") || locale.startsWith("ur")) return "PKR";
+    if (locale.includes("-in") || locale.startsWith("hi")) return "INR";
+    if (locale.includes("-my")) return "MYR";
+    if (locale.includes("-ng")) return "NGN";
+    if (locale.includes("-ke") || locale.startsWith("sw")) return "KES";
+    if (locale.startsWith("ja")) return "JPY";
+    if (locale.startsWith("zh")) return "CNY";
+    if (locale.startsWith("ko")) return "KRW";
+    if (locale.startsWith("fr") || locale.startsWith("de") || locale.startsWith("es") || locale.startsWith("pt") || locale.startsWith("it")) return "EUR";
+  } catch {}
+  return lang === "ar" ? "SAR" : "USD";
+}
+
+function fmt(amount: number, currency: Currency, lang: Lang) {
+  try {
+    return new Intl.NumberFormat(lang === "ar" ? "ar" : "en", {
+      style: "currency", currency, maximumFractionDigits: ["JPY","KRW","IDR"].includes(currency) ? 0 : 2,
+    }).format(amount);
+  } catch {
+    return `${amount.toFixed(2)} ${currency}`;
+  }
+}
+
+function convert(amount: number, from: Currency, to: Currency) {
+  const usd = amount / RATES[from];
+  return usd * RATES[to];
+}
 
 const T = {
   ar: {
@@ -86,7 +175,10 @@ const T = {
     purposePh: "مثال: عن روح والدي رحمه الله",
     payLabel: "طريقة الدفع",
     payNote: "كلّ طرق الدفع تصدر إيصالًا فوريًّا. للتحويل البنكيّ والعملات الرقميّة تصلك التفاصيل عبر البريد.",
-    submit: (a: number, c: string) => `تبرّع بـ ${a} ${c}`,
+    submit: (a: string) => `تبرّع بـ ${a}`,
+    approx: "ما يعادل تقريبًا",
+    autoDetected: "تمّ اختيار العملة تلقائيًّا حسب موقعك — يمكنك تغييرها.",
+    fxNote: "أسعار التحويل تقريبيّة للاسترشاد فقط؛ سيتم تحصيل المبلغ بالعملة المختارة.",
     submitting: "جاري التسجيل…",
     disclaimer: "⚠️ بوابة الدفع قيد التهيئة. سيتم تسجيل تبرّعك وإرسال تفاصيل الدفع إلى بريدك. كلّ تبرّع موثّق برقم إيصال فريد.",
     trust: [{ t: "شفافية كاملة" }, { t: "إيصال موثّق" }, { t: "تأكيد بالبريد" }],
@@ -131,7 +223,10 @@ const T = {
     purposePh: "e.g. on behalf of my late parents",
     payLabel: "Payment method",
     payNote: "Every method issues an instant receipt. For bank transfer and crypto, payment details are emailed to you.",
-    submit: (a: number, c: string) => `Donate ${a} ${c}`,
+    submit: (a: string) => `Donate ${a}`,
+    approx: "Approximately",
+    autoDetected: "Currency was auto-selected based on your location — feel free to change it.",
+    fxNote: "Conversion rates are approximate for reference only; you will be charged in the selected currency.",
     submitting: "Processing…",
     disclaimer: "⚠️ The payment gateway is being finalized. Your pledge is recorded and payment details will be emailed to you. Every donation is tracked with a unique receipt number.",
     trust: [{ t: "Full transparency" }, { t: "Verified receipt" }, { t: "Email confirmation" }],
@@ -170,6 +265,7 @@ function DonatePage() {
   const [type, setType] = useState<DonationType>("sadaqah_jariyah");
   const [amount, setAmount] = useState<number>(50);
   const [currency, setCurrency] = useState<Currency>("USD");
+  const [currencyAuto, setCurrencyAuto] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [purpose, setPurpose] = useState("");
@@ -178,11 +274,38 @@ function DonatePage() {
   const [loading, setLoading] = useState(false);
   const [receipt, setReceipt] = useState<{ number: string; amount: number; currency: string; type: DonationType; name: string; pay: PayMethod; date: string } | null>(null);
 
+  // Auto-detect currency on first mount (respect user override in localStorage)
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("bayyinah:currency") as Currency | null;
+      if (saved && CURRENCIES.includes(saved)) { setCurrency(saved); return; }
+      const detected = detectCurrency(lang);
+      setCurrency(detected);
+      setCurrencyAuto(true);
+      const p = PRESETS[detected]?.[2] ?? 50;
+      setAmount(p);
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const t = T[lang];
   const isAr = lang === "ar";
   const dir = isAr ? "rtl" : "ltr";
   const arFont = isAr ? "font-arabic" : "";
-  const presets = [10, 25, 50, 100, 500, 1000];
+  const presets = PRESETS[currency] ?? [10, 25, 50, 100, 500, 1000];
+
+  const onCurrencyChange = (c: Currency) => {
+    setCurrency(c);
+    setCurrencyAuto(false);
+    try { localStorage.setItem("bayyinah:currency", c); } catch {}
+    // Rescale amount from previous currency to a sensible preset near equivalent
+    const equiv = convert(amount, currency, c);
+    const nearest = (PRESETS[c] ?? [equiv]).reduce((best, p) => Math.abs(p - equiv) < Math.abs(best - equiv) ? p : best, (PRESETS[c] ?? [equiv])[0]);
+    setAmount(nearest);
+  };
+
+  // Approximate equivalents to display (skip the selected currency)
+  const equivalents = (["USD", "EUR", "SAR"] as Currency[]).filter((c) => c !== currency).slice(0, 2);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -301,17 +424,35 @@ function DonatePage() {
               {presets.map((p) => (
                 <button type="button" key={p} onClick={() => setAmount(p)}
                   className={`px-4 py-2 rounded-full border text-sm transition ${amount === p ? "bg-gold-gradient text-white border-transparent" : "border-border hover:border-gold/60"}`}>
-                  {p}
+                  <span dir="ltr" className="inline-block">{new Intl.NumberFormat(isAr ? "ar" : "en").format(p)}</span>
                 </button>
               ))}
             </div>
             <div className="flex gap-3">
-              <Input type="number" min={1} step="any" value={amount} onChange={(e) => setAmount(Number(e.target.value))} className="text-lg font-semibold" />
-              <select value={currency} onChange={(e) => setCurrency(e.target.value as Currency)}
-                className="bg-background border border-border rounded-md px-3 text-sm">
-                {(["USD","EUR","SAR","EGP","GBP","AED"] as const).map((c) => <option key={c} value={c}>{c}</option>)}
+              <Input type="number" min={1} step="any" value={amount} onChange={(e) => setAmount(Number(e.target.value))} className="text-lg font-semibold" dir="ltr" />
+              <select value={currency} onChange={(e) => onCurrencyChange(e.target.value as Currency)}
+                className="bg-background border border-border rounded-md px-3 text-sm min-w-[90px]" dir="ltr">
+                {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
+
+            {/* Approximate conversion preview */}
+            {amount > 0 && (
+              <div className={`mt-3 rounded-xl border border-gold/20 bg-gold/5 p-3 text-sm ${arFont}`}>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="text-muted-foreground">{t.approx}:</span>
+                  {equivalents.map((c) => (
+                    <span key={c} dir="ltr" className="font-semibold text-primary">
+                      ≈ {fmt(convert(amount, currency, c), c, lang)}
+                    </span>
+                  ))}
+                </div>
+                <p className={`text-[11px] text-muted-foreground mt-1 ${arFont}`}>{t.fxNote}</p>
+                {currencyAuto && (
+                  <p className={`text-[11px] text-gold mt-1 ${arFont}`}>🌍 {t.autoDetected}</p>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="grid md:grid-cols-2 gap-4">
@@ -353,7 +494,7 @@ function DonatePage() {
 
           <Button type="submit" disabled={loading}
             className="w-full bg-gold-gradient text-white font-semibold text-lg py-6 rounded-xl hover:shadow-glow">
-            {loading ? t.submitting : t.submit(amount, currency)}
+            {loading ? t.submitting : t.submit(fmt(amount, currency, lang))}
           </Button>
 
           <p className={`text-xs text-center text-muted-foreground leading-loose ${arFont}`}>{t.disclaimer}</p>
