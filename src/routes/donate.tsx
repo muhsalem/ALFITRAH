@@ -192,7 +192,7 @@ function DonatePage() {
       const res = await submit({
         data: { name, email, amount, currency, donation_type: type, purpose, payment_method: payMethod, lang, website },
       });
-      setReceipt({ number: res.receipt_number, amount, currency, type, name });
+      setReceipt({ number: res.receipt_number, amount, currency, type, name, pay: payMethod, date: new Date().toISOString() });
       toast.success(t.ok);
       if (email) toast.message(t.emailOk);
     } catch (err) {
