@@ -50,6 +50,7 @@ import { Route as GiftSendRouteImport } from './routes/gift-send'
 import { Route as FrRouteImport } from './routes/fr'
 import { Route as ForChristiansRouteImport } from './routes/for-christians'
 import { Route as ForAtheistsRouteImport } from './routes/for-atheists'
+import { Route as FaqNonMuslimsRouteImport } from './routes/faq-non-muslims'
 import { Route as EsRouteImport } from './routes/es'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as ElRouteImport } from './routes/el'
@@ -328,6 +329,11 @@ const ForChristiansRoute = ForChristiansRouteImport.update({
 const ForAtheistsRoute = ForAtheistsRouteImport.update({
   id: '/for-atheists',
   path: '/for-atheists',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqNonMuslimsRoute = FaqNonMuslimsRouteImport.update({
+  id: '/faq-non-muslims',
+  path: '/faq-non-muslims',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EsRoute = EsRouteImport.update({
@@ -716,6 +722,7 @@ export interface FileRoutesByFullPath {
   '/el': typeof ElRoute
   '/en': typeof EnRouteWithChildren
   '/es': typeof EsRouteWithChildren
+  '/faq-non-muslims': typeof FaqNonMuslimsRoute
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
@@ -833,6 +840,7 @@ export interface FileRoutesByTo {
   '/el': typeof ElRoute
   '/en': typeof EnRouteWithChildren
   '/es': typeof EsRouteWithChildren
+  '/faq-non-muslims': typeof FaqNonMuslimsRoute
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
@@ -951,6 +959,7 @@ export interface FileRoutesById {
   '/el': typeof ElRoute
   '/en': typeof EnRouteWithChildren
   '/es': typeof EsRouteWithChildren
+  '/faq-non-muslims': typeof FaqNonMuslimsRoute
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
@@ -1070,6 +1079,7 @@ export interface FileRouteTypes {
     | '/el'
     | '/en'
     | '/es'
+    | '/faq-non-muslims'
     | '/for-atheists'
     | '/for-christians'
     | '/fr'
@@ -1187,6 +1197,7 @@ export interface FileRouteTypes {
     | '/el'
     | '/en'
     | '/es'
+    | '/faq-non-muslims'
     | '/for-atheists'
     | '/for-christians'
     | '/fr'
@@ -1304,6 +1315,7 @@ export interface FileRouteTypes {
     | '/el'
     | '/en'
     | '/es'
+    | '/faq-non-muslims'
     | '/for-atheists'
     | '/for-christians'
     | '/fr'
@@ -1422,6 +1434,7 @@ export interface RootRouteChildren {
   ElRoute: typeof ElRoute
   EnRoute: typeof EnRouteWithChildren
   EsRoute: typeof EsRouteWithChildren
+  FaqNonMuslimsRoute: typeof FaqNonMuslimsRoute
   ForAtheistsRoute: typeof ForAtheistsRoute
   ForChristiansRoute: typeof ForChristiansRoute
   FrRoute: typeof FrRouteWithChildren
@@ -1761,6 +1774,13 @@ declare module '@tanstack/react-router' {
       path: '/for-atheists'
       fullPath: '/for-atheists'
       preLoaderRoute: typeof ForAtheistsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq-non-muslims': {
+      id: '/faq-non-muslims'
+      path: '/faq-non-muslims'
+      fullPath: '/faq-non-muslims'
+      preLoaderRoute: typeof FaqNonMuslimsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/es': {
@@ -2482,6 +2502,7 @@ const rootRouteChildren: RootRouteChildren = {
   ElRoute: ElRoute,
   EnRoute: EnRouteWithChildren,
   EsRoute: EsRouteWithChildren,
+  FaqNonMuslimsRoute: FaqNonMuslimsRoute,
   ForAtheistsRoute: ForAtheistsRoute,
   ForChristiansRoute: ForChristiansRoute,
   FrRoute: FrRouteWithChildren,
