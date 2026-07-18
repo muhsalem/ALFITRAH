@@ -634,6 +634,12 @@ function DonatePage() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [notifyChannel, setNotifyChannel] = useState<"none" | "sms" | "whatsapp">("none");
+  type NotifyStage = "pending" | "confirmed" | "allocated" | "impact_reported";
+  const [notifyStages, setNotifyStages] = useState<NotifyStage[]>([
+    "pending", "confirmed", "allocated", "impact_reported",
+  ]);
+  const toggleStage = (s: NotifyStage) =>
+    setNotifyStages((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]));
   const [purpose, setPurpose] = useState("");
   const [payMethod, setPayMethod] = useState<PayMethod>("card");
   const [country, setCountry] = useState<CountryCode>("OTHER");
