@@ -1279,17 +1279,25 @@ function NotificationPrefs({
                 if (c.ok) { setPhone(c.e164); setPhoneError(null); }
                 else setPhoneError(phoneErrorMessage(c.code, isAr ? "ar" : "en"));
               }}
-              placeholder="+9665XXXXXXXX"
+              placeholder={phoneExample(isAr ? "ar" : "en")}
               maxLength={20}
               aria-invalid={!!phoneError}
-              aria-describedby={phoneError ? "np-phone-error" : undefined}
+              aria-describedby={phoneError ? "np-phone-error" : "np-phone-hint"}
               className={`w-full rounded-lg border bg-background px-3 py-2 focus-visible:ring-2 outline-none ${
                 phoneError ? "border-destructive focus-visible:ring-destructive" : "border-border focus-visible:ring-gold"
               }`}
             />
-            {phoneError && (
+            {phoneError ? (
               <p id="np-phone-error" role="alert" className={`text-[11px] text-destructive mt-1 ${arFont}`}>
-                {phoneError}
+                {phoneError}{" "}
+                <span className="text-muted-foreground">
+                  {isAr ? "مثال صحيح:" : "Correct example:"}{" "}
+                  <span dir="ltr" className="font-mono">{phoneExample(isAr ? "ar" : "en")}</span>
+                </span>
+              </p>
+            ) : (
+              <p id="np-phone-hint" className={`text-[11px] text-muted-foreground mt-1 ${arFont}`}>
+                {phoneHint(isAr ? "ar" : "en")}
               </p>
             )}
           </div>
