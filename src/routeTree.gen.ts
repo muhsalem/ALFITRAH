@@ -122,6 +122,7 @@ import { Route as DeScienceQuranRouteImport } from './routes/de.science-quran'
 import { Route as DeJihadRouteImport } from './routes/de.jihad'
 import { Route as DeAtheismResponseRouteImport } from './routes/de.atheism-response'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as AdminNotifyTemplatesRouteImport } from './routes/admin.notify-templates'
 import { Route as AdminKpisRouteImport } from './routes/admin.kpis'
 import { Route as AdminExperimentsRouteImport } from './routes/admin.experiments'
 import { Route as AdminAbStatsRouteImport } from './routes/admin.ab-stats'
@@ -693,6 +694,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminNotifyTemplatesRoute = AdminNotifyTemplatesRouteImport.update({
+  id: '/admin/notify-templates',
+  path: '/admin/notify-templates',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminKpisRoute = AdminKpisRouteImport.update({
   id: '/admin/kpis',
   path: '/admin/kpis',
@@ -781,6 +787,7 @@ export interface FileRoutesByFullPath {
   '/admin/ab-stats': typeof AdminAbStatsRoute
   '/admin/experiments': typeof AdminExperimentsRoute
   '/admin/kpis': typeof AdminKpisRoute
+  '/admin/notify-templates': typeof AdminNotifyTemplatesRoute
   '/api/chat': typeof ApiChatRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
   '/de/jihad': typeof DeJihadRoute
@@ -901,6 +908,7 @@ export interface FileRoutesByTo {
   '/admin/ab-stats': typeof AdminAbStatsRoute
   '/admin/experiments': typeof AdminExperimentsRoute
   '/admin/kpis': typeof AdminKpisRoute
+  '/admin/notify-templates': typeof AdminNotifyTemplatesRoute
   '/api/chat': typeof ApiChatRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
   '/de/jihad': typeof DeJihadRoute
@@ -1022,6 +1030,7 @@ export interface FileRoutesById {
   '/admin/ab-stats': typeof AdminAbStatsRoute
   '/admin/experiments': typeof AdminExperimentsRoute
   '/admin/kpis': typeof AdminKpisRoute
+  '/admin/notify-templates': typeof AdminNotifyTemplatesRoute
   '/api/chat': typeof ApiChatRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
   '/de/jihad': typeof DeJihadRoute
@@ -1144,6 +1153,7 @@ export interface FileRouteTypes {
     | '/admin/ab-stats'
     | '/admin/experiments'
     | '/admin/kpis'
+    | '/admin/notify-templates'
     | '/api/chat'
     | '/de/atheism-response'
     | '/de/jihad'
@@ -1264,6 +1274,7 @@ export interface FileRouteTypes {
     | '/admin/ab-stats'
     | '/admin/experiments'
     | '/admin/kpis'
+    | '/admin/notify-templates'
     | '/api/chat'
     | '/de/atheism-response'
     | '/de/jihad'
@@ -1384,6 +1395,7 @@ export interface FileRouteTypes {
     | '/admin/ab-stats'
     | '/admin/experiments'
     | '/admin/kpis'
+    | '/admin/notify-templates'
     | '/api/chat'
     | '/de/atheism-response'
     | '/de/jihad'
@@ -1505,6 +1517,7 @@ export interface RootRouteChildren {
   AdminAbStatsRoute: typeof AdminAbStatsRoute
   AdminExperimentsRoute: typeof AdminExperimentsRoute
   AdminKpisRoute: typeof AdminKpisRoute
+  AdminNotifyTemplatesRoute: typeof AdminNotifyTemplatesRoute
   ApiChatRoute: typeof ApiChatRoute
   GiftTokenRoute: typeof GiftTokenRoute
   NewMuslimManageRoute: typeof NewMuslimManageRoute
@@ -2306,6 +2319,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/notify-templates': {
+      id: '/admin/notify-templates'
+      path: '/admin/notify-templates'
+      fullPath: '/admin/notify-templates'
+      preLoaderRoute: typeof AdminNotifyTemplatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/kpis': {
       id: '/admin/kpis'
       path: '/admin/kpis'
@@ -2589,6 +2609,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminAbStatsRoute: AdminAbStatsRoute,
   AdminExperimentsRoute: AdminExperimentsRoute,
   AdminKpisRoute: AdminKpisRoute,
+  AdminNotifyTemplatesRoute: AdminNotifyTemplatesRoute,
   ApiChatRoute: ApiChatRoute,
   GiftTokenRoute: GiftTokenRoute,
   NewMuslimManageRoute: NewMuslimManageRoute,
