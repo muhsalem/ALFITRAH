@@ -16,7 +16,9 @@ import {
   Mail,
   Printer,
   ArrowRight,
+  Download,
 } from "lucide-react";
+
 
 const searchSchema = z.object({
   ref: z.string().optional(),
@@ -133,6 +135,8 @@ function DonationStatusPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Awaited<ReturnType<typeof lookup>> | null>(null);
+  const [pdfLoading, setPdfLoading] = useState(false);
+
 
   const t = isAr
     ? {
@@ -155,8 +159,14 @@ function DonationStatusPage() {
         nextSteps: "الخطوات المتوقّعة بعد ذلك",
         supportLine: "أي سؤال؟ راسلنا مع رقم الإيصال:",
         printReceipt: "طباعة الإيصال",
+        downloadPdf: "تنزيل الإيصال PDF",
+        pdfBuilding: "جارٍ إنشاء الملف…",
+        pdfDone: "تم تنزيل الإيصال",
+        pdfFail: "تعذّر إنشاء الملف، حاول مرة أخرى.",
+        pdfDisabled: "متاح بعد تأكيد الدفع",
         backHome: "الصفحة الرئيسية",
         makeAnother: "تبرّع مرة أخرى",
+
         toggleLang: "English",
         waqf: "وقف دائم",
         sj: "صدقة جارية",
@@ -181,8 +191,14 @@ function DonationStatusPage() {
         nextSteps: "What happens next",
         supportLine: "Any question? Email us with the receipt number:",
         printReceipt: "Print receipt",
+        downloadPdf: "Download receipt PDF",
+        pdfBuilding: "Building file…",
+        pdfDone: "Receipt downloaded",
+        pdfFail: "Couldn't build the file, please try again.",
+        pdfDisabled: "Available after payment is confirmed",
         backHome: "Home",
         makeAnother: "Donate again",
+
         toggleLang: "العربية",
         waqf: "Permanent Waqf",
         sj: "Sadaqah Jariyah",
@@ -226,9 +242,42 @@ function DonationStatusPage() {
   const currentIdx = donation && !cancelled
     ? Math.max(0, STEPS.findIndex((s) => s.key === donation.status))
     : -1;
+  const paid = !!donation && !cancelled && donation.status !== "pending";
 
   const arFont = isAr ? "font-arabic" : "";
   const dir = isAr ? "rtl" : "ltr";
+
+  async function downloadReceiptPdf() {
+    if (!donation) return;
+    setPdfLoading(true);
+    try {
+      const [{ default: html2canvas }, jspdfMod] = await Promise.all([
+        import("html2canvas"),
+        import("jspdf"),
+      ]);
+      const JsPDF = jspdfMod.jsPDF;
+      const node = buildReceiptNode(donation, isAr, t);
+      document.body.appendChild(node);
+      const canvas = await html2canvas(node, { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+      document.body.removeChild(node);
+      const img = canvas.toDataURL("image/png");
+      const pdf = new JsPDF({ unit: "pt", format: "a4" });
+      const pageW = pdf.internal.pageSize.getWidth();
+      const pageH = pdf.internal.pageSize.getHeight();
+      const margin = 32;
+      const w = pageW - margin * 2;
+      const h = (canvas.height * w) / canvas.width;
+      pdf.addImage(img, "PNG", margin, margin, w, Math.min(h, pageH - margin * 2));
+      pdf.save(`Al-Bayyinah-Receipt-${donation.receipt_number}.pdf`);
+      // eslint-disable-next-line no-alert
+    } catch (e) {
+      console.error(e);
+      alert(t.pdfFail);
+    } finally {
+      setPdfLoading(false);
+    }
+  }
+
 
   return (
     <div className="min-h-screen bg-background" dir={dir}>
@@ -438,6 +487,18 @@ function DonationStatusPage() {
                 <Printer className="w-4 h-4" />
                 <span className={arFont}>{t.printReceipt}</span>
               </button>
+              <button
+                type="button"
+                onClick={downloadReceiptPdf}
+                disabled={!paid || pdfLoading}
+                title={!paid ? t.pdfDisabled : undefined}
+                aria-label={t.downloadPdf}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-gold text-gold hover:bg-gold/10 text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {pdfLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+                <span className={arFont}>{pdfLoading ? t.pdfBuilding : t.downloadPdf}</span>
+              </button>
+
               <Link
                 to="/donate"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gold-gradient text-white text-sm font-semibold hover:shadow-glow"
@@ -458,3 +519,90 @@ function DonationStatusPage() {
     </div>
   );
 }
+
+type DonationForReceipt = {
+  receipt_number: string;
+  donor_name: string;
+  amount: number;
+  currency: string;
+  donation_type: string;
+  purpose?: string | null;
+  status: string;
+  created_at: string;
+  receipt_sent_at?: string | null;
+};
+
+function buildReceiptNode(
+  d: DonationForReceipt,
+  isAr: boolean,
+  t: { waqf: string; sj: string; donor: string; amount: number | string; type: string; purpose: string; date: string; currentStep: string },
+) {
+  const el = document.createElement("div");
+  el.dir = isAr ? "rtl" : "ltr";
+  el.style.cssText = `position:fixed;left:-10000px;top:0;width:800px;padding:40px;background:#ffffff;color:#111;font-family:${
+    isAr ? "'Segoe UI','Tahoma',Arial,sans-serif" : "'Segoe UI',Arial,sans-serif"
+  };`;
+  const typeLabel = d.donation_type === "waqf" ? t.waqf : t.sj;
+  const dateStr = new Date(d.created_at).toLocaleString(isAr ? "ar" : "en-US");
+  const amountStr = (() => {
+    try {
+      return new Intl.NumberFormat(isAr ? "ar" : "en-US", { style: "currency", currency: d.currency }).format(d.amount);
+    } catch {
+      return `${d.amount} ${d.currency}`;
+    }
+  })();
+  const statusLabelAr: Record<string, string> = {
+    pending: "قيد الانتظار",
+    confirmed: "مؤكَّد",
+    allocated: "مخصَّص",
+    impact_reported: "تقرير الأثر مُنشور",
+    cancelled: "ملغى",
+  };
+  const statusLabelEn: Record<string, string> = {
+    pending: "Pending",
+    confirmed: "Confirmed",
+    allocated: "Allocated",
+    impact_reported: "Impact reported",
+    cancelled: "Cancelled",
+  };
+  const statusLabel = (isAr ? statusLabelAr : statusLabelEn)[d.status] ?? d.status;
+
+  el.innerHTML = `
+    <div style="border-bottom:3px solid #c9a227;padding-bottom:16px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;">
+      <div>
+        <div style="font-size:24px;font-weight:800;color:#1a1a1a;">${isAr ? "منصة البيّنة" : "Al-Bayyinah"}</div>
+        <div style="font-size:12px;color:#666;margin-top:4px;">${isAr ? "إيصال تبرّع رسمي" : "Official donation receipt"}</div>
+      </div>
+      <div style="text-align:${isAr ? "left" : "right"};">
+        <div style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:1px;">Receipt</div>
+        <div style="font-family:monospace;font-weight:700;color:#1a1a1a;letter-spacing:1px;">${d.receipt_number}</div>
+      </div>
+    </div>
+
+    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+      <tbody>
+        <tr><td style="padding:8px 0;color:#666;width:35%;">${t.donor}</td><td style="padding:8px 0;font-weight:700;">${escapeHtml(d.donor_name)}</td></tr>
+        <tr><td style="padding:8px 0;color:#666;">${isAr ? "المبلغ" : "Amount"}</td><td style="padding:8px 0;font-weight:800;color:#c9a227;font-size:16px;" dir="ltr">${amountStr}</td></tr>
+        <tr><td style="padding:8px 0;color:#666;">${t.type}</td><td style="padding:8px 0;font-weight:700;">${typeLabel}</td></tr>
+        ${d.purpose ? `<tr><td style="padding:8px 0;color:#666;">${t.purpose}</td><td style="padding:8px 0;">${escapeHtml(d.purpose)}</td></tr>` : ""}
+        <tr><td style="padding:8px 0;color:#666;">${t.date}</td><td style="padding:8px 0;" dir="ltr">${dateStr}</td></tr>
+        <tr><td style="padding:8px 0;color:#666;">${isAr ? "الحالة" : "Status"}</td><td style="padding:8px 0;font-weight:700;color:#0a7c3f;">${statusLabel}</td></tr>
+        ${d.receipt_sent_at ? `<tr><td style="padding:8px 0;color:#666;">${isAr ? "تاريخ إرسال الإيصال" : "Receipt emailed on"}</td><td style="padding:8px 0;" dir="ltr">${new Date(d.receipt_sent_at).toLocaleString(isAr ? "ar" : "en-US")}</td></tr>` : ""}
+      </tbody>
+    </table>
+
+    <div style="margin-top:24px;padding:14px;background:#faf6ea;border:1px solid #e8d78a;border-radius:8px;font-size:12px;color:#4a3d10;line-height:1.7;">
+      ${isAr
+        ? "جزاك الله خيرًا. يُصرف تبرّعك في أوجه الوقف والصدقة الجارية عبر منصة البيّنة، ويصلك تقرير الأثر عند تخصيصه لمشروع محدّد."
+        : "May Allah reward you. Your donation supports Al-Bayyinah's Waqf and Sadaqah Jariyah projects. You'll receive an impact report once it's allocated."}
+    </div>
+
+    <div style="margin-top:20px;text-align:center;font-size:10px;color:#888;">Al-Bayyinah — al-bayyinah.org</div>
+  `;
+  return el;
+}
+
+function escapeHtml(s: string) {
+  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
+}
+
