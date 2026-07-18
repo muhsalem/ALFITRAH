@@ -952,6 +952,13 @@ function NotificationPrefs({
         errEmail: "Email does not match the one linked to this donation.",
         errInput: "Enter a valid international phone number and pick a channel.",
         errGeneric: "Couldn't process the request. Please try later.",
+        errConsent: "Please accept the privacy policy before enabling notifications.",
+        privacyTitle: "Your data privacy",
+        privacyBody:
+          "We use your phone number only to send status updates for this donation via SMS or WhatsApp. We do not share it with third parties for marketing; it may pass through our messaging provider (e.g. Twilio) solely to deliver the message. You can change the channel or unsubscribe at any time from this page. Standard carrier message rates may apply.",
+        privacyLink: "Read the full privacy policy",
+        consentLabel:
+          "I agree to the processing of my phone number and email solely to send notifications about this donation, and I confirm I have read the privacy policy.",
       };
 
   async function submit(action: "update" | "unsubscribe") {
