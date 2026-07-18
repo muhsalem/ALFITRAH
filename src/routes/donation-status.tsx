@@ -1076,11 +1076,26 @@ function NotificationPrefs({
               type="tel"
               dir="ltr"
               value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              onChange={(e) => { setPhone(e.target.value); if (phoneError) setPhoneError(null); }}
+              onBlur={() => {
+                if (!phone.trim()) { setPhoneError(null); return; }
+                const c = toE164(phone);
+                if (c.ok) { setPhone(c.e164); setPhoneError(null); }
+                else setPhoneError(phoneErrorMessage(c.code, isAr ? "ar" : "en"));
+              }}
               placeholder="+9665XXXXXXXX"
               maxLength={20}
-              className="w-full rounded-lg border border-border bg-background px-3 py-2 focus-visible:ring-2 focus-visible:ring-gold outline-none"
+              aria-invalid={!!phoneError}
+              aria-describedby={phoneError ? "np-phone-error" : undefined}
+              className={`w-full rounded-lg border bg-background px-3 py-2 focus-visible:ring-2 outline-none ${
+                phoneError ? "border-destructive focus-visible:ring-destructive" : "border-border focus-visible:ring-gold"
+              }`}
             />
+            {phoneError && (
+              <p id="np-phone-error" role="alert" className={`text-[11px] text-destructive mt-1 ${arFont}`}>
+                {phoneError}
+              </p>
+            )}
           </div>
           <div>
             <div className={`text-sm font-semibold text-primary mb-1 ${arFont}`}>{t.channel}</div>
