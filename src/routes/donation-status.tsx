@@ -1433,6 +1433,35 @@ function NotificationPrefs({
           </div>
         </div>
       )}
+
+      <AlertDialog open={unsubOpen} onOpenChange={setUnsubOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className={arFont}>{t.unsubDialogTitle}</AlertDialogTitle>
+            <AlertDialogDescription className={arFont}>
+              {t.unsubDialogDesc}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className={arFont} disabled={saving}>
+              {t.unsubCancelBtn}
+            </AlertDialogCancel>
+            <AlertDialogAction
+              disabled={saving}
+              onClick={async (e) => {
+                e.preventDefault();
+                await submit("unsubscribe");
+                setUnsubOpen(false);
+              }}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              <span className={arFont}>
+                {saving ? (isAr ? "جارٍ التنفيذ…" : "Processing…") : t.unsubConfirmBtn}
+              </span>
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
