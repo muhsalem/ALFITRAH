@@ -1032,6 +1032,313 @@ function estimateUsd(amount: number, currency: string): number {
 
 
 type NotifyStage = "pending" | "confirmed" | "allocated" | "impact_reported";
+
+type ChannelKey = "sms" | "whatsapp" | "email";
+
+function ChannelToggles({
+  receipt,
+  email,
+  emailOnFile,
+  emailMasked,
+  phoneMasked,
+  smsEnabled,
+  whatsappEnabled,
+  emailEnabled,
+  isAr,
+  arFont,
+  toggle,
+  onChanged,
+  setMsg,
+  openManage,
+}: {
+  receipt: string;
+  email: string;
+  emailOnFile: boolean;
+  emailMasked: string | null;
+  phoneMasked: string | null;
+  smsEnabled: boolean;
+  whatsappEnabled: boolean;
+  emailEnabled: boolean;
+  isAr: boolean;
+  arFont: string;
+  toggle: ReturnType<typeof useServerFn<typeof toggleDonationChannel>>;
+  onChanged: () => void;
+  setMsg: (m: { kind: "ok" | "err"; text: string } | null) => void;
+  openManage: () => void;
+}) {
+  const [dlg, setDlg] = useState<{ channel: ChannelKey; enable: boolean } | null>(null);
+  const [waConsent, setWaConsent] = useState(false);
+  const [busy, setBusy] = useState<ChannelKey | null>(null);
+
+  const t = isAr
+    ? {
+        heading: "قنوات الإشعار — تحكّم مستقل لكل قناة",
+        subtitle: "كل قناة تُفعَّل أو تُوقَف بشكل مستقل، وتُسجَّل عمليتها في سجلّ الإشعارات.",
+        sms: "رسائل SMS",
+        wa: "واتساب",
+        em: "البريد الإلكتروني",
+        on: "مُفعَّل",
+        off: "مُوقَف",
+        enable: "تفعيل",
+        disable: "إيقاف",
+        needPhone: "أضف رقم هاتفك أولًا",
+        addPhone: "إدخال رقم الهاتف",
+        needEmail: "لا يوجد بريد مرتبط بهذا التبرّع",
+        enableTitleSms: "تفعيل إشعارات SMS",
+        enableTitleWa: "تفعيل إشعارات واتساب",
+        enableTitleEm: "تفعيل إشعارات البريد الإلكتروني",
+        disableTitleSms: "إيقاف إشعارات SMS",
+        disableTitleWa: "إيقاف إشعارات واتساب",
+        disableTitleEm: "إيقاف إشعارات البريد الإلكتروني",
+        enableDescSms: "سنُرسل تحديثات مراحل هذا التبرّع عبر SMS إلى الرقم المسجَّل. سيُدوَّن التفعيل في سجلّ الإشعارات فورًا.",
+        enableDescWa: "سنُرسل تحديثات هذا التبرّع عبر واتساب إلى الرقم المسجَّل. يشترط موافقتك الصريحة أدناه، وسيُدوَّن التفعيل مع طابع الوقت في سجلّ الإشعارات.",
+        enableDescEm: "سنُرسل تحديثات حالة هذا التبرّع إلى بريدك المسجَّل. لن يُشارك البريد مع أي طرف ثالث.",
+        disableDesc: "بتأكيدك: تتوقّف كل رسائل هذه القناة لهذا التبرّع فورًا، وتُسجَّل عملية سحب الموافقة كسجلٍّ لا يُعدَّل. قنوات الإشعار الأخرى (إن وُجدت) تبقى كما هي.",
+        waOptIn: "أوافق على استلام تحديثات هذا التبرّع عبر واتساب. يمكنني الإلغاء لاحقًا من هنا أو بالرد بكلمة \"إيقاف\".",
+        needWaOptIn: "يلزم الموافقة الصريحة لتفعيل واتساب.",
+        confirmEnable: "تأكيد التفعيل",
+        confirmDisable: "نعم، أوقف الإرسال",
+        cancel: "تراجع",
+        working: "جارٍ التنفيذ…",
+        okEnabled: "تم تفعيل القناة وتسجيل الموافقة.",
+        okDisabled: "تم إيقاف القناة وتسجيل سحب الموافقة.",
+        errPhone: "لتفعيل هذه القناة نحتاج رقم هاتف. افتح إدارة الرقم وأدخِله.",
+        errNoEmail: "لا يمكن تفعيل إشعارات البريد لعدم وجود بريد مسجّل مع هذا التبرّع.",
+        errEmail: "البريد لا يطابق البريد المرتبط بالتبرّع.",
+        errGeneric: "تعذّر إتمام الطلب. حاول لاحقًا.",
+      }
+    : {
+        heading: "Notification channels — independent per-channel control",
+        subtitle: "Each channel can be enabled or disabled on its own, and each action is written to the notification log.",
+        sms: "SMS",
+        wa: "WhatsApp",
+        em: "Email",
+        on: "On",
+        off: "Off",
+        enable: "Enable",
+        disable: "Disable",
+        needPhone: "Add your phone first",
+        addPhone: "Enter phone number",
+        needEmail: "No email is linked to this donation",
+        enableTitleSms: "Enable SMS notifications",
+        enableTitleWa: "Enable WhatsApp notifications",
+        enableTitleEm: "Enable email notifications",
+        disableTitleSms: "Disable SMS notifications",
+        disableTitleWa: "Disable WhatsApp notifications",
+        disableTitleEm: "Disable email notifications",
+        enableDescSms: "We'll send stage updates for this donation via SMS to the phone on file. The activation will be recorded in the notification log immediately.",
+        enableDescWa: "We'll send updates for this donation via WhatsApp to the phone on file. Explicit opt-in below is required, and the activation is logged with a timestamp.",
+        enableDescEm: "We'll email status updates for this donation to the email on file. It won't be shared with third parties.",
+        disableDesc: "By confirming: all messages on this channel stop immediately for this donation, and the withdrawal is recorded as an immutable log entry. Other channels (if any) stay as they are.",
+        waOptIn: "I opt in to receive updates for this donation via WhatsApp. I can opt out anytime here or by replying STOP.",
+        needWaOptIn: "Explicit opt-in is required to enable WhatsApp.",
+        confirmEnable: "Confirm enable",
+        confirmDisable: "Yes, stop messages",
+        cancel: "Go back",
+        working: "Processing…",
+        okEnabled: "Channel enabled and consent recorded.",
+        okDisabled: "Channel disabled and withdrawal recorded.",
+        errPhone: "This channel needs a phone number. Open channel management and enter one.",
+        errNoEmail: "Cannot enable email notifications because no email is on file.",
+        errEmail: "Email does not match the one linked to this donation.",
+        errGeneric: "Couldn't process the request. Please try later.",
+      };
+
+  const rows: { key: ChannelKey; label: string; enabled: boolean; canEnable: boolean; hint: string | null; target: string | null }[] = [
+    {
+      key: "sms",
+      label: t.sms,
+      enabled: smsEnabled,
+      canEnable: !!phoneMasked,
+      hint: !phoneMasked ? t.needPhone : null,
+      target: phoneMasked,
+    },
+    {
+      key: "whatsapp",
+      label: t.wa,
+      enabled: whatsappEnabled,
+      canEnable: !!phoneMasked,
+      hint: !phoneMasked ? t.needPhone : null,
+      target: phoneMasked,
+    },
+    {
+      key: "email",
+      label: t.em,
+      enabled: emailEnabled,
+      canEnable: emailOnFile,
+      hint: !emailOnFile ? t.needEmail : null,
+      target: emailMasked,
+    },
+  ];
+
+  function openDialog(channel: ChannelKey, enable: boolean) {
+    setWaConsent(false);
+    setDlg({ channel, enable });
+  }
+
+  async function confirmDialog() {
+    if (!dlg) return;
+    if (dlg.enable && dlg.channel === "whatsapp" && !waConsent) {
+      setMsg({ kind: "err", text: t.needWaOptIn });
+      return;
+    }
+    setBusy(dlg.channel);
+    setMsg(null);
+    try {
+      const res = await toggle({
+        data: {
+          receipt_number: receipt,
+          email,
+          channel: dlg.channel,
+          enable: dlg.enable,
+          whatsapp_opt_in: dlg.channel === "whatsapp" && dlg.enable ? waConsent : false,
+        },
+      });
+      if (!res.ok) {
+        const reason = (res as { reason?: string }).reason;
+        const txt =
+          reason === "email_mismatch"
+            ? t.errEmail
+            : reason === "phone_required"
+              ? t.errPhone
+              : reason === "no_email_on_file"
+                ? t.errNoEmail
+                : reason === "whatsapp_opt_in_required"
+                  ? t.needWaOptIn
+                  : t.errGeneric;
+        setMsg({ kind: "err", text: txt });
+      } else {
+        setMsg({ kind: "ok", text: dlg.enable ? t.okEnabled : t.okDisabled });
+        onChanged();
+        setDlg(null);
+      }
+    } catch (e) {
+      console.error(e);
+      setMsg({ kind: "err", text: t.errGeneric });
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  const dlgTitle = !dlg
+    ? ""
+    : dlg.enable
+      ? dlg.channel === "sms"
+        ? t.enableTitleSms
+        : dlg.channel === "whatsapp"
+          ? t.enableTitleWa
+          : t.enableTitleEm
+      : dlg.channel === "sms"
+        ? t.disableTitleSms
+        : dlg.channel === "whatsapp"
+          ? t.disableTitleWa
+          : t.disableTitleEm;
+  const dlgDesc = !dlg
+    ? ""
+    : dlg.enable
+      ? dlg.channel === "sms"
+        ? t.enableDescSms
+        : dlg.channel === "whatsapp"
+          ? t.enableDescWa
+          : t.enableDescEm
+      : t.disableDesc;
+
+  return (
+    <div className="mb-3 rounded-xl border border-border/70 bg-background/60 p-3 md:p-4">
+      <div className="mb-2">
+        <div className={`text-sm font-semibold text-primary ${arFont}`}>{t.heading}</div>
+        <p className={`text-xs text-muted-foreground mt-0.5 ${arFont}`}>{t.subtitle}</p>
+      </div>
+      <ul className="divide-y divide-border/60">
+        {rows.map((r) => (
+          <li key={r.key} className="flex items-center justify-between gap-3 py-2">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <span className={`text-sm font-semibold ${arFont}`}>{r.label}</span>
+                <span
+                  className={`text-[11px] px-2 py-0.5 rounded-full ${
+                    r.enabled
+                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
+                      : "bg-muted text-muted-foreground border border-border"
+                  } ${arFont}`}
+                >
+                  {r.enabled ? t.on : t.off}
+                </span>
+              </div>
+              <div className={`text-[11px] text-muted-foreground mt-0.5 ${arFont}`}>
+                {r.target ? (
+                  <span dir="ltr" className="font-mono">{r.target}</span>
+                ) : (
+                  r.hint
+                )}
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              {!r.enabled && !r.canEnable && r.key !== "email" && (
+                <button
+                  type="button"
+                  onClick={openManage}
+                  className={`text-xs px-2.5 py-1 rounded-full border border-gold/60 text-gold hover:bg-gold/10 ${arFont}`}
+                >
+                  {t.addPhone}
+                </button>
+              )}
+              <button
+                type="button"
+                disabled={busy === r.key || (!r.enabled && !r.canEnable)}
+                onClick={() => openDialog(r.key, !r.enabled)}
+                className={`text-xs px-3 py-1.5 rounded-full border font-semibold disabled:opacity-50 ${
+                  r.enabled
+                    ? "border-destructive/40 text-destructive hover:bg-destructive/10"
+                    : "border-gold text-gold hover:bg-gold/10"
+                } ${arFont}`}
+              >
+                {busy === r.key ? t.working : r.enabled ? t.disable : t.enable}
+              </button>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <AlertDialog open={!!dlg} onOpenChange={(v) => { if (!v) setDlg(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className={arFont}>{dlgTitle}</AlertDialogTitle>
+            <AlertDialogDescription className={arFont}>{dlgDesc}</AlertDialogDescription>
+          </AlertDialogHeader>
+          {dlg?.enable && dlg.channel === "whatsapp" && (
+            <label className={`flex items-start gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/5 p-2 text-[12px] ${arFont}`}>
+              <input
+                type="checkbox"
+                className="mt-0.5"
+                checked={waConsent}
+                onChange={(e) => setWaConsent(e.target.checked)}
+              />
+              <span>{t.waOptIn}</span>
+            </label>
+          )}
+          <AlertDialogFooter>
+            <AlertDialogCancel className={arFont} disabled={busy !== null}>{t.cancel}</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={busy !== null}
+              onClick={(e) => { e.preventDefault(); void confirmDialog(); }}
+              className={
+                dlg?.enable
+                  ? "bg-gold-gradient text-white"
+                  : "bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              }
+            >
+              <span className={arFont}>
+                {busy !== null ? t.working : dlg?.enable ? t.confirmEnable : t.confirmDisable}
+              </span>
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </div>
+  );
+}
+
 function NotificationPrefs({
   receipt,
   email,
