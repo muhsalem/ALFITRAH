@@ -179,6 +179,11 @@ function DonationStatusPage() {
         toggleLang: "English",
         waqf: "وقف دائم",
         sj: "صدقة جارية",
+        liveOn: "التحديث التلقائي مُفعّل",
+        liveOff: "التحديث التلقائي متوقّف",
+        lastUpdate: "آخر تحديث",
+        refresh: "تحديث الآن",
+        justUpdated: "تم تحديث الحالة للتوّ!",
       }
     : {
         title: "Your donation status",
