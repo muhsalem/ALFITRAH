@@ -142,6 +142,9 @@ function DonationStatusPage() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Awaited<ReturnType<typeof lookup>> | null>(null);
   const [pdfLoading, setPdfLoading] = useState(false);
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+  const [statusChanged, setStatusChanged] = useState(false);
+
 
 
   const t = isAr
