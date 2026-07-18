@@ -1240,7 +1240,7 @@ function NotificationPrefs({
           {enabled && !open && (
             <button
               type="button"
-              onClick={() => submit("unsubscribe")}
+              onClick={() => setUnsubOpen(true)}
               disabled={saving}
               className="text-sm px-3 py-1.5 rounded-full border border-destructive/40 text-destructive hover:bg-destructive/10 disabled:opacity-60"
             >
