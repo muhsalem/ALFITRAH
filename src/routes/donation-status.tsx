@@ -736,10 +736,12 @@ function ImpactPreview({
   donation,
   isAr,
   arFont,
+  email,
 }: {
   donation: { amount: number; currency: string; donation_type: string; purpose?: string | null; receipt_number: string };
   isAr: boolean;
   arFont: string;
+  email: string;
 }) {
   // Deterministic estimates from amount (approximate unit costs in USD-equivalent).
   // These are conservative averages published on /impact and /transparency.
