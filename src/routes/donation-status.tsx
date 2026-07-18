@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { lookupDonation, type DonationStatus } from "@/lib/donation-status.functions";
+import { notifyDonationStatus } from "@/lib/donation.functions";
 import {
   CheckCircle2,
   Clock,
