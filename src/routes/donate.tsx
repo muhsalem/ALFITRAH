@@ -1028,17 +1028,25 @@ function DonatePage() {
                     if (c.ok) { setPhone(c.e164); setPhoneError(null); }
                     else setPhoneError(phoneErrorMessage(c.code, lang));
                   }}
-                  placeholder="+201234567890"
+                  placeholder={phoneExample(lang)}
                   dir="ltr"
                   inputMode="tel"
                   autoComplete="tel"
                   aria-invalid={!!phoneError}
-                  aria-describedby={phoneError ? "phone-error" : undefined}
+                  aria-describedby={phoneError ? "phone-error" : "phone-hint"}
                   className={phoneError ? "border-destructive focus-visible:ring-destructive" : ""}
                 />
-                {phoneError && (
+                {phoneError ? (
                   <p id="phone-error" role="alert" className={`text-[11px] text-destructive ${arFont}`}>
-                    {phoneError}
+                    {phoneError}{" "}
+                    <span className="text-muted-foreground">
+                      {lang === "ar" ? "مثال صحيح:" : "Correct example:"}{" "}
+                      <span dir="ltr" className="font-mono">{phoneExample(lang)}</span>
+                    </span>
+                  </p>
+                ) : (
+                  <p id="phone-hint" className={`text-[11px] text-muted-foreground ${arFont}`}>
+                    {phoneHint(lang)}
                   </p>
                 )}
               </div>
