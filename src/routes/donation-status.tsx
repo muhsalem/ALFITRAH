@@ -938,6 +938,19 @@ function NotificationPrefs({
 
   async function submit(action: "update" | "unsubscribe") {
     if (action === "unsubscribe" && !confirm(t.unsubConfirm)) return;
+    let phoneToSend = "";
+    if (action === "update") {
+      const c = toE164(phone);
+      if (!c.ok) {
+        const em = phoneErrorMessage(c.code, isAr ? "ar" : "en");
+        setPhoneError(em);
+        setMsg({ kind: "err", text: em });
+        return;
+      }
+      phoneToSend = c.e164;
+      setPhone(c.e164);
+      setPhoneError(null);
+    }
     setSaving(true);
     setMsg(null);
     try {
@@ -946,7 +959,7 @@ function NotificationPrefs({
           receipt_number: receipt,
           email: verifyEmail,
           action,
-          phone: action === "update" ? phone : "",
+          phone: phoneToSend,
           notify_channel: action === "update" ? ch : "none",
           notify_stages: action === "update" ? stages : ["pending", "confirmed", "allocated", "impact_reported"],
         },
