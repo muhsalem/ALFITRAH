@@ -3,6 +3,16 @@ import { useState, useEffect } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { lookupDonation, type DonationStatus } from "@/lib/donation-status.functions";
 import { notifyDonationStatus, manageDonationNotifications, listDonationNotificationLogs, type DonationNotificationLog } from "@/lib/donation.functions";
 import { generateImpactDraft } from "@/lib/impact-draft.functions";
@@ -599,7 +609,7 @@ function DonationStatusPage() {
               emailOnFile={(donation as { donor_email_on_file?: boolean }).donor_email_on_file ?? false}
               isAr={isAr}
               arFont={arFont}
-              refreshKey={donation.status}
+              refreshKey={`${donation.status}|${(donation as { notify_channel?: string }).notify_channel ?? "none"}|${(donation as { phone_masked?: string | null }).phone_masked ?? ""}`}
             />
 
 
@@ -1054,6 +1064,7 @@ function NotificationPrefs({
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [consent, setConsent] = useState(false);
   const [waOptIn, setWaOptIn] = useState(false);
+  const [unsubOpen, setUnsubOpen] = useState(false);
 
   const enabled = channel !== "none" && !!phoneMasked;
 
@@ -1072,17 +1083,21 @@ function NotificationPrefs({
         emailVerify: "بريدك الإلكتروني (للتحقّق)",
         emailHint: "أدخل نفس البريد المستخدم عند التبرّع لتأكيد ملكيّتك للطلب.",
         save: "حفظ التغييرات",
-        unsub: "إلغاء اشتراك الإشعارات",
+        unsub: "سحب الموافقة وإيقاف الإشعارات",
         unsubConfirm: "هل تريد إيقاف كل إشعارات هذا التبرّع؟ يمكنك إعادة تفعيلها لاحقًا.",
-        okUpdated: "تم تحديث بيانات الإشعارات.",
-        okUnsub: "تم إلغاء اشتراك الإشعارات لهذا التبرّع.",
+        unsubDialogTitle: "سحب الموافقة وإيقاف الإشعارات",
+        unsubDialogDesc: "بتأكيدك: سيتم فورًا حذف رقم هاتفك من هذا التبرّع، وإيقاف كل رسائل SMS/واتساب لكل المراحل، وتسجيل عملية سحب الموافقة في سجلّ الإشعارات كسجلٍّ لا يمكن تعديله. يمكنك دائمًا إعادة التفعيل لاحقًا برقم جديد وموافقة جديدة.",
+        unsubConfirmBtn: "نعم، اسحب الموافقة الآن",
+        unsubCancelBtn: "تراجع",
+        okUpdated: "تم تحديث بيانات الإشعارات وتسجيل الموافقة.",
+        okUnsub: "تم سحب الموافقة وإيقاف كل الإشعارات، وسُجِّلت العملية.",
         errEmail: "البريد لا يطابق البريد المرتبط بالتبرّع.",
         errInput: "أدخل رقمًا صحيحًا بصيغة دولية واختر قناة.",
         errGeneric: "تعذّر إتمام الطلب. حاول لاحقًا.",
         errConsent: "يرجى الموافقة على سياسة الخصوصية قبل تفعيل الإشعارات.",
         privacyTitle: "خصوصية بياناتك",
         privacyBody:
-          "نستخدم رقم هاتفك فقط لإرسال تحديثات حالة هذا التبرّع عبر SMS أو واتساب. لا نشارك الرقم مع طرف ثالث لأغراض تسويقية، وقد يمرّ عبر مزوّد الرسائل (مثل Twilio) لغرض التسليم فقط. يمكنك تعديل القناة أو إلغاء الاشتراك في أي وقت من هذه الصفحة. قد يُطبَّق سعر رسائل قياسي من مشغّلك.",
+          "نستخدم رقم هاتفك فقط لإرسال تحديثات حالة هذا التبرّع عبر SMS أو واتساب. لا نشارك الرقم مع طرف ثالث لأغراض تسويقية، وقد يمرّ عبر مزوّد الرسائل (مثل Twilio) لغرض التسليم فقط. يمكنك تعديل القناة أو سحب موافقتك في أي وقت من هذه الصفحة. قد يُطبَّق سعر رسائل قياسي من مشغّلك.",
         privacyLink: "اقرأ سياسة الخصوصية الكاملة",
         consentLabel:
           "أوافق على معالجة رقم هاتفي وبريدي لإرسال إشعارات حالة هذا التبرّع فقط، وأؤكّد أنني قرأت سياسة الخصوصية.",
@@ -1101,24 +1116,28 @@ function NotificationPrefs({
         emailVerify: "Your email (for verification)",
         emailHint: "Enter the same email used when donating to confirm ownership of this record.",
         save: "Save changes",
-        unsub: "Unsubscribe from notifications",
+        unsub: "Withdraw consent & stop notifications",
         unsubConfirm: "Turn off all notifications for this donation? You can re-enable later.",
-        okUpdated: "Notification preferences updated.",
-        okUnsub: "Notifications unsubscribed for this donation.",
+        unsubDialogTitle: "Withdraw consent & stop notifications",
+        unsubDialogDesc: "By confirming: your phone number will be removed from this donation immediately, all SMS/WhatsApp messages for every stage will stop, and the withdrawal will be recorded in the notification log as an immutable audit entry. You can always re-enable later with a new number and a fresh consent.",
+        unsubConfirmBtn: "Yes, withdraw consent now",
+        unsubCancelBtn: "Go back",
+        okUpdated: "Notification preferences updated and consent recorded.",
+        okUnsub: "Consent withdrawn — all notifications stopped and the action was logged.",
         errEmail: "Email does not match the one linked to this donation.",
         errInput: "Enter a valid international phone number and pick a channel.",
         errGeneric: "Couldn't process the request. Please try later.",
         errConsent: "Please accept the privacy policy before enabling notifications.",
         privacyTitle: "Your data privacy",
         privacyBody:
-          "We use your phone number only to send status updates for this donation via SMS or WhatsApp. We do not share it with third parties for marketing; it may pass through our messaging provider (e.g. Twilio) solely to deliver the message. You can change the channel or unsubscribe at any time from this page. Standard carrier message rates may apply.",
+          "We use your phone number only to send status updates for this donation via SMS or WhatsApp. We do not share it with third parties for marketing; it may pass through our messaging provider (e.g. Twilio) solely to deliver the message. You can change the channel or withdraw consent at any time from this page. Standard carrier message rates may apply.",
         privacyLink: "Read the full privacy policy",
         consentLabel:
           "I agree to the processing of my phone number and email solely to send notifications about this donation, and I confirm I have read the privacy policy.",
       };
 
   async function submit(action: "update" | "unsubscribe") {
-    if (action === "unsubscribe" && !confirm(t.unsubConfirm)) return;
+    // Unsubscribe is now gated by an AlertDialog (see JSX below); no browser confirm().
     let phoneToSend = "";
     if (action === "update") {
       if (!consent) {
@@ -1221,7 +1240,7 @@ function NotificationPrefs({
           {enabled && !open && (
             <button
               type="button"
-              onClick={() => submit("unsubscribe")}
+              onClick={() => setUnsubOpen(true)}
               disabled={saving}
               className="text-sm px-3 py-1.5 rounded-full border border-destructive/40 text-destructive hover:bg-destructive/10 disabled:opacity-60"
             >
@@ -1403,7 +1422,7 @@ function NotificationPrefs({
             {enabled && (
               <button
                 type="button"
-                onClick={() => submit("unsubscribe")}
+                onClick={() => setUnsubOpen(true)}
                 disabled={saving}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-destructive/40 text-destructive hover:bg-destructive/10 text-sm font-semibold disabled:opacity-60"
               >
@@ -1414,6 +1433,35 @@ function NotificationPrefs({
           </div>
         </div>
       )}
+
+      <AlertDialog open={unsubOpen} onOpenChange={setUnsubOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className={arFont}>{t.unsubDialogTitle}</AlertDialogTitle>
+            <AlertDialogDescription className={arFont}>
+              {t.unsubDialogDesc}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className={arFont} disabled={saving}>
+              {t.unsubCancelBtn}
+            </AlertDialogCancel>
+            <AlertDialogAction
+              disabled={saving}
+              onClick={async (e) => {
+                e.preventDefault();
+                await submit("unsubscribe");
+                setUnsubOpen(false);
+              }}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              <span className={arFont}>
+                {saving ? (isAr ? "جارٍ التنفيذ…" : "Processing…") : t.unsubConfirmBtn}
+              </span>
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
@@ -1466,6 +1514,8 @@ function NotificationLog({
           cancelled: "ملغى",
           paid: "تم الدفع",
           failed: "فشل الدفع",
+          consent_withdrawn: "سحب الموافقة",
+          preferences_updated: "تحديث التفضيلات",
         } as Record<string, string>,
         skippedReasons: {
           invalid_phone: "رقم الهاتف غير صالح",
@@ -1473,6 +1523,8 @@ function NotificationLog({
           missing_from_number: "لا يوجد رقم مُرسِل",
           same_status: "لم تتغيّر الحالة",
           stage_opted_out: "المرحلة غير مُفعَّلة في تفضيلاتك",
+          consent_withdrawn: "سحب الموافقة وإيقاف كل الإشعارات",
+          preferences_updated: "تم تحديث تفضيلات الإشعارات",
         } as Record<string, string>,
       }
     : {
@@ -1502,6 +1554,8 @@ function NotificationLog({
           cancelled: "Cancelled",
           paid: "Paid",
           failed: "Payment failed",
+          consent_withdrawn: "Consent withdrawn",
+          preferences_updated: "Preferences updated",
         } as Record<string, string>,
         skippedReasons: {
           invalid_phone: "Invalid phone number",
@@ -1509,6 +1563,8 @@ function NotificationLog({
           missing_from_number: "No sender number configured",
           same_status: "Status hadn't changed",
           stage_opted_out: "Stage disabled in your preferences",
+          consent_withdrawn: "Consent withdrawn — all notifications stopped",
+          preferences_updated: "Notification preferences updated",
         } as Record<string, string>,
       };
 

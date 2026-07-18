@@ -199,12 +199,25 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
         .update({
           notify_channel: "none",
           donor_phone: null,
+          notify_stages: [],
           last_notified_status: null,
           whatsapp_opt_in_at: null,
           whatsapp_opt_in_source: null,
         })
         .eq("receipt_number", row.receipt_number);
       if (upErr) return { ok: false as const, reason: "update_failed" as const };
+      // Audit: record consent withdrawal in the notification log immediately.
+      await supabaseAdmin.from("donation_notification_logs").insert({
+        receipt_number: row.receipt_number,
+        channel: "sms",
+        status: "consent_withdrawn",
+        to_masked: null,
+        success: false,
+        skipped: "consent_withdrawn",
+        error: null,
+        provider_status: null,
+        provider_sid: null,
+      });
       return { ok: true as const, action: "unsubscribed" as const };
     }
 
@@ -238,6 +251,18 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
       .update(patch)
       .eq("receipt_number", row.receipt_number);
     if (upErr) return { ok: false as const, reason: "update_failed" as const };
+    // Audit: record consent grant / preference update in the notification log.
+    await supabaseAdmin.from("donation_notification_logs").insert({
+      receipt_number: row.receipt_number,
+      channel: data.notify_channel,
+      status: "preferences_updated",
+      to_masked: null,
+      success: true,
+      skipped: "preferences_updated",
+      error: null,
+      provider_status: null,
+      provider_sid: null,
+    });
     return { ok: true as const, action: "updated" as const };
   });
 
