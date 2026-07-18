@@ -877,6 +877,7 @@ function NotificationPrefs({
   const manage = useServerFn(manageDonationNotifications);
   const [open, setOpen] = useState(false);
   const [phone, setPhone] = useState("");
+  const [phoneError, setPhoneError] = useState<string | null>(null);
   const [ch, setCh] = useState<"sms" | "whatsapp">(channel === "sms" ? "sms" : "whatsapp");
   const [stages, setStages] = useState<NotifyStage[]>(
     initialStages.length ? initialStages : ["pending", "confirmed", "allocated", "impact_reported"],
