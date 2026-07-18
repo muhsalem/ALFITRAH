@@ -1064,6 +1064,7 @@ function NotificationPrefs({
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [consent, setConsent] = useState(false);
   const [waOptIn, setWaOptIn] = useState(false);
+  const [unsubOpen, setUnsubOpen] = useState(false);
 
   const enabled = channel !== "none" && !!phoneMasked;
 
