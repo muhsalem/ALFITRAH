@@ -221,9 +221,31 @@ function DonatePage() {
             <Textarea id="purpose" value={purpose} onChange={(e) => setPurpose(e.target.value)} rows={3} placeholder="مثال: عن روح والدي رحمه الله" />
           </div>
 
+          {/* Payment method */}
+          <div>
+            <Label className="font-arabic text-base mb-3 block">طريقة الدفع</Label>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+              {PAY_METHODS.map((m) => (
+                <button
+                  type="button"
+                  key={m.id}
+                  onClick={() => setPayMethod(m.id)}
+                  className={`flex items-center gap-2 px-3 py-3 rounded-xl border-2 text-sm transition ${payMethod === m.id ? "border-gold bg-gold/10 text-primary" : "border-border hover:border-gold/50"}`}
+                >
+                  <span className="text-lg">{m.icon}</span>
+                  <span className="font-arabic font-semibold">{m.ar}</span>
+                </button>
+              ))}
+            </div>
+            <p className="text-[11px] text-muted-foreground mt-2 font-arabic">
+              كلّ طرق الدفع تصدر إيصالًا فوريًّا. للتحويل البنكيّ والعملات الرقميّة تصلك التفاصيل عبر البريد.
+            </p>
+          </div>
+
           {/* honeypot */}
           <input type="text" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off"
             className="hidden" aria-hidden="true" />
+
 
           <Button type="submit" disabled={loading}
             className="w-full bg-gold-gradient text-white font-semibold text-lg py-6 rounded-xl hover:shadow-glow">
