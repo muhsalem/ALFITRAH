@@ -108,13 +108,25 @@ export const notifyDonationStatus = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row, error } = await supabaseAdmin
       .from("donations")
-      .select("receipt_number, donor_phone, notify_channel, status, lang, last_notified_status")
+      .select("receipt_number, donor_phone, notify_channel, notify_stages, status, lang, last_notified_status")
       .eq("receipt_number", data.receipt_number.trim())
       .maybeSingle();
 
     if (error || !row) return { ok: false as const, reason: "not_found" };
     if (!row.donor_phone || row.notify_channel === "none") return { ok: false as const, reason: "no_channel" };
     if (row.last_notified_status === row.status) return { ok: true as const, skipped: "same_status" };
+
+    const stages = (row.notify_stages as string[] | null) ?? [
+      "pending", "confirmed", "allocated", "impact_reported",
+    ];
+    if (!stages.includes(row.status as string)) {
+      // Donor opted out of this stage — mark it as "notified" so we don't retry.
+      await supabaseAdmin
+        .from("donations")
+        .update({ last_notified_status: row.status })
+        .eq("receipt_number", row.receipt_number);
+      return { ok: true as const, skipped: "stage_opted_out" };
+    }
 
     const { sendDonationNotification } = await import("./donation-notify.server");
     const res = await sendDonationNotification({
