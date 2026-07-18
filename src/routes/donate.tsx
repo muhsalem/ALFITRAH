@@ -144,6 +144,241 @@ const TZ_CURRENCY: Record<string, Currency> = {
   "Europe/London": "GBP",
 };
 
+// ============ Country → payment method examples (for non-Muslims especially) ============
+type CountryCode =
+  | "US" | "GB" | "CA" | "AU" | "DE" | "FR" | "ES" | "IT" | "NL" | "SE"
+  | "JP" | "KR" | "CN" | "IN" | "ID" | "MY" | "SG" | "PK" | "TR"
+  | "BR" | "MX" | "NG" | "KE" | "ZA" | "SA" | "AE" | "EG" | "OTHER";
+
+type CountryPay = {
+  name: { ar: string; en: string };
+  flag: string;
+  currency?: Currency;
+  methods: Partial<Record<PayMethod, { ar: string; en: string }>>;
+};
+
+const COUNTRIES: Record<CountryCode, CountryPay> = {
+  US: { name: { ar: "الولايات المتحدة", en: "United States" }, flag: "🇺🇸", currency: "USD", methods: {
+    card: { ar: "Visa / Mastercard / Amex / Discover — الأكثر استخدامًا.", en: "Visa / Mastercard / Amex / Discover — the standard." },
+    paypal: { ar: "PayPal شائع جدًا وموثوق للتبرعات.", en: "PayPal is extremely common and trusted for donations." },
+    apple_pay: { ar: "مفعّل على iPhone عبر Wallet.", en: "Enabled on iPhone via Apple Wallet." },
+    google_pay: { ar: "مفعّل على Android عبر Google Wallet.", en: "Enabled on Android via Google Wallet." },
+    bank_transfer: { ar: "ACH (رخيص، 1-3 أيام) أو Wire (فوري، برسوم).", en: "ACH (cheap, 1–3 days) or Wire (instant, fee)." },
+    crypto: { ar: "BTC / ETH / USDC مقبولة.", en: "BTC / ETH / USDC accepted." },
+  }},
+  GB: { name: { ar: "المملكة المتحدة", en: "United Kingdom" }, flag: "🇬🇧", currency: "GBP", methods: {
+    card: { ar: "Visa / Mastercard — بطاقات معظم البنوك البريطانية.", en: "Visa / Mastercard from any UK bank." },
+    paypal: { ar: "PayPal UK مربوط بحسابك البنكي.", en: "PayPal UK linked to your bank." },
+    apple_pay: { ar: "متاح على iPhone.", en: "Available on iPhone." },
+    google_pay: { ar: "متاح على Android.", en: "Available on Android." },
+    bank_transfer: { ar: "Faster Payments (فوري، بدون رسوم داخل المملكة).", en: "Faster Payments (instant, free within UK)." },
+    crypto: { ar: "BTC / ETH عبر Coinbase / Kraken UK.", en: "BTC / ETH via Coinbase / Kraken UK." },
+  }},
+  CA: { name: { ar: "كندا", en: "Canada" }, flag: "🇨🇦", currency: "CAD", methods: {
+    card: { ar: "Visa / Mastercard / Amex.", en: "Visa / Mastercard / Amex." },
+    paypal: { ar: "PayPal Canada.", en: "PayPal Canada." },
+    apple_pay: { ar: "iPhone عبر Wallet.", en: "iPhone via Wallet." },
+    google_pay: { ar: "Android عبر Google Wallet.", en: "Android via Google Wallet." },
+    bank_transfer: { ar: "Interac e-Transfer داخل كندا / Wire دولي.", en: "Interac e-Transfer inside Canada / Wire internationally." },
+    crypto: { ar: "BTC / ETH / USDC.", en: "BTC / ETH / USDC." },
+  }},
+  AU: { name: { ar: "أستراليا", en: "Australia" }, flag: "🇦🇺", currency: "AUD", methods: {
+    card: { ar: "Visa / Mastercard / Amex.", en: "Visa / Mastercard / Amex." },
+    paypal: { ar: "PayPal Australia مربوط بحسابك.", en: "PayPal Australia linked to your bank." },
+    apple_pay: { ar: "متاح على iPhone.", en: "Available on iPhone." },
+    google_pay: { ar: "متاح على Android.", en: "Available on Android." },
+    bank_transfer: { ar: "PayID / OSKO — فوري ومجاني.", en: "PayID / OSKO — instant and free." },
+    crypto: { ar: "BTC / ETH عبر CoinSpot / Independent Reserve.", en: "BTC / ETH via CoinSpot / Independent Reserve." },
+  }},
+  DE: { name: { ar: "ألمانيا", en: "Germany" }, flag: "🇩🇪", currency: "EUR", methods: {
+    card: { ar: "Visa / Mastercard (Girocard غالبًا محلي فقط).", en: "Visa / Mastercard (Girocard is usually domestic only)." },
+    paypal: { ar: "PayPal شائع جدًا في ألمانيا.", en: "PayPal is extremely popular in Germany." },
+    apple_pay: { ar: "iPhone عبر Wallet.", en: "iPhone via Wallet." },
+    google_pay: { ar: "Android عبر Google Wallet.", en: "Android via Google Wallet." },
+    bank_transfer: { ar: "SEPA Überweisung (مجاني داخل أوروبا، 1 يوم).", en: "SEPA transfer (free inside EU, ~1 business day)." },
+    crypto: { ar: "BTC / ETH عبر Bitpanda / Coinbase.", en: "BTC / ETH via Bitpanda / Coinbase." },
+  }},
+  FR: { name: { ar: "فرنسا", en: "France" }, flag: "🇫🇷", currency: "EUR", methods: {
+    card: { ar: "Carte Bancaire (CB) / Visa / Mastercard.", en: "Carte Bancaire (CB) / Visa / Mastercard." },
+    paypal: { ar: "PayPal France.", en: "PayPal France." },
+    apple_pay: { ar: "iPhone عبر Wallet.", en: "iPhone via Wallet." },
+    google_pay: { ar: "Android عبر Google Wallet.", en: "Android via Google Wallet." },
+    bank_transfer: { ar: "SEPA / Virement (مجاني داخل أوروبا).", en: "SEPA / Virement (free within EU)." },
+    crypto: { ar: "BTC / ETH عبر Binance FR / Coinbase.", en: "BTC / ETH via Binance FR / Coinbase." },
+  }},
+  ES: { name: { ar: "إسبانيا", en: "Spain" }, flag: "🇪🇸", currency: "EUR", methods: {
+    card: { ar: "Visa / Mastercard.", en: "Visa / Mastercard." },
+    paypal: { ar: "PayPal ES.", en: "PayPal ES." },
+    apple_pay: { ar: "iPhone عبر Wallet.", en: "iPhone via Wallet." },
+    google_pay: { ar: "Android عبر Google Wallet.", en: "Android via Google Wallet." },
+    bank_transfer: { ar: "Bizum (فوري بين البنوك الإسبانية) / SEPA.", en: "Bizum (instant between Spanish banks) / SEPA." },
+    crypto: { ar: "BTC / ETH.", en: "BTC / ETH." },
+  }},
+  IT: { name: { ar: "إيطاليا", en: "Italy" }, flag: "🇮🇹", currency: "EUR", methods: {
+    card: { ar: "Visa / Mastercard.", en: "Visa / Mastercard." },
+    paypal: { ar: "PayPal IT شائع.", en: "PayPal IT is popular." },
+    apple_pay: { ar: "iPhone عبر Wallet.", en: "iPhone via Wallet." },
+    google_pay: { ar: "Android عبر Google Wallet.", en: "Android via Google Wallet." },
+    bank_transfer: { ar: "Bonifico SEPA (مجاني داخل أوروبا).", en: "SEPA Bonifico (free within EU)." },
+    crypto: { ar: "BTC / ETH.", en: "BTC / ETH." },
+  }},
+  NL: { name: { ar: "هولندا", en: "Netherlands" }, flag: "🇳🇱", currency: "EUR", methods: {
+    card: { ar: "Visa / Mastercard (كثير من المتاجر تفضّل iDEAL).", en: "Visa / Mastercard (many merchants prefer iDEAL)." },
+    paypal: { ar: "PayPal NL.", en: "PayPal NL." },
+    apple_pay: { ar: "iPhone عبر Wallet.", en: "iPhone via Wallet." },
+    google_pay: { ar: "Android عبر Google Wallet.", en: "Android via Google Wallet." },
+    bank_transfer: { ar: "iDEAL / SEPA — فوري داخل هولندا.", en: "iDEAL / SEPA — instant inside NL." },
+    crypto: { ar: "BTC / ETH عبر Bitvavo.", en: "BTC / ETH via Bitvavo." },
+  }},
+  SE: { name: { ar: "السويد", en: "Sweden" }, flag: "🇸🇪", currency: "EUR", methods: {
+    card: { ar: "Visa / Mastercard.", en: "Visa / Mastercard." },
+    paypal: { ar: "PayPal SE.", en: "PayPal SE." },
+    apple_pay: { ar: "iPhone عبر Wallet.", en: "iPhone via Wallet." },
+    google_pay: { ar: "Android عبر Google Wallet.", en: "Android via Google Wallet." },
+    bank_transfer: { ar: "Swish (فوري بين البنوك السويدية) / SEPA.", en: "Swish (instant between Swedish banks) / SEPA." },
+    crypto: { ar: "BTC / ETH.", en: "BTC / ETH." },
+  }},
+  JP: { name: { ar: "اليابان", en: "Japan" }, flag: "🇯🇵", currency: "JPY", methods: {
+    card: { ar: "JCB / Visa / Mastercard.", en: "JCB / Visa / Mastercard." },
+    paypal: { ar: "PayPal Japan (أقل شيوعًا محليًا).", en: "PayPal Japan (less common domestically)." },
+    apple_pay: { ar: "متاح مع Suica/iD على iPhone.", en: "Available with Suica / iD on iPhone." },
+    google_pay: { ar: "Google Pay على Android.", en: "Google Pay on Android." },
+    bank_transfer: { ar: "Furikomi (振込) من أي بنك ياباني.", en: "Furikomi (振込) from any Japanese bank." },
+    crypto: { ar: "BTC / ETH عبر bitFlyer / Coincheck.", en: "BTC / ETH via bitFlyer / Coincheck." },
+  }},
+  KR: { name: { ar: "كوريا الجنوبية", en: "South Korea" }, flag: "🇰🇷", currency: "KRW", methods: {
+    card: { ar: "Visa / Mastercard (البطاقات المحلية قد لا تعمل دوليًا).", en: "Visa / Mastercard (local cards may not work internationally)." },
+    paypal: { ar: "PayPal Korea.", en: "PayPal Korea." },
+    apple_pay: { ar: "متاح حديثًا على iPhone.", en: "Recently available on iPhone." },
+    google_pay: { ar: "محدود — Samsung Pay أكثر شيوعًا.", en: "Limited — Samsung Pay is more common." },
+    bank_transfer: { ar: "تحويل بنكي محلي (계좌이체) — الأكثر شيوعًا.", en: "Domestic bank transfer (계좌이체) — very common." },
+    crypto: { ar: "BTC / ETH عبر Upbit / Bithumb.", en: "BTC / ETH via Upbit / Bithumb." },
+  }},
+  CN: { name: { ar: "الصين", en: "China" }, flag: "🇨🇳", currency: "CNY", methods: {
+    card: { ar: "UnionPay محلي؛ Visa/Mastercard للبطاقات الدولية فقط.", en: "UnionPay domestically; Visa/Mastercard only on international cards." },
+    bank_transfer: { ar: "تحويل بنكي عبر ICBC / Bank of China.", en: "Bank transfer via ICBC / Bank of China." },
+    crypto: { ar: "متاح عبر P2P (USDT شائع).", en: "Available via P2P (USDT common)." },
+  }},
+  IN: { name: { ar: "الهند", en: "India" }, flag: "🇮🇳", currency: "INR", methods: {
+    card: { ar: "RuPay / Visa / Mastercard.", en: "RuPay / Visa / Mastercard." },
+    paypal: { ar: "PayPal India (للتحويلات الدولية).", en: "PayPal India (for international transfers)." },
+    google_pay: { ar: "Google Pay UPI — الأكثر شيوعًا في الهند.", en: "Google Pay UPI — dominant in India." },
+    bank_transfer: { ar: "NEFT / IMPS / RTGS — رخيصة وسريعة.", en: "NEFT / IMPS / RTGS — cheap and fast." },
+    crypto: { ar: "BTC / ETH / USDT عبر WazirX / CoinDCX.", en: "BTC / ETH / USDT via WazirX / CoinDCX." },
+  }},
+  ID: { name: { ar: "إندونيسيا", en: "Indonesia" }, flag: "🇮🇩", currency: "IDR", methods: {
+    card: { ar: "Visa / Mastercard (تحقّق من تفعيل الدفع الدولي).", en: "Visa / Mastercard (verify international payments are enabled)." },
+    bank_transfer: { ar: "BCA / Mandiri / BNI — تحويلات فورية بين البنوك.", en: "BCA / Mandiri / BNI — instant interbank transfers." },
+    crypto: { ar: "BTC / USDT عبر Indodax / Tokocrypto.", en: "BTC / USDT via Indodax / Tokocrypto." },
+  }},
+  MY: { name: { ar: "ماليزيا", en: "Malaysia" }, flag: "🇲🇾", currency: "MYR", methods: {
+    card: { ar: "Visa / Mastercard.", en: "Visa / Mastercard." },
+    bank_transfer: { ar: "FPX / DuitNow (فوري بين البنوك الماليزية).", en: "FPX / DuitNow (instant between Malaysian banks)." },
+    crypto: { ar: "BTC / ETH عبر Luno MY.", en: "BTC / ETH via Luno MY." },
+  }},
+  SG: { name: { ar: "سنغافورة", en: "Singapore" }, flag: "🇸🇬", currency: "MYR", methods: {
+    card: { ar: "Visa / Mastercard / Amex.", en: "Visa / Mastercard / Amex." },
+    paypal: { ar: "PayPal Singapore.", en: "PayPal Singapore." },
+    apple_pay: { ar: "متاح على iPhone.", en: "Available on iPhone." },
+    google_pay: { ar: "متاح على Android.", en: "Available on Android." },
+    bank_transfer: { ar: "PayNow (فوري بين البنوك) / FAST.", en: "PayNow (instant between banks) / FAST." },
+    crypto: { ar: "BTC / ETH عبر Coinhako / Independent Reserve.", en: "BTC / ETH via Coinhako / Independent Reserve." },
+  }},
+  PK: { name: { ar: "باكستان", en: "Pakistan" }, flag: "🇵🇰", currency: "PKR", methods: {
+    card: { ar: "Visa / Mastercard (فعّل الدفع الدولي مع البنك أولًا).", en: "Visa / Mastercard (enable international payments with your bank first)." },
+    bank_transfer: { ar: "IBFT / RAAST بين البنوك الباكستانية.", en: "IBFT / RAAST between Pakistani banks." },
+    crypto: { ar: "USDT عبر P2P (منظّم).", en: "USDT via P2P (regulated)." },
+  }},
+  TR: { name: { ar: "تركيا", en: "Türkiye" }, flag: "🇹🇷", currency: "TRY", methods: {
+    card: { ar: "Visa / Mastercard / Troy.", en: "Visa / Mastercard / Troy." },
+    paypal: { ar: "غير متاح رسميًا في تركيا حاليًا.", en: "Not officially available in Türkiye currently." },
+    bank_transfer: { ar: "FAST / EFT / Havale — بين البنوك التركية.", en: "FAST / EFT / Havale — between Turkish banks." },
+    crypto: { ar: "BTC / USDT عبر BtcTurk / Binance TR.", en: "BTC / USDT via BtcTurk / Binance TR." },
+  }},
+  BR: { name: { ar: "البرازيل", en: "Brazil" }, flag: "🇧🇷", currency: "USD", methods: {
+    card: { ar: "Visa / Mastercard / Elo.", en: "Visa / Mastercard / Elo." },
+    paypal: { ar: "PayPal Brasil.", en: "PayPal Brasil." },
+    google_pay: { ar: "Google Pay على Android.", en: "Google Pay on Android." },
+    bank_transfer: { ar: "PIX — فوري ومجاني (24/7).", en: "PIX — instant and free (24/7)." },
+    crypto: { ar: "BTC / USDT عبر Mercado Bitcoin.", en: "BTC / USDT via Mercado Bitcoin." },
+  }},
+  MX: { name: { ar: "المكسيك", en: "Mexico" }, flag: "🇲🇽", currency: "USD", methods: {
+    card: { ar: "Visa / Mastercard / Carnet.", en: "Visa / Mastercard / Carnet." },
+    paypal: { ar: "PayPal México.", en: "PayPal México." },
+    bank_transfer: { ar: "SPEI — فوري بين البنوك المكسيكية.", en: "SPEI — instant between Mexican banks." },
+    crypto: { ar: "BTC / USDT عبر Bitso.", en: "BTC / USDT via Bitso." },
+  }},
+  NG: { name: { ar: "نيجيريا", en: "Nigeria" }, flag: "🇳🇬", currency: "NGN", methods: {
+    card: { ar: "Verve / Visa / Mastercard (يلزم تفعيل الدفع الدولي).", en: "Verve / Visa / Mastercard (international payments must be enabled)." },
+    bank_transfer: { ar: "NIP (فوري) بين البنوك النيجيرية.", en: "NIP (instant) between Nigerian banks." },
+    crypto: { ar: "BTC / USDT عبر Binance P2P.", en: "BTC / USDT via Binance P2P." },
+  }},
+  KE: { name: { ar: "كينيا", en: "Kenya" }, flag: "🇰🇪", currency: "KES", methods: {
+    card: { ar: "Visa / Mastercard.", en: "Visa / Mastercard." },
+    bank_transfer: { ar: "M-Pesa Paybill / تحويل بنكي.", en: "M-Pesa Paybill / bank transfer." },
+    crypto: { ar: "BTC / USDT عبر P2P.", en: "BTC / USDT via P2P." },
+  }},
+  ZA: { name: { ar: "جنوب أفريقيا", en: "South Africa" }, flag: "🇿🇦", currency: "USD", methods: {
+    card: { ar: "Visa / Mastercard.", en: "Visa / Mastercard." },
+    paypal: { ar: "PayPal ZA (عبر FNB).", en: "PayPal ZA (via FNB)." },
+    bank_transfer: { ar: "EFT / PayShap — بين البنوك.", en: "EFT / PayShap — between banks." },
+    crypto: { ar: "BTC / ETH عبر Luno / VALR.", en: "BTC / ETH via Luno / VALR." },
+  }},
+  SA: { name: { ar: "السعودية", en: "Saudi Arabia" }, flag: "🇸🇦", currency: "SAR", methods: {
+    card: { ar: "mada / Visa / Mastercard.", en: "mada / Visa / Mastercard." },
+    apple_pay: { ar: "مدعوم على mada — الأكثر شيوعًا.", en: "Supported on mada — very common." },
+    bank_transfer: { ar: "IBAN عبر sarie — فوري داخل المملكة.", en: "IBAN via sarie — instant inside KSA." },
+    crypto: { ar: "BTC / USDT عبر P2P (منظّم).", en: "BTC / USDT via P2P (regulated)." },
+  }},
+  AE: { name: { ar: "الإمارات", en: "United Arab Emirates" }, flag: "🇦🇪", currency: "AED", methods: {
+    card: { ar: "Visa / Mastercard.", en: "Visa / Mastercard." },
+    apple_pay: { ar: "متاح على iPhone.", en: "Available on iPhone." },
+    google_pay: { ar: "متاح على Android.", en: "Available on Android." },
+    bank_transfer: { ar: "IBAN عبر UAEFTS.", en: "IBAN via UAEFTS." },
+    crypto: { ar: "BTC / USDT عبر BitOasis / Binance.", en: "BTC / USDT via BitOasis / Binance." },
+  }},
+  EG: { name: { ar: "مصر", en: "Egypt" }, flag: "🇪🇬", currency: "EGP", methods: {
+    card: { ar: "Meeza / Visa / Mastercard (فعّل الدفع الدولي).", en: "Meeza / Visa / Mastercard (enable international payments)." },
+    bank_transfer: { ar: "InstaPay بين البنوك المصرية.", en: "InstaPay between Egyptian banks." },
+    crypto: { ar: "USDT عبر P2P (غير رسمي).", en: "USDT via P2P (informal)." },
+  }},
+  OTHER: { name: { ar: "دولة أخرى / عالميًا", en: "Other / Global" }, flag: "🌍", methods: {
+    card: { ar: "Visa / Mastercard تعمل في أغلب الدول.", en: "Visa / Mastercard work in most countries." },
+    paypal: { ar: "PayPal يغطي ~200 دولة.", en: "PayPal covers ~200 countries." },
+    bank_transfer: { ar: "تحويل SWIFT دولي (قد يستغرق 1–3 أيام).", en: "International SWIFT wire (may take 1–3 days)." },
+    crypto: { ar: "BTC / USDT — الأوسع انتشارًا حيث لا تعمل البطاقات.", en: "BTC / USDT — best fallback where cards fail." },
+  }},
+};
+
+const TZ_COUNTRY: Record<string, CountryCode> = {
+  "America/New_York": "US", "America/Los_Angeles": "US", "America/Chicago": "US", "America/Denver": "US",
+  "America/Toronto": "CA", "America/Vancouver": "CA",
+  "Europe/London": "GB",
+  "Australia/Sydney": "AU", "Australia/Melbourne": "AU",
+  "Europe/Berlin": "DE", "Europe/Paris": "FR", "Europe/Madrid": "ES", "Europe/Rome": "IT",
+  "Europe/Amsterdam": "NL", "Europe/Stockholm": "SE",
+  "Asia/Tokyo": "JP", "Asia/Seoul": "KR", "Asia/Shanghai": "CN", "Asia/Hong_Kong": "CN",
+  "Asia/Kolkata": "IN", "Asia/Calcutta": "IN",
+  "Asia/Jakarta": "ID", "Asia/Kuala_Lumpur": "MY", "Asia/Singapore": "SG",
+  "Asia/Karachi": "PK", "Europe/Istanbul": "TR",
+  "America/Sao_Paulo": "BR", "America/Mexico_City": "MX",
+  "Africa/Lagos": "NG", "Africa/Nairobi": "KE", "Africa/Johannesburg": "ZA",
+  "Asia/Riyadh": "SA", "Asia/Mecca": "SA",
+  "Asia/Dubai": "AE", "Asia/Muscat": "AE", "Asia/Qatar": "AE", "Asia/Bahrain": "AE", "Asia/Kuwait": "AE",
+  "Africa/Cairo": "EG",
+};
+
+function detectCountry(): CountryCode {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (tz && TZ_COUNTRY[tz]) return TZ_COUNTRY[tz];
+    const loc = (navigator.language || "").toUpperCase();
+    const m = loc.match(/[-_]([A-Z]{2})/);
+    if (m && (COUNTRIES as Record<string, unknown>)[m[1]]) return m[1] as CountryCode;
+  } catch {}
+  return "OTHER";
+}
+
 function detectCurrency(lang: Lang): Currency {
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
