@@ -291,3 +291,60 @@ export const listDonationNotificationLogs = createServerFn({ method: "POST" })
 
     return { ok: true as const, logs: (logs ?? []) as unknown as DonationNotificationLog[] };
   });
+
+// ---- Per-channel notify templates (admin) ----
+const CHANNEL = z.enum(["sms", "whatsapp"]);
+const STATUS = z.enum(["pending", "paid", "confirmed", "allocated", "impact_reported", "cancelled", "failed"]);
+const LANG = z.enum(["ar", "en"]);
+
+export type NotifyTemplateRow = {
+  channel: "sms" | "whatsapp";
+  status: string;
+  lang: "ar" | "en";
+  body: string;
+  updated_at: string;
+};
+
+export const listNotifyTemplates = createServerFn({ method: "GET" }).handler(async () => {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin
+    .from("notify_templates")
+    .select("channel, status, lang, body, updated_at");
+  if (error) return { ok: false as const, reason: "query_failed" as const };
+  return { ok: true as const, rows: (data ?? []) as unknown as NotifyTemplateRow[] };
+});
+
+const saveTplSchema = z.object({
+  channel: CHANNEL,
+  status: STATUS,
+  lang: LANG,
+  body: z.string().trim().min(1).max(4000),
+});
+
+export const saveNotifyTemplate = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => saveTplSchema.parse(data))
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin
+      .from("notify_templates")
+      .upsert(
+        { channel: data.channel, status: data.status, lang: data.lang, body: data.body },
+        { onConflict: "channel,status,lang" },
+      );
+    if (error) return { ok: false as const, reason: "save_failed" as const };
+    return { ok: true as const };
+  });
+
+const delTplSchema = z.object({ channel: CHANNEL, status: STATUS, lang: LANG });
+export const resetNotifyTemplate = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => delTplSchema.parse(data))
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin
+      .from("notify_templates")
+      .delete()
+      .eq("channel", data.channel).eq("status", data.status).eq("lang", data.lang);
+    if (error) return { ok: false as const, reason: "delete_failed" as const };
+    return { ok: true as const };
+  });
+
