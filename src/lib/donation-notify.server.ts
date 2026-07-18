@@ -1,5 +1,7 @@
 // Server-only helper: sends a donation status update via Twilio (SMS/WhatsApp).
 // Falls back to a console log when Twilio is not configured.
+// Every attempt (sent, skipped, or failed) is recorded to
+// public.donation_notification_logs for donor-visible history.
 
 type Channel = "sms" | "whatsapp";
 type Lang = "ar" | "en";
@@ -21,6 +23,40 @@ function e164(raw: string): string | null {
   return s;
 }
 
+function maskPhone(p: string | null): string | null {
+  if (!p) return null;
+  return p.length > 4 ? `${p.slice(0, p.length - 4).replace(/\d/g, "•")}${p.slice(-4)}` : p;
+}
+
+async function logAttempt(entry: {
+  receipt_number: string;
+  channel: Channel;
+  status: Status;
+  to_masked: string | null;
+  success: boolean;
+  skipped?: string;
+  error?: string;
+  provider_status?: number;
+  provider_sid?: string;
+}) {
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    await supabaseAdmin.from("donation_notification_logs").insert({
+      receipt_number: entry.receipt_number,
+      channel: entry.channel,
+      status: entry.status,
+      to_masked: entry.to_masked,
+      success: entry.success,
+      skipped: entry.skipped ?? null,
+      error: entry.error ?? null,
+      provider_status: entry.provider_status ?? null,
+      provider_sid: entry.provider_sid ?? null,
+    });
+  } catch (e) {
+    console.error("[donation-notify] log insert failed", e);
+  }
+}
+
 export async function sendDonationNotification(opts: {
   phone: string;
   channel: Channel;
@@ -29,7 +65,15 @@ export async function sendDonationNotification(opts: {
   lang: Lang;
 }): Promise<{ sent: boolean; skipped?: string; error?: string }> {
   const to = e164(opts.phone);
-  if (!to) return { sent: false, skipped: "invalid_phone" };
+  const to_masked = maskPhone(to ?? opts.phone);
+
+  if (!to) {
+    await logAttempt({
+      receipt_number: opts.receipt_number, channel: opts.channel, status: opts.status,
+      to_masked, success: false, skipped: "invalid_phone",
+    });
+    return { sent: false, skipped: "invalid_phone" };
+  }
 
   const base = STATUS_MSG[opts.status] ?? STATUS_MSG.pending;
   const trackUrl = `https://al-bayyinah.org/donation-status?receipt=${encodeURIComponent(opts.receipt_number)}`;
@@ -44,13 +88,21 @@ export async function sendDonationNotification(opts: {
   const TWILIO_WHATSAPP_FROM = process.env.TWILIO_WHATSAPP_FROM;
 
   if (!LOVABLE_API_KEY || !TWILIO_API_KEY) {
-    console.log("[donation-notify] Twilio not configured; would send", { to, channel: opts.channel, body });
+    console.log("[donation-notify] Twilio not configured; would send", { to: to_masked, channel: opts.channel, body });
+    await logAttempt({
+      receipt_number: opts.receipt_number, channel: opts.channel, status: opts.status,
+      to_masked, success: false, skipped: "twilio_not_configured",
+    });
     return { sent: false, skipped: "twilio_not_configured" };
   }
 
   const from = opts.channel === "whatsapp" ? TWILIO_WHATSAPP_FROM : TWILIO_FROM_SMS;
   if (!from) {
     console.log("[donation-notify] Missing FROM number for channel", opts.channel);
+    await logAttempt({
+      receipt_number: opts.receipt_number, channel: opts.channel, status: opts.status,
+      to_masked, success: false, skipped: "missing_from_number",
+    });
     return { sent: false, skipped: "missing_from_number" };
   }
 
@@ -70,11 +122,28 @@ export async function sendDonationNotification(opts: {
     if (!res.ok) {
       const text = await res.text();
       console.error(`[donation-notify] Twilio error [${res.status}]: ${text}`);
+      await logAttempt({
+        receipt_number: opts.receipt_number, channel: opts.channel, status: opts.status,
+        to_masked, success: false, error: text.slice(0, 500), provider_status: res.status,
+      });
       return { sent: false, error: `twilio_${res.status}` };
     }
+    let sid: string | undefined;
+    try {
+      const j = await res.clone().json() as { sid?: string };
+      sid = j?.sid;
+    } catch { /* ignore */ }
+    await logAttempt({
+      receipt_number: opts.receipt_number, channel: opts.channel, status: opts.status,
+      to_masked, success: true, provider_status: res.status, provider_sid: sid,
+    });
     return { sent: true };
   } catch (e) {
     console.error("[donation-notify] send failed", e);
+    await logAttempt({
+      receipt_number: opts.receipt_number, channel: opts.channel, status: opts.status,
+      to_masked, success: false, error: "network_error",
+    });
     return { sent: false, error: "network_error" };
   }
 }

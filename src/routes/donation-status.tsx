@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { lookupDonation, type DonationStatus } from "@/lib/donation-status.functions";
-import { notifyDonationStatus, manageDonationNotifications } from "@/lib/donation.functions";
+import { notifyDonationStatus, manageDonationNotifications, listDonationNotificationLogs, type DonationNotificationLog } from "@/lib/donation.functions";
 import { toE164, phoneErrorMessage } from "@/lib/phone";
 import {
   CheckCircle2,
@@ -590,6 +590,16 @@ function DonationStatusPage() {
               arFont={arFont}
               onChanged={() => run(donation.receipt_number, email, true)}
             />
+
+            <NotificationLog
+              receipt={donation.receipt_number}
+              email={email}
+              emailOnFile={(donation as { donor_email_on_file?: boolean }).donor_email_on_file ?? false}
+              isAr={isAr}
+              arFont={arFont}
+              refreshKey={donation.status}
+            />
+
 
             {/* Actions */}
             <div className="flex flex-wrap gap-3 justify-center">
@@ -1177,3 +1187,229 @@ function NotificationPrefs({
     </div>
   );
 }
+
+function NotificationLog({
+  receipt,
+  email,
+  emailOnFile,
+  isAr,
+  arFont,
+  refreshKey,
+}: {
+  receipt: string;
+  email: string;
+  emailOnFile: boolean;
+  isAr: boolean;
+  arFont: string;
+  refreshKey: string;
+}) {
+  const list = useServerFn(listDonationNotificationLogs);
+  const [logs, setLogs] = useState<DonationNotificationLog[] | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState<null | "email_mismatch" | "not_found" | "network">(null);
+
+  const t = isAr
+    ? {
+        title: "سجلّ إشعارات SMS / واتساب",
+        subtitle: "كل محاولة إرسال لهذا التبرّع (الأحدث أولًا).",
+        refresh: "تحديث السجلّ",
+        emailNeeded: "أدخل البريد المرتبط بالتبرّع أعلى الصفحة لعرض السجلّ.",
+        emailMismatch: "البريد المُدخل لا يطابق البريد المرتبط بهذا التبرّع.",
+        notFound: "لم نعثر على هذا التبرّع.",
+        network: "تعذّر جلب السجلّ، حاول مرة أخرى.",
+        empty: "لا توجد محاولات إشعار بعد.",
+        sent: "تم الإرسال",
+        failed: "فشل",
+        skipped: "لم يُرسَل",
+        via: "عبر",
+        stage: "المرحلة",
+        to: "إلى",
+        reason: "السبب",
+        provider: "استجابة المزوّد",
+        sms: "SMS",
+        whatsapp: "واتساب",
+        stages: {
+          pending: "قيد الانتظار",
+          confirmed: "مؤكَّد",
+          allocated: "مخصَّص",
+          impact_reported: "تقرير الأثر",
+          cancelled: "ملغى",
+          paid: "تم الدفع",
+          failed: "فشل الدفع",
+        } as Record<string, string>,
+        skippedReasons: {
+          invalid_phone: "رقم الهاتف غير صالح",
+          twilio_not_configured: "خدمة الإرسال غير مُهيّأة",
+          missing_from_number: "لا يوجد رقم مُرسِل",
+          same_status: "لم تتغيّر الحالة",
+          stage_opted_out: "المرحلة غير مُفعَّلة في تفضيلاتك",
+        } as Record<string, string>,
+      }
+    : {
+        title: "SMS / WhatsApp notification log",
+        subtitle: "Every delivery attempt for this donation (newest first).",
+        refresh: "Refresh log",
+        emailNeeded: "Enter the email tied to this donation above to view the log.",
+        emailMismatch: "The email doesn't match the one on file for this donation.",
+        notFound: "Donation not found.",
+        network: "Couldn't load the log, please try again.",
+        empty: "No notification attempts yet.",
+        sent: "Sent",
+        failed: "Failed",
+        skipped: "Skipped",
+        via: "via",
+        stage: "Stage",
+        to: "To",
+        reason: "Reason",
+        provider: "Provider response",
+        sms: "SMS",
+        whatsapp: "WhatsApp",
+        stages: {
+          pending: "Pending",
+          confirmed: "Confirmed",
+          allocated: "Allocated",
+          impact_reported: "Impact reported",
+          cancelled: "Cancelled",
+          paid: "Paid",
+          failed: "Payment failed",
+        } as Record<string, string>,
+        skippedReasons: {
+          invalid_phone: "Invalid phone number",
+          twilio_not_configured: "Messaging service not configured",
+          missing_from_number: "No sender number configured",
+          same_status: "Status hadn't changed",
+          stage_opted_out: "Stage disabled in your preferences",
+        } as Record<string, string>,
+      };
+
+  async function load() {
+    if (emailOnFile && !email.trim()) {
+      setLogs(null);
+      setErr(null);
+      return;
+    }
+    setLoading(true);
+    setErr(null);
+    try {
+      const res = await list({ data: { receipt_number: receipt, email: email.trim() } });
+      if (!res.ok) {
+        setLogs(null);
+        setErr(res.reason === "email_mismatch" ? "email_mismatch" : "not_found");
+      } else {
+        setLogs(res.logs);
+      }
+    } catch (e) {
+      console.error(e);
+      setErr("network");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [receipt, email, refreshKey]);
+
+  return (
+    <div className="bg-card rounded-2xl border border-gold/30 p-6 md:p-8">
+      <div className="flex items-start justify-between flex-wrap gap-3 mb-4">
+        <div>
+          <h2 className={`text-lg font-bold text-primary flex items-center gap-2 ${arFont}`}>
+            <Mail className="w-5 h-5 text-gold" aria-hidden="true" />
+            {t.title}
+          </h2>
+          <p className={`text-xs text-muted-foreground mt-1 ${arFont}`}>{t.subtitle}</p>
+        </div>
+        <button
+          type="button"
+          onClick={load}
+          disabled={loading}
+          className={`inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full border border-border hover:border-gold text-primary transition-colors disabled:opacity-60 ${arFont}`}
+        >
+          <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
+          {t.refresh}
+        </button>
+      </div>
+
+      {emailOnFile && !email.trim() && (
+        <p className={`text-sm text-muted-foreground ${arFont}`}>{t.emailNeeded}</p>
+      )}
+      {err === "email_mismatch" && (
+        <p className={`text-sm text-destructive ${arFont}`}>{t.emailMismatch}</p>
+      )}
+      {err === "not_found" && (
+        <p className={`text-sm text-destructive ${arFont}`}>{t.notFound}</p>
+      )}
+      {err === "network" && (
+        <p className={`text-sm text-destructive ${arFont}`}>{t.network}</p>
+      )}
+
+      {logs && logs.length === 0 && !err && (
+        <p className={`text-sm text-muted-foreground ${arFont}`}>{t.empty}</p>
+      )}
+
+      {logs && logs.length > 0 && (
+        <ul className="divide-y divide-border/60">
+          {logs.map((l) => {
+            const badgeCls = l.success
+              ? "bg-emerald-500/15 text-emerald-600 border-emerald-500/40"
+              : l.skipped
+                ? "bg-muted text-muted-foreground border-border"
+                : "bg-destructive/10 text-destructive border-destructive/40";
+            const badgeLabel = l.success ? t.sent : l.skipped ? t.skipped : t.failed;
+            const stageLabel = t.stages[l.status] ?? l.status;
+            const channelLabel = l.channel === "whatsapp" ? t.whatsapp : t.sms;
+            const skipReason = l.skipped ? (t.skippedReasons[l.skipped] ?? l.skipped) : null;
+            return (
+              <li key={l.id} className="py-3 flex flex-col gap-1 text-sm">
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-semibold ${badgeCls}`}>
+                      {l.success ? <CheckCircle2 className="w-3 h-3" /> : <XCircle className="w-3 h-3" />}
+                      <span className={arFont}>{badgeLabel}</span>
+                    </span>
+                    <span className={`text-xs text-muted-foreground ${arFont}`}>
+                      {t.via} <span className="font-semibold text-primary">{channelLabel}</span>
+                      {" · "}
+                      {t.stage}: <span className="font-semibold text-primary">{stageLabel}</span>
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-muted-foreground" dir="ltr">
+                    {new Date(l.created_at).toLocaleString(isAr ? "ar" : "en-US")}
+                  </span>
+                </div>
+                <div className={`text-xs text-muted-foreground flex flex-wrap gap-x-3 gap-y-1 ${arFont}`}>
+                  {l.to_masked && (
+                    <span>
+                      {t.to}: <span className="font-mono text-foreground/80" dir="ltr">{l.to_masked}</span>
+                    </span>
+                  )}
+                  {skipReason && (
+                    <span>
+                      {t.reason}: <span className="text-foreground/80">{skipReason}</span>
+                    </span>
+                  )}
+                  {l.error && (
+                    <span className="text-destructive">
+                      {t.reason}: <span className="font-mono">{l.error.slice(0, 140)}</span>
+                    </span>
+                  )}
+                  {(l.provider_status || l.provider_sid) && (
+                    <span>
+                      {t.provider}:{" "}
+                      <span className="font-mono text-foreground/80" dir="ltr">
+                        {l.provider_status ?? ""}{l.provider_sid ? ` · ${l.provider_sid}` : ""}
+                      </span>
+                    </span>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
+}
+

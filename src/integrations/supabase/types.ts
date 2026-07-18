@@ -218,6 +218,48 @@ export type Database = {
         }
         Relationships: []
       }
+      donation_notification_logs: {
+        Row: {
+          channel: string
+          created_at: string
+          error: string | null
+          id: string
+          provider_sid: string | null
+          provider_status: number | null
+          receipt_number: string
+          skipped: string | null
+          status: string
+          success: boolean
+          to_masked: string | null
+        }
+        Insert: {
+          channel: string
+          created_at?: string
+          error?: string | null
+          id?: string
+          provider_sid?: string | null
+          provider_status?: number | null
+          receipt_number: string
+          skipped?: string | null
+          status: string
+          success?: boolean
+          to_masked?: string | null
+        }
+        Update: {
+          channel?: string
+          created_at?: string
+          error?: string | null
+          id?: string
+          provider_sid?: string | null
+          provider_status?: number | null
+          receipt_number?: string
+          skipped?: string | null
+          status?: string
+          success?: boolean
+          to_masked?: string | null
+        }
+        Relationships: []
+      }
       donations: {
         Row: {
           amount: number
