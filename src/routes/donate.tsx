@@ -851,6 +851,9 @@ function DonatePage() {
 
             <div className="mt-8 flex flex-wrap gap-3 justify-center">
               <Button onClick={() => window.print()} variant="outline">{t.print}</Button>
+              <Button onClick={downloadReceiptPdf} disabled={pdfLoading} variant="outline" className="border-gold text-gold hover:bg-gold/10">
+                {pdfLoading ? t.pdfBuilding : `⬇ ${t.downloadPdf}`}
+              </Button>
               <Button onClick={() => setReceipt(null)} className="bg-gold-gradient text-white">{t.again}</Button>
             </div>
           </div>
