@@ -47,6 +47,16 @@ export const Route = createFileRoute("/donate")({
 
 type DonationType = "waqf" | "sadaqah_jariyah";
 type Currency = "USD" | "EUR" | "SAR" | "EGP" | "GBP" | "AED";
+type PayMethod = "card" | "paypal" | "bank_transfer" | "apple_pay" | "google_pay" | "crypto";
+
+const PAY_METHODS: { id: PayMethod; ar: string; en: string; icon: string }[] = [
+  { id: "card", ar: "بطاقة ائتمان/خصم", en: "Card", icon: "💳" },
+  { id: "paypal", ar: "باي بال", en: "PayPal", icon: "🅿️" },
+  { id: "apple_pay", ar: "Apple Pay", en: "Apple Pay", icon: "" },
+  { id: "google_pay", ar: "Google Pay", en: "Google Pay", icon: "G" },
+  { id: "bank_transfer", ar: "تحويل بنكي", en: "Bank Transfer", icon: "🏦" },
+  { id: "crypto", ar: "عملات رقمية", en: "Crypto", icon: "₿" },
+];
 
 function DonatePage() {
   const submit = useServerFn(submitDonation);
