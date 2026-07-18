@@ -20,7 +20,7 @@ export const lookupDonation = createServerFn({ method: "POST" })
 
     const { data: row, error } = await supabaseAdmin
       .from("donations")
-      .select("receipt_number, donor_name, donor_email, donor_phone, notify_channel, amount, currency, donation_type, purpose, status, lang, receipt_sent_at, created_at")
+      .select("receipt_number, donor_name, donor_email, donor_phone, notify_channel, notify_stages, amount, currency, donation_type, purpose, status, lang, receipt_sent_at, created_at")
       .eq("receipt_number", data.receipt_number.trim())
       .maybeSingle();
 
@@ -57,6 +57,9 @@ export const lookupDonation = createServerFn({ method: "POST" })
         receipt_sent_at: (row.receipt_sent_at as string | null) ?? null,
         created_at: row.created_at as string,
         notify_channel: (row.notify_channel as "none" | "sms" | "whatsapp") ?? "none",
+        notify_stages: ((row.notify_stages as string[] | null) ?? [
+          "pending", "confirmed", "allocated", "impact_reported",
+        ]) as Array<"pending" | "confirmed" | "allocated" | "impact_reported">,
         phone_masked: maskedPhone,
       },
     };

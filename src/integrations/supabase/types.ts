@@ -231,6 +231,7 @@ export type Database = {
           lang: string
           last_notified_status: string | null
           notify_channel: string
+          notify_stages: string[]
           purpose: string | null
           receipt_number: string
           receipt_sent_at: string | null
@@ -248,6 +249,7 @@ export type Database = {
           lang?: string
           last_notified_status?: string | null
           notify_channel?: string
+          notify_stages?: string[]
           purpose?: string | null
           receipt_number: string
           receipt_sent_at?: string | null
@@ -265,6 +267,7 @@ export type Database = {
           lang?: string
           last_notified_status?: string | null
           notify_channel?: string
+          notify_stages?: string[]
           purpose?: string | null
           receipt_number?: string
           receipt_sent_at?: string | null

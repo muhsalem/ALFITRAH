@@ -1,0 +1,1 @@
+ALTER TABLE public.donations ADD COLUMN IF NOT EXISTS notify_stages text[] NOT NULL DEFAULT ARRAY['pending','confirmed','allocated','impact_reported']::text[];

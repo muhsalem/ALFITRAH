@@ -634,6 +634,12 @@ function DonatePage() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [notifyChannel, setNotifyChannel] = useState<"none" | "sms" | "whatsapp">("none");
+  type NotifyStage = "pending" | "confirmed" | "allocated" | "impact_reported";
+  const [notifyStages, setNotifyStages] = useState<NotifyStage[]>([
+    "pending", "confirmed", "allocated", "impact_reported",
+  ]);
+  const toggleStage = (s: NotifyStage) =>
+    setNotifyStages((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]));
   const [purpose, setPurpose] = useState("");
   const [payMethod, setPayMethod] = useState<PayMethod>("card");
   const [country, setCountry] = useState<CountryCode>("OTHER");
@@ -798,7 +804,7 @@ function DonatePage() {
     setLoading(true);
     try {
       const res = await submit({
-        data: { name, email, phone, notify_channel: notifyChannel, amount, currency, donation_type: type, purpose, payment_method: payMethod, lang, website },
+        data: { name, email, phone, notify_channel: notifyChannel, notify_stages: notifyStages, amount, currency, donation_type: type, purpose, payment_method: payMethod, lang, website },
       });
       setReceipt({ number: res.receipt_number, amount, currency, type, name, pay: payMethod, date: new Date().toISOString() });
       toast.success(t.ok);
@@ -1018,11 +1024,51 @@ function DonatePage() {
               </div>
             </div>
             {phone && notifyChannel !== "none" && (
-              <p className={`text-[11px] text-gold mt-2 ${arFont}`}>
-                {isAr
-                  ? `سنرسل التحديثات عبر ${notifyChannel === "whatsapp" ? "واتساب" : "الرسائل النصية"}.`
-                  : `We'll send updates via ${notifyChannel === "whatsapp" ? "WhatsApp" : "SMS"}.`}
-              </p>
+              <>
+                <p className={`text-[11px] text-gold mt-2 ${arFont}`}>
+                  {isAr
+                    ? `سنرسل التحديثات عبر ${notifyChannel === "whatsapp" ? "واتساب" : "الرسائل النصية"}.`
+                    : `We'll send updates via ${notifyChannel === "whatsapp" ? "WhatsApp" : "SMS"}.`}
+                </p>
+                <fieldset className="mt-3 rounded-xl border border-border bg-background/40 p-3">
+                  <legend className={`px-1 text-xs font-semibold text-primary ${arFont}`}>
+                    {isAr ? "أي مراحل تريد أن نُشعرك بها؟" : "Which stages should we notify you about?"}
+                  </legend>
+                  <div className="grid grid-cols-2 gap-2 mt-1">
+                    {([
+                      { key: "pending", ar: "بانتظار الدفع", en: "Pending" },
+                      { key: "confirmed", ar: "تأكيد التبرّع", en: "Confirmed" },
+                      { key: "allocated", ar: "تم التوجيه للمشروع", en: "Allocated" },
+                      { key: "impact_reported", ar: "تقرير الأثر", en: "Impact report" },
+                    ] as { key: NotifyStage; ar: string; en: string }[]).map((s) => {
+                      const checked = notifyStages.includes(s.key);
+                      return (
+                        <label
+                          key={s.key}
+                          className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm cursor-pointer transition ${
+                            checked
+                              ? "border-gold bg-gold/10 text-primary"
+                              : "border-border bg-card text-muted-foreground hover:border-gold/60"
+                          }`}
+                        >
+                          <input
+                            type="checkbox"
+                            className="accent-[hsl(var(--gold))]"
+                            checked={checked}
+                            onChange={() => toggleStage(s.key)}
+                          />
+                          <span className={arFont}>{isAr ? s.ar : s.en}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                  {notifyStages.length === 0 && (
+                    <p className={`text-[11px] text-destructive mt-2 ${arFont}`}>
+                      {isAr ? "اختر مرحلة واحدة على الأقل." : "Pick at least one stage."}
+                    </p>
+                  )}
+                </fieldset>
+              </>
             )}
           </div>
 
@@ -1174,7 +1220,7 @@ function DonatePage() {
           <input type="text" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off"
             className="hidden" aria-hidden="true" />
 
-          <Button type="submit" disabled={loading}
+          <Button type="submit" disabled={loading || (notifyChannel !== "none" && !!phone && notifyStages.length === 0)}
             className="w-full bg-gold-gradient text-white font-semibold text-lg py-6 rounded-xl hover:shadow-glow">
             {loading ? t.submitting : t.submit(fmt(amount, currency, lang))}
           </Button>

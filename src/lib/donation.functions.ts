@@ -14,6 +14,8 @@ const schema = z.object({
   email: z.string().trim().email().max(255).optional().or(z.literal("")),
   phone: phoneSchema.optional().or(z.literal("")),
   notify_channel: z.enum(["none", "sms", "whatsapp"]).default("none"),
+  notify_stages: z.array(z.enum(["pending", "confirmed", "allocated", "impact_reported"]))
+    .default(["pending", "confirmed", "allocated", "impact_reported"]),
   amount: z.number().positive().max(1_000_000),
   currency: z.enum(["USD", "EUR", "SAR", "EGP", "GBP", "AED"]).default("USD"),
   donation_type: z.enum(["waqf", "sadaqah_jariyah"]),
@@ -41,6 +43,11 @@ export const submitDonation = createServerFn({ method: "POST" })
 
     const phone = data.phone ? String(data.phone) : null;
     const channel = phone && data.notify_channel !== "none" ? data.notify_channel : "none";
+    // Dedupe + keep only the 4 timeline stages
+    const stages = Array.from(new Set(data.notify_stages)).filter(
+      (s): s is "pending" | "confirmed" | "allocated" | "impact_reported" =>
+        ["pending", "confirmed", "allocated", "impact_reported"].includes(s),
+    );
 
     const { error } = await supabaseAdmin.from("donations").insert({
       receipt_number,
@@ -48,6 +55,7 @@ export const submitDonation = createServerFn({ method: "POST" })
       donor_email: data.email || null,
       donor_phone: phone,
       notify_channel: channel,
+      notify_stages: stages,
       amount: data.amount,
       currency: data.currency,
       donation_type: data.donation_type,
@@ -61,10 +69,10 @@ export const submitDonation = createServerFn({ method: "POST" })
       throw new Error("Failed to record donation");
     }
 
-    console.log("[donation] pledge recorded", { receipt_number, email: data.email, channel });
+    console.log("[donation] pledge recorded", { receipt_number, email: data.email, channel, stages });
 
-    // Fire-and-forget initial notification
-    if (phone && channel !== "none") {
+    // Fire-and-forget initial notification — only if donor opted in to "pending"
+    if (phone && channel !== "none" && stages.includes("pending")) {
       try {
         const { sendDonationNotification } = await import("./donation-notify.server");
         const r = await sendDonationNotification({
@@ -100,13 +108,25 @@ export const notifyDonationStatus = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row, error } = await supabaseAdmin
       .from("donations")
-      .select("receipt_number, donor_phone, notify_channel, status, lang, last_notified_status")
+      .select("receipt_number, donor_phone, notify_channel, notify_stages, status, lang, last_notified_status")
       .eq("receipt_number", data.receipt_number.trim())
       .maybeSingle();
 
     if (error || !row) return { ok: false as const, reason: "not_found" };
     if (!row.donor_phone || row.notify_channel === "none") return { ok: false as const, reason: "no_channel" };
     if (row.last_notified_status === row.status) return { ok: true as const, skipped: "same_status" };
+
+    const stages = (row.notify_stages as string[] | null) ?? [
+      "pending", "confirmed", "allocated", "impact_reported",
+    ];
+    if (!stages.includes(row.status as string)) {
+      // Donor opted out of this stage — mark it as "notified" so we don't retry.
+      await supabaseAdmin
+        .from("donations")
+        .update({ last_notified_status: row.status })
+        .eq("receipt_number", row.receipt_number);
+      return { ok: true as const, skipped: "stage_opted_out" };
+    }
 
     const { sendDonationNotification } = await import("./donation-notify.server");
     const res = await sendDonationNotification({
@@ -135,6 +155,8 @@ const managePrefsSchema = z.object({
   action: z.enum(["update", "unsubscribe"]),
   phone: phoneSchema.optional().or(z.literal("")),
   notify_channel: z.enum(["none", "sms", "whatsapp"]).default("none"),
+  notify_stages: z.array(z.enum(["pending", "confirmed", "allocated", "impact_reported"]))
+    .default(["pending", "confirmed", "allocated", "impact_reported"]),
 });
 
 export const manageDonationNotifications = createServerFn({ method: "POST" })
@@ -168,8 +190,15 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
       return { ok: true as const, action: "unsubscribed" as const };
     }
 
-    // action === "update": require phone + valid channel
+    // action === "update": require phone + valid channel + at least one stage
     if (!data.phone || data.notify_channel === "none") {
+      return { ok: false as const, reason: "invalid_input" as const };
+    }
+    const stages = Array.from(new Set(data.notify_stages)).filter(
+      (s): s is "pending" | "confirmed" | "allocated" | "impact_reported" =>
+        ["pending", "confirmed", "allocated", "impact_reported"].includes(s),
+    );
+    if (stages.length === 0) {
       return { ok: false as const, reason: "invalid_input" as const };
     }
     const { error: upErr } = await supabaseAdmin
@@ -177,6 +206,7 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
       .update({
         donor_phone: String(data.phone),
         notify_channel: data.notify_channel,
+        notify_stages: stages,
         last_notified_status: null, // allow next status to notify again
       })
       .eq("receipt_number", row.receipt_number);
