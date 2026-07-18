@@ -851,11 +851,13 @@ function estimateUsd(amount: number, currency: string): number {
 
 
 
+type NotifyStage = "pending" | "confirmed" | "allocated" | "impact_reported";
 function NotificationPrefs({
   receipt,
   email,
   emailOnFile,
   channel,
+  stages: initialStages,
   phoneMasked,
   isAr,
   arFont,
@@ -865,6 +867,7 @@ function NotificationPrefs({
   email: string;
   emailOnFile: boolean;
   channel: "none" | "sms" | "whatsapp";
+  stages: NotifyStage[];
   phoneMasked: string | null;
   isAr: boolean;
   arFont: string;
@@ -874,6 +877,11 @@ function NotificationPrefs({
   const [open, setOpen] = useState(false);
   const [phone, setPhone] = useState("");
   const [ch, setCh] = useState<"sms" | "whatsapp">(channel === "sms" ? "sms" : "whatsapp");
+  const [stages, setStages] = useState<NotifyStage[]>(
+    initialStages.length ? initialStages : ["pending", "confirmed", "allocated", "impact_reported"],
+  );
+  const toggleStage = (s: NotifyStage) =>
+    setStages((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]));
   const [verifyEmail, setVerifyEmail] = useState(email);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
