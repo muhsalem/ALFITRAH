@@ -1036,9 +1036,13 @@ function NotificationPrefs({
   receipt,
   email,
   emailOnFile,
+  emailMasked,
   channel,
   stages: initialStages,
   phoneMasked,
+  smsEnabled,
+  whatsappEnabled,
+  emailEnabled,
   isAr,
   arFont,
   onChanged,
@@ -1046,14 +1050,19 @@ function NotificationPrefs({
   receipt: string;
   email: string;
   emailOnFile: boolean;
+  emailMasked: string | null;
   channel: "none" | "sms" | "whatsapp";
   stages: NotifyStage[];
   phoneMasked: string | null;
+  smsEnabled: boolean;
+  whatsappEnabled: boolean;
+  emailEnabled: boolean;
   isAr: boolean;
   arFont: string;
   onChanged: () => void;
 }) {
   const manage = useServerFn(manageDonationNotifications);
+  const toggleChannel = useServerFn(toggleDonationChannel);
   const [open, setOpen] = useState(false);
   const [phone, setPhone] = useState("");
   const [phoneError, setPhoneError] = useState<string | null>(null);
