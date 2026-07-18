@@ -49,13 +49,49 @@ type Currency = "USD" | "EUR" | "GBP" | "SAR" | "AED" | "EGP" | "TRY" | "IDR" | 
 type PayMethod = "card" | "paypal" | "bank_transfer" | "apple_pay" | "google_pay" | "crypto";
 type Lang = "ar" | "en";
 
-const PAY_METHODS: { id: PayMethod; ar: string; en: string; icon: string }[] = [
-  { id: "card", ar: "بطاقة ائتمان/خصم", en: "Credit / Debit Card", icon: "💳" },
-  { id: "paypal", ar: "باي بال", en: "PayPal", icon: "🅿️" },
-  { id: "apple_pay", ar: "Apple Pay", en: "Apple Pay", icon: "" },
-  { id: "google_pay", ar: "Google Pay", en: "Google Pay", icon: "G" },
-  { id: "bank_transfer", ar: "تحويل بنكي", en: "Bank Transfer", icon: "🏦" },
-  { id: "crypto", ar: "عملات رقمية", en: "Crypto", icon: "₿" },
+const PAY_METHODS: { id: PayMethod; ar: string; en: string; icon: string; descAr: string; descEn: string; examplesAr: string; examplesEn: string }[] = [
+  {
+    id: "card", ar: "بطاقة ائتمان/خصم", en: "Credit / Debit Card", icon: "💳",
+    descAr: "الأسرع عالميًا: أدخل رقم البطاقة وتاريخ الانتهاء وCVV. يعمل بأي عملة تقريبًا ويحوّلها بنكك تلقائيًا.",
+    descEn: "Fastest worldwide: enter card number, expiry and CVV. Works in almost any currency; your bank converts automatically.",
+    examplesAr: "🇺🇸 Visa/Mastercard · 🇬🇧 Barclaycard · 🇩🇪 Girocard/Visa · 🇯🇵 JCB · 🇮🇳 RuPay/Visa",
+    examplesEn: "🇺🇸 Visa/Mastercard · 🇬🇧 Barclaycard · 🇩🇪 Girocard/Visa · 🇯🇵 JCB · 🇮🇳 RuPay/Visa",
+  },
+  {
+    id: "paypal", ar: "باي بال", en: "PayPal", icon: "🅿️",
+    descAr: "ادفع بحسابك في PayPal دون كشف بيانات بطاقتك. مثالي إن لم تكن تملك بطاقة دولية.",
+    descEn: "Pay from your PayPal balance or linked bank without sharing card details. Great if you don't have an international card.",
+    examplesAr: "🇺🇸 الولايات المتحدة · 🇨🇦 كندا · 🇬🇧 المملكة المتحدة · 🇦🇺 أستراليا · 🇩🇪 ألمانيا · 🇫🇷 فرنسا",
+    examplesEn: "🇺🇸 USA · 🇨🇦 Canada · 🇬🇧 UK · 🇦🇺 Australia · 🇩🇪 Germany · 🇫🇷 France",
+  },
+  {
+    id: "apple_pay", ar: "Apple Pay", en: "Apple Pay", icon: "",
+    descAr: "على iPhone/iPad/Mac: انقر مرة واحدة وأكد ببصمتك أو Face ID. لا تحتاج لإدخال أي بيانات.",
+    descEn: "On iPhone/iPad/Mac: one tap + Face ID / Touch ID. No card details to type.",
+    examplesAr: "🇺🇸 · 🇬🇧 · 🇦🇪 · 🇸🇦 · 🇯🇵 · 🇸🇬 · 🇨🇦 (يتطلب جهاز Apple)",
+    examplesEn: "🇺🇸 · 🇬🇧 · 🇦🇪 · 🇸🇦 · 🇯🇵 · 🇸🇬 · 🇨🇦 (requires an Apple device)",
+  },
+  {
+    id: "google_pay", ar: "Google Pay", en: "Google Pay", icon: "G",
+    descAr: "على هواتف Android: اختر البطاقة المحفوظة وأكد بقفل الشاشة. سريع وآمن.",
+    descEn: "On Android phones: pick a saved card and confirm with your screen lock. Fast and secure.",
+    examplesAr: "🇺🇸 · 🇮🇳 (UPI) · 🇬🇧 · 🇩🇪 · 🇧🇷 · 🇸🇬",
+    examplesEn: "🇺🇸 · 🇮🇳 (UPI) · 🇬🇧 · 🇩🇪 · 🇧🇷 · 🇸🇬",
+  },
+  {
+    id: "bank_transfer", ar: "تحويل بنكي", en: "Bank Transfer", icon: "🏦",
+    descAr: "الأنسب للمبالغ الكبيرة أو الوقف. سنرسل لك IBAN/SWIFT عبر البريد بعد الإرسال.",
+    descEn: "Best for larger gifts or Waqf. We'll email you the IBAN / SWIFT / local account after you submit.",
+    examplesAr: "🇪🇺 SEPA (أوروبا) · 🇬🇧 Faster Payments · 🇺🇸 ACH/Wire · 🇸🇦🇦🇪 IBAN · 🇯🇵 Furikomi · 🇮🇳 NEFT/IMPS",
+    examplesEn: "🇪🇺 SEPA (EU) · 🇬🇧 Faster Payments · 🇺🇸 ACH/Wire · 🇸🇦🇦🇪 IBAN · 🇯🇵 Furikomi · 🇮🇳 NEFT/IMPS",
+  },
+  {
+    id: "crypto", ar: "عملات رقمية", en: "Crypto", icon: "₿",
+    descAr: "متاح عالميًا حتى في الدول التي لا تدعمها البطاقات. سنرسل لك عنوان محفظة مخصص لطلبك.",
+    descEn: "Works globally, even where cards aren't supported. We'll email a dedicated wallet address for your donation.",
+    examplesAr: "₿ Bitcoin (BTC) · Ξ Ethereum (ETH) · ₮ USDT (TRC20/ERC20) · USDC",
+    examplesEn: "₿ Bitcoin (BTC) · Ξ Ethereum (ETH) · ₮ USDT (TRC20/ERC20) · USDC",
+  },
 ];
 
 // Approximate FX rates: units of currency per 1 USD (updated 2026-07, static reference only)
