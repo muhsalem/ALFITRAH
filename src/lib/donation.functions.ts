@@ -155,6 +155,8 @@ const managePrefsSchema = z.object({
   action: z.enum(["update", "unsubscribe"]),
   phone: phoneSchema.optional().or(z.literal("")),
   notify_channel: z.enum(["none", "sms", "whatsapp"]).default("none"),
+  notify_stages: z.array(z.enum(["pending", "confirmed", "allocated", "impact_reported"]))
+    .default(["pending", "confirmed", "allocated", "impact_reported"]),
 });
 
 export const manageDonationNotifications = createServerFn({ method: "POST" })
