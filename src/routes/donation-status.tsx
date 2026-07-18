@@ -21,6 +21,7 @@ import {
   Globe2,
   Users,
   HeartHandshake,
+  RefreshCw,
 
 } from "lucide-react";
 
@@ -141,6 +142,9 @@ function DonationStatusPage() {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Awaited<ReturnType<typeof lookup>> | null>(null);
   const [pdfLoading, setPdfLoading] = useState(false);
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+  const [statusChanged, setStatusChanged] = useState(false);
+
 
 
   const t = isAr
@@ -175,6 +179,11 @@ function DonationStatusPage() {
         toggleLang: "English",
         waqf: "وقف دائم",
         sj: "صدقة جارية",
+        liveOn: "التحديث التلقائي مُفعّل",
+        liveOff: "التحديث التلقائي متوقّف",
+        lastUpdate: "آخر تحديث",
+        refresh: "تحديث الآن",
+        justUpdated: "تم تحديث الحالة للتوّ!",
       }
     : {
         title: "Your donation status",
@@ -207,21 +216,35 @@ function DonationStatusPage() {
         toggleLang: "العربية",
         waqf: "Permanent Waqf",
         sj: "Sadaqah Jariyah",
+        liveOn: "Auto-updating",
+        liveOff: "Auto-update paused",
+        lastUpdate: "Last update",
+        refresh: "Refresh now",
+        justUpdated: "Status just updated!",
       };
 
-  async function run(refValue: string, emailValue: string) {
+  async function run(refValue: string, emailValue: string, silent = false) {
     if (!refValue.trim()) return;
-    setLoading(true);
+    if (!silent) setLoading(true);
     setError(null);
     try {
       const res = await lookup({ data: { receipt_number: refValue.trim(), email: emailValue.trim() } });
-      setResult(res);
-      if (!res.found) setError("not_found");
+      setResult((prev) => {
+        const prevStatus = prev && prev.found ? prev.donation.status : null;
+        const newStatus = res.found ? res.donation.status : null;
+        if (silent && prevStatus && newStatus && prevStatus !== newStatus) {
+          setStatusChanged(true);
+          setTimeout(() => setStatusChanged(false), 4000);
+        }
+        return res;
+      });
+      if (res.found) setLastUpdated(new Date());
+      if (!res.found && !silent) setError("not_found");
     } catch (e) {
       console.error(e);
-      setError("network");
+      if (!silent) setError("network");
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }
 
@@ -236,6 +259,44 @@ function DonationStatusPage() {
       setLang(result.donation.lang);
     }
   }, [result]);
+
+  // Live auto-refresh: poll every 15s while the donation is not in a terminal state
+  // and the tab is visible. Pauses on hidden tabs and stops after impact_reported/cancelled.
+  const currentStatus = result?.found ? result.donation.status : null;
+  const isTerminal = currentStatus === "impact_reported" || currentStatus === "cancelled";
+  useEffect(() => {
+    if (!result?.found || isTerminal) return;
+    const trackedRef = result.donation.receipt_number;
+    const trackedEmail = email;
+    let timer: ReturnType<typeof setInterval> | null = null;
+    const start = () => {
+      if (timer) return;
+      timer = setInterval(() => {
+        if (document.visibilityState === "visible") {
+          run(trackedRef, trackedEmail, true);
+        }
+      }, 15000);
+    };
+    const stop = () => {
+      if (timer) { clearInterval(timer); timer = null; }
+    };
+    const onVis = () => {
+      if (document.visibilityState === "visible") {
+        run(trackedRef, trackedEmail, true);
+        start();
+      } else {
+        stop();
+      }
+    };
+    start();
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      stop();
+      document.removeEventListener("visibilitychange", onVis);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [result?.found, currentStatus, isTerminal]);
+
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -361,6 +422,31 @@ function DonationStatusPage() {
 
         {donation && !cancelled && (
           <section aria-live="polite" className="space-y-6">
+            {/* Live indicator */}
+            <div className={`flex items-center justify-between flex-wrap gap-3 rounded-xl border px-4 py-2.5 text-xs ${statusChanged ? "border-gold bg-gold/10 animate-pulse" : "border-border/60 bg-card/50"}`}>
+              <div className={`flex items-center gap-2 ${arFont}`}>
+                <span className={`inline-block w-2 h-2 rounded-full ${isTerminal ? "bg-muted-foreground" : "bg-emerald-500 animate-pulse"}`} aria-hidden="true" />
+                <span className="font-semibold text-primary">
+                  {statusChanged ? t.justUpdated : (isTerminal ? t.liveOff : t.liveOn)}
+                </span>
+                {lastUpdated && (
+                  <span className="text-muted-foreground">
+                    · {t.lastUpdate}: <span dir="ltr">{lastUpdated.toLocaleTimeString(isAr ? "ar" : "en-US")}</span>
+                  </span>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => run(donation!.receipt_number, email, true)}
+                disabled={loading}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border hover:border-gold text-primary transition-colors disabled:opacity-60 ${arFont}`}
+                aria-label={t.refresh}
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
+                {t.refresh}
+              </button>
+            </div>
+
             {/* Summary */}
             <div className="bg-card rounded-2xl border border-gold/30 p-6 md:p-8">
               <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
