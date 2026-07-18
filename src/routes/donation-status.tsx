@@ -242,9 +242,42 @@ function DonationStatusPage() {
   const currentIdx = donation && !cancelled
     ? Math.max(0, STEPS.findIndex((s) => s.key === donation.status))
     : -1;
+  const paid = !!donation && !cancelled && donation.status !== "pending";
 
   const arFont = isAr ? "font-arabic" : "";
   const dir = isAr ? "rtl" : "ltr";
+
+  async function downloadReceiptPdf() {
+    if (!donation) return;
+    setPdfLoading(true);
+    try {
+      const [{ default: html2canvas }, jspdfMod] = await Promise.all([
+        import("html2canvas"),
+        import("jspdf"),
+      ]);
+      const JsPDF = jspdfMod.jsPDF;
+      const node = buildReceiptNode(donation, isAr, t);
+      document.body.appendChild(node);
+      const canvas = await html2canvas(node, { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+      document.body.removeChild(node);
+      const img = canvas.toDataURL("image/png");
+      const pdf = new JsPDF({ unit: "pt", format: "a4" });
+      const pageW = pdf.internal.pageSize.getWidth();
+      const pageH = pdf.internal.pageSize.getHeight();
+      const margin = 32;
+      const w = pageW - margin * 2;
+      const h = (canvas.height * w) / canvas.width;
+      pdf.addImage(img, "PNG", margin, margin, w, Math.min(h, pageH - margin * 2));
+      pdf.save(`Al-Bayyinah-Receipt-${donation.receipt_number}.pdf`);
+      // eslint-disable-next-line no-alert
+    } catch (e) {
+      console.error(e);
+      alert(t.pdfFail);
+    } finally {
+      setPdfLoading(false);
+    }
+  }
+
 
   return (
     <div className="min-h-screen bg-background" dir={dir}>
