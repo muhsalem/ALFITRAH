@@ -1,13 +1,15 @@
-import { ExternalLink, BookOpen, Globe2, Building2, Library } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 
 type Lang = "ar" | "en";
+
+type SourceType = "global" | "partner" | "official" | "curriculum";
 
 type Source = {
   name: { ar: string; en: string };
   url: string;
   desc: { ar: string; en: string };
   tag: { ar: string; en: string };
-  icon: React.ComponentType<{ className?: string }>;
+  type: SourceType;
 };
 
 const SOURCES: Source[] = [
@@ -19,7 +21,7 @@ const SOURCES: Source[] = [
       en: "The world's largest trusted dawah library — books, audio, video, and articles in 100+ languages, scholar-reviewed.",
     },
     tag: { ar: "مكتبة عالميّة", en: "Global library" },
-    icon: BookOpen,
+    type: "global",
   },
   {
     name: { ar: "منصّة البيّنة — Byenah", en: "Byenah — Al-Bayyinah (Kuwait)" },
@@ -29,7 +31,7 @@ const SOURCES: Source[] = [
       en: "Introduction-to-Islam platform by the Committee for the Introduction of Islam (Kuwait) — modern multilingual content.",
     },
     tag: { ar: "شريك موثوق", en: "Trusted partner" },
-    icon: Globe2,
+    type: "partner",
   },
   {
     name: { ar: "لجنة التعريف بالإسلام — EDC", en: "Committee for the Introduction of Islam (EDC)" },
@@ -39,10 +41,9 @@ const SOURCES: Source[] = [
       en: "Official Kuwaiti body dedicated to introducing Islam to non-Muslims and supporting new Muslims since 1985.",
     },
     tag: { ar: "مؤسّسة رسميّة", en: "Official body" },
-    icon: Building2,
+    type: "official",
   },
   {
-
     name: { ar: "مؤسّسة أصول — Osoul Store", en: "Osoul Global Foundation" },
     url: "/osoul-books",
     desc: {
@@ -50,25 +51,44 @@ const SOURCES: Source[] = [
       en: "Curated dawah textbook library from Osoul Global Foundation — introductory Islamic curricula in multiple languages, print and digital.",
     },
     tag: { ar: "مكتبة مناهج", en: "Textbook library" },
-    icon: Library,
+    type: "curriculum",
   },
 ];
 
+const TAG_STYLES: Record<SourceType, string> = {
+  global: "bg-gold/10 text-gold border-gold/25",
+  partner: "bg-emerald/10 text-emerald border-emerald/25",
+  official: "bg-primary/10 text-primary border-primary/20",
+  curriculum: "bg-accent/40 text-primary border-border",
+};
 
 const T = {
   ar: {
     eyebrow: "مصادر موثوقة",
     title: "شركاؤنا في الدعوة",
     lead: "لا نعمل وحدنا — نُحيلك إلى أعرق المؤسّسات الدعويّة الموثوقة لتجد كلّ ما تحتاج بلغتك.",
-    visit: "زُر الموقع",
+    domain: "النطاق",
+    internal: "محتوى داخليّ",
+    external: "رابط خارجيّ",
   },
   en: {
     eyebrow: "TRUSTED SOURCES",
     title: "Our dawah partners",
     lead: "We don't work alone. We point you to the most trusted dawah institutions so you find everything you need in your language.",
-    visit: "Visit site",
+    domain: "Source",
+    internal: "Internal page",
+    external: "External link",
   },
 } as const;
+
+function hostOf(url: string): string {
+  if (url.startsWith("/")) return url;
+  try {
+    return new URL(url).host.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
 
 export function TrustedSources({ lang = "ar", compact = false }: { lang?: Lang; compact?: boolean }) {
   const isAr = lang === "ar";
@@ -80,7 +100,7 @@ export function TrustedSources({ lang = "ar", compact = false }: { lang?: Lang; 
       dir={isAr ? "rtl" : "ltr"}
       className={compact ? "py-16 px-6" : "py-24 px-6 bg-muted/30"}
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <div className="text-[10px] tracking-[0.4em] font-display text-gold uppercase mb-4">
             {t.eyebrow}
@@ -93,35 +113,55 @@ export function TrustedSources({ lang = "ar", compact = false }: { lang?: Lang; 
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {SOURCES.map((s) => {
-            const Icon = s.icon;
+            const isExternal = /^https?:\/\//i.test(s.url);
+            const host = hostOf(s.url);
+            const BadgeIcon = isExternal ? ExternalLink : isAr ? ArrowLeft : ArrowRight;
+            const badgeLabel = isExternal ? t.external : t.internal;
+            const badgeClass = isExternal
+              ? "bg-gold/10 text-gold border-gold/25"
+              : "bg-emerald/10 text-emerald border-emerald/25";
+
             return (
               <a
                 key={s.url}
                 href={s.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative rounded-3xl border border-border/60 bg-card p-7 hover:border-gold/50 hover:shadow-elegant transition"
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noopener noreferrer" : undefined}
+                aria-label={`${s.name[lang]} — ${badgeLabel}`}
+                className="group relative flex flex-col rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-elegant"
               >
-                <div className="flex items-center justify-between mb-5">
-                  <span className="w-11 h-11 rounded-2xl bg-gold-gradient text-white flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
-                  </span>
-                  <span className={`text-[10px] tracking-[0.25em] uppercase text-emerald font-display ${isAr ? "font-arabic tracking-normal" : ""}`}>
+                <div className="flex justify-between items-start mb-4 gap-2">
+                  <span
+                    className={`px-2.5 py-1 text-[11px] font-semibold rounded-full border ${TAG_STYLES[s.type]} ${isAr ? "font-arabic" : "font-display tracking-wide"}`}
+                  >
                     {s.tag[lang]}
                   </span>
                 </div>
-                <h3 className={`text-xl font-bold text-primary mb-3 ${isAr ? "font-arabic" : "font-display"}`}>
+
+                <h3 className={`text-lg font-bold text-primary mb-2 ${isAr ? "font-arabic" : "font-display"}`}>
                   {s.name[lang]}
                 </h3>
-                <p className={`text-foreground/70 leading-relaxed mb-5 min-h-[6rem] ${isAr ? "font-arabic" : "text-sm"}`}>
+                <p className={`text-sm text-foreground/70 leading-relaxed flex-grow ${isAr ? "font-arabic" : ""}`}>
                   {s.desc[lang]}
                 </p>
-                <span className={`inline-flex items-center gap-2 text-gold group-hover:gap-3 transition-all ${isAr ? "font-arabic" : "font-display text-sm"}`}>
-                  {t.visit}
-                  <ExternalLink className="w-4 h-4" />
-                </span>
+
+                <div className="mt-6 pt-4 border-t border-border/60 flex items-center justify-between gap-2">
+                  <span
+                    className="text-xs font-medium text-foreground/50 truncate max-w-[55%]"
+                    dir="ltr"
+                    title={host}
+                  >
+                    {host}
+                  </span>
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[10px] font-bold border ${badgeClass} ${isAr ? "font-arabic" : ""}`}
+                  >
+                    <BadgeIcon className="w-3 h-3" aria-hidden="true" />
+                    <span>{badgeLabel}</span>
+                  </span>
+                </div>
               </a>
             );
           })}
