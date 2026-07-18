@@ -636,6 +636,7 @@ function DonatePage() {
   const [phone, setPhone] = useState("");
   const [phoneError, setPhoneError] = useState<string | null>(null);
   const [notifyChannel, setNotifyChannel] = useState<"none" | "sms" | "whatsapp">("none");
+  const [waOptIn, setWaOptIn] = useState(false);
   type NotifyStage = "pending" | "confirmed" | "allocated" | "impact_reported";
   const [notifyStages, setNotifyStages] = useState<NotifyStage[]>([
     "pending", "confirmed", "allocated", "impact_reported",
@@ -821,10 +822,19 @@ function DonatePage() {
       }
     }
 
+    // WhatsApp requires explicit opt-in when a valid phone + WA channel is chosen.
+    if (normalizedPhone && notifyChannel === "whatsapp" && !waOptIn) {
+      const msg = lang === "ar"
+        ? "لتفعيل واتساب، يرجى الموافقة على استلام التحديثات عبر واتساب."
+        : "To enable WhatsApp, please opt in to receive updates via WhatsApp.";
+      toast.error(msg);
+      return;
+    }
+
     setLoading(true);
     try {
       const res = await submit({
-        data: { name, email, phone: normalizedPhone, notify_channel: normalizedPhone ? notifyChannel : "none", notify_stages: notifyStages, amount, currency, donation_type: type, purpose, payment_method: payMethod, lang, website },
+        data: { name, email, phone: normalizedPhone, notify_channel: normalizedPhone ? notifyChannel : "none", notify_stages: notifyStages, whatsapp_opt_in: notifyChannel === "whatsapp" && waOptIn, amount, currency, donation_type: type, purpose, payment_method: payMethod, lang, website },
       });
       setReceipt({ number: res.receipt_number, amount, currency, type, name, pay: payMethod, date: new Date().toISOString() });
       toast.success(t.ok);
@@ -1066,6 +1076,21 @@ function DonatePage() {
                     ? `سنرسل التحديثات عبر ${notifyChannel === "whatsapp" ? "واتساب" : "الرسائل النصية"}.`
                     : `We'll send updates via ${notifyChannel === "whatsapp" ? "WhatsApp" : "SMS"}.`}
                 </p>
+                {notifyChannel === "whatsapp" && (
+                  <label className={`mt-2 flex items-start gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/5 p-2 text-[12px] ${arFont}`}>
+                    <input
+                      type="checkbox"
+                      className="mt-0.5"
+                      checked={waOptIn}
+                      onChange={(e) => setWaOptIn(e.target.checked)}
+                    />
+                    <span>
+                      {isAr
+                        ? "أوافق على استلام تحديثات تبرّعي عبر واتساب من «البيّنة». يمكنني إلغاء الاشتراك في أي وقت من صفحة حالة التبرع أو بالرد بكلمة \"إيقاف\"."
+                        : "I opt in to receive donation updates via WhatsApp from Al-Bayyinah. I can opt out anytime from the status page or by replying STOP."}
+                    </span>
+                  </label>
+                )}
                 <fieldset className="mt-3 rounded-xl border border-border bg-background/40 p-3">
                   <legend className={`px-1 text-xs font-semibold text-primary ${arFont}`}>
                     {isAr ? "أي مراحل تريد أن نُشعرك بها؟" : "Which stages should we notify you about?"}

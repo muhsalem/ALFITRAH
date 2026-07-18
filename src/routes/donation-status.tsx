@@ -898,6 +898,7 @@ function NotificationPrefs({
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [consent, setConsent] = useState(false);
+  const [waOptIn, setWaOptIn] = useState(false);
 
   const enabled = channel !== "none" && !!phoneMasked;
 
@@ -980,6 +981,12 @@ function NotificationPrefs({
       setPhone(c.e164);
       setPhoneError(null);
     }
+    if (action === "update" && ch === "whatsapp" && !waOptIn) {
+      setMsg({ kind: "err", text: isAr
+        ? "لتفعيل واتساب، يرجى الموافقة على استلام التحديثات عبر واتساب."
+        : "To enable WhatsApp, please opt in to receive updates via WhatsApp." });
+      return;
+    }
     setSaving(true);
     setMsg(null);
     try {
@@ -991,6 +998,7 @@ function NotificationPrefs({
           phone: phoneToSend,
           notify_channel: action === "update" ? ch : "none",
           notify_stages: action === "update" ? stages : ["pending", "confirmed", "allocated", "impact_reported"],
+          whatsapp_opt_in: action === "update" && ch === "whatsapp" && waOptIn,
         },
       });
       if (!res.ok) {
@@ -998,7 +1006,11 @@ function NotificationPrefs({
         const txt =
           reason === "email_mismatch"
             ? t.errEmail
-            : reason === "invalid_input"
+            : reason === "whatsapp_opt_in_required"
+              ? (isAr
+                  ? "يتطلب واتساب موافقة صريحة قبل التفعيل."
+                  : "WhatsApp requires an explicit opt-in.")
+              : reason === "invalid_input"
               ? t.errInput
               : t.errGeneric;
         setMsg({ kind: "err", text: txt });
@@ -1142,6 +1154,21 @@ function NotificationPrefs({
                 </button>
               ))}
             </div>
+            {ch === "whatsapp" && (
+              <label className={`mt-2 flex items-start gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/5 p-2 text-[12px] ${arFont}`}>
+                <input
+                  type="checkbox"
+                  className="mt-0.5"
+                  checked={waOptIn}
+                  onChange={(e) => setWaOptIn(e.target.checked)}
+                />
+                <span>
+                  {isAr
+                    ? "أوافق على استلام تحديثات هذا التبرّع عبر واتساب. يمكنني الإلغاء في أي وقت من هنا أو بالرد بكلمة \"إيقاف\"."
+                    : "I opt in to receive updates for this donation via WhatsApp. I can opt out anytime here or by replying STOP."}
+                </span>
+              </label>
+            )}
           </div>
           <fieldset className="rounded-lg border border-border p-3">
             <legend className={`px-1 text-xs font-semibold text-primary ${arFont}`}>

@@ -16,6 +16,7 @@ const schema = z.object({
   notify_channel: z.enum(["none", "sms", "whatsapp"]).default("none"),
   notify_stages: z.array(z.enum(["pending", "confirmed", "allocated", "impact_reported"]))
     .default(["pending", "confirmed", "allocated", "impact_reported"]),
+  whatsapp_opt_in: z.boolean().optional().default(false),
   amount: z.number().positive().max(1_000_000),
   currency: z.enum(["USD", "EUR", "SAR", "EGP", "GBP", "AED"]).default("USD"),
   donation_type: z.enum(["waqf", "sadaqah_jariyah"]),
@@ -42,7 +43,12 @@ export const submitDonation = createServerFn({ method: "POST" })
     const receipt_number = makeReceipt();
 
     const phone = data.phone ? String(data.phone) : null;
-    const channel = phone && data.notify_channel !== "none" ? data.notify_channel : "none";
+    let channel: "none" | "sms" | "whatsapp" =
+      phone && data.notify_channel !== "none" ? data.notify_channel : "none";
+    // WhatsApp channel requires explicit opt-in — silently downgrade to none if missing.
+    if (channel === "whatsapp" && !data.whatsapp_opt_in) channel = "none";
+    const whatsappOptInAt =
+      channel === "whatsapp" && data.whatsapp_opt_in ? new Date().toISOString() : null;
     // Dedupe + keep only the 4 timeline stages
     const stages = Array.from(new Set(data.notify_stages)).filter(
       (s): s is "pending" | "confirmed" | "allocated" | "impact_reported" =>
@@ -56,6 +62,8 @@ export const submitDonation = createServerFn({ method: "POST" })
       donor_phone: phone,
       notify_channel: channel,
       notify_stages: stages,
+      whatsapp_opt_in_at: whatsappOptInAt,
+      whatsapp_opt_in_source: whatsappOptInAt ? "donate_form" : null,
       amount: data.amount,
       currency: data.currency,
       donation_type: data.donation_type,
@@ -73,14 +81,16 @@ export const submitDonation = createServerFn({ method: "POST" })
 
     // Fire-and-forget initial notification — only if donor opted in to "pending"
     if (phone && channel !== "none" && stages.includes("pending")) {
+      const activeChannel: "sms" | "whatsapp" = channel;
       try {
         const { sendDonationNotification } = await import("./donation-notify.server");
         const r = await sendDonationNotification({
           phone,
-          channel,
+          channel: activeChannel,
           status: "pending",
           receipt_number,
           lang: data.lang,
+          whatsapp_opt_in_at: whatsappOptInAt,
         });
         if (r.sent) {
           await supabaseAdmin
@@ -108,7 +118,7 @@ export const notifyDonationStatus = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row, error } = await supabaseAdmin
       .from("donations")
-      .select("receipt_number, donor_phone, notify_channel, notify_stages, status, lang, last_notified_status")
+      .select("receipt_number, donor_phone, notify_channel, notify_stages, status, lang, last_notified_status, whatsapp_opt_in_at")
       .eq("receipt_number", data.receipt_number.trim())
       .maybeSingle();
 
@@ -135,6 +145,7 @@ export const notifyDonationStatus = createServerFn({ method: "POST" })
       status: row.status as never,
       receipt_number: row.receipt_number as string,
       lang: (row.lang as "ar" | "en") ?? "ar",
+      whatsapp_opt_in_at: (row.whatsapp_opt_in_at as string | null) ?? null,
     });
 
     if (res.sent) {
@@ -157,6 +168,7 @@ const managePrefsSchema = z.object({
   notify_channel: z.enum(["none", "sms", "whatsapp"]).default("none"),
   notify_stages: z.array(z.enum(["pending", "confirmed", "allocated", "impact_reported"]))
     .default(["pending", "confirmed", "allocated", "impact_reported"]),
+  whatsapp_opt_in: z.boolean().optional().default(false),
 });
 
 export const manageDonationNotifications = createServerFn({ method: "POST" })
@@ -184,7 +196,13 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
     if (data.action === "unsubscribe") {
       const { error: upErr } = await supabaseAdmin
         .from("donations")
-        .update({ notify_channel: "none", donor_phone: null, last_notified_status: null })
+        .update({
+          notify_channel: "none",
+          donor_phone: null,
+          last_notified_status: null,
+          whatsapp_opt_in_at: null,
+          whatsapp_opt_in_source: null,
+        })
         .eq("receipt_number", row.receipt_number);
       if (upErr) return { ok: false as const, reason: "update_failed" as const };
       return { ok: true as const, action: "unsubscribed" as const };
@@ -194,6 +212,10 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
     if (!data.phone || data.notify_channel === "none") {
       return { ok: false as const, reason: "invalid_input" as const };
     }
+    // WhatsApp channel requires explicit opt-in on this action.
+    if (data.notify_channel === "whatsapp" && !data.whatsapp_opt_in) {
+      return { ok: false as const, reason: "whatsapp_opt_in_required" as const };
+    }
     const stages = Array.from(new Set(data.notify_stages)).filter(
       (s): s is "pending" | "confirmed" | "allocated" | "impact_reported" =>
         ["pending", "confirmed", "allocated", "impact_reported"].includes(s),
@@ -201,14 +223,19 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
     if (stages.length === 0) {
       return { ok: false as const, reason: "invalid_input" as const };
     }
+    const nowIso = new Date().toISOString();
+    const isWa = data.notify_channel === "whatsapp";
+    const patch = {
+      donor_phone: String(data.phone),
+      notify_channel: data.notify_channel,
+      notify_stages: stages,
+      last_notified_status: null, // allow next status to notify again
+      whatsapp_opt_in_at: isWa ? nowIso : null,
+      whatsapp_opt_in_source: isWa ? "status_page" : null,
+    };
     const { error: upErr } = await supabaseAdmin
       .from("donations")
-      .update({
-        donor_phone: String(data.phone),
-        notify_channel: data.notify_channel,
-        notify_stages: stages,
-        last_notified_status: null, // allow next status to notify again
-      })
+      .update(patch)
       .eq("receipt_number", row.receipt_number);
     if (upErr) return { ok: false as const, reason: "update_failed" as const };
     return { ok: true as const, action: "updated" as const };
@@ -264,3 +291,60 @@ export const listDonationNotificationLogs = createServerFn({ method: "POST" })
 
     return { ok: true as const, logs: (logs ?? []) as unknown as DonationNotificationLog[] };
   });
+
+// ---- Per-channel notify templates (admin) ----
+const CHANNEL = z.enum(["sms", "whatsapp"]);
+const STATUS = z.enum(["pending", "paid", "confirmed", "allocated", "impact_reported", "cancelled", "failed"]);
+const LANG = z.enum(["ar", "en"]);
+
+export type NotifyTemplateRow = {
+  channel: "sms" | "whatsapp";
+  status: string;
+  lang: "ar" | "en";
+  body: string;
+  updated_at: string;
+};
+
+export const listNotifyTemplates = createServerFn({ method: "GET" }).handler(async () => {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin
+    .from("notify_templates")
+    .select("channel, status, lang, body, updated_at");
+  if (error) return { ok: false as const, reason: "query_failed" as const };
+  return { ok: true as const, rows: (data ?? []) as unknown as NotifyTemplateRow[] };
+});
+
+const saveTplSchema = z.object({
+  channel: CHANNEL,
+  status: STATUS,
+  lang: LANG,
+  body: z.string().trim().min(1).max(4000),
+});
+
+export const saveNotifyTemplate = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => saveTplSchema.parse(data))
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin
+      .from("notify_templates")
+      .upsert(
+        { channel: data.channel, status: data.status, lang: data.lang, body: data.body },
+        { onConflict: "channel,status,lang" },
+      );
+    if (error) return { ok: false as const, reason: "save_failed" as const };
+    return { ok: true as const };
+  });
+
+const delTplSchema = z.object({ channel: CHANNEL, status: STATUS, lang: LANG });
+export const resetNotifyTemplate = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => delTplSchema.parse(data))
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin
+      .from("notify_templates")
+      .delete()
+      .eq("channel", data.channel).eq("status", data.status).eq("lang", data.lang);
+    if (error) return { ok: false as const, reason: "delete_failed" as const };
+    return { ok: true as const };
+  });
+

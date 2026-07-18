@@ -278,6 +278,8 @@ export type Database = {
           receipt_number: string
           receipt_sent_at: string | null
           status: string
+          whatsapp_opt_in_at: string | null
+          whatsapp_opt_in_source: string | null
         }
         Insert: {
           amount: number
@@ -296,6 +298,8 @@ export type Database = {
           receipt_number: string
           receipt_sent_at?: string | null
           status?: string
+          whatsapp_opt_in_at?: string | null
+          whatsapp_opt_in_source?: string | null
         }
         Update: {
           amount?: number
@@ -314,6 +318,8 @@ export type Database = {
           receipt_number?: string
           receipt_sent_at?: string | null
           status?: string
+          whatsapp_opt_in_at?: string | null
+          whatsapp_opt_in_source?: string | null
         }
         Relationships: []
       }
@@ -488,6 +494,36 @@ export type Database = {
           id?: string
           step_id?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      notify_templates: {
+        Row: {
+          body: string
+          channel: string
+          created_at: string
+          id: string
+          lang: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          body: string
+          channel: string
+          created_at?: string
+          id?: string
+          lang: string
+          status: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          channel?: string
+          created_at?: string
+          id?: string
+          lang?: string
+          status?: string
+          updated_at?: string
         }
         Relationships: []
       }

@@ -1,7 +1,7 @@
 // Server-only helper: sends a donation status update via Twilio (SMS/WhatsApp).
-// Falls back to a console log when Twilio is not configured.
-// Every attempt (sent, skipped, or failed) is recorded to
-// public.donation_notification_logs for donor-visible history.
+// - Loads per-channel body template from public.notify_templates (fallback: defaults).
+// - Enforces WhatsApp opt-in: never sends over WhatsApp unless donations.whatsapp_opt_in_at IS NOT NULL.
+// - Records every attempt (sent, skipped, failed) to public.donation_notification_logs.
 
 type Channel = "sms" | "whatsapp";
 type Lang = "ar" | "en";
@@ -26,6 +26,22 @@ function e164(raw: string): string | null {
 function maskPhone(p: string | null): string | null {
   if (!p) return null;
   return p.length > 4 ? `${p.slice(0, p.length - 4).replace(/\d/g, "•")}${p.slice(-4)}` : p;
+}
+
+function render(tpl: string, v: Record<string, string>): string {
+  return tpl.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? `{${k}}`);
+}
+
+async function loadTemplate(channel: Channel, status: Status, lang: Lang): Promise<string | null> {
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data } = await supabaseAdmin
+      .from("notify_templates")
+      .select("body")
+      .eq("channel", channel).eq("status", status).eq("lang", lang)
+      .maybeSingle();
+    return (data?.body as string | undefined) ?? null;
+  } catch { return null; }
 }
 
 async function logAttempt(entry: {
@@ -63,6 +79,7 @@ export async function sendDonationNotification(opts: {
   status: Status;
   receipt_number: string;
   lang: Lang;
+  whatsapp_opt_in_at?: string | null;
 }): Promise<{ sent: boolean; skipped?: string; error?: string }> {
   const to = e164(opts.phone);
   const to_masked = maskPhone(to ?? opts.phone);
@@ -75,12 +92,32 @@ export async function sendDonationNotification(opts: {
     return { sent: false, skipped: "invalid_phone" };
   }
 
-  const base = STATUS_MSG[opts.status] ?? STATUS_MSG.pending;
+  // WhatsApp compliance: require explicit opt-in
+  if (opts.channel === "whatsapp" && !opts.whatsapp_opt_in_at) {
+    await logAttempt({
+      receipt_number: opts.receipt_number, channel: opts.channel, status: opts.status,
+      to_masked, success: false, skipped: "whatsapp_no_opt_in",
+    });
+    return { sent: false, skipped: "whatsapp_no_opt_in" };
+  }
+
+  // Body: prefer per-channel DB template; fallback to shared default text
   const trackUrl = `https://al-bayyinah.org/donation-status?receipt=${encodeURIComponent(opts.receipt_number)}`;
-  const body =
-    opts.lang === "ar"
-      ? `البيّنة — ${base.ar}\nرقم الإيصال: ${opts.receipt_number}\nمتابعة: ${trackUrl}`
-      : `Al-Bayyinah — ${base.en}\nReceipt: ${opts.receipt_number}\nTrack: ${trackUrl}`;
+  const dbTpl = await loadTemplate(opts.channel, opts.status, opts.lang);
+  let body: string;
+  if (dbTpl) {
+    body = render(dbTpl, {
+      receipt: opts.receipt_number,
+      track_url: trackUrl,
+      amount: "", currency: "", donor: "",
+    });
+  } else {
+    const base = STATUS_MSG[opts.status] ?? STATUS_MSG.pending;
+    body =
+      opts.lang === "ar"
+        ? `البيّنة — ${base.ar}\nرقم الإيصال: ${opts.receipt_number}\nمتابعة: ${trackUrl}`
+        : `Al-Bayyinah — ${base.en}\nReceipt: ${opts.receipt_number}\nTrack: ${trackUrl}`;
+  }
 
   const LOVABLE_API_KEY = process.env.LOVABLE_API_KEY;
   const TWILIO_API_KEY = process.env.TWILIO_API_KEY;
