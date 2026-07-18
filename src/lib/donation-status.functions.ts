@@ -20,7 +20,7 @@ export const lookupDonation = createServerFn({ method: "POST" })
 
     const { data: row, error } = await supabaseAdmin
       .from("donations")
-      .select("receipt_number, donor_name, donor_email, donor_phone, notify_channel, amount, currency, donation_type, purpose, status, lang, receipt_sent_at, created_at")
+      .select("receipt_number, donor_name, donor_email, donor_phone, notify_channel, notify_stages, amount, currency, donation_type, purpose, status, lang, receipt_sent_at, created_at")
       .eq("receipt_number", data.receipt_number.trim())
       .maybeSingle();
 
