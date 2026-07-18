@@ -1,5 +1,16 @@
-import { useState } from "react";
-import { ArrowLeft, ArrowRight, ExternalLink, Quote, Target, FileText } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  ExternalLink,
+  FileText,
+  Loader2,
+  Quote,
+  Target,
+} from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -9,6 +20,12 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { checkLink } from "@/lib/link-check.functions";
+
+type LinkStatus =
+  | { state: "checking" }
+  | { state: "ok"; code?: number }
+  | { state: "broken"; code?: number; error?: string };
 
 type Lang = "ar" | "en";
 
