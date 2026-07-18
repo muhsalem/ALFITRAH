@@ -802,10 +802,28 @@ function DonatePage() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim() || amount <= 0) { toast.error(t.err); return; }
+
+    // Phone is optional overall, but required + must be E.164 if a channel is selected.
+    let normalizedPhone = "";
+    if (phone.trim() || notifyChannel !== "none") {
+      const check = toE164(phone);
+      if (!check.ok) {
+        if (notifyChannel !== "none" || phone.trim()) {
+          const msg = phoneErrorMessage(check.code, lang);
+          setPhoneError(msg);
+          toast.error(msg);
+          return;
+        }
+      } else {
+        normalizedPhone = check.e164;
+        setPhoneError(null);
+      }
+    }
+
     setLoading(true);
     try {
       const res = await submit({
-        data: { name, email, phone, notify_channel: notifyChannel, notify_stages: notifyStages, amount, currency, donation_type: type, purpose, payment_method: payMethod, lang, website },
+        data: { name, email, phone: normalizedPhone, notify_channel: normalizedPhone ? notifyChannel : "none", notify_stages: notifyStages, amount, currency, donation_type: type, purpose, payment_method: payMethod, lang, website },
       });
       setReceipt({ number: res.receipt_number, amount, currency, type, name, pay: payMethod, date: new Date().toISOString() });
       toast.success(t.ok);
