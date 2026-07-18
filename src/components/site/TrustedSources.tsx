@@ -1,5 +1,16 @@
-import { useState } from "react";
-import { ArrowLeft, ArrowRight, ExternalLink, Quote, Target, FileText } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  ExternalLink,
+  FileText,
+  Loader2,
+  Quote,
+  Target,
+} from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -9,6 +20,12 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { checkLink } from "@/lib/link-check.functions";
+
+type LinkStatus =
+  | { state: "checking" }
+  | { state: "ok"; code?: number }
+  | { state: "broken"; code?: number; error?: string };
 
 type Lang = "ar" | "en";
 
@@ -170,6 +187,12 @@ const T = {
     close: "إغلاق",
     copy: "نسخ الاقتباس",
     copied: "تم النسخ",
+    checking: "جارٍ التحقّق…",
+    reachable: "الرابط متاح",
+    unreachable: "الرابط غير متاح حاليًّا",
+    unreachableDesc:
+      "تعذّر الوصول إلى هذا المصدر الآن. قد تكون المشكلة مؤقّتة أو أنّ الموقع محجوب في بلدك — جرّب لاحقًا أو تواصل معنا للإبلاغ.",
+    recheck: "إعادة الفحص",
   },
   en: {
     eyebrow: "TRUSTED SOURCES",
@@ -185,6 +208,12 @@ const T = {
     close: "Close",
     copy: "Copy citation",
     copied: "Copied",
+    checking: "Checking…",
+    reachable: "Link is reachable",
+    unreachable: "Link is currently unreachable",
+    unreachableDesc:
+      "We couldn't reach this source right now. It may be temporary or blocked in your region — try again later or let us know.",
+    recheck: "Re-check",
   },
 } as const;
 
@@ -202,6 +231,35 @@ export function TrustedSources({ lang = "ar", compact = false }: { lang?: Lang; 
   const t = T[lang];
   const [active, setActive] = useState<Source | null>(null);
   const [copied, setCopied] = useState(false);
+  const [statuses, setStatuses] = useState<Record<string, LinkStatus>>({});
+  const checkLinkFn = useServerFn(checkLink);
+
+  const runCheck = async (url: string) => {
+    if (!/^https?:\/\//i.test(url)) {
+      setStatuses((prev) => ({ ...prev, [url]: { state: "ok" } }));
+      return;
+    }
+    setStatuses((prev) => ({ ...prev, [url]: { state: "checking" } }));
+    try {
+      const res = await checkLinkFn({ data: { url } });
+      setStatuses((prev) => ({
+        ...prev,
+        [url]: res.ok
+          ? { state: "ok", code: res.status }
+          : { state: "broken", code: res.status, error: (res as { error?: string }).error },
+      }));
+    } catch (err) {
+      setStatuses((prev) => ({
+        ...prev,
+        [url]: { state: "broken", error: err instanceof Error ? err.message : "unknown" },
+      }));
+    }
+  };
+
+  useEffect(() => {
+    SOURCES.forEach((s) => runCheck(s.url));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleCopy = async () => {
     if (!active) return;
@@ -215,6 +273,7 @@ export function TrustedSources({ lang = "ar", compact = false }: { lang?: Lang; 
   };
 
   const activeIsExternal = active ? /^https?:\/\//i.test(active.url) : false;
+  const activeStatus = active ? statuses[active.url] : undefined;
 
   return (
     <section
@@ -259,7 +318,42 @@ export function TrustedSources({ lang = "ar", compact = false }: { lang?: Lang; 
                   >
                     {s.tag[lang]}
                   </span>
+                  {(() => {
+                    const st = statuses[s.url];
+                    if (!st || !isExternal) return null;
+                    if (st.state === "checking") {
+                      return (
+                        <span
+                          className="inline-flex items-center gap-1 text-[10px] text-foreground/50"
+                          title={t.checking}
+                        >
+                          <Loader2 className="w-3 h-3 animate-spin" />
+                        </span>
+                      );
+                    }
+                    if (st.state === "broken") {
+                      return (
+                        <span
+                          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border bg-destructive/10 text-destructive border-destructive/30 text-[10px] font-bold ${isAr ? "font-arabic" : ""}`}
+                          title={t.unreachable}
+                        >
+                          <AlertTriangle className="w-3 h-3" />
+                          <span>{t.unreachable}</span>
+                        </span>
+                      );
+                    }
+                    return (
+                      <span
+                        className="inline-flex items-center text-emerald/80"
+                        title={t.reachable}
+                        aria-label={t.reachable}
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                      </span>
+                    );
+                  })()}
                 </div>
+
 
                 <h3 className={`text-lg font-bold text-primary mb-2 ${isAr ? "font-arabic" : "font-display"}`}>
                   {s.name[lang]}
@@ -316,6 +410,40 @@ export function TrustedSources({ lang = "ar", compact = false }: { lang?: Lang; 
               </DialogHeader>
 
               <div className="space-y-5 py-2">
+                {activeIsExternal && activeStatus?.state === "broken" && (
+                  <div
+                    className={`rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive ${isAr ? "font-arabic text-start" : ""}`}
+                    role="alert"
+                  >
+                    <div className="flex items-start gap-2">
+                      <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
+                      <div className="flex-1">
+                        <div className="font-semibold">
+                          {t.unreachable}
+                          {activeStatus.code ? ` (HTTP ${activeStatus.code})` : ""}
+                        </div>
+                        <p className="text-xs mt-1 opacity-90 leading-relaxed">{t.unreachableDesc}</p>
+                        <button
+                          type="button"
+                          onClick={() => active && runCheck(active.url)}
+                          className={`mt-2 inline-flex items-center gap-1.5 text-xs font-semibold underline hover:no-underline ${isAr ? "font-arabic" : ""}`}
+                        >
+                          <Loader2 className="w-3 h-3" />
+                          {t.recheck}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                {activeIsExternal && activeStatus?.state === "checking" && (
+                  <div
+                    className={`rounded-lg border border-border bg-muted/40 p-3 text-xs text-foreground/70 flex items-center gap-2 ${isAr ? "font-arabic text-start" : ""}`}
+                  >
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    {t.checking}
+                  </div>
+                )}
+
                 <div>
                   <div className={`flex items-center gap-2 mb-2 text-sm font-semibold text-primary ${isAr ? "font-arabic" : "font-display"}`}>
                     <Target className="w-4 h-4 text-gold" />
