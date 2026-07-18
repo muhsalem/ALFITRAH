@@ -248,7 +248,7 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
     };
     const { error: upErr } = await supabaseAdmin
       .from("donations")
-      .update(patch)
+      .update(patch as never)
       .eq("receipt_number", row.receipt_number);
     if (upErr) return { ok: false as const, reason: "update_failed" as const };
     // Audit: record consent grant / preference update in the notification log.
@@ -355,7 +355,7 @@ export const toggleDonationChannel = createServerFn({ method: "POST" })
 
     const { error: upErr } = await supabaseAdmin
       .from("donations")
-      .update(patch)
+      .update(patch as never)
       .eq("receipt_number", row.receipt_number);
     if (upErr) return { ok: false as const, reason: "update_failed" as const };
 
