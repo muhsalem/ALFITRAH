@@ -212,6 +212,10 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
     if (!data.phone || data.notify_channel === "none") {
       return { ok: false as const, reason: "invalid_input" as const };
     }
+    // WhatsApp channel requires explicit opt-in on this action.
+    if (data.notify_channel === "whatsapp" && !data.whatsapp_opt_in) {
+      return { ok: false as const, reason: "whatsapp_opt_in_required" as const };
+    }
     const stages = Array.from(new Set(data.notify_stages)).filter(
       (s): s is "pending" | "confirmed" | "allocated" | "impact_reported" =>
         ["pending", "confirmed", "allocated", "impact_reported"].includes(s),
@@ -219,14 +223,23 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
     if (stages.length === 0) {
       return { ok: false as const, reason: "invalid_input" as const };
     }
+    const nowIso = new Date().toISOString();
+    const patch: Record<string, unknown> = {
+      donor_phone: String(data.phone),
+      notify_channel: data.notify_channel,
+      notify_stages: stages,
+      last_notified_status: null, // allow next status to notify again
+    };
+    if (data.notify_channel === "whatsapp") {
+      patch.whatsapp_opt_in_at = nowIso;
+      patch.whatsapp_opt_in_source = "status_page";
+    } else {
+      patch.whatsapp_opt_in_at = null;
+      patch.whatsapp_opt_in_source = null;
+    }
     const { error: upErr } = await supabaseAdmin
       .from("donations")
-      .update({
-        donor_phone: String(data.phone),
-        notify_channel: data.notify_channel,
-        notify_stages: stages,
-        last_notified_status: null, // allow next status to notify again
-      })
+      .update(patch)
       .eq("receipt_number", row.receipt_number);
     if (upErr) return { ok: false as const, reason: "update_failed" as const };
     return { ok: true as const, action: "updated" as const };
