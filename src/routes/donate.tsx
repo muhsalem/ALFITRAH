@@ -636,6 +636,7 @@ function DonatePage() {
   const [phone, setPhone] = useState("");
   const [phoneError, setPhoneError] = useState<string | null>(null);
   const [notifyChannel, setNotifyChannel] = useState<"none" | "sms" | "whatsapp">("none");
+  const [waOptIn, setWaOptIn] = useState(false);
   type NotifyStage = "pending" | "confirmed" | "allocated" | "impact_reported";
   const [notifyStages, setNotifyStages] = useState<NotifyStage[]>([
     "pending", "confirmed", "allocated", "impact_reported",
