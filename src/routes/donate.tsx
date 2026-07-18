@@ -1232,15 +1232,29 @@ function PayFAQ({ isAr, arFont }: { isAr: boolean; arFont: string }) {
         <span aria-hidden="true">❓</span>
         {isAr ? "أسئلة شائعة حول الدفع والتبرّع" : "Payment & Donation FAQ"}
       </h3>
-      <p className={`text-xs text-muted-foreground mb-3 ${arFont}`}>
+      <p className={`text-xs text-muted-foreground mb-2 ${arFont}`}>
         {isAr
           ? "إجابات مبسّطة عن أكثر ما يسأل عنه غير المسلمين والمتبرّعون الجدد."
           : "Simple answers to the most common questions from non-Muslims and first-time donors."}
       </p>
-      <Accordion type="single" collapsible className="w-full">
+      <p className={`text-[11px] text-muted-foreground/80 mb-3 ${arFont}`} role="note">
+        <span aria-hidden="true">⌨️ </span>
+        {isAr
+          ? "التنقّل بالكيبورد: Tab للانتقال بين الأسئلة، ↑/↓ للتنقّل داخل القائمة، Home/End للأول/الأخير، Enter أو Space للفتح/الإغلاق."
+          : "Keyboard: Tab to move focus, ↑/↓ to move between questions, Home/End for first/last, Enter or Space to expand/collapse."}
+      </p>
+      <Accordion
+        type="single"
+        collapsible
+        className="w-full space-y-1"
+        aria-label={isAr ? "أسئلة شائعة حول الدفع" : "Payment FAQ"}
+      >
         {faqs.map((f, i) => (
           <AccordionItem key={i} value={`faq-${i}`}>
-            <AccordionTrigger className={`text-start text-sm font-semibold ${arFont}`}>
+            <AccordionTrigger className={`text-sm font-semibold ${arFont}`}>
+              <span className="me-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-muted px-1.5 text-[11px] font-bold text-muted-foreground">
+                {i + 1}
+              </span>
               {f.q}
             </AccordionTrigger>
             <AccordionContent className={`text-sm text-foreground/80 leading-relaxed ${arFont}`}>
@@ -1249,6 +1263,7 @@ function PayFAQ({ isAr, arFont }: { isAr: boolean; arFont: string }) {
           </AccordionItem>
         ))}
       </Accordion>
+
     </section>
   );
 }
