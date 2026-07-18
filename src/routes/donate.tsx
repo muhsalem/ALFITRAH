@@ -856,42 +856,78 @@ function DonatePage() {
           </div>
 
           <div>
-            <Label className={`text-base mb-2 block ${arFont}`}>
+            <Label htmlFor="donor-country" className={`text-base mb-2 block ${arFont}`}>
               {isAr ? "دولتك (لعرض طرق الدفع الملائمة)" : "Your country (to show relevant payment methods)"}
             </Label>
-            <select value={country} onChange={(e) => onCountryChange(e.target.value as CountryCode)}
-              className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm" dir={dir}>
+            <select id="donor-country" value={country} onChange={(e) => onCountryChange(e.target.value as CountryCode)}
+              aria-describedby="donor-country-help"
+              className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold" dir={dir}>
               {(Object.keys(COUNTRIES) as CountryCode[]).map((c) => (
                 <option key={c} value={c}>
                   {COUNTRIES[c].flag} {isAr ? COUNTRIES[c].name.ar : COUNTRIES[c].name.en}
                 </option>
               ))}
             </select>
-            <p className={`text-[11px] text-muted-foreground mt-1 ${arFont}`}>
+            <p id="donor-country-help" className={`text-[11px] text-muted-foreground mt-1 ${arFont}`}>
               {isAr
                 ? "الأمثلة والوصف أدناه ستُخصَّص لدولتك — غيّرها لعرض خيارات أخرى."
                 : "The examples and descriptions below are tailored to your country — change it to see other options."}
             </p>
           </div>
 
-          <div>
-            <Label className={`text-base mb-3 block ${arFont}`}>{t.payLabel}</Label>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-              {PAY_METHODS.map((m) => {
+          <fieldset className="border-0 p-0 m-0">
+            <legend id="pay-legend" className={`text-base mb-3 block font-medium ${arFont}`}>{t.payLabel}</legend>
+            <div role="radiogroup" aria-labelledby="pay-legend" aria-describedby="pay-note pay-details"
+              className="grid grid-cols-2 md:grid-cols-3 gap-2">
+              {PAY_METHODS.map((m, idx) => {
                 const countryInfo = COUNTRIES[country].methods[m.id];
                 const available = !!countryInfo || country === "OTHER";
+                const isChecked = payMethod === m.id;
+                const label = isAr ? m.ar : m.en;
+                const desc = countryInfo ? (isAr ? countryInfo.ar : countryInfo.en) : (isAr ? m.descAr : m.descEn);
+                const unavailable = !available;
+                const a11yLabel = unavailable
+                  ? `${label} — ${isAr ? "غير متاح في هذه الدولة" : "not available in this country"}`
+                  : `${label}. ${desc}`;
                 return (
                   <button type="button" key={m.id}
+                    role="radio"
+                    aria-checked={isChecked}
+                    aria-disabled={unavailable}
+                    aria-label={a11yLabel}
+                    aria-describedby={isChecked ? "pay-details" : undefined}
+                    tabIndex={isChecked ? 0 : (idx === 0 && !PAY_METHODS.some((x) => x.id === payMethod) ? 0 : -1)}
                     onClick={() => available && setPayMethod(m.id)}
-                    disabled={!available}
-                    title={!available ? (isAr ? "غير شائع في هذه الدولة" : "Not common in this country") : undefined}
-                    className={`flex flex-col items-start gap-1 px-3 py-3 rounded-xl border-2 text-sm transition text-start ${payMethod === m.id ? "border-gold bg-gold/10 text-primary" : "border-border hover:border-gold/50"} ${!available ? "opacity-40 cursor-not-allowed" : ""}`}>
+                    onKeyDown={(e) => {
+                      if (unavailable) return;
+                      const enabled = PAY_METHODS.filter((x) => !!COUNTRIES[country].methods[x.id] || country === "OTHER");
+                      const curIdx = enabled.findIndex((x) => x.id === payMethod);
+                      if (["ArrowRight", "ArrowDown"].includes(e.key)) {
+                        e.preventDefault();
+                        const next = enabled[(curIdx + 1 + enabled.length) % enabled.length];
+                        if (next) setPayMethod(next.id);
+                      } else if (["ArrowLeft", "ArrowUp"].includes(e.key)) {
+                        e.preventDefault();
+                        const prev = enabled[(curIdx - 1 + enabled.length) % enabled.length];
+                        if (prev) setPayMethod(prev.id);
+                      } else if (e.key === " " || e.key === "Enter") {
+                        e.preventDefault();
+                        setPayMethod(m.id);
+                      }
+                    }}
+                    title={unavailable ? (isAr ? "غير شائع في هذه الدولة" : "Not common in this country") : undefined}
+                    className={`flex flex-col items-start gap-1 px-3 py-3 rounded-xl border-2 text-sm transition text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${isChecked ? "border-gold bg-gold/10 text-primary" : "border-border hover:border-gold/50"} ${unavailable ? "opacity-40 cursor-not-allowed" : ""}`}>
                     <span className="flex items-center gap-2">
-                      <span className="text-lg">{m.icon}</span>
-                      <span className={`font-semibold ${arFont}`}>{isAr ? m.ar : m.en}</span>
+                      <span className="text-lg" aria-hidden="true">{m.icon}</span>
+                      <span className={`font-semibold ${arFont}`}>{label}</span>
+                      {unavailable && (
+                        <span className="sr-only">
+                          {isAr ? " (غير متاح)" : " (unavailable)"}
+                        </span>
+                      )}
                     </span>
-                    <span className={`text-[11px] leading-snug text-muted-foreground ${arFont}`}>
-                      {countryInfo ? (isAr ? countryInfo.ar : countryInfo.en) : (isAr ? m.descAr : m.descEn)}
+                    <span aria-hidden="true" className={`text-[11px] leading-snug text-muted-foreground ${arFont}`}>
+                      {desc}
                     </span>
                   </button>
                 );
@@ -902,49 +938,56 @@ function DonatePage() {
               if (!sel) return null;
               const countryInfo = COUNTRIES[country].methods[sel.id];
               const c = COUNTRIES[country];
+              const selName = isAr ? sel.ar : sel.en;
               return (
-                <div className="mt-3 rounded-xl border border-gold/30 bg-gold/5 p-3 space-y-2">
-                  <div className={`text-xs font-semibold text-primary ${arFont}`}>
-                    {sel.icon} {isAr ? sel.ar : sel.en}
-                  </div>
+                <section id="pay-details" aria-live="polite" aria-atomic="true"
+                  aria-label={isAr ? `تفاصيل: ${selName}` : `Details: ${selName}`}
+                  className="mt-3 rounded-xl border border-gold/30 bg-gold/5 p-3 space-y-2">
+                  <h3 id="pay-details-heading" className={`text-sm font-semibold text-primary ${arFont}`}>
+                    <span aria-hidden="true">{sel.icon} </span>{selName}
+                  </h3>
                   <p className={`text-xs text-muted-foreground leading-relaxed ${arFont}`}>
                     {isAr ? sel.descAr : sel.descEn}
                   </p>
                   {countryInfo ? (
-                    <div className={`text-[12px] leading-relaxed rounded-lg bg-background/50 border border-border/50 p-2 ${arFont}`}>
+                    <p className={`text-[12px] leading-relaxed rounded-lg bg-background/50 border border-border/50 p-2 ${arFont}`}>
                       <span className="font-semibold text-primary">
-                        {c.flag} {isAr ? c.name.ar : c.name.en}:
+                        <span aria-hidden="true">{c.flag} </span>
+                        <span className="sr-only">{isAr ? "في " : "In "}</span>
+                        {isAr ? c.name.ar : c.name.en}:
                       </span>{" "}
                       <span className="text-foreground/80">{isAr ? countryInfo.ar : countryInfo.en}</span>
-                    </div>
+                    </p>
                   ) : (
-                    <p className={`text-[11px] text-amber-600 ${arFont}`}>
+                    <p role="note" className={`text-[11px] text-amber-600 ${arFont}`}>
+                      <span aria-hidden="true">⚠️ </span>
                       {isAr
-                        ? `⚠️ ${sel.ar} غير شائع في ${c.name.ar}. جرّب بطاقة أو تحويل بنكي أو عملة رقمية.`
-                        : `⚠️ ${sel.en} is not common in ${c.name.en}. Try Card, Bank Transfer, or Crypto instead.`}
+                        ? `${sel.ar} غير شائع في ${c.name.ar}. جرّب بطاقة أو تحويل بنكي أو عملة رقمية.`
+                        : `${sel.en} is not common in ${c.name.en}. Try Card, Bank Transfer, or Crypto instead.`}
                     </p>
                   )}
 
                   <div className="mt-2 rounded-lg bg-background/60 border border-border/50 p-3">
-                    <div className={`text-[12px] font-semibold text-primary mb-2 flex items-center gap-2 ${arFont}`}>
-                      <span>📋</span>
+                    <h4 id="pay-howto-heading" className={`text-[12px] font-semibold text-primary mb-2 flex items-center gap-2 ${arFont}`}>
+                      <span aria-hidden="true">📋</span>
                       <span>{isAr ? "كيف تستخدم هذه الطريقة؟" : "How to use this method?"}</span>
-                    </div>
-                    <ol className={`text-[12px] leading-relaxed text-foreground/85 space-y-1 ${isAr ? "pr-5" : "pl-5"} list-decimal ${arFont}`}>
+                    </h4>
+                    <ol aria-labelledby="pay-howto-heading"
+                      className={`text-[12px] leading-relaxed text-foreground/85 space-y-1 ${isAr ? "pr-5" : "pl-5"} list-decimal ${arFont}`}>
                       {(isAr ? sel.stepsAr : sel.stepsEn).map((step, i) => (
                         <li key={i}>{step}</li>
                       ))}
                     </ol>
-                    <div className={`mt-2 text-[11px] rounded-md bg-gold/10 border border-gold/30 px-2 py-1.5 text-foreground/80 ${arFont}`}>
-                      <span className="font-semibold text-gold">{isAr ? "مثال جاهز:" : "Ready example:"} </span>
+                    <p className={`mt-2 text-[11px] rounded-md bg-gold/10 border border-gold/30 px-2 py-1.5 text-foreground/80 ${arFont}`}>
+                      <span className="font-semibold text-gold">{isAr ? "مثال جاهز: " : "Ready example: "}</span>
                       {isAr ? sel.sampleAr : sel.sampleEn}
-                    </div>
+                    </p>
                   </div>
-                </div>
+                </section>
               );
             })()}
-            <p className={`text-[11px] text-muted-foreground mt-2 ${arFont}`}>{t.payNote}</p>
-          </div>
+            <p id="pay-note" className={`text-[11px] text-muted-foreground mt-2 ${arFont}`}>{t.payNote}</p>
+          </fieldset>
 
           <input type="text" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off"
             className="hidden" aria-hidden="true" />
