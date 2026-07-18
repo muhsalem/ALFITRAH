@@ -265,6 +265,7 @@ function DonatePage() {
   const [type, setType] = useState<DonationType>("sadaqah_jariyah");
   const [amount, setAmount] = useState<number>(50);
   const [currency, setCurrency] = useState<Currency>("USD");
+  const [currencyAuto, setCurrencyAuto] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [purpose, setPurpose] = useState("");
@@ -273,11 +274,38 @@ function DonatePage() {
   const [loading, setLoading] = useState(false);
   const [receipt, setReceipt] = useState<{ number: string; amount: number; currency: string; type: DonationType; name: string; pay: PayMethod; date: string } | null>(null);
 
+  // Auto-detect currency on first mount (respect user override in localStorage)
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("bayyinah:currency") as Currency | null;
+      if (saved && CURRENCIES.includes(saved)) { setCurrency(saved); return; }
+      const detected = detectCurrency(lang);
+      setCurrency(detected);
+      setCurrencyAuto(true);
+      const p = PRESETS[detected]?.[2] ?? 50;
+      setAmount(p);
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const t = T[lang];
   const isAr = lang === "ar";
   const dir = isAr ? "rtl" : "ltr";
   const arFont = isAr ? "font-arabic" : "";
-  const presets = [10, 25, 50, 100, 500, 1000];
+  const presets = PRESETS[currency] ?? [10, 25, 50, 100, 500, 1000];
+
+  const onCurrencyChange = (c: Currency) => {
+    setCurrency(c);
+    setCurrencyAuto(false);
+    try { localStorage.setItem("bayyinah:currency", c); } catch {}
+    // Rescale amount from previous currency to a sensible preset near equivalent
+    const equiv = convert(amount, currency, c);
+    const nearest = (PRESETS[c] ?? [equiv]).reduce((best, p) => Math.abs(p - equiv) < Math.abs(best - equiv) ? p : best, (PRESETS[c] ?? [equiv])[0]);
+    setAmount(nearest);
+  };
+
+  // Approximate equivalents to display (skip the selected currency)
+  const equivalents = (["USD", "EUR", "SAR"] as Currency[]).filter((c) => c !== currency).slice(0, 2);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
