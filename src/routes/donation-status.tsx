@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { lookupDonation, type DonationStatus } from "@/lib/donation-status.functions";
 import { notifyDonationStatus, manageDonationNotifications, listDonationNotificationLogs, type DonationNotificationLog } from "@/lib/donation.functions";
 import { generateImpactDraft } from "@/lib/impact-draft.functions";
-import { toE164, phoneErrorMessage } from "@/lib/phone";
+import { toE164, phoneErrorMessage, phoneExample, phoneHint } from "@/lib/phone";
 import {
   CheckCircle2,
   Clock,
