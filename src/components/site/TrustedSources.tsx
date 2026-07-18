@@ -231,6 +231,35 @@ export function TrustedSources({ lang = "ar", compact = false }: { lang?: Lang; 
   const t = T[lang];
   const [active, setActive] = useState<Source | null>(null);
   const [copied, setCopied] = useState(false);
+  const [statuses, setStatuses] = useState<Record<string, LinkStatus>>({});
+  const checkLinkFn = useServerFn(checkLink);
+
+  const runCheck = async (url: string) => {
+    if (!/^https?:\/\//i.test(url)) {
+      setStatuses((prev) => ({ ...prev, [url]: { state: "ok" } }));
+      return;
+    }
+    setStatuses((prev) => ({ ...prev, [url]: { state: "checking" } }));
+    try {
+      const res = await checkLinkFn({ data: { url } });
+      setStatuses((prev) => ({
+        ...prev,
+        [url]: res.ok
+          ? { state: "ok", code: res.status }
+          : { state: "broken", code: res.status, error: (res as { error?: string }).error },
+      }));
+    } catch (err) {
+      setStatuses((prev) => ({
+        ...prev,
+        [url]: { state: "broken", error: err instanceof Error ? err.message : "unknown" },
+      }));
+    }
+  };
+
+  useEffect(() => {
+    SOURCES.forEach((s) => runCheck(s.url));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleCopy = async () => {
     if (!active) return;
@@ -244,6 +273,7 @@ export function TrustedSources({ lang = "ar", compact = false }: { lang?: Lang; 
   };
 
   const activeIsExternal = active ? /^https?:\/\//i.test(active.url) : false;
+  const activeStatus = active ? statuses[active.url] : undefined;
 
   return (
     <section
