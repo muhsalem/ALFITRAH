@@ -854,8 +854,15 @@ function DonatePage() {
               <Button onClick={downloadReceiptPdf} disabled={pdfLoading} variant="outline" className="border-gold text-gold hover:bg-gold/10">
                 {pdfLoading ? t.pdfBuilding : `⬇ ${t.downloadPdf}`}
               </Button>
+              <a
+                href={`/donation-status?ref=${encodeURIComponent(receipt.number)}&lang=${lang}`}
+                className="inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-semibold border border-primary text-primary hover:bg-primary/5 transition-colors"
+              >
+                {isAr ? "📍 تتبّع حالة تبرّعك" : "📍 Track your donation status"}
+              </a>
               <Button onClick={() => setReceipt(null)} className="bg-gold-gradient text-white">{t.again}</Button>
             </div>
+
           </div>
         </section>
       </main>
