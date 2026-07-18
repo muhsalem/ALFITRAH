@@ -897,6 +897,7 @@ function NotificationPrefs({
   const [verifyEmail, setVerifyEmail] = useState(email);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
+  const [consent, setConsent] = useState(false);
 
   const enabled = channel !== "none" && !!phoneMasked;
 
@@ -922,6 +923,13 @@ function NotificationPrefs({
         errEmail: "البريد لا يطابق البريد المرتبط بالتبرّع.",
         errInput: "أدخل رقمًا صحيحًا بصيغة دولية واختر قناة.",
         errGeneric: "تعذّر إتمام الطلب. حاول لاحقًا.",
+        errConsent: "يرجى الموافقة على سياسة الخصوصية قبل تفعيل الإشعارات.",
+        privacyTitle: "خصوصية بياناتك",
+        privacyBody:
+          "نستخدم رقم هاتفك فقط لإرسال تحديثات حالة هذا التبرّع عبر SMS أو واتساب. لا نشارك الرقم مع طرف ثالث لأغراض تسويقية، وقد يمرّ عبر مزوّد الرسائل (مثل Twilio) لغرض التسليم فقط. يمكنك تعديل القناة أو إلغاء الاشتراك في أي وقت من هذه الصفحة. قد يُطبَّق سعر رسائل قياسي من مشغّلك.",
+        privacyLink: "اقرأ سياسة الخصوصية الكاملة",
+        consentLabel:
+          "أوافق على معالجة رقم هاتفي وبريدي لإرسال إشعارات حالة هذا التبرّع فقط، وأؤكّد أنني قرأت سياسة الخصوصية.",
       }
     : {
         heading: "Donation status notifications",
@@ -944,12 +952,23 @@ function NotificationPrefs({
         errEmail: "Email does not match the one linked to this donation.",
         errInput: "Enter a valid international phone number and pick a channel.",
         errGeneric: "Couldn't process the request. Please try later.",
+        errConsent: "Please accept the privacy policy before enabling notifications.",
+        privacyTitle: "Your data privacy",
+        privacyBody:
+          "We use your phone number only to send status updates for this donation via SMS or WhatsApp. We do not share it with third parties for marketing; it may pass through our messaging provider (e.g. Twilio) solely to deliver the message. You can change the channel or unsubscribe at any time from this page. Standard carrier message rates may apply.",
+        privacyLink: "Read the full privacy policy",
+        consentLabel:
+          "I agree to the processing of my phone number and email solely to send notifications about this donation, and I confirm I have read the privacy policy.",
       };
 
   async function submit(action: "update" | "unsubscribe") {
     if (action === "unsubscribe" && !confirm(t.unsubConfirm)) return;
     let phoneToSend = "";
     if (action === "update") {
+      if (!consent) {
+        setMsg({ kind: "err", text: t.errConsent });
+        return;
+      }
       const c = toE164(phone);
       if (!c.ok) {
         const em = phoneErrorMessage(c.code, isAr ? "ar" : "en");
@@ -1160,11 +1179,32 @@ function NotificationPrefs({
               </p>
             )}
           </fieldset>
+          <div className="rounded-lg border border-gold/30 bg-gold/5 p-3 space-y-2">
+            <div className={`text-sm font-semibold text-primary ${arFont}`}>{t.privacyTitle}</div>
+            <p className={`text-xs leading-relaxed text-foreground/80 ${arFont}`}>{t.privacyBody}</p>
+            <a
+              href="/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-block text-xs font-semibold text-gold underline underline-offset-2 ${arFont}`}
+            >
+              {t.privacyLink} ↗
+            </a>
+            <label className="flex items-start gap-2 pt-1 cursor-pointer">
+              <input
+                type="checkbox"
+                className="mt-0.5 accent-[hsl(var(--gold))]"
+                checked={consent}
+                onChange={(e) => setConsent(e.target.checked)}
+              />
+              <span className={`text-xs text-foreground/90 ${arFont}`}>{t.consentLabel}</span>
+            </label>
+          </div>
           <div className="flex flex-wrap gap-2 pt-1">
             <button
               type="button"
               onClick={() => submit("update")}
-              disabled={saving || !phone.trim() || !!phoneError || stages.length === 0}
+              disabled={saving || !phone.trim() || !!phoneError || stages.length === 0 || !consent}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-gradient text-white text-sm font-semibold disabled:opacity-60"
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
