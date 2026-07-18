@@ -1,4 +1,14 @@
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
+import { useState } from "react";
+import { ArrowLeft, ArrowRight, ExternalLink, Quote, Target, FileText } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 type Lang = "ar" | "en";
 
@@ -10,6 +20,9 @@ type Source = {
   desc: { ar: string; en: string };
   tag: { ar: string; en: string };
   type: SourceType;
+  summary: { ar: string; en: string };
+  scope: { ar: string[]; en: string[] };
+  citation: { ar: string; en: string };
 };
 
 const SOURCES: Source[] = [
@@ -22,6 +35,26 @@ const SOURCES: Source[] = [
     },
     tag: { ar: "مكتبة عالميّة", en: "Global library" },
     type: "global",
+    summary: {
+      ar: "منصّة تشرف عليها هيئات علميّة سعوديّة؛ تُوفّر آلاف الموادّ المُدقّقة بأكثر من 100 لغة، مع ترجمات معاني القرآن والسيرة والفقه المُيسّر.",
+      en: "Overseen by Saudi scholarly bodies; thousands of vetted resources in 100+ languages, including Qur'an translations, seerah, and simplified fiqh.",
+    },
+    scope: {
+      ar: [
+        "ترجمات معاني القرآن وتفاسير مُيسّرة",
+        "مقارنة الأديان وشُبهات غير المسلمين",
+        "كتب المسلم الجديد بلغته الأمّ",
+      ],
+      en: [
+        "Qur'an translations and simplified tafsir",
+        "Comparative religion and non-Muslim doubts",
+        "New-Muslim starter books in native languages",
+      ],
+    },
+    citation: {
+      ar: "IslamHouse.com — مكتبة دار الإسلام الرقميّة (تاريخ الوصول محفوظ في ذيل كلّ مادّة).",
+      en: "IslamHouse.com — Digital library of Dar-us-Salam (access date preserved on each item).",
+    },
   },
   {
     name: { ar: "منصّة البيّنة — Byenah", en: "Byenah — Al-Bayyinah (Kuwait)" },
@@ -32,6 +65,26 @@ const SOURCES: Source[] = [
     },
     tag: { ar: "شريك موثوق", en: "Trusted partner" },
     type: "partner",
+    summary: {
+      ar: "منصّة معاصرة تُقدّم الإسلام بأسلوب قصصيّ تفاعليّ لغير المسلمين، مع مسارات موجّهة لكلّ خلفيّة دينيّة.",
+      en: "A modern platform introducing Islam through interactive storytelling, with tailored tracks for each religious background.",
+    },
+    scope: {
+      ar: [
+        "الانطباع الأوّل عن الإسلام لغير المسلمين",
+        "مسارات موجّهة (مسيحيّ / لا دينيّ / …)",
+        "استشارة دعويّة مباشرة",
+      ],
+      en: [
+        "First impression of Islam for non-Muslims",
+        "Guided paths (Christian / atheist / …)",
+        "Direct one-to-one dawah counseling",
+      ],
+    },
+    citation: {
+      ar: "Byenah.com — منصّة البيّنة، لجنة التعريف بالإسلام، الكويت.",
+      en: "Byenah.com — Al-Bayyinah platform, Committee for the Introduction of Islam, Kuwait.",
+    },
   },
   {
     name: { ar: "لجنة التعريف بالإسلام — EDC", en: "Committee for the Introduction of Islam (EDC)" },
@@ -42,6 +95,26 @@ const SOURCES: Source[] = [
     },
     tag: { ar: "مؤسّسة رسميّة", en: "Official body" },
     type: "official",
+    summary: {
+      ar: "أعرق لجنة دعويّة رسميّة في الخليج، بسجلٍّ يزيد على 40 سنة من الاحتضان المؤسّسي للمسلمين الجدد وبرامج التعريف الميدانيّة.",
+      en: "The Gulf's most established official dawah committee, with 40+ years of institutional support for new Muslims and field programs.",
+    },
+    scope: {
+      ar: [
+        "احتضان المسلم الجديد وتأهيله عمليًّا",
+        "برامج تعريف رسميّة معتمدة",
+        "إحصائيّات وتقارير موثّقة",
+      ],
+      en: [
+        "Practical onboarding of new Muslims",
+        "Accredited official introduction programs",
+        "Documented statistics and reports",
+      ],
+    },
+    citation: {
+      ar: "لجنة التعريف بالإسلام — الكويت، edc.org.kw، تأسّست 1985م.",
+      en: "Committee for the Introduction of Islam — Kuwait, edc.org.kw, established 1985.",
+    },
   },
   {
     name: { ar: "مؤسّسة أصول — Osoul Store", en: "Osoul Global Foundation" },
@@ -52,6 +125,26 @@ const SOURCES: Source[] = [
     },
     tag: { ar: "مكتبة مناهج", en: "Textbook library" },
     type: "curriculum",
+    summary: {
+      ar: "مؤسّسة عالميّة متخصّصة في المناهج والمقرّرات المطبوعة للتعريف بالإسلام، بتحرير علميّ وتصميم احترافيّ يصلح للفصول الدراسيّة.",
+      en: "A global foundation specialized in printed introduction-to-Islam curricula, with scholarly editing and classroom-ready design.",
+    },
+    scope: {
+      ar: [
+        "مناهج منظّمة للمسلم الجديد",
+        "كتب هدايا مطبوعة للمراكز الإسلاميّة",
+        "مقرّرات دراسيّة للأطفال والكبار",
+      ],
+      en: [
+        "Structured curricula for new Muslims",
+        "Printed gift books for Islamic centers",
+        "Study curricula for children and adults",
+      ],
+    },
+    citation: {
+      ar: "Osoul Global Foundation — osoulstore.com، قائمة المقرّرات المعتمدة.",
+      en: "Osoul Global Foundation — osoulstore.com, accredited textbook list.",
+    },
   },
 ];
 
@@ -67,17 +160,31 @@ const T = {
     eyebrow: "مصادر موثوقة",
     title: "شركاؤنا في الدعوة",
     lead: "لا نعمل وحدنا — نُحيلك إلى أعرق المؤسّسات الدعويّة الموثوقة لتجد كلّ ما تحتاج بلغتك.",
-    domain: "النطاق",
     internal: "محتوى داخليّ",
     external: "رابط خارجيّ",
+    summary: "ملخّص المصدر",
+    scope: "نطاق الاستخدام المقترح",
+    citation: "التوثيق والاقتباس",
+    visit: "زُر المصدر",
+    visitExternal: "فتح في نافذة جديدة",
+    close: "إغلاق",
+    copy: "نسخ الاقتباس",
+    copied: "تم النسخ",
   },
   en: {
     eyebrow: "TRUSTED SOURCES",
     title: "Our dawah partners",
     lead: "We don't work alone. We point you to the most trusted dawah institutions so you find everything you need in your language.",
-    domain: "Source",
     internal: "Internal page",
     external: "External link",
+    summary: "Source summary",
+    scope: "Suggested use",
+    citation: "Citation",
+    visit: "Visit source",
+    visitExternal: "Open in new tab",
+    close: "Close",
+    copy: "Copy citation",
+    copied: "Copied",
   },
 } as const;
 
@@ -93,6 +200,21 @@ function hostOf(url: string): string {
 export function TrustedSources({ lang = "ar", compact = false }: { lang?: Lang; compact?: boolean }) {
   const isAr = lang === "ar";
   const t = T[lang];
+  const [active, setActive] = useState<Source | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    if (!active) return;
+    try {
+      await navigator.clipboard.writeText(active.citation[lang]);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      /* no-op */
+    }
+  };
+
+  const activeIsExternal = active ? /^https?:\/\//i.test(active.url) : false;
 
   return (
     <section
@@ -124,13 +246,12 @@ export function TrustedSources({ lang = "ar", compact = false }: { lang?: Lang; 
               : "bg-emerald/10 text-emerald border-emerald/25";
 
             return (
-              <a
+              <button
                 key={s.url}
-                href={s.url}
-                target={isExternal ? "_blank" : undefined}
-                rel={isExternal ? "noopener noreferrer" : undefined}
-                aria-label={`${s.name[lang]} — ${badgeLabel}`}
-                className="group relative flex flex-col rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-elegant"
+                type="button"
+                onClick={() => setActive(s)}
+                aria-label={`${s.name[lang]} — ${t.summary}`}
+                className="group relative flex flex-col text-start rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-elegant focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
               >
                 <div className="flex justify-between items-start mb-4 gap-2">
                   <span
@@ -162,11 +283,99 @@ export function TrustedSources({ lang = "ar", compact = false }: { lang?: Lang; 
                     <span>{badgeLabel}</span>
                   </span>
                 </div>
-              </a>
+              </button>
             );
           })}
         </div>
       </div>
+
+      <Dialog open={!!active} onOpenChange={(o) => !o && setActive(null)}>
+        <DialogContent
+          dir={isAr ? "rtl" : "ltr"}
+          className="max-w-lg"
+        >
+          {active && (
+            <>
+              <DialogHeader>
+                <div className="flex items-center gap-2 mb-2">
+                  <span
+                    className={`px-2.5 py-1 text-[11px] font-semibold rounded-full border ${TAG_STYLES[active.type]} ${isAr ? "font-arabic" : "font-display tracking-wide"}`}
+                  >
+                    {active.tag[lang]}
+                  </span>
+                  <span className="text-xs text-foreground/50" dir="ltr">
+                    {hostOf(active.url)}
+                  </span>
+                </div>
+                <DialogTitle className={`${isAr ? "font-arabic text-start" : "font-display"} text-xl text-primary`}>
+                  {active.name[lang]}
+                </DialogTitle>
+                <DialogDescription className={`${isAr ? "font-arabic text-start" : ""} leading-relaxed`}>
+                  {active.summary[lang]}
+                </DialogDescription>
+              </DialogHeader>
+
+              <div className="space-y-5 py-2">
+                <div>
+                  <div className={`flex items-center gap-2 mb-2 text-sm font-semibold text-primary ${isAr ? "font-arabic" : "font-display"}`}>
+                    <Target className="w-4 h-4 text-gold" />
+                    {t.scope}
+                  </div>
+                  <ul className={`space-y-1.5 text-sm text-foreground/80 ${isAr ? "font-arabic" : ""}`}>
+                    {active.scope[lang].map((item) => (
+                      <li key={item} className="flex gap-2">
+                        <span className="mt-2 w-1 h-1 rounded-full bg-gold shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <div className={`flex items-center gap-2 mb-2 text-sm font-semibold text-primary ${isAr ? "font-arabic" : "font-display"}`}>
+                    <Quote className="w-4 h-4 text-gold" />
+                    {t.citation}
+                  </div>
+                  <div className={`rounded-lg border border-border bg-muted/40 p-3 text-sm text-foreground/80 leading-relaxed ${isAr ? "font-arabic" : ""}`}>
+                    {active.citation[lang]}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className={`mt-2 inline-flex items-center gap-1.5 text-xs text-gold hover:underline ${isAr ? "font-arabic" : ""}`}
+                  >
+                    <FileText className="w-3 h-3" />
+                    {copied ? t.copied : t.copy}
+                  </button>
+                </div>
+              </div>
+
+              <DialogFooter className="gap-2 sm:gap-2">
+                <Button
+                  variant="outline"
+                  onClick={() => setActive(null)}
+                  className={isAr ? "font-arabic" : ""}
+                >
+                  {t.close}
+                </Button>
+                <Button
+                  asChild
+                  className={`bg-gold-gradient text-white hover:opacity-90 ${isAr ? "font-arabic" : ""}`}
+                >
+                  <a
+                    href={active.url}
+                    target={activeIsExternal ? "_blank" : undefined}
+                    rel={activeIsExternal ? "noopener noreferrer" : undefined}
+                  >
+                    <ExternalLink className="w-4 h-4 mx-1" />
+                    {activeIsExternal ? t.visitExternal : t.visit}
+                  </a>
+                </Button>
+              </DialogFooter>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
