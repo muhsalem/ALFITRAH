@@ -557,8 +557,32 @@ function DonatePage() {
       const p = PRESETS[detected]?.[2] ?? 50;
       setAmount(p);
     } catch {}
+    try {
+      const savedCountry = localStorage.getItem("bayyinah:country") as CountryCode | null;
+      if (savedCountry && COUNTRIES[savedCountry]) setCountry(savedCountry);
+      else setCountry(detectCountry());
+    } catch {}
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const onCountryChange = (c: CountryCode) => {
+    setCountry(c);
+    try { localStorage.setItem("bayyinah:country", c); } catch {}
+    // If the currently-picked payment method isn't available in this country, fall back to card.
+    const methods = COUNTRIES[c].methods;
+    if (!methods[payMethod]) {
+      const first = (Object.keys(methods) as PayMethod[])[0];
+      if (first) setPayMethod(first);
+    }
+    // Also snap currency to the country's local currency (unless user manually overrode already)
+    const cur = COUNTRIES[c].currency;
+    if (cur && CURRENCIES.includes(cur)) {
+      setCurrency(cur);
+      setCurrencyAuto(true);
+      const p = PRESETS[cur]?.[2];
+      if (p) setAmount(p);
+    }
+  };
 
   const t = T[lang];
   const isAr = lang === "ar";
