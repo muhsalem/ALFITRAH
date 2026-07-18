@@ -25,7 +25,8 @@ import {
   Users,
   HeartHandshake,
   RefreshCw,
-
+  FileText,
+  Copy,
 } from "lucide-react";
 
 
