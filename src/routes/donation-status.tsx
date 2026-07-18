@@ -1137,7 +1137,7 @@ function NotificationPrefs({
       };
 
   async function submit(action: "update" | "unsubscribe") {
-    if (action === "unsubscribe" && !confirm(t.unsubConfirm)) return;
+    // Unsubscribe is now gated by an AlertDialog (see JSX below); no browser confirm().
     let phoneToSend = "";
     if (action === "update") {
       if (!consent) {
