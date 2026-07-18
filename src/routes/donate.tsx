@@ -772,32 +772,74 @@ function DonatePage() {
           </div>
 
           <div>
+            <Label className={`text-base mb-2 block ${arFont}`}>
+              {isAr ? "دولتك (لعرض طرق الدفع الملائمة)" : "Your country (to show relevant payment methods)"}
+            </Label>
+            <select value={country} onChange={(e) => onCountryChange(e.target.value as CountryCode)}
+              className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm" dir={dir}>
+              {(Object.keys(COUNTRIES) as CountryCode[]).map((c) => (
+                <option key={c} value={c}>
+                  {COUNTRIES[c].flag} {isAr ? COUNTRIES[c].name.ar : COUNTRIES[c].name.en}
+                </option>
+              ))}
+            </select>
+            <p className={`text-[11px] text-muted-foreground mt-1 ${arFont}`}>
+              {isAr
+                ? "الأمثلة والوصف أدناه ستُخصَّص لدولتك — غيّرها لعرض خيارات أخرى."
+                : "The examples and descriptions below are tailored to your country — change it to see other options."}
+            </p>
+          </div>
+
+          <div>
             <Label className={`text-base mb-3 block ${arFont}`}>{t.payLabel}</Label>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-              {PAY_METHODS.map((m) => (
-                <button type="button" key={m.id} onClick={() => setPayMethod(m.id)}
-                  className={`flex flex-col items-start gap-1 px-3 py-3 rounded-xl border-2 text-sm transition text-start ${payMethod === m.id ? "border-gold bg-gold/10 text-primary" : "border-border hover:border-gold/50"}`}>
-                  <span className="flex items-center gap-2">
-                    <span className="text-lg">{m.icon}</span>
-                    <span className={`font-semibold ${arFont}`}>{isAr ? m.ar : m.en}</span>
-                  </span>
-                  <span className={`text-[11px] leading-snug text-muted-foreground ${arFont}`}>{isAr ? m.descAr : m.descEn}</span>
-                </button>
-              ))}
+              {PAY_METHODS.map((m) => {
+                const countryInfo = COUNTRIES[country].methods[m.id];
+                const available = !!countryInfo || country === "OTHER";
+                return (
+                  <button type="button" key={m.id}
+                    onClick={() => available && setPayMethod(m.id)}
+                    disabled={!available}
+                    title={!available ? (isAr ? "غير شائع في هذه الدولة" : "Not common in this country") : undefined}
+                    className={`flex flex-col items-start gap-1 px-3 py-3 rounded-xl border-2 text-sm transition text-start ${payMethod === m.id ? "border-gold bg-gold/10 text-primary" : "border-border hover:border-gold/50"} ${!available ? "opacity-40 cursor-not-allowed" : ""}`}>
+                    <span className="flex items-center gap-2">
+                      <span className="text-lg">{m.icon}</span>
+                      <span className={`font-semibold ${arFont}`}>{isAr ? m.ar : m.en}</span>
+                    </span>
+                    <span className={`text-[11px] leading-snug text-muted-foreground ${arFont}`}>
+                      {countryInfo ? (isAr ? countryInfo.ar : countryInfo.en) : (isAr ? m.descAr : m.descEn)}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
             {(() => {
               const sel = PAY_METHODS.find((p) => p.id === payMethod);
               if (!sel) return null;
+              const countryInfo = COUNTRIES[country].methods[sel.id];
+              const c = COUNTRIES[country];
               return (
-                <div className="mt-3 rounded-xl border border-gold/30 bg-gold/5 p-3 space-y-1">
+                <div className="mt-3 rounded-xl border border-gold/30 bg-gold/5 p-3 space-y-2">
                   <div className={`text-xs font-semibold text-primary ${arFont}`}>
                     {sel.icon} {isAr ? sel.ar : sel.en}
                   </div>
-                  <p className={`text-xs text-muted-foreground leading-relaxed ${arFont}`}>{isAr ? sel.descAr : sel.descEn}</p>
-                  <p className="text-[11px] text-muted-foreground" dir="ltr">
-                    <span className={`font-semibold ${arFont}`} dir={isAr ? "rtl" : "ltr"}>{isAr ? "أمثلة الدول: " : "Country examples: "}</span>
-                    {isAr ? sel.examplesAr : sel.examplesEn}
+                  <p className={`text-xs text-muted-foreground leading-relaxed ${arFont}`}>
+                    {isAr ? sel.descAr : sel.descEn}
                   </p>
+                  {countryInfo ? (
+                    <div className={`text-[12px] leading-relaxed rounded-lg bg-background/50 border border-border/50 p-2 ${arFont}`}>
+                      <span className="font-semibold text-primary">
+                        {c.flag} {isAr ? c.name.ar : c.name.en}:
+                      </span>{" "}
+                      <span className="text-foreground/80">{isAr ? countryInfo.ar : countryInfo.en}</span>
+                    </div>
+                  ) : (
+                    <p className={`text-[11px] text-amber-600 ${arFont}`}>
+                      {isAr
+                        ? `⚠️ ${sel.ar} غير شائع في ${c.name.ar}. جرّب بطاقة أو تحويل بنكي أو عملة رقمية.`
+                        : `⚠️ ${sel.en} is not common in ${c.name.en}. Try Card, Bank Transfer, or Crypto instead.`}
+                    </p>
+                  )}
                 </div>
               );
             })()}
