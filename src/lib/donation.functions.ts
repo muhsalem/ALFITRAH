@@ -190,8 +190,15 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
       return { ok: true as const, action: "unsubscribed" as const };
     }
 
-    // action === "update": require phone + valid channel
+    // action === "update": require phone + valid channel + at least one stage
     if (!data.phone || data.notify_channel === "none") {
+      return { ok: false as const, reason: "invalid_input" as const };
+    }
+    const stages = Array.from(new Set(data.notify_stages)).filter(
+      (s): s is "pending" | "confirmed" | "allocated" | "impact_reported" =>
+        ["pending", "confirmed", "allocated", "impact_reported"].includes(s),
+    );
+    if (stages.length === 0) {
       return { ok: false as const, reason: "invalid_input" as const };
     }
     const { error: upErr } = await supabaseAdmin
@@ -199,6 +206,7 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
       .update({
         donor_phone: String(data.phone),
         notify_channel: data.notify_channel,
+        notify_stages: stages,
         last_notified_status: null, // allow next status to notify again
       })
       .eq("receipt_number", row.receipt_number);
