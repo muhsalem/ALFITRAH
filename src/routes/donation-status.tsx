@@ -575,8 +575,8 @@ function DonationStatusPage() {
               </p>
             </div>
 
-            {donation.status === "impact_reported" && (
-              <ImpactPreview donation={donation} isAr={isAr} arFont={arFont} />
+            {(donation.status === "allocated" || donation.status === "impact_reported") && (
+              <ImpactPreview donation={donation} isAr={isAr} arFont={arFont} email={email} />
             )}
 
 
