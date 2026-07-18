@@ -849,3 +849,255 @@ function estimateUsd(amount: number, currency: string): number {
 }
 
 
+
+function NotificationPrefs({
+  receipt,
+  email,
+  emailOnFile,
+  channel,
+  phoneMasked,
+  isAr,
+  arFont,
+  onChanged,
+}: {
+  receipt: string;
+  email: string;
+  emailOnFile: boolean;
+  channel: "none" | "sms" | "whatsapp";
+  phoneMasked: string | null;
+  isAr: boolean;
+  arFont: string;
+  onChanged: () => void;
+}) {
+  const manage = useServerFn(manageDonationNotifications);
+  const [open, setOpen] = useState(false);
+  const [phone, setPhone] = useState("");
+  const [ch, setCh] = useState<"sms" | "whatsapp">(channel === "sms" ? "sms" : "whatsapp");
+  const [verifyEmail, setVerifyEmail] = useState(email);
+  const [saving, setSaving] = useState(false);
+  const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
+
+  const enabled = channel !== "none" && !!phoneMasked;
+
+  const t = isAr
+    ? {
+        heading: "إشعارات حالة التبرّع",
+        subOn: "الإشعارات مُفعّلة على",
+        subOff: "الإشعارات غير مُفعّلة.",
+        via: "عبر",
+        sms: "SMS",
+        wa: "WhatsApp",
+        manage: "إدارة الرقم والقناة",
+        cancel: "إغلاق",
+        phone: "رقم الهاتف (بصيغة دولية)",
+        channel: "قناة التحديث",
+        emailVerify: "بريدك الإلكتروني (للتحقّق)",
+        emailHint: "أدخل نفس البريد المستخدم عند التبرّع لتأكيد ملكيّتك للطلب.",
+        save: "حفظ التغييرات",
+        unsub: "إلغاء اشتراك الإشعارات",
+        unsubConfirm: "هل تريد إيقاف كل إشعارات هذا التبرّع؟ يمكنك إعادة تفعيلها لاحقًا.",
+        okUpdated: "تم تحديث بيانات الإشعارات.",
+        okUnsub: "تم إلغاء اشتراك الإشعارات لهذا التبرّع.",
+        errEmail: "البريد لا يطابق البريد المرتبط بالتبرّع.",
+        errInput: "أدخل رقمًا صحيحًا بصيغة دولية واختر قناة.",
+        errGeneric: "تعذّر إتمام الطلب. حاول لاحقًا.",
+      }
+    : {
+        heading: "Donation status notifications",
+        subOn: "Notifications enabled on",
+        subOff: "Notifications are not enabled.",
+        via: "via",
+        sms: "SMS",
+        wa: "WhatsApp",
+        manage: "Manage phone & channel",
+        cancel: "Close",
+        phone: "Phone number (international format)",
+        channel: "Update channel",
+        emailVerify: "Your email (for verification)",
+        emailHint: "Enter the same email used when donating to confirm ownership of this record.",
+        save: "Save changes",
+        unsub: "Unsubscribe from notifications",
+        unsubConfirm: "Turn off all notifications for this donation? You can re-enable later.",
+        okUpdated: "Notification preferences updated.",
+        okUnsub: "Notifications unsubscribed for this donation.",
+        errEmail: "Email does not match the one linked to this donation.",
+        errInput: "Enter a valid international phone number and pick a channel.",
+        errGeneric: "Couldn't process the request. Please try later.",
+      };
+
+  async function submit(action: "update" | "unsubscribe") {
+    if (action === "unsubscribe" && !confirm(t.unsubConfirm)) return;
+    setSaving(true);
+    setMsg(null);
+    try {
+      const res = await manage({
+        data: {
+          receipt_number: receipt,
+          email: verifyEmail,
+          action,
+          phone: action === "update" ? phone : "",
+          notify_channel: action === "update" ? ch : "none",
+        },
+      });
+      if (!res.ok) {
+        const reason = (res as { reason?: string }).reason;
+        const txt =
+          reason === "email_mismatch"
+            ? t.errEmail
+            : reason === "invalid_input"
+              ? t.errInput
+              : t.errGeneric;
+        setMsg({ kind: "err", text: txt });
+      } else {
+        setMsg({
+          kind: "ok",
+          text: (res as { action?: string }).action === "unsubscribed" ? t.okUnsub : t.okUpdated,
+        });
+        if ((res as { action?: string }).action === "updated") {
+          setPhone("");
+        }
+        onChanged();
+        if ((res as { action?: string }).action === "unsubscribed") setOpen(false);
+      }
+    } catch (e) {
+      console.error(e);
+      setMsg({ kind: "err", text: t.errGeneric });
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <div className="bg-card rounded-2xl border border-gold/30 p-6 md:p-8">
+      <div className="flex items-start justify-between flex-wrap gap-3 mb-3">
+        <div>
+          <h2 className={`text-lg font-bold text-primary flex items-center gap-2 ${arFont}`}>
+            <Mail className="w-5 h-5 text-gold" aria-hidden="true" />
+            {t.heading}
+          </h2>
+          <p className={`text-sm text-foreground/70 mt-1 ${arFont}`}>
+            {enabled ? (
+              <>
+                {t.subOn} <span dir="ltr" className="font-mono text-primary">{phoneMasked}</span>{" "}
+                {t.via}{" "}
+                <span className="font-semibold text-primary">
+                  {channel === "sms" ? t.sms : t.wa}
+                </span>
+              </>
+            ) : (
+              t.subOff
+            )}
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => { setOpen((v) => !v); setMsg(null); }}
+            className="text-sm px-3 py-1.5 rounded-full border border-gold text-gold hover:bg-gold/10"
+          >
+            <span className={arFont}>{open ? t.cancel : t.manage}</span>
+          </button>
+          {enabled && !open && (
+            <button
+              type="button"
+              onClick={() => submit("unsubscribe")}
+              disabled={saving}
+              className="text-sm px-3 py-1.5 rounded-full border border-destructive/40 text-destructive hover:bg-destructive/10 disabled:opacity-60"
+            >
+              <span className={arFont}>{t.unsub}</span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {msg && (
+        <div
+          role="status"
+          className={`text-sm rounded-lg px-3 py-2 mb-3 ${arFont} ${
+            msg.kind === "ok"
+              ? "bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300"
+              : "bg-destructive/10 border border-destructive/30 text-destructive"
+          }`}
+        >
+          {msg.text}
+        </div>
+      )}
+
+      {open && (
+        <div className="space-y-3 pt-2 border-t border-border/60">
+          {emailOnFile && (
+            <div>
+              <label className={`text-sm font-semibold text-primary mb-1 block ${arFont}`} htmlFor="np-email">
+                {t.emailVerify}
+              </label>
+              <input
+                id="np-email"
+                type="email"
+                dir="ltr"
+                value={verifyEmail}
+                onChange={(e) => setVerifyEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full rounded-lg border border-border bg-background px-3 py-2 focus-visible:ring-2 focus-visible:ring-gold outline-none"
+              />
+              <p className={`text-xs text-muted-foreground mt-1 ${arFont}`}>{t.emailHint}</p>
+            </div>
+          )}
+          <div>
+            <label className={`text-sm font-semibold text-primary mb-1 block ${arFont}`} htmlFor="np-phone">
+              {t.phone}
+            </label>
+            <input
+              id="np-phone"
+              type="tel"
+              dir="ltr"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="+9665XXXXXXXX"
+              maxLength={20}
+              className="w-full rounded-lg border border-border bg-background px-3 py-2 focus-visible:ring-2 focus-visible:ring-gold outline-none"
+            />
+          </div>
+          <div>
+            <div className={`text-sm font-semibold text-primary mb-1 ${arFont}`}>{t.channel}</div>
+            <div className="inline-flex rounded-lg border border-border p-1">
+              {(["whatsapp", "sms"] as const).map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => setCh(c)}
+                  className={`px-3 py-1 rounded-md text-sm ${
+                    ch === c ? "bg-primary text-white" : "text-muted-foreground"
+                  }`}
+                >
+                  {c === "whatsapp" ? t.wa : t.sms}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => submit("update")}
+              disabled={saving || !phone.trim()}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-gradient text-white text-sm font-semibold disabled:opacity-60"
+            >
+              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
+              <span className={arFont}>{t.save}</span>
+            </button>
+            {enabled && (
+              <button
+                type="button"
+                onClick={() => submit("unsubscribe")}
+                disabled={saving}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-destructive/40 text-destructive hover:bg-destructive/10 text-sm font-semibold disabled:opacity-60"
+              >
+                <XCircle className="w-4 h-4" />
+                <span className={arFont}>{t.unsub}</span>
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
