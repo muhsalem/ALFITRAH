@@ -1006,16 +1006,32 @@ function DonatePage() {
               </div>
             </div>
             <div className="grid md:grid-cols-2 gap-3">
-              <Input
-                id="phone"
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+201234567890"
-                dir="ltr"
-                inputMode="tel"
-                autoComplete="tel"
-              />
+              <div className="flex flex-col gap-1">
+                <Input
+                  id="phone"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => { setPhone(e.target.value); if (phoneError) setPhoneError(null); }}
+                  onBlur={() => {
+                    if (!phone.trim()) { setPhoneError(null); return; }
+                    const c = toE164(phone);
+                    if (c.ok) { setPhone(c.e164); setPhoneError(null); }
+                    else setPhoneError(phoneErrorMessage(c.code, lang));
+                  }}
+                  placeholder="+201234567890"
+                  dir="ltr"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  aria-invalid={!!phoneError}
+                  aria-describedby={phoneError ? "phone-error" : undefined}
+                  className={phoneError ? "border-destructive focus-visible:ring-destructive" : ""}
+                />
+                {phoneError && (
+                  <p id="phone-error" role="alert" className={`text-[11px] text-destructive ${arFont}`}>
+                    {phoneError}
+                  </p>
+                )}
+              </div>
               <div className="flex items-center gap-2" role="radiogroup" aria-label={isAr ? "قناة التحديثات" : "Update channel"}>
                 {(["none", "sms", "whatsapp"] as const).map((c) => {
                   const active = notifyChannel === c;
