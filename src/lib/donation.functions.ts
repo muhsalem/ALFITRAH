@@ -126,3 +126,60 @@ export const notifyDonationStatus = createServerFn({ method: "POST" })
     }
     return { ok: true as const, sent: false, skipped: res.skipped, error: res.error };
   });
+
+// Manage donor notification preferences (change phone / channel, or unsubscribe).
+// Verified by receipt_number + email match when the donation has an email on file.
+const managePrefsSchema = z.object({
+  receipt_number: z.string().trim().min(4).max(120),
+  email: z.string().trim().max(255).optional().or(z.literal("")),
+  action: z.enum(["update", "unsubscribe"]),
+  phone: phoneSchema.optional().or(z.literal("")),
+  notify_channel: z.enum(["none", "sms", "whatsapp"]).default("none"),
+});
+
+export const manageDonationNotifications = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => managePrefsSchema.parse(data))
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    const { data: row, error } = await supabaseAdmin
+      .from("donations")
+      .select("receipt_number, donor_email")
+      .eq("receipt_number", data.receipt_number.trim())
+      .maybeSingle();
+
+    if (error || !row) return { ok: false as const, reason: "not_found" as const };
+
+    // If donation has an email on file, require matching email for verification.
+    const emailOnFile = (row.donor_email as string | null) ?? null;
+    if (emailOnFile) {
+      const provided = (data.email ?? "").trim().toLowerCase();
+      if (!provided || provided !== emailOnFile.toLowerCase()) {
+        return { ok: false as const, reason: "email_mismatch" as const };
+      }
+    }
+
+    if (data.action === "unsubscribe") {
+      const { error: upErr } = await supabaseAdmin
+        .from("donations")
+        .update({ notify_channel: "none", donor_phone: null, last_notified_status: null })
+        .eq("receipt_number", row.receipt_number);
+      if (upErr) return { ok: false as const, reason: "update_failed" as const };
+      return { ok: true as const, action: "unsubscribed" as const };
+    }
+
+    // action === "update": require phone + valid channel
+    if (!data.phone || data.notify_channel === "none") {
+      return { ok: false as const, reason: "invalid_input" as const };
+    }
+    const { error: upErr } = await supabaseAdmin
+      .from("donations")
+      .update({
+        donor_phone: String(data.phone),
+        notify_channel: data.notify_channel,
+        last_notified_status: null, // allow next status to notify again
+      })
+      .eq("receipt_number", row.receipt_number);
+    if (upErr) return { ok: false as const, reason: "update_failed" as const };
+    return { ok: true as const, action: "updated" as const };
+  });
