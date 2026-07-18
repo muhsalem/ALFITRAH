@@ -897,6 +897,7 @@ function NotificationPrefs({
   const [verifyEmail, setVerifyEmail] = useState(email);
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
+  const [consent, setConsent] = useState(false);
 
   const enabled = channel !== "none" && !!phoneMasked;
 
