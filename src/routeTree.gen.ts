@@ -55,6 +55,7 @@ import { Route as FaqNonMuslimsRouteImport } from './routes/faq-non-muslims'
 import { Route as EsRouteImport } from './routes/es'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as ElRouteImport } from './routes/el'
+import { Route as DonationStatusRouteImport } from './routes/donation-status'
 import { Route as DonateRouteImport } from './routes/donate'
 import { Route as DeRouteImport } from './routes/de'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -355,6 +356,11 @@ const EnRoute = EnRouteImport.update({
 const ElRoute = ElRouteImport.update({
   id: '/el',
   path: '/el',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DonationStatusRoute = DonationStatusRouteImport.update({
+  id: '/donation-status',
+  path: '/donation-status',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DonateRoute = DonateRouteImport.update({
@@ -725,6 +731,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/de': typeof DeRouteWithChildren
   '/donate': typeof DonateRoute
+  '/donation-status': typeof DonationStatusRoute
   '/el': typeof ElRoute
   '/en': typeof EnRouteWithChildren
   '/es': typeof EsRouteWithChildren
@@ -844,6 +851,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/de': typeof DeRouteWithChildren
   '/donate': typeof DonateRoute
+  '/donation-status': typeof DonationStatusRoute
   '/el': typeof ElRoute
   '/en': typeof EnRouteWithChildren
   '/es': typeof EsRouteWithChildren
@@ -964,6 +972,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/de': typeof DeRouteWithChildren
   '/donate': typeof DonateRoute
+  '/donation-status': typeof DonationStatusRoute
   '/el': typeof ElRoute
   '/en': typeof EnRouteWithChildren
   '/es': typeof EsRouteWithChildren
@@ -1085,6 +1094,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/de'
     | '/donate'
+    | '/donation-status'
     | '/el'
     | '/en'
     | '/es'
@@ -1204,6 +1214,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/de'
     | '/donate'
+    | '/donation-status'
     | '/el'
     | '/en'
     | '/es'
@@ -1323,6 +1334,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/de'
     | '/donate'
+    | '/donation-status'
     | '/el'
     | '/en'
     | '/es'
@@ -1443,6 +1455,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DeRoute: typeof DeRouteWithChildren
   DonateRoute: typeof DonateRoute
+  DonationStatusRoute: typeof DonationStatusRoute
   ElRoute: typeof ElRoute
   EnRoute: typeof EnRouteWithChildren
   EsRoute: typeof EsRouteWithChildren
@@ -1822,6 +1835,13 @@ declare module '@tanstack/react-router' {
       path: '/el'
       fullPath: '/el'
       preLoaderRoute: typeof ElRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/donation-status': {
+      id: '/donation-status'
+      path: '/donation-status'
+      fullPath: '/donation-status'
+      preLoaderRoute: typeof DonationStatusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/donate': {
@@ -2519,6 +2539,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DeRoute: DeRouteWithChildren,
   DonateRoute: DonateRoute,
+  DonationStatusRoute: DonationStatusRoute,
   ElRoute: ElRoute,
   EnRoute: EnRouteWithChildren,
   EsRoute: EsRouteWithChildren,
