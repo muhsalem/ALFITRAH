@@ -965,6 +965,10 @@ function NotificationPrefs({
     if (action === "unsubscribe" && !confirm(t.unsubConfirm)) return;
     let phoneToSend = "";
     if (action === "update") {
+      if (!consent) {
+        setMsg({ kind: "err", text: t.errConsent });
+        return;
+      }
       const c = toE164(phone);
       if (!c.ok) {
         const em = phoneErrorMessage(c.code, isAr ? "ar" : "en");
