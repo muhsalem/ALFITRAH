@@ -57,6 +57,9 @@ export const lookupDonation = createServerFn({ method: "POST" })
         receipt_sent_at: (row.receipt_sent_at as string | null) ?? null,
         created_at: row.created_at as string,
         notify_channel: (row.notify_channel as "none" | "sms" | "whatsapp") ?? "none",
+        notify_stages: ((row.notify_stages as string[] | null) ?? [
+          "pending", "confirmed", "allocated", "impact_reported",
+        ]) as Array<"pending" | "confirmed" | "allocated" | "impact_reported">,
         phone_masked: maskedPhone,
       },
     };
