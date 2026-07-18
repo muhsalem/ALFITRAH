@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { Languages } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { toE164, phoneErrorMessage } from "@/lib/phone";
+import { toE164, phoneErrorMessage, phoneExample, phoneHint } from "@/lib/phone";
 
 export const Route = createFileRoute("/donate")({
   head: () => ({
@@ -1028,17 +1028,25 @@ function DonatePage() {
                     if (c.ok) { setPhone(c.e164); setPhoneError(null); }
                     else setPhoneError(phoneErrorMessage(c.code, lang));
                   }}
-                  placeholder="+201234567890"
+                  placeholder={phoneExample(lang)}
                   dir="ltr"
                   inputMode="tel"
                   autoComplete="tel"
                   aria-invalid={!!phoneError}
-                  aria-describedby={phoneError ? "phone-error" : undefined}
+                  aria-describedby={phoneError ? "phone-error" : "phone-hint"}
                   className={phoneError ? "border-destructive focus-visible:ring-destructive" : ""}
                 />
-                {phoneError && (
+                {phoneError ? (
                   <p id="phone-error" role="alert" className={`text-[11px] text-destructive ${arFont}`}>
-                    {phoneError}
+                    {phoneError}{" "}
+                    <span className="text-muted-foreground">
+                      {lang === "ar" ? "مثال صحيح:" : "Correct example:"}{" "}
+                      <span dir="ltr" className="font-mono">{phoneExample(lang)}</span>
+                    </span>
+                  </p>
+                ) : (
+                  <p id="phone-hint" className={`text-[11px] text-muted-foreground ${arFont}`}>
+                    {phoneHint(lang)}
                   </p>
                 )}
               </div>

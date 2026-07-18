@@ -52,3 +52,36 @@ export function phoneErrorMessage(code: Exclude<PhoneCheck, { ok: true }>["code"
   };
   return (lang === "ar" ? ar : en)[code] ?? (lang === "ar" ? ar.invalid : en.invalid);
 }
+
+/** Return a realistic E.164 example number for the given UI language. */
+export function phoneExample(lang: string): string {
+  const l = (lang || "").slice(0, 2).toLowerCase();
+  const map: Record<string, string> = {
+    ar: "+9665XXXXXXXX",
+    en: "+15555550123",
+    fr: "+33612345678",
+    es: "+34612345678",
+    pt: "+5511998765432",
+    de: "+491512345678",
+    ru: "+79161234567",
+    tr: "+905321234567",
+    id: "+628123456789",
+    ms: "+60123456789",
+    ur: "+923001234567",
+    hi: "+919812345678",
+    zh: "+8613812345678",
+    ja: "+819012345678",
+    ko: "+821012345678",
+    sw: "+254712345678",
+  };
+  return map[l] ?? "+15555550123";
+}
+
+/** Short inline hint shown next to a phone input to teach E.164 format. */
+export function phoneHint(lang: "ar" | "en" | string): string {
+  const ex = phoneExample(lang);
+  const isAr = (lang || "").slice(0, 2).toLowerCase() === "ar";
+  return isAr
+    ? `الصيغة الدولية (E.164): ابدأ بـ + ثم رمز الدولة ثم الرقم. مثال: ‎${ex}‎`
+    : `International format (E.164): start with + then country code and number. Example: ${ex}`;
+}
