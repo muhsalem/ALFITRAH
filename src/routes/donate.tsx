@@ -638,7 +638,6 @@ function DonatePage() {
   const [website, setWebsite] = useState("");
   const [loading, setLoading] = useState(false);
   const [receipt, setReceipt] = useState<{ number: string; amount: number; currency: string; type: DonationType; name: string; pay: PayMethod; date: string } | null>(null);
-  const pdfRef = useRef<HTMLDivElement | null>(null);
   const [pdfLoading, setPdfLoading] = useState(false);
 
   async function downloadReceiptPdf() {
