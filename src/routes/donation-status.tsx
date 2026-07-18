@@ -487,6 +487,18 @@ function DonationStatusPage() {
                 <Printer className="w-4 h-4" />
                 <span className={arFont}>{t.printReceipt}</span>
               </button>
+              <button
+                type="button"
+                onClick={downloadReceiptPdf}
+                disabled={!paid || pdfLoading}
+                title={!paid ? t.pdfDisabled : undefined}
+                aria-label={t.downloadPdf}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-gold text-gold hover:bg-gold/10 text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {pdfLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+                <span className={arFont}>{pdfLoading ? t.pdfBuilding : t.downloadPdf}</span>
+              </button>
+
               <Link
                 to="/donate"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gold-gradient text-white text-sm font-semibold hover:shadow-glow"
