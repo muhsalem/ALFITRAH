@@ -1154,6 +1154,21 @@ function NotificationPrefs({
                 </button>
               ))}
             </div>
+            {ch === "whatsapp" && (
+              <label className={`mt-2 flex items-start gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/5 p-2 text-[12px] ${arFont}`}>
+                <input
+                  type="checkbox"
+                  className="mt-0.5"
+                  checked={waOptIn}
+                  onChange={(e) => setWaOptIn(e.target.checked)}
+                />
+                <span>
+                  {isAr
+                    ? "أوافق على استلام تحديثات هذا التبرّع عبر واتساب. يمكنني الإلغاء في أي وقت من هنا أو بالرد بكلمة \"إيقاف\"."
+                    : "I opt in to receive updates for this donation via WhatsApp. I can opt out anytime here or by replying STOP."}
+                </span>
+              </label>
+            )}
           </div>
           <fieldset className="rounded-lg border border-border p-3">
             <legend className={`px-1 text-xs font-semibold text-primary ${arFont}`}>
