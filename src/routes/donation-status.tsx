@@ -1514,6 +1514,8 @@ function NotificationLog({
           cancelled: "ملغى",
           paid: "تم الدفع",
           failed: "فشل الدفع",
+          consent_withdrawn: "سحب الموافقة",
+          preferences_updated: "تحديث التفضيلات",
         } as Record<string, string>,
         skippedReasons: {
           invalid_phone: "رقم الهاتف غير صالح",
@@ -1521,6 +1523,8 @@ function NotificationLog({
           missing_from_number: "لا يوجد رقم مُرسِل",
           same_status: "لم تتغيّر الحالة",
           stage_opted_out: "المرحلة غير مُفعَّلة في تفضيلاتك",
+          consent_withdrawn: "سحب الموافقة وإيقاف كل الإشعارات",
+          preferences_updated: "تم تحديث تفضيلات الإشعارات",
         } as Record<string, string>,
       }
     : {
