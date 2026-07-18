@@ -578,6 +578,17 @@ function DonationStatusPage() {
 
 
 
+            <NotificationPrefs
+              receipt={donation.receipt_number}
+              email={email}
+              emailOnFile={(donation as { donor_email_on_file?: boolean }).donor_email_on_file ?? false}
+              channel={(donation as { notify_channel?: "none" | "sms" | "whatsapp" }).notify_channel ?? "none"}
+              phoneMasked={(donation as { phone_masked?: string | null }).phone_masked ?? null}
+              isAr={isAr}
+              arFont={arFont}
+              onChanged={() => run(donation.receipt_number, email, true)}
+            />
+
             {/* Actions */}
             <div className="flex flex-wrap gap-3 justify-center">
               <button
