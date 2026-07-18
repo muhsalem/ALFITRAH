@@ -17,6 +17,11 @@ import {
   Printer,
   ArrowRight,
   Download,
+  BookOpen,
+  Globe2,
+  Users,
+  HeartHandshake,
+
 } from "lucide-react";
 
 
@@ -477,6 +482,12 @@ function DonationStatusPage() {
               </p>
             </div>
 
+            {donation.status === "impact_reported" && (
+              <ImpactPreview donation={donation} isAr={isAr} arFont={arFont} />
+            )}
+
+
+
             {/* Actions */}
             <div className="flex flex-wrap gap-3 justify-center">
               <button
@@ -605,4 +616,135 @@ function buildReceiptNode(
 function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
 }
+
+function ImpactPreview({
+  donation,
+  isAr,
+  arFont,
+}: {
+  donation: { amount: number; currency: string; donation_type: string; purpose?: string | null; receipt_number: string };
+  isAr: boolean;
+  arFont: string;
+}) {
+  // Deterministic estimates from amount (approximate unit costs in USD-equivalent).
+  // These are conservative averages published on /impact and /transparency.
+  const usdApprox = estimateUsd(donation.amount, donation.currency);
+  const mushafs = Math.max(1, Math.floor(usdApprox / 6)); // ~$6 per printed & shipped mushaf
+  const translations = Math.max(0, Math.floor(usdApprox / 25)); // ~$25 per translated booklet batch
+  const newMuslimKits = Math.max(0, Math.floor(usdApprox / 40)); // ~$40 per welcome kit
+  const peopleReached = Math.max(mushafs * 3, Math.round(usdApprox * 2)); // reading circles + digital reach
+
+  const t = isAr
+    ? {
+        badge: "تقرير الأثر — معاينة",
+        title: "ثمرة تبرّعك ظهرت — إليك أبرز النتائج",
+        summary:
+          "خُصِّص تبرّعك ونُفِّذ ضمن مشاريع البيّنة للوقف والصدقة الجارية. الأرقام أدناه ملخّص أوّلي مبني على متوسّط تكلفة كل مشروع، وسيصلك التقرير الكامل بالتفاصيل والصور والمصادر.",
+        mushafs: "مصحف مطبوع ومُوصَل",
+        translations: "دفعة ترجمة/كتيّب دعوي",
+        kits: "هدية مسلم جديد",
+        reached: "شخص وصلته الدعوة (تقديري)",
+        note: "هذه معاينة سريعة قبل فتح التقرير الكامل. الأرقام النهائية قد تختلف قليلًا بحسب موقع التنفيذ وسعر الصرف وقت الصرف الفعلي.",
+        openFull: "افتح تقرير الأثر الكامل",
+        share: "شارك أثر تبرّعك",
+        continuous: "أجرها مستمر بإذن الله — كلما قُرِئ منها آية أو انتفع بها إنسان، وصل الأجر إليك.",
+      }
+    : {
+        badge: "Impact report — preview",
+        title: "Your donation has borne fruit — here are the highlights",
+        summary:
+          "Your donation was allocated and delivered through Al-Bayyinah's Waqf and Sadaqah Jariyah projects. The figures below are an initial summary based on average project unit costs; the full report will follow with detail, photos, and sources.",
+        mushafs: "Qur'ans printed & delivered",
+        translations: "Translation / da'wah booklet batches",
+        kits: "New-Muslim welcome kits",
+        reached: "People reached (est.)",
+        note: "This is a quick preview before opening the full report. Final numbers may vary slightly depending on delivery location and the exchange rate at time of disbursement.",
+        openFull: "Open the full impact report",
+        share: "Share your donation impact",
+        continuous:
+          "The reward continues, insha'Allah — whenever a verse is recited or a person benefits, your share of the reward reaches you.",
+      };
+
+  const items: { icon: React.ComponentType<{ className?: string }>; value: number; label: string; hidden?: boolean }[] = [
+    { icon: BookOpen, value: mushafs, label: t.mushafs },
+    { icon: Globe2, value: translations, label: t.translations, hidden: translations === 0 },
+    { icon: HeartHandshake, value: newMuslimKits, label: t.kits, hidden: newMuslimKits === 0 },
+    { icon: Users, value: peopleReached, label: t.reached },
+  ];
+  const shown = items.filter((i) => !i.hidden);
+
+  const shareText = isAr
+    ? `تبرّعت عبر منصة البيّنة، وبفضل الله كان الأثر: ${mushafs} مصحف ${translations ? `و ${translations} دفعة ترجمة ` : ""}ووصلت الدعوة لنحو ${peopleReached.toLocaleString("ar")} شخص. #صدقة_جارية`
+    : `I donated through Al-Bayyinah — impact so far: ${mushafs} Qur'ans printed${translations ? `, ${translations} translation batches` : ""}, reaching ~${peopleReached.toLocaleString("en-US")} people. #SadaqahJariyah`;
+  const shareHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+
+  return (
+    <div className="bg-card rounded-2xl border-2 border-gold/60 shadow-glow p-6 md:p-8 relative overflow-hidden">
+      <div className="absolute -top-10 -end-10 w-40 h-40 rounded-full bg-gold/10 blur-3xl" aria-hidden="true" />
+      <div className="flex items-center gap-2 mb-3">
+        <span className={`inline-flex items-center gap-1 text-[11px] uppercase tracking-widest bg-gold text-white px-2.5 py-1 rounded-full ${arFont}`}>
+          <BarChart3 className="w-3.5 h-3.5" aria-hidden="true" />
+          {t.badge}
+        </span>
+      </div>
+      <h2 className={`text-xl md:text-2xl font-bold text-primary mb-3 ${arFont}`}>{t.title}</h2>
+      <p className={`text-sm text-foreground/80 leading-relaxed mb-6 ${arFont}`}>{t.summary}</p>
+
+      <div className={`grid gap-3 ${shown.length === 4 ? "sm:grid-cols-4" : shown.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+        {shown.map((it) => {
+          const Icon = it.icon;
+          return (
+            <div key={it.label} className="rounded-xl border border-gold/30 bg-gold/5 p-4 text-center">
+              <Icon className="w-6 h-6 text-gold mx-auto mb-2" aria-hidden="true" />
+              <div className="text-2xl font-extrabold text-primary tabular-nums" dir="ltr">
+                {it.value.toLocaleString(isAr ? "ar" : "en-US")}
+              </div>
+              <div className={`text-[12px] text-foreground/70 mt-1 ${arFont}`}>{it.label}</div>
+            </div>
+          );
+        })}
+      </div>
+
+      <p className={`text-[12px] text-muted-foreground mt-5 leading-relaxed ${arFont}`}>{t.note}</p>
+
+      <div className={`mt-4 rounded-lg bg-gold/5 border border-gold/30 px-4 py-3 text-sm text-foreground/85 ${arFont}`}>
+        ✨ {t.continuous}
+      </div>
+
+      <div className="mt-5 flex flex-wrap gap-3">
+        <Link
+          to="/impact"
+          search={{ ref: donation.receipt_number }}
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gold-gradient text-white text-sm font-bold hover:shadow-glow"
+        >
+          <BarChart3 className="w-4 h-4" />
+          <span className={arFont}>{t.openFull}</span>
+        </Link>
+        <a
+          href={shareHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-gold text-gold hover:bg-gold/10 text-sm font-semibold"
+        >
+          <HeartHandshake className="w-4 h-4" />
+          <span className={arFont}>{t.share}</span>
+        </a>
+      </div>
+    </div>
+  );
+}
+
+// Rough conversion to USD for impact estimation only. Not for accounting.
+function estimateUsd(amount: number, currency: string): number {
+  const rates: Record<string, number> = {
+    USD: 1, EUR: 1.08, GBP: 1.27, AED: 0.27, SAR: 0.27, EGP: 0.02, TRY: 0.03,
+    KWD: 3.25, QAR: 0.27, BHD: 2.65, OMR: 2.6, JOD: 1.41, MAD: 0.1, DZD: 0.0075,
+    TND: 0.32, IDR: 0.000063, MYR: 0.21, PKR: 0.0036, INR: 0.012, CAD: 0.73,
+    AUD: 0.66, CHF: 1.12, SEK: 0.095, NOK: 0.093, DKK: 0.145, JPY: 0.0067,
+    CNY: 0.14, ZAR: 0.055, NGN: 0.00065, BRL: 0.2, MXN: 0.055, RUB: 0.011,
+  };
+  const rate = rates[currency.toUpperCase()] ?? 1;
+  return amount * rate;
+}
+
 
