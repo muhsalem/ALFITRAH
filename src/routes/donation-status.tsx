@@ -477,6 +477,12 @@ function DonationStatusPage() {
               </p>
             </div>
 
+            {donation.status === "impact_reported" && (
+              <ImpactPreview donation={donation} isAr={isAr} arFont={arFont} />
+            )}
+
+
+
             {/* Actions */}
             <div className="flex flex-wrap gap-3 justify-center">
               <button
