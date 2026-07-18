@@ -176,7 +176,7 @@ function DonatePage() {
   const [payMethod, setPayMethod] = useState<PayMethod>("card");
   const [website, setWebsite] = useState("");
   const [loading, setLoading] = useState(false);
-  const [receipt, setReceipt] = useState<{ number: string; amount: number; currency: string; type: DonationType; name: string } | null>(null);
+  const [receipt, setReceipt] = useState<{ number: string; amount: number; currency: string; type: DonationType; name: string; pay: PayMethod; date: string } | null>(null);
 
   const t = T[lang];
   const isAr = lang === "ar";
