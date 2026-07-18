@@ -168,6 +168,7 @@ const managePrefsSchema = z.object({
   notify_channel: z.enum(["none", "sms", "whatsapp"]).default("none"),
   notify_stages: z.array(z.enum(["pending", "confirmed", "allocated", "impact_reported"]))
     .default(["pending", "confirmed", "allocated", "impact_reported"]),
+  whatsapp_opt_in: z.boolean().optional().default(false),
 });
 
 export const manageDonationNotifications = createServerFn({ method: "POST" })
