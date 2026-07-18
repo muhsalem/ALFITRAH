@@ -118,7 +118,7 @@ export const notifyDonationStatus = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row, error } = await supabaseAdmin
       .from("donations")
-      .select("receipt_number, donor_phone, notify_channel, notify_stages, status, lang, last_notified_status")
+      .select("receipt_number, donor_phone, notify_channel, notify_stages, status, lang, last_notified_status, whatsapp_opt_in_at")
       .eq("receipt_number", data.receipt_number.trim())
       .maybeSingle();
 
@@ -145,6 +145,7 @@ export const notifyDonationStatus = createServerFn({ method: "POST" })
       status: row.status as never,
       receipt_number: row.receipt_number as string,
       lang: (row.lang as "ar" | "en") ?? "ar",
+      whatsapp_opt_in_at: (row.whatsapp_opt_in_at as string | null) ?? null,
     });
 
     if (res.sent) {
