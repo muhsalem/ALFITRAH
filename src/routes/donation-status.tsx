@@ -1398,6 +1398,17 @@ function ChannelToggles({
               )}
             </div>
           )}
+          {dlg?.enable && dlg.channel === "whatsapp" && (
+            <label className={`flex items-start gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/5 p-2 text-[12px] ${arFont}`}>
+              <input
+                type="checkbox"
+                className="mt-0.5"
+                checked={waConsent}
+                onChange={(e) => setWaConsent(e.target.checked)}
+              />
+              <span>{t.waOptIn}</span>
+            </label>
+          )}
           {dlg?.enable && (
             <div className="mt-1 rounded-lg border border-gold/40 bg-gold/5 p-3">
               <div className="flex items-center justify-between gap-2 mb-1.5">
