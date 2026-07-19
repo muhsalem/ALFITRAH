@@ -1839,7 +1839,7 @@ function NotificationPrefs({
             <button
               type="button"
               onClick={() => submit("update")}
-              disabled={saving || !phone.trim() || !!phoneError || stages.length === 0 || !consent}
+              disabled={saving || !phone.trim() || !!phoneError || stages.length === 0 || !consent || (emailOnFile && (!!verifyEmailError || !verifyEmail.trim()))}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-gradient text-white text-sm font-semibold disabled:opacity-60"
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
