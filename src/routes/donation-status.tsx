@@ -17,6 +17,7 @@ import { lookupDonation, type DonationStatus } from "@/lib/donation-status.funct
 import { notifyDonationStatus, manageDonationNotifications, listDonationNotificationLogs, toggleDonationChannel, type DonationNotificationLog } from "@/lib/donation.functions";
 import { generateImpactDraft } from "@/lib/impact-draft.functions";
 import { toE164, phoneErrorMessage, phoneExample, phoneHint } from "@/lib/phone";
+import { validateEmail, emailErrorMessage, emailHint } from "@/lib/email";
 import {
   CheckCircle2,
   Clock,
