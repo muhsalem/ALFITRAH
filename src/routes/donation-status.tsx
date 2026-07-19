@@ -1211,7 +1211,19 @@ function ChannelToggles({
     } else {
       setVerifyEmailError(null);
     }
+    setPreview(null);
+    setPreviewError(null);
     setDlg({ channel, enable });
+    if (enable) {
+      setPreviewLoading(true);
+      previewFn({ data: { receipt_number: receipt, channel, status: "pending", lang } })
+        .then((res) => {
+          if (res?.ok) setPreview({ body: res.body, source: res.source });
+          else setPreviewError(t.previewFailed);
+        })
+        .catch(() => setPreviewError(t.previewFailed))
+        .finally(() => setPreviewLoading(false));
+    }
   }
 
   async function confirmDialog() {
