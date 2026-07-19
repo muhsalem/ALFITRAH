@@ -1072,6 +1072,10 @@ function ChannelToggles({
   const [busy, setBusy] = useState<ChannelKey | null>(null);
   const [verifyEmail, setVerifyEmail] = useState(email);
   const [verifyEmailError, setVerifyEmailError] = useState<string | null>(null);
+  const [preview, setPreview] = useState<{ body: string; source: "template" | "default" } | null>(null);
+  const [previewLoading, setPreviewLoading] = useState(false);
+  const [previewError, setPreviewError] = useState<string | null>(null);
+  const previewFn = useServerFn(previewChannelMessage);
   const lang: "ar" | "en" = isAr ? "ar" : "en";
 
   // Live email validator — updates state as user types, no side effects.
