@@ -1445,6 +1445,8 @@ function NotificationPrefs({
   const toggleStage = (s: NotifyStage) =>
     setStages((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]));
   const [verifyEmail, setVerifyEmail] = useState(email);
+  const [verifyEmailError, setVerifyEmailError] = useState<string | null>(null);
+  const npLang: "ar" | "en" = isAr ? "ar" : "en";
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [consent, setConsent] = useState(false);
