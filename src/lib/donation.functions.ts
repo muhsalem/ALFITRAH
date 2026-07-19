@@ -481,3 +481,62 @@ export const resetNotifyTemplate = createServerFn({ method: "POST" })
     return { ok: true as const };
   });
 
+// ---- Preview the exact message body that will be sent on a channel ----
+const PREVIEW_CHANNEL = z.enum(["sms", "whatsapp", "email"]);
+const PREVIEW_STAGE = z.enum(["pending", "confirmed", "allocated", "impact_reported"]);
+const previewSchema = z.object({
+  receipt_number: z.string().trim().min(3).max(80),
+  channel: PREVIEW_CHANNEL,
+  status: PREVIEW_STAGE.default("pending"),
+  lang: z.enum(["ar", "en"]).default("ar"),
+});
+
+const PREVIEW_STATUS_MSG: Record<
+  "pending" | "confirmed" | "allocated" | "impact_reported",
+  { ar: string; en: string }
+> = {
+  pending:         { ar: "تم تسجيل تبرعك، بانتظار تأكيد الدفع.",         en: "Your pledge is recorded, awaiting payment confirmation." },
+  confirmed:       { ar: "تم تأكيد تبرعك. جزاك الله خيرًا.",              en: "Your donation is confirmed. May Allah reward you." },
+  allocated:       { ar: "تم توجيه تبرعك إلى المشروع الوقفي المحدد.",     en: "Your donation has been allocated to the waqf project." },
+  impact_reported: { ar: "تم إصدار تقرير الأثر لتبرعك — اطّلع عليه الآن.", en: "Impact report for your donation is available now." },
+};
+
+function renderTpl(tpl: string, v: Record<string, string>): string {
+  return tpl.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? `{${k}}`);
+}
+
+export const previewChannelMessage = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => previewSchema.parse(data))
+  .handler(async ({ data }) => {
+    const trackUrl = `https://al-bayyinah.org/donation-status?receipt=${encodeURIComponent(data.receipt_number)}`;
+    const base = PREVIEW_STATUS_MSG[data.status];
+
+    // sms/whatsapp: prefer DB template (same lookup as the real sender)
+    let body: string;
+    let source: "template" | "default" = "default";
+    if (data.channel === "sms" || data.channel === "whatsapp") {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data: row } = await supabaseAdmin
+        .from("notify_templates")
+        .select("body")
+        .eq("channel", data.channel).eq("status", data.status).eq("lang", data.lang)
+        .maybeSingle();
+      const tpl = (row?.body as string | undefined) ?? null;
+      if (tpl) {
+        source = "template";
+        body = renderTpl(tpl, { receipt: data.receipt_number, track_url: trackUrl, amount: "", currency: "", donor: "" });
+      } else {
+        body = data.lang === "ar"
+          ? `البيّنة — ${base.ar}\nرقم الإيصال: ${data.receipt_number}\nمتابعة: ${trackUrl}`
+          : `Al-Bayyinah — ${base.en}\nReceipt: ${data.receipt_number}\nTrack: ${trackUrl}`;
+      }
+    } else {
+      // email: default status-line body (no per-channel DB template today)
+      body = data.lang === "ar"
+        ? `السلام عليكم،\n\n${base.ar}\n\nرقم الإيصال: ${data.receipt_number}\nمتابعة الحالة: ${trackUrl}\n\nمنصة البيّنة`
+        : `Assalamu alaikum,\n\n${base.en}\n\nReceipt: ${data.receipt_number}\nTrack status: ${trackUrl}\n\nAl-Bayyinah`;
+    }
+
+    return { ok: true as const, body, source, channel: data.channel, status: data.status, lang: data.lang };
+  });
+
