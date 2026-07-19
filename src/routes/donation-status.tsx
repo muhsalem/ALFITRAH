@@ -1333,6 +1333,41 @@ function ChannelToggles({
             <AlertDialogTitle className={arFont}>{dlgTitle}</AlertDialogTitle>
             <AlertDialogDescription className={arFont}>{dlgDesc}</AlertDialogDescription>
           </AlertDialogHeader>
+          {dlg?.enable && (
+            <div className="space-y-2">
+              <label className={`text-xs font-semibold text-primary block ${arFont}`} htmlFor="ct-verify-email">
+                {isAr ? "بريدك الإلكتروني (للتحقّق قبل التفعيل)" : "Your email (verify before enabling)"}
+              </label>
+              <input
+                id="ct-verify-email"
+                type="email"
+                dir="ltr"
+                value={verifyEmail}
+                onChange={(e) => checkEmailLive(e.target.value)}
+                placeholder="you@example.com"
+                aria-invalid={!!verifyEmailError}
+                aria-describedby={verifyEmailError ? "ct-verify-email-error" : "ct-verify-email-hint"}
+                className={`w-full rounded-lg border bg-background px-3 py-2 text-sm focus-visible:ring-2 outline-none ${
+                  verifyEmailError ? "border-destructive focus-visible:ring-destructive" : "border-border focus-visible:ring-gold"
+                }`}
+              />
+              {verifyEmailError ? (
+                <p id="ct-verify-email-error" role="alert" className={`text-[11px] text-destructive ${arFont}`}>
+                  {verifyEmailError}
+                </p>
+              ) : (
+                <p id="ct-verify-email-hint" className={`text-[11px] text-muted-foreground ${arFont}`}>
+                  {emailHint(lang)}
+                </p>
+              )}
+              {(dlg.channel === "sms" || dlg.channel === "whatsapp") && phoneMasked && (
+                <p className={`text-[11px] text-muted-foreground ${arFont}`}>
+                  {isAr ? "الرقم المسجَّل:" : "Phone on file:"}{" "}
+                  <span dir="ltr" className="font-mono text-primary">{phoneMasked}</span>
+                </p>
+              )}
+            </div>
+          )}
           {dlg?.enable && dlg.channel === "whatsapp" && (
             <label className={`flex items-start gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/5 p-2 text-[12px] ${arFont}`}>
               <input
@@ -1347,7 +1382,10 @@ function ChannelToggles({
           <AlertDialogFooter>
             <AlertDialogCancel className={arFont} disabled={busy !== null}>{t.cancel}</AlertDialogCancel>
             <AlertDialogAction
-              disabled={busy !== null}
+              disabled={
+                busy !== null ||
+                (dlg?.enable === true && (!!verifyEmailError || !verifyEmail.trim() || (dlg.channel === "whatsapp" && !waConsent)))
+              }
               onClick={(e) => { e.preventDefault(); void confirmDialog(); }}
               className={
                 dlg?.enable
