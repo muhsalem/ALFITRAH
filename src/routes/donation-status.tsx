@@ -1122,6 +1122,13 @@ function ChannelToggles({
         errNoEmail: "لا يمكن تفعيل إشعارات البريد لعدم وجود بريد مسجّل مع هذا التبرّع.",
         errEmail: "البريد لا يطابق البريد المرتبط بالتبرّع.",
         errGeneric: "تعذّر إتمام الطلب. حاول لاحقًا.",
+        previewLabel: "معاينة الرسالة التي ستُرسل (أوّل مرحلة)",
+        previewHint: "هذا هو نص أول رسالة ستصلك على هذه القناة. راجعه قبل التأكيد.",
+        previewLoading: "جارٍ تجهيز المعاينة…",
+        previewFailed: "تعذّر تحميل المعاينة. يمكنك المتابعة أو التراجع.",
+        previewSourceTpl: "المصدر: قالب مُخصَّص",
+        previewSourceDefault: "المصدر: القالب الافتراضي",
+        cancelPreview: "تراجع — لم يعجبني المحتوى",
       }
     : {
         heading: "Notification channels — independent per-channel control",
