@@ -1165,6 +1165,13 @@ function ChannelToggles({
         errNoEmail: "Cannot enable email notifications because no email is on file.",
         errEmail: "Email does not match the one linked to this donation.",
         errGeneric: "Couldn't process the request. Please try later.",
+        previewLabel: "Preview of the message we'll send (first stage)",
+        previewHint: "This is the first message that will be delivered on this channel. Review it before confirming.",
+        previewLoading: "Loading preview…",
+        previewFailed: "Couldn't load the preview. You can still continue or cancel.",
+        previewSourceTpl: "Source: custom template",
+        previewSourceDefault: "Source: default template",
+        cancelPreview: "Cancel — I don't want this",
       };
 
   const rows: { key: ChannelKey; label: string; enabled: boolean; canEnable: boolean; hint: string | null; target: string | null }[] = [
