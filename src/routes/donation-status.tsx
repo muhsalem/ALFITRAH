@@ -1185,14 +1185,29 @@ function ChannelToggles({
 
   function openDialog(channel: ChannelKey, enable: boolean) {
     setWaConsent(false);
+    // Reset verification input from the parent-provided email and validate live.
+    setVerifyEmail(email);
+    if (enable && email.trim()) {
+      const r = validateEmail(email);
+      setVerifyEmailError(r.ok ? null : emailErrorMessage(r.code, lang));
+    } else {
+      setVerifyEmailError(null);
+    }
     setDlg({ channel, enable });
   }
 
   async function confirmDialog() {
     if (!dlg) return;
-    if (dlg.enable && dlg.channel === "whatsapp" && !waConsent) {
-      setMsg({ kind: "err", text: t.needWaOptIn });
-      return;
+    if (dlg.enable) {
+      const r = validateEmail(verifyEmail);
+      if (!r.ok) {
+        setVerifyEmailError(emailErrorMessage(r.code, lang));
+        return;
+      }
+      if (dlg.channel === "whatsapp" && !waConsent) {
+        setMsg({ kind: "err", text: t.needWaOptIn });
+        return;
+      }
     }
     setBusy(dlg.channel);
     setMsg(null);
@@ -1200,7 +1215,7 @@ function ChannelToggles({
       const res = await toggle({
         data: {
           receipt_number: receipt,
-          email,
+          email: dlg.enable ? verifyEmail.trim() : email,
           channel: dlg.channel,
           enable: dlg.enable,
           whatsapp_opt_in: dlg.channel === "whatsapp" && dlg.enable ? waConsent : false,
