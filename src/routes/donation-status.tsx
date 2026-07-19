@@ -17,6 +17,7 @@ import { lookupDonation, type DonationStatus } from "@/lib/donation-status.funct
 import { notifyDonationStatus, manageDonationNotifications, listDonationNotificationLogs, toggleDonationChannel, type DonationNotificationLog } from "@/lib/donation.functions";
 import { generateImpactDraft } from "@/lib/impact-draft.functions";
 import { toE164, phoneErrorMessage, phoneExample, phoneHint } from "@/lib/phone";
+import { validateEmail, emailErrorMessage, emailHint } from "@/lib/email";
 import {
   CheckCircle2,
   Clock,
@@ -1069,6 +1070,17 @@ function ChannelToggles({
   const [dlg, setDlg] = useState<{ channel: ChannelKey; enable: boolean } | null>(null);
   const [waConsent, setWaConsent] = useState(false);
   const [busy, setBusy] = useState<ChannelKey | null>(null);
+  const [verifyEmail, setVerifyEmail] = useState(email);
+  const [verifyEmailError, setVerifyEmailError] = useState<string | null>(null);
+  const lang: "ar" | "en" = isAr ? "ar" : "en";
+
+  // Live email validator — updates state as user types, no side effects.
+  function checkEmailLive(next: string) {
+    setVerifyEmail(next);
+    if (!next.trim()) { setVerifyEmailError(null); return; }
+    const r = validateEmail(next);
+    setVerifyEmailError(r.ok ? null : emailErrorMessage(r.code, lang));
+  }
 
   const t = isAr
     ? {
@@ -1173,14 +1185,29 @@ function ChannelToggles({
 
   function openDialog(channel: ChannelKey, enable: boolean) {
     setWaConsent(false);
+    // Reset verification input from the parent-provided email and validate live.
+    setVerifyEmail(email);
+    if (enable && email.trim()) {
+      const r = validateEmail(email);
+      setVerifyEmailError(r.ok ? null : emailErrorMessage(r.code, lang));
+    } else {
+      setVerifyEmailError(null);
+    }
     setDlg({ channel, enable });
   }
 
   async function confirmDialog() {
     if (!dlg) return;
-    if (dlg.enable && dlg.channel === "whatsapp" && !waConsent) {
-      setMsg({ kind: "err", text: t.needWaOptIn });
-      return;
+    if (dlg.enable) {
+      const r = validateEmail(verifyEmail);
+      if (!r.ok) {
+        setVerifyEmailError(emailErrorMessage(r.code, lang));
+        return;
+      }
+      if (dlg.channel === "whatsapp" && !waConsent) {
+        setMsg({ kind: "err", text: t.needWaOptIn });
+        return;
+      }
     }
     setBusy(dlg.channel);
     setMsg(null);
@@ -1188,7 +1215,7 @@ function ChannelToggles({
       const res = await toggle({
         data: {
           receipt_number: receipt,
-          email,
+          email: dlg.enable ? verifyEmail.trim() : email,
           channel: dlg.channel,
           enable: dlg.enable,
           whatsapp_opt_in: dlg.channel === "whatsapp" && dlg.enable ? waConsent : false,
@@ -1306,6 +1333,41 @@ function ChannelToggles({
             <AlertDialogTitle className={arFont}>{dlgTitle}</AlertDialogTitle>
             <AlertDialogDescription className={arFont}>{dlgDesc}</AlertDialogDescription>
           </AlertDialogHeader>
+          {dlg?.enable && (
+            <div className="space-y-2">
+              <label className={`text-xs font-semibold text-primary block ${arFont}`} htmlFor="ct-verify-email">
+                {isAr ? "بريدك الإلكتروني (للتحقّق قبل التفعيل)" : "Your email (verify before enabling)"}
+              </label>
+              <input
+                id="ct-verify-email"
+                type="email"
+                dir="ltr"
+                value={verifyEmail}
+                onChange={(e) => checkEmailLive(e.target.value)}
+                placeholder="you@example.com"
+                aria-invalid={!!verifyEmailError}
+                aria-describedby={verifyEmailError ? "ct-verify-email-error" : "ct-verify-email-hint"}
+                className={`w-full rounded-lg border bg-background px-3 py-2 text-sm focus-visible:ring-2 outline-none ${
+                  verifyEmailError ? "border-destructive focus-visible:ring-destructive" : "border-border focus-visible:ring-gold"
+                }`}
+              />
+              {verifyEmailError ? (
+                <p id="ct-verify-email-error" role="alert" className={`text-[11px] text-destructive ${arFont}`}>
+                  {verifyEmailError}
+                </p>
+              ) : (
+                <p id="ct-verify-email-hint" className={`text-[11px] text-muted-foreground ${arFont}`}>
+                  {emailHint(lang)}
+                </p>
+              )}
+              {(dlg.channel === "sms" || dlg.channel === "whatsapp") && phoneMasked && (
+                <p className={`text-[11px] text-muted-foreground ${arFont}`}>
+                  {isAr ? "الرقم المسجَّل:" : "Phone on file:"}{" "}
+                  <span dir="ltr" className="font-mono text-primary">{phoneMasked}</span>
+                </p>
+              )}
+            </div>
+          )}
           {dlg?.enable && dlg.channel === "whatsapp" && (
             <label className={`flex items-start gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/5 p-2 text-[12px] ${arFont}`}>
               <input
@@ -1320,7 +1382,10 @@ function ChannelToggles({
           <AlertDialogFooter>
             <AlertDialogCancel className={arFont} disabled={busy !== null}>{t.cancel}</AlertDialogCancel>
             <AlertDialogAction
-              disabled={busy !== null}
+              disabled={
+                busy !== null ||
+                (dlg?.enable === true && (!!verifyEmailError || !verifyEmail.trim() || (dlg.channel === "whatsapp" && !waConsent)))
+              }
               onClick={(e) => { e.preventDefault(); void confirmDialog(); }}
               className={
                 dlg?.enable
@@ -1380,6 +1445,8 @@ function NotificationPrefs({
   const toggleStage = (s: NotifyStage) =>
     setStages((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]));
   const [verifyEmail, setVerifyEmail] = useState(email);
+  const [verifyEmailError, setVerifyEmailError] = useState<string | null>(null);
+  const npLang: "ar" | "en" = isAr ? "ar" : "en";
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [consent, setConsent] = useState(false);
@@ -1464,9 +1531,18 @@ function NotificationPrefs({
         setMsg({ kind: "err", text: t.errConsent });
         return;
       }
+      if (emailOnFile) {
+        const er = validateEmail(verifyEmail);
+        if (!er.ok) {
+          const em = emailErrorMessage(er.code, npLang);
+          setVerifyEmailError(em);
+          setMsg({ kind: "err", text: em });
+          return;
+        }
+      }
       const c = toE164(phone);
       if (!c.ok) {
-        const em = phoneErrorMessage(c.code, isAr ? "ar" : "en");
+        const em = phoneErrorMessage(c.code, npLang);
         setPhoneError(em);
         setMsg({ kind: "err", text: em });
         return;
@@ -1612,11 +1688,27 @@ function NotificationPrefs({
                 type="email"
                 dir="ltr"
                 value={verifyEmail}
-                onChange={(e) => setVerifyEmail(e.target.value)}
+                onChange={(e) => {
+                  const v = e.target.value;
+                  setVerifyEmail(v);
+                  if (!v.trim()) { setVerifyEmailError(null); return; }
+                  const r = validateEmail(v);
+                  setVerifyEmailError(r.ok ? null : emailErrorMessage(r.code, npLang));
+                }}
                 placeholder="you@example.com"
-                className="w-full rounded-lg border border-border bg-background px-3 py-2 focus-visible:ring-2 focus-visible:ring-gold outline-none"
+                aria-invalid={!!verifyEmailError}
+                aria-describedby={verifyEmailError ? "np-email-error" : "np-email-hint"}
+                className={`w-full rounded-lg border bg-background px-3 py-2 focus-visible:ring-2 outline-none ${
+                  verifyEmailError ? "border-destructive focus-visible:ring-destructive" : "border-border focus-visible:ring-gold"
+                }`}
               />
-              <p className={`text-xs text-muted-foreground mt-1 ${arFont}`}>{t.emailHint}</p>
+              {verifyEmailError ? (
+                <p id="np-email-error" role="alert" className={`text-[11px] text-destructive mt-1 ${arFont}`}>
+                  {verifyEmailError}
+                </p>
+              ) : (
+                <p id="np-email-hint" className={`text-xs text-muted-foreground mt-1 ${arFont}`}>{t.emailHint}</p>
+              )}
             </div>
           )}
           <div>
@@ -1628,14 +1720,20 @@ function NotificationPrefs({
               type="tel"
               dir="ltr"
               value={phone}
-              onChange={(e) => { setPhone(e.target.value); if (phoneError) setPhoneError(null); }}
+              onChange={(e) => {
+                const v = e.target.value;
+                setPhone(v);
+                if (!v.trim()) { setPhoneError(null); return; }
+                const c = toE164(v);
+                setPhoneError(c.ok ? null : phoneErrorMessage(c.code, npLang));
+              }}
               onBlur={() => {
                 if (!phone.trim()) { setPhoneError(null); return; }
                 const c = toE164(phone);
                 if (c.ok) { setPhone(c.e164); setPhoneError(null); }
-                else setPhoneError(phoneErrorMessage(c.code, isAr ? "ar" : "en"));
+                else setPhoneError(phoneErrorMessage(c.code, npLang));
               }}
-              placeholder={phoneExample(isAr ? "ar" : "en")}
+              placeholder={phoneExample(npLang)}
               maxLength={20}
               aria-invalid={!!phoneError}
               aria-describedby={phoneError ? "np-phone-error" : "np-phone-hint"}
@@ -1750,7 +1848,7 @@ function NotificationPrefs({
             <button
               type="button"
               onClick={() => submit("update")}
-              disabled={saving || !phone.trim() || !!phoneError || stages.length === 0 || !consent}
+              disabled={saving || !phone.trim() || !!phoneError || stages.length === 0 || !consent || (emailOnFile && (!!verifyEmailError || !verifyEmail.trim()))}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-gradient text-white text-sm font-semibold disabled:opacity-60"
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
