@@ -14,7 +14,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { lookupDonation, type DonationStatus } from "@/lib/donation-status.functions";
-import { notifyDonationStatus, manageDonationNotifications, listDonationNotificationLogs, toggleDonationChannel, type DonationNotificationLog } from "@/lib/donation.functions";
+import { notifyDonationStatus, manageDonationNotifications, listDonationNotificationLogs, toggleDonationChannel, previewChannelMessage, type DonationNotificationLog } from "@/lib/donation.functions";
 import { generateImpactDraft } from "@/lib/impact-draft.functions";
 import { toE164, phoneErrorMessage, phoneExample, phoneHint } from "@/lib/phone";
 import { validateEmail, emailErrorMessage, emailHint } from "@/lib/email";
@@ -1072,6 +1072,10 @@ function ChannelToggles({
   const [busy, setBusy] = useState<ChannelKey | null>(null);
   const [verifyEmail, setVerifyEmail] = useState(email);
   const [verifyEmailError, setVerifyEmailError] = useState<string | null>(null);
+  const [preview, setPreview] = useState<{ body: string; source: "template" | "default" } | null>(null);
+  const [previewLoading, setPreviewLoading] = useState(false);
+  const [previewError, setPreviewError] = useState<string | null>(null);
+  const previewFn = useServerFn(previewChannelMessage);
   const lang: "ar" | "en" = isAr ? "ar" : "en";
 
   // Live email validator — updates state as user types, no side effects.
@@ -1118,6 +1122,13 @@ function ChannelToggles({
         errNoEmail: "لا يمكن تفعيل إشعارات البريد لعدم وجود بريد مسجّل مع هذا التبرّع.",
         errEmail: "البريد لا يطابق البريد المرتبط بالتبرّع.",
         errGeneric: "تعذّر إتمام الطلب. حاول لاحقًا.",
+        previewLabel: "معاينة الرسالة التي ستُرسل (أوّل مرحلة)",
+        previewHint: "هذا هو نص أول رسالة ستصلك على هذه القناة. راجعه قبل التأكيد.",
+        previewLoading: "جارٍ تجهيز المعاينة…",
+        previewFailed: "تعذّر تحميل المعاينة. يمكنك المتابعة أو التراجع.",
+        previewSourceTpl: "المصدر: قالب مُخصَّص",
+        previewSourceDefault: "المصدر: القالب الافتراضي",
+        cancelPreview: "تراجع — لم يعجبني المحتوى",
       }
     : {
         heading: "Notification channels — independent per-channel control",
@@ -1154,6 +1165,13 @@ function ChannelToggles({
         errNoEmail: "Cannot enable email notifications because no email is on file.",
         errEmail: "Email does not match the one linked to this donation.",
         errGeneric: "Couldn't process the request. Please try later.",
+        previewLabel: "Preview of the message we'll send (first stage)",
+        previewHint: "This is the first message that will be delivered on this channel. Review it before confirming.",
+        previewLoading: "Loading preview…",
+        previewFailed: "Couldn't load the preview. You can still continue or cancel.",
+        previewSourceTpl: "Source: custom template",
+        previewSourceDefault: "Source: default template",
+        cancelPreview: "Cancel — I don't want this",
       };
 
   const rows: { key: ChannelKey; label: string; enabled: boolean; canEnable: boolean; hint: string | null; target: string | null }[] = [
@@ -1193,7 +1211,19 @@ function ChannelToggles({
     } else {
       setVerifyEmailError(null);
     }
+    setPreview(null);
+    setPreviewError(null);
     setDlg({ channel, enable });
+    if (enable) {
+      setPreviewLoading(true);
+      previewFn({ data: { receipt_number: receipt, channel, status: "pending", lang } })
+        .then((res) => {
+          if (res?.ok) setPreview({ body: res.body, source: res.source });
+          else setPreviewError(t.previewFailed);
+        })
+        .catch(() => setPreviewError(t.previewFailed))
+        .finally(() => setPreviewLoading(false));
+    }
   }
 
   async function confirmDialog() {
@@ -1379,8 +1409,35 @@ function ChannelToggles({
               <span>{t.waOptIn}</span>
             </label>
           )}
+          {dlg?.enable && (
+            <div className="mt-1 rounded-lg border border-gold/40 bg-gold/5 p-3">
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <div className={`text-xs font-semibold text-primary ${arFont}`}>{t.previewLabel}</div>
+                {preview && (
+                  <span className={`text-[10px] px-2 py-0.5 rounded-full border border-border text-muted-foreground ${arFont}`}>
+                    {preview.source === "template" ? t.previewSourceTpl : t.previewSourceDefault}
+                  </span>
+                )}
+              </div>
+              <p className={`text-[11px] text-muted-foreground mb-2 ${arFont}`}>{t.previewHint}</p>
+              {previewLoading ? (
+                <div className={`text-xs text-muted-foreground ${arFont}`}>{t.previewLoading}</div>
+              ) : previewError ? (
+                <div className={`text-xs text-destructive ${arFont}`} role="alert">{previewError}</div>
+              ) : preview ? (
+                <pre
+                  dir="auto"
+                  className="whitespace-pre-wrap break-words rounded-md bg-background/70 border border-border/60 p-2.5 text-[12px] leading-relaxed font-sans max-h-48 overflow-auto"
+                >
+                  {preview.body}
+                </pre>
+              ) : null}
+            </div>
+          )}
           <AlertDialogFooter>
-            <AlertDialogCancel className={arFont} disabled={busy !== null}>{t.cancel}</AlertDialogCancel>
+            <AlertDialogCancel className={arFont} disabled={busy !== null}>
+              {dlg?.enable ? t.cancelPreview : t.cancel}
+            </AlertDialogCancel>
             <AlertDialogAction
               disabled={
                 busy !== null ||
