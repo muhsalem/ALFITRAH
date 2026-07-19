@@ -1070,6 +1070,17 @@ function ChannelToggles({
   const [dlg, setDlg] = useState<{ channel: ChannelKey; enable: boolean } | null>(null);
   const [waConsent, setWaConsent] = useState(false);
   const [busy, setBusy] = useState<ChannelKey | null>(null);
+  const [verifyEmail, setVerifyEmail] = useState(email);
+  const [verifyEmailError, setVerifyEmailError] = useState<string | null>(null);
+  const lang: "ar" | "en" = isAr ? "ar" : "en";
+
+  // Live email validator — updates state as user types, no side effects.
+  function checkEmailLive(next: string) {
+    setVerifyEmail(next);
+    if (!next.trim()) { setVerifyEmailError(null); return; }
+    const r = validateEmail(next);
+    setVerifyEmailError(r.ok ? null : emailErrorMessage(r.code, lang));
+  }
 
   const t = isAr
     ? {
