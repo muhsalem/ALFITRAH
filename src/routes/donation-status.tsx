@@ -1679,11 +1679,27 @@ function NotificationPrefs({
                 type="email"
                 dir="ltr"
                 value={verifyEmail}
-                onChange={(e) => setVerifyEmail(e.target.value)}
+                onChange={(e) => {
+                  const v = e.target.value;
+                  setVerifyEmail(v);
+                  if (!v.trim()) { setVerifyEmailError(null); return; }
+                  const r = validateEmail(v);
+                  setVerifyEmailError(r.ok ? null : emailErrorMessage(r.code, npLang));
+                }}
                 placeholder="you@example.com"
-                className="w-full rounded-lg border border-border bg-background px-3 py-2 focus-visible:ring-2 focus-visible:ring-gold outline-none"
+                aria-invalid={!!verifyEmailError}
+                aria-describedby={verifyEmailError ? "np-email-error" : "np-email-hint"}
+                className={`w-full rounded-lg border bg-background px-3 py-2 focus-visible:ring-2 outline-none ${
+                  verifyEmailError ? "border-destructive focus-visible:ring-destructive" : "border-border focus-visible:ring-gold"
+                }`}
               />
-              <p className={`text-xs text-muted-foreground mt-1 ${arFont}`}>{t.emailHint}</p>
+              {verifyEmailError ? (
+                <p id="np-email-error" role="alert" className={`text-[11px] text-destructive mt-1 ${arFont}`}>
+                  {verifyEmailError}
+                </p>
+              ) : (
+                <p id="np-email-hint" className={`text-xs text-muted-foreground mt-1 ${arFont}`}>{t.emailHint}</p>
+              )}
             </div>
           )}
           <div>
@@ -1695,14 +1711,20 @@ function NotificationPrefs({
               type="tel"
               dir="ltr"
               value={phone}
-              onChange={(e) => { setPhone(e.target.value); if (phoneError) setPhoneError(null); }}
+              onChange={(e) => {
+                const v = e.target.value;
+                setPhone(v);
+                if (!v.trim()) { setPhoneError(null); return; }
+                const c = toE164(v);
+                setPhoneError(c.ok ? null : phoneErrorMessage(c.code, npLang));
+              }}
               onBlur={() => {
                 if (!phone.trim()) { setPhoneError(null); return; }
                 const c = toE164(phone);
                 if (c.ok) { setPhone(c.e164); setPhoneError(null); }
-                else setPhoneError(phoneErrorMessage(c.code, isAr ? "ar" : "en"));
+                else setPhoneError(phoneErrorMessage(c.code, npLang));
               }}
-              placeholder={phoneExample(isAr ? "ar" : "en")}
+              placeholder={phoneExample(npLang)}
               maxLength={20}
               aria-invalid={!!phoneError}
               aria-describedby={phoneError ? "np-phone-error" : "np-phone-hint"}
