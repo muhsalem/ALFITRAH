@@ -1531,9 +1531,18 @@ function NotificationPrefs({
         setMsg({ kind: "err", text: t.errConsent });
         return;
       }
+      if (emailOnFile) {
+        const er = validateEmail(verifyEmail);
+        if (!er.ok) {
+          const em = emailErrorMessage(er.code, npLang);
+          setVerifyEmailError(em);
+          setMsg({ kind: "err", text: em });
+          return;
+        }
+      }
       const c = toE164(phone);
       if (!c.ok) {
-        const em = phoneErrorMessage(c.code, isAr ? "ar" : "en");
+        const em = phoneErrorMessage(c.code, npLang);
         setPhoneError(em);
         setMsg({ kind: "err", text: em });
         return;
