@@ -10,7 +10,7 @@ const schema = z.object({
   age_range: z.enum(["under_18", "18_25", "26_35", "36_50", "50_plus"]).optional(),
   timezone: z.string().trim().max(80).optional().or(z.literal("")),
   notes: z.string().trim().max(1000).optional().or(z.literal("")),
-  website: z.string().max(0).optional().or(z.literal("")), // honeypot
+  website: z.string().optional(), // honeypot
   turnstileToken: z.string().optional(),
 });
 

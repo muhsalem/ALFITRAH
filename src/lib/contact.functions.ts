@@ -6,8 +6,7 @@ const schema = z.object({
   email: z.string().trim().email().max(255).optional().or(z.literal("")),
   message: z.string().trim().min(5).max(2000),
   lang: z.enum(["ar", "en"]).default("ar"),
-  // honeypot — bots fill it, humans don't
-  website: z.string().max(0).optional().or(z.literal("")),
+  website: z.string().optional(),
   // Turnstile token (optional; server verifies only if TURNSTILE_SECRET_KEY set)
   turnstileToken: z.string().optional(),
 });

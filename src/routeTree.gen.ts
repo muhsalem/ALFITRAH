@@ -121,6 +121,7 @@ import { Route as DeWomenInIslamRouteImport } from './routes/de.women-in-islam'
 import { Route as DeScienceQuranRouteImport } from './routes/de.science-quran'
 import { Route as DeJihadRouteImport } from './routes/de.jihad'
 import { Route as DeAtheismResponseRouteImport } from './routes/de.atheism-response'
+import { Route as ApiSendDailyEmailsRouteImport } from './routes/api/send-daily-emails'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AdminNotifyTemplatesRouteImport } from './routes/admin.notify-templates'
 import { Route as AdminKpisRouteImport } from './routes/admin.kpis'
@@ -689,6 +690,11 @@ const DeAtheismResponseRoute = DeAtheismResponseRouteImport.update({
   path: '/atheism-response',
   getParentRoute: () => DeRoute,
 } as any)
+const ApiSendDailyEmailsRoute = ApiSendDailyEmailsRouteImport.update({
+  id: '/api/send-daily-emails',
+  path: '/api/send-daily-emails',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
@@ -789,6 +795,7 @@ export interface FileRoutesByFullPath {
   '/admin/kpis': typeof AdminKpisRoute
   '/admin/notify-templates': typeof AdminNotifyTemplatesRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/send-daily-emails': typeof ApiSendDailyEmailsRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
   '/de/jihad': typeof DeJihadRoute
   '/de/science-quran': typeof DeScienceQuranRoute
@@ -910,6 +917,7 @@ export interface FileRoutesByTo {
   '/admin/kpis': typeof AdminKpisRoute
   '/admin/notify-templates': typeof AdminNotifyTemplatesRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/send-daily-emails': typeof ApiSendDailyEmailsRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
   '/de/jihad': typeof DeJihadRoute
   '/de/science-quran': typeof DeScienceQuranRoute
@@ -1032,6 +1040,7 @@ export interface FileRoutesById {
   '/admin/kpis': typeof AdminKpisRoute
   '/admin/notify-templates': typeof AdminNotifyTemplatesRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/send-daily-emails': typeof ApiSendDailyEmailsRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
   '/de/jihad': typeof DeJihadRoute
   '/de/science-quran': typeof DeScienceQuranRoute
@@ -1155,6 +1164,7 @@ export interface FileRouteTypes {
     | '/admin/kpis'
     | '/admin/notify-templates'
     | '/api/chat'
+    | '/api/send-daily-emails'
     | '/de/atheism-response'
     | '/de/jihad'
     | '/de/science-quran'
@@ -1276,6 +1286,7 @@ export interface FileRouteTypes {
     | '/admin/kpis'
     | '/admin/notify-templates'
     | '/api/chat'
+    | '/api/send-daily-emails'
     | '/de/atheism-response'
     | '/de/jihad'
     | '/de/science-quran'
@@ -1397,6 +1408,7 @@ export interface FileRouteTypes {
     | '/admin/kpis'
     | '/admin/notify-templates'
     | '/api/chat'
+    | '/api/send-daily-emails'
     | '/de/atheism-response'
     | '/de/jihad'
     | '/de/science-quran'
@@ -1519,6 +1531,7 @@ export interface RootRouteChildren {
   AdminKpisRoute: typeof AdminKpisRoute
   AdminNotifyTemplatesRoute: typeof AdminNotifyTemplatesRoute
   ApiChatRoute: typeof ApiChatRoute
+  ApiSendDailyEmailsRoute: typeof ApiSendDailyEmailsRoute
   GiftTokenRoute: typeof GiftTokenRoute
   NewMuslimManageRoute: typeof NewMuslimManageRoute
   NewMuslimPlanRoute: typeof NewMuslimPlanRoute
@@ -2312,6 +2325,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DeAtheismResponseRouteImport
       parentRoute: typeof DeRoute
     }
+    '/api/send-daily-emails': {
+      id: '/api/send-daily-emails'
+      path: '/api/send-daily-emails'
+      fullPath: '/api/send-daily-emails'
+      preLoaderRoute: typeof ApiSendDailyEmailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/chat': {
       id: '/api/chat'
       path: '/api/chat'
@@ -2611,6 +2631,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminKpisRoute: AdminKpisRoute,
   AdminNotifyTemplatesRoute: AdminNotifyTemplatesRoute,
   ApiChatRoute: ApiChatRoute,
+  ApiSendDailyEmailsRoute: ApiSendDailyEmailsRoute,
   GiftTokenRoute: GiftTokenRoute,
   NewMuslimManageRoute: NewMuslimManageRoute,
   NewMuslimPlanRoute: NewMuslimPlanRoute,
@@ -2620,3 +2641,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

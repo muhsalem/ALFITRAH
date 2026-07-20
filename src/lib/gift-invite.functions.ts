@@ -19,7 +19,7 @@ const createSchema = z.object({
   message: z.string().trim().min(2).max(600),
   journey_path: z.string().trim().max(120).default("/journey"),
   lang: z.enum(["ar", "en"]).default("ar"),
-  website: z.string().max(0).optional().or(z.literal("")),
+  website: z.string().optional(),
   turnstileToken: z.string().optional(),
 });
 

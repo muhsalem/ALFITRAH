@@ -5,7 +5,7 @@ const subscribeSchema = z.object({
   email: z.string().trim().email().max(255),
   name: z.string().trim().max(120).optional().or(z.literal("")),
   lang: z.enum(["ar", "en"]).default("ar"),
-  website: z.string().max(0).optional().or(z.literal("")), // honeypot
+  website: z.string().optional(), // honeypot
   turnstileToken: z.string().optional(),
 });
 

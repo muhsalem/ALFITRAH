@@ -12,7 +12,7 @@ const submitSchema = z.object({
   size: z.string().trim().max(10).optional().or(z.literal("")),
   note: z.string().trim().max(500).optional().or(z.literal("")),
   lang: z.enum(["ar", "en"]).default("ar"),
-  website: z.string().max(0).optional().or(z.literal("")), // honeypot
+  website: z.string().optional(), // honeypot
   turnstileToken: z.string().optional(),
 });
 

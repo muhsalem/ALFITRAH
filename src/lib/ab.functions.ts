@@ -115,42 +115,100 @@ export const getAbStats = createServerFn({ method: "GET" })
         "journey_start";
     }
 
-    let q = supabaseAdmin
-      .from("ab_events")
-      .select("variant,event,visitor_id,created_at,meta")
-      .eq("experiment", data.experiment)
-      .limit(50000);
-    if (data.from) q = q.gte("created_at", data.from);
-    if (data.to) q = q.lte("created_at", data.to);
-    const { data: rows, error } = await q;
-    if (error) {
-      console.error("[ab] stats read failed", error);
-      throw new Error("Failed to load stats");
-    }
-    const totals: Record<string, Record<string, number>> = {};
-    const uniq: Record<string, Set<string>> = {};
-    const buckets = new Map<string, Record<string, number>>();
-    const trackedEvents = new Set(["assigned", "impression", primaryEvent]);
-    for (const r of rows ?? []) {
-      if (!matchMeta((r as { meta?: unknown }).meta, data.metaFilters)) continue;
-      const v = String(r.variant);
-      const e = String(r.event);
-      totals[v] = totals[v] || {};
-      totals[v][e] = (totals[v][e] || 0) + 1;
-      uniq[v] = uniq[v] || new Set();
-      uniq[v].add(String(r.visitor_id));
-      if (trackedEvents.has(e) && r.created_at) {
-        const d = new Date(r.created_at as string);
-        d.setUTCMinutes(0, 0, 0);
-        const key = d.toISOString();
-        let b = buckets.get(key);
-        if (!b) {
-          b = {};
-          buckets.set(key, b);
-        }
-        b[e] = (b[e] || 0) + 1;
+    let totals: Record<string, Record<string, number>> = {};
+    let visitors: Record<string, number> = {};
+    let timeline: AbTimelinePoint[] = [];
+
+    // Try calling the optimized database RPC first
+    let rpcError = null;
+    try {
+      const { data: rpcData, error } = await supabaseAdmin.rpc("get_ab_stats_v2", {
+        p_experiment: data.experiment,
+        p_primary_event: primaryEvent,
+        p_from: data.from || null,
+        p_to: data.to || null,
+        p_meta_filters: data.metaFilters || null,
+      });
+
+      if (error) {
+        rpcError = error;
+      } else if (rpcData && typeof rpcData === "object") {
+        const res = rpcData as {
+          totals?: Record<string, Record<string, number>>;
+          visitors?: Record<string, number>;
+          timeline?: AbTimelinePoint[];
+        };
+        totals = res.totals || {};
+        visitors = res.visitors || {};
+        timeline = res.timeline || [];
+      } else {
+        rpcError = new Error("Invalid RPC response format");
       }
+    } catch (e) {
+      rpcError = e;
     }
+
+    // Fallback to JS aggregation with DB-side filtering if RPC fails
+    if (rpcError) {
+      console.warn("[ab] RPC failed, falling back to optimized JS-side stats query", rpcError);
+      let q = supabaseAdmin
+        .from("ab_events")
+        .select("variant,event,visitor_id,created_at,meta")
+        .eq("experiment", data.experiment)
+        .limit(100000); // larger limit for safety on fallback
+
+      if (data.from) q = q.gte("created_at", data.from);
+      if (data.to) q = q.lte("created_at", data.to);
+
+      // Push metaFilters down to the database using Supabase path filtering
+      if (data.metaFilters) {
+        for (const [key, values] of Object.entries(data.metaFilters)) {
+          if (values && values.length > 0) {
+            q = q.in(`meta->>${key}`, values);
+          }
+        }
+      }
+
+      const { data: rows, error } = await q;
+      if (error) {
+        console.error("[ab] fallback stats read failed", error);
+        throw new Error("Failed to load stats");
+      }
+
+      const uniq: Record<string, Set<string>> = {};
+      const buckets = new Map<string, Record<string, number>>();
+      const trackedEvents = new Set(["assigned", "impression", primaryEvent]);
+
+      for (const r of rows ?? []) {
+        if (!matchMeta((r as { meta?: unknown }).meta, data.metaFilters)) continue;
+        const v = String(r.variant);
+        const e = String(r.event);
+        totals[v] = totals[v] || {};
+        totals[v][e] = (totals[v][e] || 0) + 1;
+        uniq[v] = uniq[v] || new Set();
+        uniq[v].add(String(r.visitor_id));
+        if (trackedEvents.has(e) && r.created_at) {
+          const d = new Date(r.created_at as string);
+          d.setUTCMinutes(0, 0, 0);
+          const key = d.toISOString();
+          let b = buckets.get(key);
+          if (!b) {
+            b = {};
+            buckets.set(key, b);
+          }
+          b[e] = (b[e] || 0) + 1;
+        }
+      }
+
+      for (const v of Object.keys(uniq)) {
+        visitors[v] = uniq[v].size;
+      }
+
+      timeline = Array.from(buckets.entries())
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([bucket, counts]) => ({ bucket, counts }));
+    }
+
     const conversion: AbStats["conversion"] = {};
     for (const v of Object.keys(totals)) {
       const impressions = totals[v]?.impression ?? 0;
@@ -162,11 +220,7 @@ export const getAbStats = createServerFn({ method: "GET" })
         rate: impressions > 0 ? conversions / impressions : 0,
       };
     }
-    const visitors: Record<string, number> = {};
-    for (const v of Object.keys(uniq)) visitors[v] = uniq[v].size;
-    const timeline: AbTimelinePoint[] = Array.from(buckets.entries())
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([bucket, counts]) => ({ bucket, counts }));
+
     return {
       experiment: data.experiment,
       primaryEvent,
@@ -240,6 +294,16 @@ export const getConversionSeries = createServerFn({ method: "GET" })
       .gte("created_at", since)
       .limit(100000);
     if (data.to) q = q.lte("created_at", data.to);
+
+    // Push metaFilters down to database using Supabase path filtering
+    if (data.metaFilters) {
+      for (const [key, values] of Object.entries(data.metaFilters)) {
+        if (values && values.length > 0) {
+          q = q.in(`meta->>${key}`, values);
+        }
+      }
+    }
+
     const { data: rows, error } = await q;
     if (error) {
       console.error("[ab] series read failed", error);
