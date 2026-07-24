@@ -177,18 +177,78 @@ export function ConvertNow({ lang = "ar" }: { lang?: Lang }) {
 
   return (
     <>
-      {/* Floating Action Button */}
-      <button
-        onClick={() => setOpen(true)}
-        aria-label={L.fab}
-        className={`fixed bottom-5 ${lang === "ar" ? "left-5" : "right-5"} z-40 group inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-gold-gradient text-white font-semibold shadow-glow hover:scale-105 transition-transform ${
-          lang === "ar" ? "font-arabic" : ""
-        }`}
-      >
-        <Sparkles className="w-4 h-4" />
-        <span className="text-sm md:text-base">{L.fab}</span>
-        <span className="absolute inset-0 rounded-full bg-gold/40 animate-ping opacity-40 -z-10" />
-      </button>
+      {/* Floating Action — progressive: soft menu on first visit, direct on return */}
+      <div className={`fixed bottom-5 ${lang === "ar" ? "left-5" : "right-5"} z-40 flex flex-col items-stretch gap-2`} dir={dir}>
+        {menuOpen && (
+          <div className={`w-64 rounded-2xl bg-card border border-gold/40 shadow-elegant p-3 space-y-2 animate-fade-up ${lang === "ar" ? "font-arabic" : ""}`}>
+            <div className="text-[10px] tracking-[0.3em] font-display text-gold uppercase text-center pb-1">
+              {L.menuHeader}
+            </div>
+            <a
+              href="/reflect"
+              onClick={markSeen}
+              className="flex items-start gap-3 rounded-xl p-3 hover:bg-secondary transition"
+            >
+              <MessageCircle className="w-5 h-5 text-gold mt-0.5 shrink-0" />
+              <div>
+                <div className="text-sm font-semibold text-primary">{L.optTalk}</div>
+                <div className="text-xs text-muted-foreground">{L.optTalkDesc}</div>
+              </div>
+            </a>
+            <a
+              href="#pre-faq"
+              onClick={() => {
+                markSeen();
+                setMenuOpen(false);
+              }}
+              className="flex items-start gap-3 rounded-xl p-3 hover:bg-secondary transition"
+            >
+              <HelpCircle className="w-5 h-5 text-gold mt-0.5 shrink-0" />
+              <div>
+                <div className="text-sm font-semibold text-primary">{L.optReady}</div>
+                <div className="text-xs text-muted-foreground">{L.optReadyDesc}</div>
+              </div>
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                markSeen();
+                setMenuOpen(false);
+                setOpen(true);
+              }}
+              className="w-full flex items-start gap-3 rounded-xl p-3 bg-gold-gradient text-primary text-start hover:shadow-glow transition"
+            >
+              <Sparkles className="w-5 h-5 mt-0.5 shrink-0" />
+              <div>
+                <div className="text-sm font-bold">{L.optNow}</div>
+                <div className="text-xs opacity-80">{L.optNowDesc}</div>
+              </div>
+            </button>
+          </div>
+        )}
+
+        <button
+          onClick={() => {
+            if (returning) {
+              markSeen();
+              setOpen(true);
+            } else {
+              setMenuOpen((v) => !v);
+            }
+          }}
+          aria-label={returning ? L.fab : L.fabSoft}
+          aria-expanded={menuOpen}
+          className={`group relative inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-gold-gradient text-white font-semibold shadow-glow hover:scale-[1.03] transition-transform duration-300 ease-out self-end ${
+            lang === "ar" ? "font-arabic" : ""
+          }`}
+        >
+          {menuOpen ? <ChevronUp className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}
+          <span className="text-sm md:text-base">{returning ? L.fab : L.fabSoft}</span>
+          {returning && (
+            <span className="absolute inset-0 rounded-full bg-gold/40 animate-ping opacity-40 -z-10" />
+          )}
+        </button>
+      </div>
 
       {/* Modal */}
       {open && (
