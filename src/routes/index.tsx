@@ -575,6 +575,10 @@ function Index() {
         <DeepDoubts lang="ar" />
       </PersonaOnly>
 
+      {/* SENSITIVE TOPICS — surfaced, not hidden */}
+      <SensitiveTopics lang="ar" />
+
+
       {/* PRAYER / WUDU / GHUSL — step-by-step */}
       <PersonaOnly show={["new-muslim", "convinced"]}>
         <PrayerGuide lang="ar" />
