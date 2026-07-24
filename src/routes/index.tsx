@@ -33,6 +33,7 @@ import { BeginnerSchedule } from "@/components/site/BeginnerSchedule";
 import { VideoStories } from "@/components/site/VideoStories";
 import { FirstImpression } from "@/components/site/FirstImpression";
 import { InteractiveStory } from "@/components/site/InteractiveStory";
+import { SensitiveTopics } from "@/components/site/SensitiveTopics";
 import {
   PersonaProvider,
   PersonaOnly,
@@ -573,6 +574,10 @@ function Index() {
       <PersonaOnly show={["seeker", "doubts", "curious"]}>
         <DeepDoubts lang="ar" />
       </PersonaOnly>
+
+      {/* SENSITIVE TOPICS — surfaced, not hidden */}
+      <SensitiveTopics lang="ar" />
+
 
       {/* PRAYER / WUDU / GHUSL — step-by-step */}
       <PersonaOnly show={["new-muslim", "convinced"]}>
