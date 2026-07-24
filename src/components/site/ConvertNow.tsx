@@ -1,13 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { submitContactMessage } from "@/lib/contact.functions";
-import { Sparkles, X, Copy, Check, Volume2, Square } from "lucide-react";
+import { Sparkles, X, Copy, Check, Volume2, Square, MessageCircle, HelpCircle, ChevronUp } from "lucide-react";
 
 type Lang = "ar" | "en";
 
 const T = {
   ar: {
     fab: "أريد أن أُسلم الآن",
+    fabSoft: "تحدّث معي — بلا ضغط",
+    menuHeader: "كيف نساعدك الآن؟",
+    optTalk: "تحدّث معي",
+    optTalkDesc: "جلسة تأمّل قصيرة — بلا وعظ",
+    optReady: "هل أنا مستعد؟",
+    optReadyDesc: "أسئلة صادقة قبل الشهادة",
+    optNow: "أُسلم الآن",
+    optNowDesc: "الخطوة الكاملة — نحن معك",
     title: "أهلًا بك في «البيّنة» — رحلتك تبدأ الآن",
     subtitle: "خطوة واحدة صادقة تُغيّر حياتك كلّها. نحن معك.",
     name: "اسمك (أو كنيتك)",
@@ -30,6 +38,14 @@ const T = {
   },
   en: {
     fab: "I want to embrace Islam now",
+    fabSoft: "Talk to me — no pressure",
+    menuHeader: "How can we help right now?",
+    optTalk: "Talk to me",
+    optTalkDesc: "A short reflection — no preaching",
+    optReady: "Am I ready?",
+    optReadyDesc: "Honest questions before Shahada",
+    optNow: "I'm ready now",
+    optNowDesc: "The full step — we are with you",
     title: "Welcome to Al-Bayyinah — your journey begins now",
     subtitle: "One sincere step that changes your whole life. We are with you.",
     name: "Your name (or nickname)",
@@ -56,15 +72,33 @@ const SHAHADA_AR = "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا �
 const SHAHADA_EN =
   "I bear witness that there is no god but Allah, and that Muhammad is the Messenger of Allah.";
 
+const SEEN_KEY = "bayyinah_cta_seen_v1";
+
 export function ConvertNow({ lang = "ar" }: { lang?: Lang }) {
   const submit = useServerFn(submitContactMessage);
   const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [returning, setReturning] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
   const [copied, setCopied] = useState(false);
   const [playing, setPlaying] = useState(false);
   const utterRef = useRef<SpeechSynthesisUtterance | null>(null);
   const L = T[lang];
   const dir = lang === "ar" ? "rtl" : "ltr";
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    setReturning(window.localStorage.getItem(SEEN_KEY) === "1");
+  }, []);
+
+  function markSeen() {
+    try {
+      window.localStorage.setItem(SEEN_KEY, "1");
+      setReturning(true);
+    } catch {
+      /* ignore */
+    }
+  }
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
