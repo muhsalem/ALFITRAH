@@ -33,6 +33,7 @@ import { BeginnerSchedule } from "@/components/site/BeginnerSchedule";
 import { VideoStories } from "@/components/site/VideoStories";
 import { FirstImpression } from "@/components/site/FirstImpression";
 import { InteractiveStory } from "@/components/site/InteractiveStory";
+import { SensitiveTopics } from "@/components/site/SensitiveTopics";
 import {
   PersonaProvider,
   PersonaOnly,
