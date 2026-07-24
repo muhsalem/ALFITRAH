@@ -8,6 +8,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { LANG_LIST } from "@/lib/translations";
+import { Logomark } from "@/components/site/Logomark";
 
 type Lang = "ar" | "en";
 
