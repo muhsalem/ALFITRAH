@@ -125,7 +125,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@id": "/#org",
               name: "Al-Bayyinah — البيّنة",
               url: "/",
-              logo: "/favicon.svg",
+              logo: "/favicon.png",
             },
           ],
         }),
