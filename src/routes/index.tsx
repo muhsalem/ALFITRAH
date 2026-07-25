@@ -419,11 +419,16 @@ function Index() {
         <JesusInIslam lang="ar" />
       </PersonaOnly>
 
-      {/* QURAN AUDIO PLAYER */}
-      <QuranPlayer lang="ar" />
+      {/* QURAN AUDIO PLAYER — for readers ready to listen */}
+      <PersonaOnly show={["seeker", "doubts", "convinced", "new-muslim"]}>
+        <QuranPlayer lang="ar" />
+      </PersonaOnly>
 
-      {/* HADITH — Bukhari & Muslim */}
-      <HadithSection lang="ar" />
+      {/* HADITH — Bukhari & Muslim (deeper study) */}
+      <PersonaOnly show={["seeker", "convinced", "new-muslim"]}>
+        <HadithSection lang="ar" />
+      </PersonaOnly>
+
 
       {/* PRE-CONVERSION FAQ — real fears before the Shahada */}
       <PersonaOnly show={["convinced", "doubts"]}>
@@ -617,11 +622,14 @@ function Index() {
       {/* TRUSTED DAWAH PARTNERS */}
       <TrustedSources lang="ar" />
 
-      {/* LIVE DA'WAH */}
-      <LiveDawah lang="ar" />
+      {/* LIVE DA'WAH — for those seriously exploring */}
+      <PersonaOnly show={["seeker", "doubts", "convinced", "new-muslim"]}>
+        <LiveDawah lang="ar" />
+      </PersonaOnly>
 
       {/* FIQH DISCLAIMER */}
       <FiqhDisclaimer lang="ar" />
+
 
       {/* CONTACT */}
       <ContactForm lang="ar" />
