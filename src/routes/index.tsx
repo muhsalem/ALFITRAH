@@ -34,6 +34,7 @@ import { VideoStories } from "@/components/site/VideoStories";
 import { FirstImpression } from "@/components/site/FirstImpression";
 import { InteractiveStory } from "@/components/site/InteractiveStory";
 import { SensitiveTopics } from "@/components/site/SensitiveTopics";
+import { Logomark } from "@/components/site/Logomark";
 import {
   PersonaProvider,
   PersonaOnly,
