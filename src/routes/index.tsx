@@ -637,8 +637,8 @@ function Index() {
       {/* FOOTER */}
       <footer className="bg-background border-t border-border/50 py-14 px-6">
         <div className="max-w-6xl mx-auto text-center">
-          <div className="flex items-center justify-center gap-2 mb-6">
-            <span className="w-8 h-8 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display font-bold">ب</span>
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <Logomark className="w-10 h-10" />
             <span className="font-display text-lg font-semibold text-primary tracking-widest">AL-BAYYINAH</span>
           </div>
           <p className="font-arabic text-foreground/85 max-w-2xl mx-auto leading-loose mb-4 text-balance">
