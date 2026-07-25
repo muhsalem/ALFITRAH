@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import heroBg from "@/assets/hero-bg.jpg";
+import heroBg from "@/assets/hero-bayyinah.jpg";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ContactForm } from "@/components/site/ContactForm";
 import { QuranPlayer } from "@/components/site/QuranPlayer";

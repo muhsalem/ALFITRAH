@@ -122,7 +122,7 @@ export const getAbStats = createServerFn({ method: "GET" })
     // Try calling the optimized database RPC first
     let rpcError = null;
     try {
-      const { data: rpcData, error } = await supabaseAdmin.rpc("get_ab_stats_v2", {
+      const { data: rpcData, error } = await (supabaseAdmin.rpc as any)("get_ab_stats_v2", {
         p_experiment: data.experiment,
         p_primary_event: primaryEvent,
         p_from: data.from || null,
