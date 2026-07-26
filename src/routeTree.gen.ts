@@ -37,6 +37,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as OsoulBooksRouteImport } from './routes/osoul-books'
 import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as OldTestamentViolenceRouteImport } from './routes/old-testament-violence'
+import { Route as NewMuslimHubRouteImport } from './routes/new-muslim-hub'
 import { Route as KoRouteImport } from './routes/ko'
 import { Route as JudaismIslamRouteImport } from './routes/judaism-islam'
 import { Route as JourneyRouteImport } from './routes/journey'
@@ -270,6 +271,11 @@ const OrderStatusRoute = OrderStatusRouteImport.update({
 const OldTestamentViolenceRoute = OldTestamentViolenceRouteImport.update({
   id: '/old-testament-violence',
   path: '/old-testament-violence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewMuslimHubRoute = NewMuslimHubRouteImport.update({
+  id: '/new-muslim-hub',
+  path: '/new-muslim-hub',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KoRoute = KoRouteImport.update({
@@ -776,6 +782,7 @@ export interface FileRoutesByFullPath {
   '/journey': typeof JourneyRoute
   '/judaism-islam': typeof JudaismIslamRoute
   '/ko': typeof KoRoute
+  '/new-muslim-hub': typeof NewMuslimHubRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/osoul-books': typeof OsoulBooksRoute
@@ -900,6 +907,7 @@ export interface FileRoutesByTo {
   '/journey': typeof JourneyRoute
   '/judaism-islam': typeof JudaismIslamRoute
   '/ko': typeof KoRoute
+  '/new-muslim-hub': typeof NewMuslimHubRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/osoul-books': typeof OsoulBooksRoute
@@ -1025,6 +1033,7 @@ export interface FileRoutesById {
   '/journey': typeof JourneyRoute
   '/judaism-islam': typeof JudaismIslamRoute
   '/ko': typeof KoRoute
+  '/new-muslim-hub': typeof NewMuslimHubRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/osoul-books': typeof OsoulBooksRoute
@@ -1151,6 +1160,7 @@ export interface FileRouteTypes {
     | '/journey'
     | '/judaism-islam'
     | '/ko'
+    | '/new-muslim-hub'
     | '/old-testament-violence'
     | '/order-status'
     | '/osoul-books'
@@ -1275,6 +1285,7 @@ export interface FileRouteTypes {
     | '/journey'
     | '/judaism-islam'
     | '/ko'
+    | '/new-muslim-hub'
     | '/old-testament-violence'
     | '/order-status'
     | '/osoul-books'
@@ -1399,6 +1410,7 @@ export interface FileRouteTypes {
     | '/journey'
     | '/judaism-islam'
     | '/ko'
+    | '/new-muslim-hub'
     | '/old-testament-violence'
     | '/order-status'
     | '/osoul-books'
@@ -1524,6 +1536,7 @@ export interface RootRouteChildren {
   JourneyRoute: typeof JourneyRoute
   JudaismIslamRoute: typeof JudaismIslamRoute
   KoRoute: typeof KoRoute
+  NewMuslimHubRoute: typeof NewMuslimHubRoute
   OldTestamentViolenceRoute: typeof OldTestamentViolenceRoute
   OrderStatusRoute: typeof OrderStatusRoute
   OsoulBooksRoute: typeof OsoulBooksRoute
@@ -1761,6 +1774,13 @@ declare module '@tanstack/react-router' {
       path: '/old-testament-violence'
       fullPath: '/old-testament-violence'
       preLoaderRoute: typeof OldTestamentViolenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/new-muslim-hub': {
+      id: '/new-muslim-hub'
+      path: '/new-muslim-hub'
+      fullPath: '/new-muslim-hub'
+      preLoaderRoute: typeof NewMuslimHubRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ko': {
@@ -2640,6 +2660,7 @@ const rootRouteChildren: RootRouteChildren = {
   JourneyRoute: JourneyRoute,
   JudaismIslamRoute: JudaismIslamRoute,
   KoRoute: KoRoute,
+  NewMuslimHubRoute: NewMuslimHubRoute,
   OldTestamentViolenceRoute: OldTestamentViolenceRoute,
   OrderStatusRoute: OrderStatusRoute,
   OsoulBooksRoute: OsoulBooksRoute,
