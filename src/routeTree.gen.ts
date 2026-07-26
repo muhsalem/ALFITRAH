@@ -29,6 +29,7 @@ import { Route as RuRouteImport } from './routes/ru'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ReflectRouteImport } from './routes/reflect'
+import { Route as QuestionsRouteImport } from './routes/questions'
 import { Route as QadarRouteImport } from './routes/qadar'
 import { Route as PtRouteImport } from './routes/pt'
 import { Route as PrivacyTrackingRouteImport } from './routes/privacy-tracking'
@@ -229,6 +230,11 @@ const ResourcesRoute = ResourcesRouteImport.update({
 const ReflectRoute = ReflectRouteImport.update({
   id: '/reflect',
   path: '/reflect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuestionsRoute = QuestionsRouteImport.update({
+  id: '/questions',
+  path: '/questions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QadarRoute = QadarRouteImport.update({
@@ -777,6 +783,7 @@ export interface FileRoutesByFullPath {
   '/privacy-tracking': typeof PrivacyTrackingRoute
   '/pt': typeof PtRouteWithChildren
   '/qadar': typeof QadarRoute
+  '/questions': typeof QuestionsRoute
   '/reflect': typeof ReflectRouteWithChildren
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -900,6 +907,7 @@ export interface FileRoutesByTo {
   '/privacy-tracking': typeof PrivacyTrackingRoute
   '/pt': typeof PtRouteWithChildren
   '/qadar': typeof QadarRoute
+  '/questions': typeof QuestionsRoute
   '/reflect': typeof ReflectRouteWithChildren
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -1024,6 +1032,7 @@ export interface FileRoutesById {
   '/privacy-tracking': typeof PrivacyTrackingRoute
   '/pt': typeof PtRouteWithChildren
   '/qadar': typeof QadarRoute
+  '/questions': typeof QuestionsRoute
   '/reflect': typeof ReflectRouteWithChildren
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -1149,6 +1158,7 @@ export interface FileRouteTypes {
     | '/privacy-tracking'
     | '/pt'
     | '/qadar'
+    | '/questions'
     | '/reflect'
     | '/resources'
     | '/robots.txt'
@@ -1272,6 +1282,7 @@ export interface FileRouteTypes {
     | '/privacy-tracking'
     | '/pt'
     | '/qadar'
+    | '/questions'
     | '/reflect'
     | '/resources'
     | '/robots.txt'
@@ -1395,6 +1406,7 @@ export interface FileRouteTypes {
     | '/privacy-tracking'
     | '/pt'
     | '/qadar'
+    | '/questions'
     | '/reflect'
     | '/resources'
     | '/robots.txt'
@@ -1519,6 +1531,7 @@ export interface RootRouteChildren {
   PrivacyTrackingRoute: typeof PrivacyTrackingRoute
   PtRoute: typeof PtRouteWithChildren
   QadarRoute: typeof QadarRoute
+  QuestionsRoute: typeof QuestionsRoute
   ReflectRoute: typeof ReflectRouteWithChildren
   ResourcesRoute: typeof ResourcesRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
@@ -1692,6 +1705,13 @@ declare module '@tanstack/react-router' {
       path: '/reflect'
       fullPath: '/reflect'
       preLoaderRoute: typeof ReflectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/questions': {
+      id: '/questions'
+      path: '/questions'
+      fullPath: '/questions'
+      preLoaderRoute: typeof QuestionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/qadar': {
@@ -2627,6 +2647,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyTrackingRoute: PrivacyTrackingRoute,
   PtRoute: PtRouteWithChildren,
   QadarRoute: QadarRoute,
+  QuestionsRoute: QuestionsRoute,
   ReflectRoute: ReflectRouteWithChildren,
   ResourcesRoute: ResourcesRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
