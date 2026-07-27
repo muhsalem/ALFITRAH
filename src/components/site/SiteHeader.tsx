@@ -20,7 +20,9 @@ const GROUPS: Record<Lang, NavGroup[]> = {
     {
       title: "ابدأ من هنا",
       items: [
-        { href: "#explore", label: "استكشف" },
+        { href: "/explore", label: "استكشِف" },
+        { href: "/questions", label: "أسئلة وشُبهات" },
+        { href: "/new-muslim-hub", label: "المسلم الجديد" },
         { href: "#why", label: "لماذا الإسلام؟" },
         { href: "#shahada", label: "الشهادة" },
         { href: "#pre-faq", label: "قبل الشهادة" },
@@ -99,7 +101,9 @@ const GROUPS: Record<Lang, NavGroup[]> = {
     {
       title: "Start here",
       items: [
-        { href: "#explore", label: "Explore" },
+        { href: "/explore", label: "Explore" },
+        { href: "/questions", label: "Questions & Doubts" },
+        { href: "/new-muslim-hub", label: "New Muslim Hub" },
         { href: "#why", label: "Why Islam?" },
         { href: "#shahada", label: "Shahada" },
         { href: "#pre-faq", label: "Before Shahada" },
@@ -180,9 +184,10 @@ const GROUPS: Record<Lang, NavGroup[]> = {
 // Only the 3 most essential items shown inline on desktop first-view.
 // Everything else lives in the hamburger to reduce cognitive overload.
 const PRIMARY_HREFS = new Set([
+  "/explore",
+  "/questions",
+  "/new-muslim-hub",
   "#shahada",
-  "#why",
-  "/journey",
 ]);
 
 function ThemeToggle() {
