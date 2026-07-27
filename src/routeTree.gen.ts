@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ZhRouteImport } from './routes/zh'
+import { Route as ZakatRouteImport } from './routes/zakat'
 import { Route as WomenInIslamRouteImport } from './routes/women-in-islam'
 import { Route as WomenRouteImport } from './routes/women'
 import { Route as WaqfRouteImport } from './routes/waqf'
@@ -34,6 +35,7 @@ import { Route as QadarRouteImport } from './routes/qadar'
 import { Route as PtRouteImport } from './routes/pt'
 import { Route as PrivacyTrackingRouteImport } from './routes/privacy-tracking'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PrayerRouteImport } from './routes/prayer'
 import { Route as OsoulBooksRouteImport } from './routes/osoul-books'
 import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as OldTestamentViolenceRouteImport } from './routes/old-testament-violence'
@@ -136,6 +138,11 @@ import { Route as GiftManageTokenRouteImport } from './routes/gift.manage.$token
 const ZhRoute = ZhRouteImport.update({
   id: '/zh',
   path: '/zh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ZakatRoute = ZakatRouteImport.update({
+  id: '/zakat',
+  path: '/zakat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WomenInIslamRoute = WomenInIslamRouteImport.update({
@@ -256,6 +263,11 @@ const PrivacyTrackingRoute = PrivacyTrackingRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrayerRoute = PrayerRouteImport.update({
+  id: '/prayer',
+  path: '/prayer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OsoulBooksRoute = OsoulBooksRouteImport.update({
@@ -786,6 +798,7 @@ export interface FileRoutesByFullPath {
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/osoul-books': typeof OsoulBooksRoute
+  '/prayer': typeof PrayerRoute
   '/privacy': typeof PrivacyRoute
   '/privacy-tracking': typeof PrivacyTrackingRoute
   '/pt': typeof PtRouteWithChildren
@@ -810,6 +823,7 @@ export interface FileRoutesByFullPath {
   '/waqf': typeof WaqfRoute
   '/women': typeof WomenRoute
   '/women-in-islam': typeof WomenInIslamRoute
+  '/zakat': typeof ZakatRoute
   '/zh': typeof ZhRouteWithChildren
   '/admin/ab-stats': typeof AdminAbStatsRoute
   '/admin/experiments': typeof AdminExperimentsRoute
@@ -911,6 +925,7 @@ export interface FileRoutesByTo {
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/osoul-books': typeof OsoulBooksRoute
+  '/prayer': typeof PrayerRoute
   '/privacy': typeof PrivacyRoute
   '/privacy-tracking': typeof PrivacyTrackingRoute
   '/pt': typeof PtRouteWithChildren
@@ -935,6 +950,7 @@ export interface FileRoutesByTo {
   '/waqf': typeof WaqfRoute
   '/women': typeof WomenRoute
   '/women-in-islam': typeof WomenInIslamRoute
+  '/zakat': typeof ZakatRoute
   '/zh': typeof ZhRouteWithChildren
   '/admin/ab-stats': typeof AdminAbStatsRoute
   '/admin/experiments': typeof AdminExperimentsRoute
@@ -1037,6 +1053,7 @@ export interface FileRoutesById {
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/osoul-books': typeof OsoulBooksRoute
+  '/prayer': typeof PrayerRoute
   '/privacy': typeof PrivacyRoute
   '/privacy-tracking': typeof PrivacyTrackingRoute
   '/pt': typeof PtRouteWithChildren
@@ -1061,6 +1078,7 @@ export interface FileRoutesById {
   '/waqf': typeof WaqfRoute
   '/women': typeof WomenRoute
   '/women-in-islam': typeof WomenInIslamRoute
+  '/zakat': typeof ZakatRoute
   '/zh': typeof ZhRouteWithChildren
   '/admin/ab-stats': typeof AdminAbStatsRoute
   '/admin/experiments': typeof AdminExperimentsRoute
@@ -1164,6 +1182,7 @@ export interface FileRouteTypes {
     | '/old-testament-violence'
     | '/order-status'
     | '/osoul-books'
+    | '/prayer'
     | '/privacy'
     | '/privacy-tracking'
     | '/pt'
@@ -1188,6 +1207,7 @@ export interface FileRouteTypes {
     | '/waqf'
     | '/women'
     | '/women-in-islam'
+    | '/zakat'
     | '/zh'
     | '/admin/ab-stats'
     | '/admin/experiments'
@@ -1289,6 +1309,7 @@ export interface FileRouteTypes {
     | '/old-testament-violence'
     | '/order-status'
     | '/osoul-books'
+    | '/prayer'
     | '/privacy'
     | '/privacy-tracking'
     | '/pt'
@@ -1313,6 +1334,7 @@ export interface FileRouteTypes {
     | '/waqf'
     | '/women'
     | '/women-in-islam'
+    | '/zakat'
     | '/zh'
     | '/admin/ab-stats'
     | '/admin/experiments'
@@ -1414,6 +1436,7 @@ export interface FileRouteTypes {
     | '/old-testament-violence'
     | '/order-status'
     | '/osoul-books'
+    | '/prayer'
     | '/privacy'
     | '/privacy-tracking'
     | '/pt'
@@ -1438,6 +1461,7 @@ export interface FileRouteTypes {
     | '/waqf'
     | '/women'
     | '/women-in-islam'
+    | '/zakat'
     | '/zh'
     | '/admin/ab-stats'
     | '/admin/experiments'
@@ -1540,6 +1564,7 @@ export interface RootRouteChildren {
   OldTestamentViolenceRoute: typeof OldTestamentViolenceRoute
   OrderStatusRoute: typeof OrderStatusRoute
   OsoulBooksRoute: typeof OsoulBooksRoute
+  PrayerRoute: typeof PrayerRoute
   PrivacyRoute: typeof PrivacyRoute
   PrivacyTrackingRoute: typeof PrivacyTrackingRoute
   PtRoute: typeof PtRouteWithChildren
@@ -1564,6 +1589,7 @@ export interface RootRouteChildren {
   WaqfRoute: typeof WaqfRoute
   WomenRoute: typeof WomenRoute
   WomenInIslamRoute: typeof WomenInIslamRoute
+  ZakatRoute: typeof ZakatRoute
   ZhRoute: typeof ZhRouteWithChildren
   AdminAbStatsRoute: typeof AdminAbStatsRoute
   AdminExperimentsRoute: typeof AdminExperimentsRoute
@@ -1585,6 +1611,13 @@ declare module '@tanstack/react-router' {
       path: '/zh'
       fullPath: '/zh'
       preLoaderRoute: typeof ZhRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/zakat': {
+      id: '/zakat'
+      path: '/zakat'
+      fullPath: '/zakat'
+      preLoaderRoute: typeof ZakatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/women-in-islam': {
@@ -1753,6 +1786,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prayer': {
+      id: '/prayer'
+      path: '/prayer'
+      fullPath: '/prayer'
+      preLoaderRoute: typeof PrayerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/osoul-books': {
@@ -2664,6 +2704,7 @@ const rootRouteChildren: RootRouteChildren = {
   OldTestamentViolenceRoute: OldTestamentViolenceRoute,
   OrderStatusRoute: OrderStatusRoute,
   OsoulBooksRoute: OsoulBooksRoute,
+  PrayerRoute: PrayerRoute,
   PrivacyRoute: PrivacyRoute,
   PrivacyTrackingRoute: PrivacyTrackingRoute,
   PtRoute: PtRouteWithChildren,
@@ -2688,6 +2729,7 @@ const rootRouteChildren: RootRouteChildren = {
   WaqfRoute: WaqfRoute,
   WomenRoute: WomenRoute,
   WomenInIslamRoute: WomenInIslamRoute,
+  ZakatRoute: ZakatRoute,
   ZhRoute: ZhRouteWithChildren,
   AdminAbStatsRoute: AdminAbStatsRoute,
   AdminExperimentsRoute: AdminExperimentsRoute,
