@@ -20,7 +20,9 @@ const GROUPS: Record<Lang, NavGroup[]> = {
     {
       title: "ابدأ من هنا",
       items: [
-        { href: "#explore", label: "استكشف" },
+        { href: "/explore", label: "استكشِف" },
+        { href: "/questions", label: "أسئلة وشُبهات" },
+        { href: "/new-muslim-hub", label: "المسلم الجديد" },
         { href: "#why", label: "لماذا الإسلام؟" },
         { href: "#shahada", label: "الشهادة" },
         { href: "#pre-faq", label: "قبل الشهادة" },
