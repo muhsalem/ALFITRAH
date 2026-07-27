@@ -180,9 +180,10 @@ const GROUPS: Record<Lang, NavGroup[]> = {
 // Only the 3 most essential items shown inline on desktop first-view.
 // Everything else lives in the hamburger to reduce cognitive overload.
 const PRIMARY_HREFS = new Set([
+  "/explore",
+  "/questions",
+  "/new-muslim-hub",
   "#shahada",
-  "#why",
-  "/journey",
 ]);
 
 function ThemeToggle() {
