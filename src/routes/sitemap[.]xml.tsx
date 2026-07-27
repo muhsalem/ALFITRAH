@@ -38,6 +38,9 @@ const EN_TOPICS = [
 // Arabic-only routes (base site).
 const AR_ROUTES = [
   "/",
+  "/explore",
+  "/questions",
+  "/new-muslim-hub",
   "/about",
   "/contact",
   "/for-christians",
