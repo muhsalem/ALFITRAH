@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { PrayerGuide } from "@/components/site/PrayerGuide";
+import { PrayerTimes } from "@/components/site/PrayerTimes";
 import { FiqhDisclaimer } from "@/components/site/FiqhDisclaimer";
 import { ConvertNow } from "@/components/site/ConvertNow";
 
@@ -47,6 +48,7 @@ function PrayerPage() {
       </section>
 
       <PrayerGuide lang="ar" />
+      <PrayerTimes />
       <FiqhDisclaimer lang="ar" />
       <ConvertNow lang="ar" />
     </main>
