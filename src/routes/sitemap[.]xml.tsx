@@ -40,6 +40,7 @@ const AR_ROUTES = [
   "/",
   "/explore",
   "/questions",
+  "/ask",
   "/new-muslim-hub",
   "/prayer",
   "/zakat",

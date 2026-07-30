@@ -68,6 +68,7 @@ import { Route as BuddyMatchRouteImport } from './routes/buddy-match'
 import { Route as BuddhismIslamRouteImport } from './routes/buddhism-islam'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AtheismResponseRouteImport } from './routes/atheism-response'
+import { Route as AskRouteImport } from './routes/ask'
 import { Route as ApostasyFreedomRouteImport } from './routes/apostasy-freedom'
 import { Route as AdvisoryBoardRouteImport } from './routes/advisory-board'
 import { Route as AboutRouteImport } from './routes/about'
@@ -430,6 +431,11 @@ const AtheismResponseRoute = AtheismResponseRouteImport.update({
   path: '/atheism-response',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AskRoute = AskRouteImport.update({
+  id: '/ask',
+  path: '/ask',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApostasyFreedomRoute = ApostasyFreedomRouteImport.update({
   id: '/apostasy-freedom',
   path: '/apostasy-freedom',
@@ -766,6 +772,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/advisory-board': typeof AdvisoryBoardRoute
   '/apostasy-freedom': typeof ApostasyFreedomRoute
+  '/ask': typeof AskRoute
   '/atheism-response': typeof AtheismResponseRoute
   '/auth': typeof AuthRoute
   '/buddhism-islam': typeof BuddhismIslamRoute
@@ -893,6 +900,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/advisory-board': typeof AdvisoryBoardRoute
   '/apostasy-freedom': typeof ApostasyFreedomRoute
+  '/ask': typeof AskRoute
   '/atheism-response': typeof AtheismResponseRoute
   '/auth': typeof AuthRoute
   '/buddhism-islam': typeof BuddhismIslamRoute
@@ -1021,6 +1029,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/advisory-board': typeof AdvisoryBoardRoute
   '/apostasy-freedom': typeof ApostasyFreedomRoute
+  '/ask': typeof AskRoute
   '/atheism-response': typeof AtheismResponseRoute
   '/auth': typeof AuthRoute
   '/buddhism-islam': typeof BuddhismIslamRoute
@@ -1150,6 +1159,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/advisory-board'
     | '/apostasy-freedom'
+    | '/ask'
     | '/atheism-response'
     | '/auth'
     | '/buddhism-islam'
@@ -1277,6 +1287,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/advisory-board'
     | '/apostasy-freedom'
+    | '/ask'
     | '/atheism-response'
     | '/auth'
     | '/buddhism-islam'
@@ -1404,6 +1415,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/advisory-board'
     | '/apostasy-freedom'
+    | '/ask'
     | '/atheism-response'
     | '/auth'
     | '/buddhism-islam'
@@ -1532,6 +1544,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdvisoryBoardRoute: typeof AdvisoryBoardRoute
   ApostasyFreedomRoute: typeof ApostasyFreedomRoute
+  AskRoute: typeof AskRoute
   AtheismResponseRoute: typeof AtheismResponseRoute
   AuthRoute: typeof AuthRoute
   BuddhismIslamRoute: typeof BuddhismIslamRoute
@@ -2017,6 +2030,13 @@ declare module '@tanstack/react-router' {
       path: '/atheism-response'
       fullPath: '/atheism-response'
       preLoaderRoute: typeof AtheismResponseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ask': {
+      id: '/ask'
+      path: '/ask'
+      fullPath: '/ask'
+      preLoaderRoute: typeof AskRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/apostasy-freedom': {
@@ -2672,6 +2692,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdvisoryBoardRoute: AdvisoryBoardRoute,
   ApostasyFreedomRoute: ApostasyFreedomRoute,
+  AskRoute: AskRoute,
   AtheismResponseRoute: AtheismResponseRoute,
   AuthRoute: AuthRoute,
   BuddhismIslamRoute: BuddhismIslamRoute,
@@ -2746,3 +2767,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
