@@ -238,7 +238,7 @@ function ImpactPage() {
   );
 }
 
-function StatCard({ icon, label, value, sub, accent }: { icon: React.ReactNode; label: string; value: string; sub?: string; accent?: boolean }) {
+function StatCard({ icon, label, value, sub, accent, delta }: { icon: React.ReactNode; label: string; value: string; sub?: string; accent?: boolean; delta?: number }) {
   return (
     <div className={`rounded-2xl p-5 border ${accent ? "bg-gold-gradient text-white border-gold shadow-glow" : "bg-card border-border/60"}`}>
       <div className={`flex items-center gap-2 mb-2 ${accent ? "text-white/90" : "text-gold"}`}>
@@ -247,6 +247,23 @@ function StatCard({ icon, label, value, sub, accent }: { icon: React.ReactNode; 
       </div>
       <div className={`text-2xl md:text-3xl font-bold font-display ${accent ? "text-white" : "text-primary"}`}>{value}</div>
       {sub && <div className={`text-xs font-arabic mt-1 ${accent ? "text-white/80" : "text-muted-foreground"}`}>{sub}</div>}
+      {typeof delta === "number" && (
+        <div
+          className={`inline-flex items-center gap-1 mt-2 text-[11px] font-arabic font-bold px-2 py-0.5 rounded-full ${
+            accent
+              ? "bg-white/20 text-white"
+              : delta >= 0
+                ? "bg-emerald-500/15 text-emerald-500"
+                : "bg-destructive/15 text-destructive"
+          }`}
+        >
+          {delta >= 0 ? "▲" : "▼"} {Math.abs(delta)}٪ مقارنةً بالشهر السابق
+        </div>
+      )}
+    </div>
+  );
+}
+
     </div>
   );
 }
