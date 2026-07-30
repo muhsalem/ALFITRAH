@@ -50,22 +50,30 @@ const UPDATES = [
   },
 ];
 
-const ALLOCATION = [
-  { label: "المحتوى والترجمات", pct: 40, color: "from-gold to-yellow-500" },
-  { label: "هدايا المسلمين الجدد", pct: 30, color: "from-emerald-500 to-green-600" },
-  { label: "البنية التقنيّة والاستضافة", pct: 20, color: "from-primary to-primary/70" },
-  { label: "التشغيل والدعم", pct: 10, color: "from-purple-500 to-fuchsia-500" },
-];
-
 function ImpactPage() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const load = () => {
+    setRefreshing(true);
+    return getImpactStats()
+      .then((s) => {
+        setStats(s);
+        setErr(null);
+      })
+      .catch((e) => setErr(String(e?.message ?? e)))
+      .finally(() => setRefreshing(false));
+  };
 
   useEffect(() => {
-    getImpactStats().then(setStats).catch((e) => setErr(String(e?.message ?? e)));
+    load();
+    const t = setInterval(load, 60000);
+    return () => clearInterval(t);
   }, []);
 
   const fmt = (n: number) => new Intl.NumberFormat("ar-EG").format(n);
+
 
   return (
     <main dir="rtl" className="min-h-screen bg-background text-foreground">
