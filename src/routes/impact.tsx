@@ -263,7 +263,3 @@ function StatCard({ icon, label, value, sub, accent, delta }: { icon: React.Reac
     </div>
   );
 }
-
-    </div>
-  );
-}
