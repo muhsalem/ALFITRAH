@@ -50,22 +50,30 @@ const UPDATES = [
   },
 ];
 
-const ALLOCATION = [
-  { label: "المحتوى والترجمات", pct: 40, color: "from-gold to-yellow-500" },
-  { label: "هدايا المسلمين الجدد", pct: 30, color: "from-emerald-500 to-green-600" },
-  { label: "البنية التقنيّة والاستضافة", pct: 20, color: "from-primary to-primary/70" },
-  { label: "التشغيل والدعم", pct: 10, color: "from-purple-500 to-fuchsia-500" },
-];
-
 function ImpactPage() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const load = () => {
+    setRefreshing(true);
+    return getImpactStats()
+      .then((s) => {
+        setStats(s);
+        setErr(null);
+      })
+      .catch((e) => setErr(String(e?.message ?? e)))
+      .finally(() => setRefreshing(false));
+  };
 
   useEffect(() => {
-    getImpactStats().then(setStats).catch((e) => setErr(String(e?.message ?? e)));
+    load();
+    const t = setInterval(load, 60000);
+    return () => clearInterval(t);
   }, []);
 
   const fmt = (n: number) => new Intl.NumberFormat("ar-EG").format(n);
+
 
   return (
     <main dir="rtl" className="min-h-screen bg-background text-foreground">
@@ -96,33 +104,94 @@ function ImpactPage() {
 
         {stats && (
           <>
+            <div className="flex items-center justify-between gap-3 mb-4">
+              <div className="inline-flex items-center gap-2 font-arabic text-xs text-muted-foreground">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500/70" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+                </span>
+                مؤشرات حيّة — تُحدَّث تلقائيًّا كل دقيقة
+              </div>
+              <Button variant="ghost" size="sm" className="font-arabic" onClick={() => load()} disabled={refreshing}>
+                {refreshing ? <Loader2 className="w-4 h-4 animate-spin" /> : "تحديث الآن"}
+              </Button>
+            </div>
+
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-              <StatCard icon={<Heart className="w-5 h-5" />} label="إجماليّ التبرّعات" value={`$${fmt(stats.totalUSD)}`} sub={`آخر 30 يومًا: $${fmt(stats.last30Total)}`} accent />
-              <StatCard icon={<Users className="w-5 h-5" />} label="المتبرّعون" value={fmt(stats.supportersCount)} sub={`${fmt(stats.last30Count)} خلال الشهر`} />
+              <StatCard icon={<Heart className="w-5 h-5" />} label="إجماليّ المبالغ المجمّعة" value={`$${fmt(stats.totalUSD)}`} sub={`آخر 30 يومًا: $${fmt(stats.last30Total)}`} delta={stats.amountChangePct} accent />
+              <StatCard icon={<Users className="w-5 h-5" />} label="المتبرّعون" value={fmt(stats.supportersCount)} sub={`${fmt(stats.last30Count)} خلال الشهر`} delta={stats.supportersChangePct} />
               <StatCard icon={<Gift className="w-5 h-5" />} label="هدايا مُرسلة" value={fmt(stats.giftsCount)} sub="صناديق للمسلمين الجدد" />
               <StatCard icon={<BookOpen className="w-5 h-5" />} label="طلّاب المسار" value={fmt(stats.seekers + stats.followCount)} sub="نشطون في التعلّم" />
             </div>
 
-            {/* Allocation */}
+            {/* Top spending */}
             <div className="bg-card border border-border/60 rounded-3xl p-6 md:p-8 mb-10">
-              <h2 className="font-arabic text-xl font-bold text-primary mb-1">أوجه صرف الوقف</h2>
-              <p className="font-arabic text-sm text-muted-foreground mb-6">توزيع المساهمات على أوجه الأثر الرئيسة.</p>
+              <h2 className="font-arabic text-xl font-bold text-primary mb-1">أبرز أوجه الصرف</h2>
+              <p className="font-arabic text-sm text-muted-foreground mb-6">
+                توزيع المبالغ المجمّعة على أوجه الأثر، مرتّبة من الأكبر إلى الأصغر.
+              </p>
               <div className="space-y-4">
-                {ALLOCATION.map((a) => (
-                  <div key={a.label}>
-                    <div className="flex justify-between text-sm font-arabic mb-1.5">
-                      <span className="text-foreground/80">{a.label}</span>
-                      <span className="text-gold font-bold">{a.pct}٪</span>
+                {stats.spending.map((a) => (
+                  <div key={a.key}>
+                    <div className="flex justify-between text-sm font-arabic mb-1.5 gap-3">
+                      <span className="text-foreground/80">{a.labelAr}</span>
+                      <span className="text-gold font-bold">
+                        ${fmt(a.spentUSD)} · {a.sharePct}٪
+                      </span>
                     </div>
                     <div className="h-2.5 bg-border/40 rounded-full overflow-hidden">
-                      <div className={`h-full bg-gradient-to-l ${a.color} transition-all`} style={{ width: `${a.pct}%` }} />
+                      <div className="h-full bg-gold-gradient transition-all" style={{ width: `${a.sharePct}%` }} />
+                    </div>
+                    <div className="font-arabic text-[11px] text-muted-foreground mt-1">
+                      خلال آخر 30 يومًا: ${fmt(a.last30USD)}
                     </div>
                   </div>
                 ))}
               </div>
             </div>
+
+            {/* Goals vs last update */}
+            <div className="bg-card border border-border/60 rounded-3xl p-6 md:p-8 mb-10">
+              <h2 className="font-arabic text-xl font-bold text-primary mb-1">الأهداف الحالية مقارنةً بآخر تحديث</h2>
+              <p className="font-arabic text-sm text-muted-foreground mb-6">
+                الشريط الفاتح = ما كان عليه الحال في آخر تحديث (قبل 30 يومًا)، والذهبيّ = الوضع الآن.
+              </p>
+              <div className="space-y-6">
+                {stats.goals.map((g) => (
+                  <div key={g.key}>
+                    <div className="flex justify-between items-baseline text-sm font-arabic mb-2 gap-3">
+                      <span className="text-foreground/80 font-bold">{g.labelAr}</span>
+                      <span className="text-muted-foreground">
+                        ${fmt(g.currentUSD)} من ${fmt(g.targetUSD)}
+                      </span>
+                    </div>
+                    <div className="relative h-3 bg-border/40 rounded-full overflow-hidden">
+                      <div className="absolute inset-y-0 right-0 bg-gold/25" style={{ width: `${g.lastUpdatePct}%` }} />
+                      <div className="absolute inset-y-0 right-0 bg-gold-gradient" style={{ width: `${g.currentPct}%`, opacity: 0.9 }} />
+                    </div>
+                    <div className="flex justify-between font-arabic text-[11px] mt-1.5">
+                      <span className="text-muted-foreground">آخر تحديث: {g.lastUpdatePct}٪</span>
+                      <span className={g.deltaUSD > 0 ? "text-emerald-500 font-bold" : "text-muted-foreground"}>
+                        {g.deltaUSD > 0 ? `+$${fmt(g.deltaUSD)} (+${g.currentPct - g.lastUpdatePct} نقطة)` : "بلا تغيّر منذ آخر تحديث"}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-6 grid sm:grid-cols-2 gap-3 font-arabic text-sm">
+                <div className="rounded-2xl border border-border/60 p-4">
+                  <div className="text-muted-foreground text-xs mb-1">آخر 30 يومًا</div>
+                  <div className="text-primary font-bold text-lg">${fmt(stats.last30Total)}</div>
+                </div>
+                <div className="rounded-2xl border border-border/60 p-4">
+                  <div className="text-muted-foreground text-xs mb-1">الـ30 يومًا السابقة</div>
+                  <div className="text-primary font-bold text-lg">${fmt(stats.prev30Total)}</div>
+                </div>
+              </div>
+            </div>
           </>
         )}
+
 
         {/* Updates */}
         <div className="mb-10">
@@ -169,7 +238,7 @@ function ImpactPage() {
   );
 }
 
-function StatCard({ icon, label, value, sub, accent }: { icon: React.ReactNode; label: string; value: string; sub?: string; accent?: boolean }) {
+function StatCard({ icon, label, value, sub, accent, delta }: { icon: React.ReactNode; label: string; value: string; sub?: string; accent?: boolean; delta?: number }) {
   return (
     <div className={`rounded-2xl p-5 border ${accent ? "bg-gold-gradient text-white border-gold shadow-glow" : "bg-card border-border/60"}`}>
       <div className={`flex items-center gap-2 mb-2 ${accent ? "text-white/90" : "text-gold"}`}>
@@ -178,6 +247,19 @@ function StatCard({ icon, label, value, sub, accent }: { icon: React.ReactNode; 
       </div>
       <div className={`text-2xl md:text-3xl font-bold font-display ${accent ? "text-white" : "text-primary"}`}>{value}</div>
       {sub && <div className={`text-xs font-arabic mt-1 ${accent ? "text-white/80" : "text-muted-foreground"}`}>{sub}</div>}
+      {typeof delta === "number" && (
+        <div
+          className={`inline-flex items-center gap-1 mt-2 text-[11px] font-arabic font-bold px-2 py-0.5 rounded-full ${
+            accent
+              ? "bg-white/20 text-white"
+              : delta >= 0
+                ? "bg-emerald-500/15 text-emerald-500"
+                : "bg-destructive/15 text-destructive"
+          }`}
+        >
+          {delta >= 0 ? "▲" : "▼"} {Math.abs(delta)}٪ مقارنةً بالشهر السابق
+        </div>
+      )}
     </div>
   );
 }
