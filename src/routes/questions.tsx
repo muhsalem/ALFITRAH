@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { DeepDoubts } from "@/components/site/DeepDoubts";
+import { DawahQuiz } from "@/components/site/DawahQuiz";
 import { PreConversionFAQ } from "@/components/site/PreConversionFAQ";
 import { Compare } from "@/components/site/Compare";
 import { ForYourBackground } from "@/components/site/ForYourBackground";
@@ -36,6 +37,7 @@ function QuestionsPage() {
         <Link to="/" className="inline-block mt-6 text-sm text-gold hover:underline font-arabic">← عودة للرئيسية</Link>
       </section>
 
+      <DawahQuiz />
       <DeepDoubts lang="ar" />
       <PreConversionFAQ lang="ar" />
       <ForYourBackground lang="ar" />
