@@ -45,6 +45,7 @@ const GROUPS: Record<Lang, NavGroup[]> = {
     {
       title: "شبهات وردود",
       items: [
+        { href: "/objections", label: "فهرس الشبهات" },
         { href: "#doubts", label: "شبهات عامّة" },
         { href: "/atheism-response", label: "الردّ على الإلحاد" },
         { href: "/science-quran", label: "العلم والقرآن" },
