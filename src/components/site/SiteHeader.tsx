@@ -69,7 +69,13 @@ const GROUPS: Record<Lang, NavGroup[]> = {
       title: "بعد الشهادة",
       items: [
         { href: "/prayer", label: "الصلاة والوضوء" },
+        { href: "/taharah", label: "الطهارة" },
         { href: "/zakat", label: "الزكاة" },
+        { href: "/fasting", label: "الصيام ورمضان" },
+        { href: "/akhlaq", label: "الأخلاق" },
+        { href: "/seerah", label: "السيرة النبويّة" },
+        { href: "/sahabah", label: "الصحابة" },
+        { href: "/tell-family", label: "كيف أخبر أهلي؟" },
         { href: "#bundle", label: "الحقيبة" },
         { href: "#gift", label: "الهديّة" },
         { href: "#sects", label: "تحذير من الفرق" },

@@ -20,12 +20,16 @@ import { Route as TransparencyRouteImport } from './routes/transparency'
 import { Route as TrRouteImport } from './routes/tr'
 import { Route as TerrorismIslamRouteImport } from './routes/terrorism-islam'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TellFamilyRouteImport } from './routes/tell-family'
+import { Route as TaharahRouteImport } from './routes/taharah'
 import { Route as SwRouteImport } from './routes/sw'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as SlaveryIslamRouteImport } from './routes/slavery-islam'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShariaMythsRouteImport } from './routes/sharia-myths'
+import { Route as SeerahRouteImport } from './routes/seerah'
 import { Route as ScienceQuranRouteImport } from './routes/science-quran'
+import { Route as SahabahRouteImport } from './routes/sahabah'
 import { Route as RuRouteImport } from './routes/ru'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ResourcesRouteImport } from './routes/resources'
@@ -39,6 +43,7 @@ import { Route as PrayerRouteImport } from './routes/prayer'
 import { Route as OsoulBooksRouteImport } from './routes/osoul-books'
 import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as OldTestamentViolenceRouteImport } from './routes/old-testament-violence'
+import { Route as ObjectionsRouteImport } from './routes/objections'
 import { Route as NewMuslimHubRouteImport } from './routes/new-muslim-hub'
 import { Route as KoRouteImport } from './routes/ko'
 import { Route as JudaismIslamRouteImport } from './routes/judaism-islam'
@@ -55,6 +60,7 @@ import { Route as GiftSendRouteImport } from './routes/gift-send'
 import { Route as FrRouteImport } from './routes/fr'
 import { Route as ForChristiansRouteImport } from './routes/for-christians'
 import { Route as ForAtheistsRouteImport } from './routes/for-atheists'
+import { Route as FastingRouteImport } from './routes/fasting'
 import { Route as FaqNonMuslimsRouteImport } from './routes/faq-non-muslims'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as EsRouteImport } from './routes/es'
@@ -70,6 +76,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AtheismResponseRouteImport } from './routes/atheism-response'
 import { Route as AskRouteImport } from './routes/ask'
 import { Route as ApostasyFreedomRouteImport } from './routes/apostasy-freedom'
+import { Route as AkhlaqRouteImport } from './routes/akhlaq'
 import { Route as AdvisoryBoardRouteImport } from './routes/advisory-board'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -191,6 +198,16 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TellFamilyRoute = TellFamilyRouteImport.update({
+  id: '/tell-family',
+  path: '/tell-family',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TaharahRoute = TaharahRouteImport.update({
+  id: '/taharah',
+  path: '/taharah',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SwRoute = SwRouteImport.update({
   id: '/sw',
   path: '/sw',
@@ -216,9 +233,19 @@ const ShariaMythsRoute = ShariaMythsRouteImport.update({
   path: '/sharia-myths',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SeerahRoute = SeerahRouteImport.update({
+  id: '/seerah',
+  path: '/seerah',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScienceQuranRoute = ScienceQuranRouteImport.update({
   id: '/science-quran',
   path: '/science-quran',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SahabahRoute = SahabahRouteImport.update({
+  id: '/sahabah',
+  path: '/sahabah',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RuRoute = RuRouteImport.update({
@@ -284,6 +311,11 @@ const OrderStatusRoute = OrderStatusRouteImport.update({
 const OldTestamentViolenceRoute = OldTestamentViolenceRouteImport.update({
   id: '/old-testament-violence',
   path: '/old-testament-violence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ObjectionsRoute = ObjectionsRouteImport.update({
+  id: '/objections',
+  path: '/objections',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewMuslimHubRoute = NewMuslimHubRouteImport.update({
@@ -366,6 +398,11 @@ const ForAtheistsRoute = ForAtheistsRouteImport.update({
   path: '/for-atheists',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FastingRoute = FastingRouteImport.update({
+  id: '/fasting',
+  path: '/fasting',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FaqNonMuslimsRoute = FaqNonMuslimsRouteImport.update({
   id: '/faq-non-muslims',
   path: '/faq-non-muslims',
@@ -439,6 +476,11 @@ const AskRoute = AskRouteImport.update({
 const ApostasyFreedomRoute = ApostasyFreedomRouteImport.update({
   id: '/apostasy-freedom',
   path: '/apostasy-freedom',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AkhlaqRoute = AkhlaqRouteImport.update({
+  id: '/akhlaq',
+  path: '/akhlaq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdvisoryBoardRoute = AdvisoryBoardRouteImport.update({
@@ -771,6 +813,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/advisory-board': typeof AdvisoryBoardRoute
+  '/akhlaq': typeof AkhlaqRoute
   '/apostasy-freedom': typeof ApostasyFreedomRoute
   '/ask': typeof AskRoute
   '/atheism-response': typeof AtheismResponseRoute
@@ -786,6 +829,7 @@ export interface FileRoutesByFullPath {
   '/es': typeof EsRouteWithChildren
   '/explore': typeof ExploreRoute
   '/faq-non-muslims': typeof FaqNonMuslimsRoute
+  '/fasting': typeof FastingRoute
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
@@ -802,6 +846,7 @@ export interface FileRoutesByFullPath {
   '/judaism-islam': typeof JudaismIslamRoute
   '/ko': typeof KoRoute
   '/new-muslim-hub': typeof NewMuslimHubRoute
+  '/objections': typeof ObjectionsRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/osoul-books': typeof OsoulBooksRoute
@@ -815,12 +860,16 @@ export interface FileRoutesByFullPath {
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
+  '/sahabah': typeof SahabahRoute
   '/science-quran': typeof ScienceQuranRoute
+  '/seerah': typeof SeerahRoute
   '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slavery-islam': typeof SlaveryIslamRoute
   '/start': typeof StartRoute
   '/sw': typeof SwRoute
+  '/taharah': typeof TaharahRoute
+  '/tell-family': typeof TellFamilyRoute
   '/terms': typeof TermsRoute
   '/terrorism-islam': typeof TerrorismIslamRoute
   '/tr': typeof TrRoute
@@ -899,6 +948,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/advisory-board': typeof AdvisoryBoardRoute
+  '/akhlaq': typeof AkhlaqRoute
   '/apostasy-freedom': typeof ApostasyFreedomRoute
   '/ask': typeof AskRoute
   '/atheism-response': typeof AtheismResponseRoute
@@ -914,6 +964,7 @@ export interface FileRoutesByTo {
   '/es': typeof EsRouteWithChildren
   '/explore': typeof ExploreRoute
   '/faq-non-muslims': typeof FaqNonMuslimsRoute
+  '/fasting': typeof FastingRoute
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
@@ -930,6 +981,7 @@ export interface FileRoutesByTo {
   '/judaism-islam': typeof JudaismIslamRoute
   '/ko': typeof KoRoute
   '/new-muslim-hub': typeof NewMuslimHubRoute
+  '/objections': typeof ObjectionsRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/osoul-books': typeof OsoulBooksRoute
@@ -943,12 +995,16 @@ export interface FileRoutesByTo {
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
+  '/sahabah': typeof SahabahRoute
   '/science-quran': typeof ScienceQuranRoute
+  '/seerah': typeof SeerahRoute
   '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slavery-islam': typeof SlaveryIslamRoute
   '/start': typeof StartRoute
   '/sw': typeof SwRoute
+  '/taharah': typeof TaharahRoute
+  '/tell-family': typeof TellFamilyRoute
   '/terms': typeof TermsRoute
   '/terrorism-islam': typeof TerrorismIslamRoute
   '/tr': typeof TrRoute
@@ -1028,6 +1084,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/advisory-board': typeof AdvisoryBoardRoute
+  '/akhlaq': typeof AkhlaqRoute
   '/apostasy-freedom': typeof ApostasyFreedomRoute
   '/ask': typeof AskRoute
   '/atheism-response': typeof AtheismResponseRoute
@@ -1043,6 +1100,7 @@ export interface FileRoutesById {
   '/es': typeof EsRouteWithChildren
   '/explore': typeof ExploreRoute
   '/faq-non-muslims': typeof FaqNonMuslimsRoute
+  '/fasting': typeof FastingRoute
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
@@ -1059,6 +1117,7 @@ export interface FileRoutesById {
   '/judaism-islam': typeof JudaismIslamRoute
   '/ko': typeof KoRoute
   '/new-muslim-hub': typeof NewMuslimHubRoute
+  '/objections': typeof ObjectionsRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/osoul-books': typeof OsoulBooksRoute
@@ -1072,12 +1131,16 @@ export interface FileRoutesById {
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
+  '/sahabah': typeof SahabahRoute
   '/science-quran': typeof ScienceQuranRoute
+  '/seerah': typeof SeerahRoute
   '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slavery-islam': typeof SlaveryIslamRoute
   '/start': typeof StartRoute
   '/sw': typeof SwRoute
+  '/taharah': typeof TaharahRoute
+  '/tell-family': typeof TellFamilyRoute
   '/terms': typeof TermsRoute
   '/terrorism-islam': typeof TerrorismIslamRoute
   '/tr': typeof TrRoute
@@ -1158,6 +1221,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/advisory-board'
+    | '/akhlaq'
     | '/apostasy-freedom'
     | '/ask'
     | '/atheism-response'
@@ -1173,6 +1237,7 @@ export interface FileRouteTypes {
     | '/es'
     | '/explore'
     | '/faq-non-muslims'
+    | '/fasting'
     | '/for-atheists'
     | '/for-christians'
     | '/fr'
@@ -1189,6 +1254,7 @@ export interface FileRouteTypes {
     | '/judaism-islam'
     | '/ko'
     | '/new-muslim-hub'
+    | '/objections'
     | '/old-testament-violence'
     | '/order-status'
     | '/osoul-books'
@@ -1202,12 +1268,16 @@ export interface FileRouteTypes {
     | '/resources'
     | '/robots.txt'
     | '/ru'
+    | '/sahabah'
     | '/science-quran'
+    | '/seerah'
     | '/sharia-myths'
     | '/sitemap.xml'
     | '/slavery-islam'
     | '/start'
     | '/sw'
+    | '/taharah'
+    | '/tell-family'
     | '/terms'
     | '/terrorism-islam'
     | '/tr'
@@ -1286,6 +1356,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/advisory-board'
+    | '/akhlaq'
     | '/apostasy-freedom'
     | '/ask'
     | '/atheism-response'
@@ -1301,6 +1372,7 @@ export interface FileRouteTypes {
     | '/es'
     | '/explore'
     | '/faq-non-muslims'
+    | '/fasting'
     | '/for-atheists'
     | '/for-christians'
     | '/fr'
@@ -1317,6 +1389,7 @@ export interface FileRouteTypes {
     | '/judaism-islam'
     | '/ko'
     | '/new-muslim-hub'
+    | '/objections'
     | '/old-testament-violence'
     | '/order-status'
     | '/osoul-books'
@@ -1330,12 +1403,16 @@ export interface FileRouteTypes {
     | '/resources'
     | '/robots.txt'
     | '/ru'
+    | '/sahabah'
     | '/science-quran'
+    | '/seerah'
     | '/sharia-myths'
     | '/sitemap.xml'
     | '/slavery-islam'
     | '/start'
     | '/sw'
+    | '/taharah'
+    | '/tell-family'
     | '/terms'
     | '/terrorism-islam'
     | '/tr'
@@ -1414,6 +1491,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/advisory-board'
+    | '/akhlaq'
     | '/apostasy-freedom'
     | '/ask'
     | '/atheism-response'
@@ -1429,6 +1507,7 @@ export interface FileRouteTypes {
     | '/es'
     | '/explore'
     | '/faq-non-muslims'
+    | '/fasting'
     | '/for-atheists'
     | '/for-christians'
     | '/fr'
@@ -1445,6 +1524,7 @@ export interface FileRouteTypes {
     | '/judaism-islam'
     | '/ko'
     | '/new-muslim-hub'
+    | '/objections'
     | '/old-testament-violence'
     | '/order-status'
     | '/osoul-books'
@@ -1458,12 +1538,16 @@ export interface FileRouteTypes {
     | '/resources'
     | '/robots.txt'
     | '/ru'
+    | '/sahabah'
     | '/science-quran'
+    | '/seerah'
     | '/sharia-myths'
     | '/sitemap.xml'
     | '/slavery-islam'
     | '/start'
     | '/sw'
+    | '/taharah'
+    | '/tell-family'
     | '/terms'
     | '/terrorism-islam'
     | '/tr'
@@ -1543,6 +1627,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdvisoryBoardRoute: typeof AdvisoryBoardRoute
+  AkhlaqRoute: typeof AkhlaqRoute
   ApostasyFreedomRoute: typeof ApostasyFreedomRoute
   AskRoute: typeof AskRoute
   AtheismResponseRoute: typeof AtheismResponseRoute
@@ -1558,6 +1643,7 @@ export interface RootRouteChildren {
   EsRoute: typeof EsRouteWithChildren
   ExploreRoute: typeof ExploreRoute
   FaqNonMuslimsRoute: typeof FaqNonMuslimsRoute
+  FastingRoute: typeof FastingRoute
   ForAtheistsRoute: typeof ForAtheistsRoute
   ForChristiansRoute: typeof ForChristiansRoute
   FrRoute: typeof FrRouteWithChildren
@@ -1574,6 +1660,7 @@ export interface RootRouteChildren {
   JudaismIslamRoute: typeof JudaismIslamRoute
   KoRoute: typeof KoRoute
   NewMuslimHubRoute: typeof NewMuslimHubRoute
+  ObjectionsRoute: typeof ObjectionsRoute
   OldTestamentViolenceRoute: typeof OldTestamentViolenceRoute
   OrderStatusRoute: typeof OrderStatusRoute
   OsoulBooksRoute: typeof OsoulBooksRoute
@@ -1587,12 +1674,16 @@ export interface RootRouteChildren {
   ResourcesRoute: typeof ResourcesRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   RuRoute: typeof RuRouteWithChildren
+  SahabahRoute: typeof SahabahRoute
   ScienceQuranRoute: typeof ScienceQuranRoute
+  SeerahRoute: typeof SeerahRoute
   ShariaMythsRoute: typeof ShariaMythsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SlaveryIslamRoute: typeof SlaveryIslamRoute
   StartRoute: typeof StartRoute
   SwRoute: typeof SwRoute
+  TaharahRoute: typeof TaharahRoute
+  TellFamilyRoute: typeof TellFamilyRoute
   TermsRoute: typeof TermsRoute
   TerrorismIslamRoute: typeof TerrorismIslamRoute
   TrRoute: typeof TrRoute
@@ -1696,6 +1787,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tell-family': {
+      id: '/tell-family'
+      path: '/tell-family'
+      fullPath: '/tell-family'
+      preLoaderRoute: typeof TellFamilyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/taharah': {
+      id: '/taharah'
+      path: '/taharah'
+      fullPath: '/taharah'
+      preLoaderRoute: typeof TaharahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sw': {
       id: '/sw'
       path: '/sw'
@@ -1731,11 +1836,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShariaMythsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/seerah': {
+      id: '/seerah'
+      path: '/seerah'
+      fullPath: '/seerah'
+      preLoaderRoute: typeof SeerahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/science-quran': {
       id: '/science-quran'
       path: '/science-quran'
       fullPath: '/science-quran'
       preLoaderRoute: typeof ScienceQuranRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sahabah': {
+      id: '/sahabah'
+      path: '/sahabah'
+      fullPath: '/sahabah'
+      preLoaderRoute: typeof SahabahRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ru': {
@@ -1827,6 +1946,13 @@ declare module '@tanstack/react-router' {
       path: '/old-testament-violence'
       fullPath: '/old-testament-violence'
       preLoaderRoute: typeof OldTestamentViolenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/objections': {
+      id: '/objections'
+      path: '/objections'
+      fullPath: '/objections'
+      preLoaderRoute: typeof ObjectionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/new-muslim-hub': {
@@ -1941,6 +2067,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForAtheistsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fasting': {
+      id: '/fasting'
+      path: '/fasting'
+      fullPath: '/fasting'
+      preLoaderRoute: typeof FastingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/faq-non-muslims': {
       id: '/faq-non-muslims'
       path: '/faq-non-muslims'
@@ -2044,6 +2177,13 @@ declare module '@tanstack/react-router' {
       path: '/apostasy-freedom'
       fullPath: '/apostasy-freedom'
       preLoaderRoute: typeof ApostasyFreedomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/akhlaq': {
+      id: '/akhlaq'
+      path: '/akhlaq'
+      fullPath: '/akhlaq'
+      preLoaderRoute: typeof AkhlaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/advisory-board': {
@@ -2691,6 +2831,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdvisoryBoardRoute: AdvisoryBoardRoute,
+  AkhlaqRoute: AkhlaqRoute,
   ApostasyFreedomRoute: ApostasyFreedomRoute,
   AskRoute: AskRoute,
   AtheismResponseRoute: AtheismResponseRoute,
@@ -2706,6 +2847,7 @@ const rootRouteChildren: RootRouteChildren = {
   EsRoute: EsRouteWithChildren,
   ExploreRoute: ExploreRoute,
   FaqNonMuslimsRoute: FaqNonMuslimsRoute,
+  FastingRoute: FastingRoute,
   ForAtheistsRoute: ForAtheistsRoute,
   ForChristiansRoute: ForChristiansRoute,
   FrRoute: FrRouteWithChildren,
@@ -2722,6 +2864,7 @@ const rootRouteChildren: RootRouteChildren = {
   JudaismIslamRoute: JudaismIslamRoute,
   KoRoute: KoRoute,
   NewMuslimHubRoute: NewMuslimHubRoute,
+  ObjectionsRoute: ObjectionsRoute,
   OldTestamentViolenceRoute: OldTestamentViolenceRoute,
   OrderStatusRoute: OrderStatusRoute,
   OsoulBooksRoute: OsoulBooksRoute,
@@ -2735,12 +2878,16 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesRoute: ResourcesRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   RuRoute: RuRouteWithChildren,
+  SahabahRoute: SahabahRoute,
   ScienceQuranRoute: ScienceQuranRoute,
+  SeerahRoute: SeerahRoute,
   ShariaMythsRoute: ShariaMythsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SlaveryIslamRoute: SlaveryIslamRoute,
   StartRoute: StartRoute,
   SwRoute: SwRoute,
+  TaharahRoute: TaharahRoute,
+  TellFamilyRoute: TellFamilyRoute,
   TermsRoute: TermsRoute,
   TerrorismIslamRoute: TerrorismIslamRoute,
   TrRoute: TrRoute,
