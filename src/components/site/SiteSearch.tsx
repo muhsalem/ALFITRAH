@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import {
-  CommandDialog,
+  Command,
   CommandEmpty,
   CommandGroup,
   CommandInput,
@@ -48,8 +49,10 @@ export function SiteSearch({ lang = "ar" }: { lang?: "ar" | "en" }) {
         <Search className="w-4 h-4" />
       </button>
 
-      <CommandDialog open={open} onOpenChange={setOpen}>
-        <div dir={isAr ? "rtl" : "ltr"} className={isAr ? "font-arabic" : ""}>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="overflow-hidden p-0">
+          <DialogTitle className="sr-only">{isAr ? "بحث" : "Search"}</DialogTitle>
+          <Command shouldFilter={false} dir={isAr ? "rtl" : "ltr"} className={isAr ? "font-arabic" : ""}>
           <CommandInput
             value={query}
             onValueChange={setQuery}
@@ -76,8 +79,9 @@ export function SiteSearch({ lang = "ar" }: { lang?: "ar" | "en" }) {
               </CommandGroup>
             ))}
           </CommandList>
-        </div>
-      </CommandDialog>
+          </Command>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }
