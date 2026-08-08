@@ -199,10 +199,12 @@ const GROUPS: Record<Lang, NavGroup[]> = {
 // Everything else lives in the hamburger to reduce cognitive overload.
 const PRIMARY_HREFS = new Set([
   "/explore",
+  "/learning-path",
   "/questions",
   "/new-muslim-hub",
   "#shahada",
 ]);
+
 
 function ThemeToggle() {
   const [dark, setDark] = useState(false);
