@@ -45,6 +45,7 @@ import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as OldTestamentViolenceRouteImport } from './routes/old-testament-violence'
 import { Route as ObjectionsRouteImport } from './routes/objections'
 import { Route as NewMuslimHubRouteImport } from './routes/new-muslim-hub'
+import { Route as LearningPathRouteImport } from './routes/learning-path'
 import { Route as KoRouteImport } from './routes/ko'
 import { Route as JudaismIslamRouteImport } from './routes/judaism-islam'
 import { Route as JourneyRouteImport } from './routes/journey'
@@ -321,6 +322,11 @@ const ObjectionsRoute = ObjectionsRouteImport.update({
 const NewMuslimHubRoute = NewMuslimHubRouteImport.update({
   id: '/new-muslim-hub',
   path: '/new-muslim-hub',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearningPathRoute = LearningPathRouteImport.update({
+  id: '/learning-path',
+  path: '/learning-path',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KoRoute = KoRouteImport.update({
@@ -845,6 +851,7 @@ export interface FileRoutesByFullPath {
   '/journey': typeof JourneyRoute
   '/judaism-islam': typeof JudaismIslamRoute
   '/ko': typeof KoRoute
+  '/learning-path': typeof LearningPathRoute
   '/new-muslim-hub': typeof NewMuslimHubRoute
   '/objections': typeof ObjectionsRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
@@ -980,6 +987,7 @@ export interface FileRoutesByTo {
   '/journey': typeof JourneyRoute
   '/judaism-islam': typeof JudaismIslamRoute
   '/ko': typeof KoRoute
+  '/learning-path': typeof LearningPathRoute
   '/new-muslim-hub': typeof NewMuslimHubRoute
   '/objections': typeof ObjectionsRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
@@ -1116,6 +1124,7 @@ export interface FileRoutesById {
   '/journey': typeof JourneyRoute
   '/judaism-islam': typeof JudaismIslamRoute
   '/ko': typeof KoRoute
+  '/learning-path': typeof LearningPathRoute
   '/new-muslim-hub': typeof NewMuslimHubRoute
   '/objections': typeof ObjectionsRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
@@ -1253,6 +1262,7 @@ export interface FileRouteTypes {
     | '/journey'
     | '/judaism-islam'
     | '/ko'
+    | '/learning-path'
     | '/new-muslim-hub'
     | '/objections'
     | '/old-testament-violence'
@@ -1388,6 +1398,7 @@ export interface FileRouteTypes {
     | '/journey'
     | '/judaism-islam'
     | '/ko'
+    | '/learning-path'
     | '/new-muslim-hub'
     | '/objections'
     | '/old-testament-violence'
@@ -1523,6 +1534,7 @@ export interface FileRouteTypes {
     | '/journey'
     | '/judaism-islam'
     | '/ko'
+    | '/learning-path'
     | '/new-muslim-hub'
     | '/objections'
     | '/old-testament-violence'
@@ -1659,6 +1671,7 @@ export interface RootRouteChildren {
   JourneyRoute: typeof JourneyRoute
   JudaismIslamRoute: typeof JudaismIslamRoute
   KoRoute: typeof KoRoute
+  LearningPathRoute: typeof LearningPathRoute
   NewMuslimHubRoute: typeof NewMuslimHubRoute
   ObjectionsRoute: typeof ObjectionsRoute
   OldTestamentViolenceRoute: typeof OldTestamentViolenceRoute
@@ -1960,6 +1973,13 @@ declare module '@tanstack/react-router' {
       path: '/new-muslim-hub'
       fullPath: '/new-muslim-hub'
       preLoaderRoute: typeof NewMuslimHubRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learning-path': {
+      id: '/learning-path'
+      path: '/learning-path'
+      fullPath: '/learning-path'
+      preLoaderRoute: typeof LearningPathRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ko': {
@@ -2863,6 +2883,7 @@ const rootRouteChildren: RootRouteChildren = {
   JourneyRoute: JourneyRoute,
   JudaismIslamRoute: JudaismIslamRoute,
   KoRoute: KoRoute,
+  LearningPathRoute: LearningPathRoute,
   NewMuslimHubRoute: NewMuslimHubRoute,
   ObjectionsRoute: ObjectionsRoute,
   OldTestamentViolenceRoute: OldTestamentViolenceRoute,
@@ -2914,13 +2935,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
