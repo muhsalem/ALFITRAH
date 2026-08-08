@@ -1,0 +1,88 @@
+// Static searchable index of the main pages on the site (Arabic-first).
+export type SiteEntry = {
+  href: string;
+  title: string;
+  desc: string;
+  keywords: string;
+  group: string;
+};
+
+export const SITE_INDEX: SiteEntry[] = [
+  { href: "/", title: "الصفحة الرئيسيّة", desc: "مدخل البيّنة — لماذا الإسلام؟", keywords: "home رئيسية البينة islam", group: "ابدأ من هنا" },
+  { href: "/explore", title: "استكشِف", desc: "جولة هادئة في الإسلام بلا ضغط.", keywords: "explore استكشاف تعرف", group: "ابدأ من هنا" },
+  { href: "/learning-path", title: "مسار تعلّم تفاعليّ", desc: "خطوات قراءة مقترحة حسب فئتك.", keywords: "path مسار تعلم خطة روتين learning", group: "ابدأ من هنا" },
+  { href: "/journey", title: "مسار القراءة الموجَّه", desc: "٤ مسارات متدرّجة مع حفظ التقدّم.", keywords: "journey مسار قراءة تقدم", group: "ابدأ من هنا" },
+  { href: "/ask", title: "أسئلة دعويّة موجّهة", desc: "نموذج قصير يعطيك خطّة شخصيّة.", keywords: "ask quiz اسئلة استبيان", group: "ابدأ من هنا" },
+  { href: "/questions", title: "أسئلة وشُبهات", desc: "أشهر الأسئلة والردود الهادئة.", keywords: "questions اسئلة شبهات", group: "شبهات وردود" },
+  { href: "/objections", title: "فهرس الشبهات", desc: "كلّ الشبهات في مكانٍ واحد.", keywords: "objections شبهات اعتراضات فهرس", group: "شبهات وردود" },
+  { href: "/atheism-response", title: "الردّ على الإلحاد", desc: "أدلّة عقليّة على وجود الله.", keywords: "atheism الحاد ملحد", group: "شبهات وردود" },
+  { href: "/science-quran", title: "العلم والقرآن", desc: "الإشارات العلميّة ومنهج التعامل معها.", keywords: "science علم قران اعجاز", group: "شبهات وردود" },
+  { href: "/women-in-islam", title: "المرأة في الإسلام", desc: "الحقوق والشبهات.", keywords: "women المرأة حجاب حقوق", group: "شبهات وردود" },
+  { href: "/jihad", title: "الجهاد", desc: "المعنى الشرعيّ وضوابطه.", keywords: "jihad جهاد قتال", group: "شبهات وردود" },
+  { href: "/terrorism-islam", title: "الإسلام والإرهاب", desc: "موقف الشريعة من العنف.", keywords: "terrorism ارهاب عنف", group: "شبهات وردود" },
+  { href: "/sharia-myths", title: "أساطير حول الشريعة", desc: "تصحيح المفاهيم عن الشريعة.", keywords: "sharia شريعة حدود", group: "شبهات وردود" },
+  { href: "/slavery-islam", title: "الرقّ في الإسلام", desc: "السياق التاريخيّ والتحرير.", keywords: "slavery رق عبودية", group: "شبهات وردود" },
+  { href: "/apostasy-freedom", title: "حرّيّة الاعتقاد والردّة", desc: "قراءة منصفة للمسألة.", keywords: "apostasy ردة حرية", group: "شبهات وردود" },
+  { href: "/old-testament-violence", title: "العنف في الكتب السابقة", desc: "مقارنة نصّيّة هادئة.", keywords: "bible عهد قديم عنف", group: "شبهات وردود" },
+  { href: "/for-christians", title: "للمسيحيّين", desc: "الثالوث، الصلب، حفظ النصّ.", keywords: "christians مسيحية عيسى", group: "مقارنة الأديان" },
+  { href: "/for-atheists", title: "للملحدين", desc: "٦ أدلّة عقليّة.", keywords: "atheists ملحدين عقل", group: "مقارنة الأديان" },
+  { href: "/judaism-islam", title: "اليهوديّة والإسلام", desc: "مقارنة هادئة.", keywords: "judaism يهودية", group: "مقارنة الأديان" },
+  { href: "/hinduism-islam", title: "الهندوسيّة والإسلام", desc: "مقارنة هادئة.", keywords: "hinduism هندوسية", group: "مقارنة الأديان" },
+  { href: "/buddhism-islam", title: "البوذيّة والإسلام", desc: "مقارنة هادئة.", keywords: "buddhism بوذية", group: "مقارنة الأديان" },
+  { href: "/hereafter", title: "الآخرة", desc: "الحياة بعد الموت.", keywords: "hereafter اخرة جنة نار", group: "أركان الإيمان" },
+  { href: "/qadar", title: "القدر", desc: "الإيمان بالقضاء والقدر.", keywords: "qadar قدر قضاء", group: "أركان الإيمان" },
+  { href: "/hadith-authority", title: "حجّيّة السنّة", desc: "لماذا نأخذ بالحديث؟", keywords: "hadith سنة حديث حجية", group: "أركان الإيمان" },
+  { href: "/prayer", title: "الصلاة والوضوء", desc: "دليل عمليّ مع أوقات الصلاة.", keywords: "prayer صلاة وضوء مواقيت", group: "بعد الشهادة" },
+  { href: "/taharah", title: "الطهارة", desc: "الوضوء والغسل والنجاسات.", keywords: "taharah طهارة غسل وضوء", group: "بعد الشهادة" },
+  { href: "/zakat", title: "الزكاة", desc: "النِّصاب وطريقة الحساب.", keywords: "zakat زكاة نصاب", group: "بعد الشهادة" },
+  { href: "/fasting", title: "الصيام ورمضان", desc: "أحكام مبسّطة للصائم الجديد.", keywords: "fasting صيام رمضان", group: "بعد الشهادة" },
+  { href: "/akhlaq", title: "الأخلاق", desc: "الصدق والرحمة وبرّ الوالدين.", keywords: "akhlaq اخلاق ادب", group: "بعد الشهادة" },
+  { href: "/seerah", title: "السيرة النبويّة", desc: "خطّ زمنيّ لحياة النبيّ ﷺ.", keywords: "seerah سيرة محمد نبي", group: "بعد الشهادة" },
+  { href: "/sahabah", title: "الصحابة", desc: "الجيل الأوّل من خلفيّات متنوّعة.", keywords: "sahabah صحابة بلال سلمان", group: "بعد الشهادة" },
+  { href: "/tell-family", title: "كيف أخبر أهلي؟", desc: "دليل أمان وتواصل للمهتدي الجديد.", keywords: "family اهل عائلة اخبار", group: "بعد الشهادة" },
+  { href: "/new-muslim-hub", title: "مركز المسلم الجديد", desc: "كلّ ما تحتاجه في أوّل الطريق.", keywords: "new muslim مسلم جديد مهتدي", group: "بعد الشهادة" },
+  { href: "/new-muslim/plan", title: "خطّة ٤٠ يومًا", desc: "متابعة يوميّة للمهتدي الجديد.", keywords: "plan خطة 40 يوم متابعة", group: "بعد الشهادة" },
+  { href: "/guidance-session", title: "حجز جلسة إرشاد", desc: "اختر وقتًا وتحدّث مع مرشد.", keywords: "session جلسة موعد ارشاد حجز booking", group: "الدعم البشريّ" },
+  { href: "/buddy-match", title: "طلب مرشد", desc: "مرافقٌ يمشي معك أوّل الطريق.", keywords: "buddy مرشد رفيق", group: "الدعم البشريّ" },
+  { href: "/contact", title: "تواصل معنا", desc: "أرسل سؤالك أو ملاحظتك.", keywords: "contact تواصل اتصال", group: "الدعم البشريّ" },
+  { href: "/reflect", title: "بوّابة التأمّل", desc: "جلسات تأمّل قصيرة.", keywords: "reflect تأمل جلسات", group: "الموارد" },
+  { href: "/resources", title: "المصادر الموثّقة", desc: "كتب وروابط معتمدة.", keywords: "resources مصادر مراجع", group: "الموارد" },
+  { href: "/osoul-books", title: "مكتبة أصول", desc: "كتب منهجيّة حسب المستوى.", keywords: "osoul كتب مكتبة اصول", group: "الموارد" },
+  { href: "/trusted-sources", title: "شركاء موثوقون", desc: "جهات موصى بها.", keywords: "trusted شركاء جهات", group: "الموارد" },
+  { href: "/advisory-board", title: "المجلس الاستشاريّ", desc: "من يراجع المحتوى.", keywords: "advisory مجلس مراجعة", group: "الموارد" },
+  { href: "/donate", title: "تبرّع", desc: "ادعم الدعوة بصدقةٍ جارية.", keywords: "donate تبرع صدقة", group: "ادعم" },
+  { href: "/waqf", title: "الوقف الرقميّ", desc: "وقفٌ يستمرّ أجره.", keywords: "waqf وقف", group: "ادعم" },
+  { href: "/impact", title: "مؤشّرات الأثر", desc: "أرقام حيّة عن الأثر.", keywords: "impact اثر ارقام", group: "ادعم" },
+  { href: "/transparency", title: "الشفافيّة", desc: "أين تذهب التبرّعات.", keywords: "transparency شفافية تقارير", group: "ادعم" },
+  { href: "/order-status", title: "تتبّع الطلب", desc: "حالة طلب الهديّة.", keywords: "order طلب تتبع هدية", group: "ادعم" },
+  { href: "/donation-status", title: "حالة التبرّع", desc: "تابع مراحل تبرّعك.", keywords: "donation حالة تبرع ايصال", group: "ادعم" },
+];
+
+function norm(s: string) {
+  return s
+    .toLowerCase()
+    .replace(/[\u064B-\u0652\u0670]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/[ّـ]/g, "");
+}
+
+export function searchSite(query: string): SiteEntry[] {
+  const q = norm(query.trim());
+  if (!q) return SITE_INDEX.slice(0, 8);
+  const tokens = q.split(/\s+/).filter(Boolean);
+  return SITE_INDEX.map((e) => {
+    const hay = norm(`${e.title} ${e.desc} ${e.keywords} ${e.href} ${e.group}`);
+    let score = 0;
+    for (const t of tokens) {
+      if (!hay.includes(t)) return { e, score: -1 };
+      score += norm(e.title).includes(t) ? 3 : 1;
+    }
+    return { e, score };
+  })
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 12)
+    .map((r) => r.e);
+}
