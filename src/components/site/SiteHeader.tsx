@@ -9,6 +9,8 @@ import {
 } from "@/components/ui/sheet";
 import { LANG_LIST } from "@/lib/translations";
 import { Logomark } from "@/components/site/Logomark";
+import { SiteSearch } from "@/components/site/SiteSearch";
+
 
 type Lang = "ar" | "en";
 
