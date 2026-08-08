@@ -45,6 +45,7 @@ import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as OldTestamentViolenceRouteImport } from './routes/old-testament-violence'
 import { Route as ObjectionsRouteImport } from './routes/objections'
 import { Route as NewMuslimHubRouteImport } from './routes/new-muslim-hub'
+import { Route as LearningPathRouteImport } from './routes/learning-path'
 import { Route as KoRouteImport } from './routes/ko'
 import { Route as JudaismIslamRouteImport } from './routes/judaism-islam'
 import { Route as JourneyRouteImport } from './routes/journey'
@@ -56,6 +57,7 @@ import { Route as HinduismIslamRouteImport } from './routes/hinduism-islam'
 import { Route as HiRouteImport } from './routes/hi'
 import { Route as HereafterRouteImport } from './routes/hereafter'
 import { Route as HadithAuthorityRouteImport } from './routes/hadith-authority'
+import { Route as GuidanceSessionRouteImport } from './routes/guidance-session'
 import { Route as GiftSendRouteImport } from './routes/gift-send'
 import { Route as FrRouteImport } from './routes/fr'
 import { Route as ForChristiansRouteImport } from './routes/for-christians'
@@ -323,6 +325,11 @@ const NewMuslimHubRoute = NewMuslimHubRouteImport.update({
   path: '/new-muslim-hub',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearningPathRoute = LearningPathRouteImport.update({
+  id: '/learning-path',
+  path: '/learning-path',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KoRoute = KoRouteImport.update({
   id: '/ko',
   path: '/ko',
@@ -376,6 +383,11 @@ const HereafterRoute = HereafterRouteImport.update({
 const HadithAuthorityRoute = HadithAuthorityRouteImport.update({
   id: '/hadith-authority',
   path: '/hadith-authority',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidanceSessionRoute = GuidanceSessionRouteImport.update({
+  id: '/guidance-session',
+  path: '/guidance-session',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GiftSendRoute = GiftSendRouteImport.update({
@@ -834,6 +846,7 @@ export interface FileRoutesByFullPath {
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
   '/gift-send': typeof GiftSendRoute
+  '/guidance-session': typeof GuidanceSessionRoute
   '/hadith-authority': typeof HadithAuthorityRoute
   '/hereafter': typeof HereafterRoute
   '/hi': typeof HiRouteWithChildren
@@ -845,6 +858,7 @@ export interface FileRoutesByFullPath {
   '/journey': typeof JourneyRoute
   '/judaism-islam': typeof JudaismIslamRoute
   '/ko': typeof KoRoute
+  '/learning-path': typeof LearningPathRoute
   '/new-muslim-hub': typeof NewMuslimHubRoute
   '/objections': typeof ObjectionsRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
@@ -969,6 +983,7 @@ export interface FileRoutesByTo {
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
   '/gift-send': typeof GiftSendRoute
+  '/guidance-session': typeof GuidanceSessionRoute
   '/hadith-authority': typeof HadithAuthorityRoute
   '/hereafter': typeof HereafterRoute
   '/hi': typeof HiRouteWithChildren
@@ -980,6 +995,7 @@ export interface FileRoutesByTo {
   '/journey': typeof JourneyRoute
   '/judaism-islam': typeof JudaismIslamRoute
   '/ko': typeof KoRoute
+  '/learning-path': typeof LearningPathRoute
   '/new-muslim-hub': typeof NewMuslimHubRoute
   '/objections': typeof ObjectionsRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
@@ -1105,6 +1121,7 @@ export interface FileRoutesById {
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
   '/gift-send': typeof GiftSendRoute
+  '/guidance-session': typeof GuidanceSessionRoute
   '/hadith-authority': typeof HadithAuthorityRoute
   '/hereafter': typeof HereafterRoute
   '/hi': typeof HiRouteWithChildren
@@ -1116,6 +1133,7 @@ export interface FileRoutesById {
   '/journey': typeof JourneyRoute
   '/judaism-islam': typeof JudaismIslamRoute
   '/ko': typeof KoRoute
+  '/learning-path': typeof LearningPathRoute
   '/new-muslim-hub': typeof NewMuslimHubRoute
   '/objections': typeof ObjectionsRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
@@ -1242,6 +1260,7 @@ export interface FileRouteTypes {
     | '/for-christians'
     | '/fr'
     | '/gift-send'
+    | '/guidance-session'
     | '/hadith-authority'
     | '/hereafter'
     | '/hi'
@@ -1253,6 +1272,7 @@ export interface FileRouteTypes {
     | '/journey'
     | '/judaism-islam'
     | '/ko'
+    | '/learning-path'
     | '/new-muslim-hub'
     | '/objections'
     | '/old-testament-violence'
@@ -1377,6 +1397,7 @@ export interface FileRouteTypes {
     | '/for-christians'
     | '/fr'
     | '/gift-send'
+    | '/guidance-session'
     | '/hadith-authority'
     | '/hereafter'
     | '/hi'
@@ -1388,6 +1409,7 @@ export interface FileRouteTypes {
     | '/journey'
     | '/judaism-islam'
     | '/ko'
+    | '/learning-path'
     | '/new-muslim-hub'
     | '/objections'
     | '/old-testament-violence'
@@ -1512,6 +1534,7 @@ export interface FileRouteTypes {
     | '/for-christians'
     | '/fr'
     | '/gift-send'
+    | '/guidance-session'
     | '/hadith-authority'
     | '/hereafter'
     | '/hi'
@@ -1523,6 +1546,7 @@ export interface FileRouteTypes {
     | '/journey'
     | '/judaism-islam'
     | '/ko'
+    | '/learning-path'
     | '/new-muslim-hub'
     | '/objections'
     | '/old-testament-violence'
@@ -1648,6 +1672,7 @@ export interface RootRouteChildren {
   ForChristiansRoute: typeof ForChristiansRoute
   FrRoute: typeof FrRouteWithChildren
   GiftSendRoute: typeof GiftSendRoute
+  GuidanceSessionRoute: typeof GuidanceSessionRoute
   HadithAuthorityRoute: typeof HadithAuthorityRoute
   HereafterRoute: typeof HereafterRoute
   HiRoute: typeof HiRouteWithChildren
@@ -1659,6 +1684,7 @@ export interface RootRouteChildren {
   JourneyRoute: typeof JourneyRoute
   JudaismIslamRoute: typeof JudaismIslamRoute
   KoRoute: typeof KoRoute
+  LearningPathRoute: typeof LearningPathRoute
   NewMuslimHubRoute: typeof NewMuslimHubRoute
   ObjectionsRoute: typeof ObjectionsRoute
   OldTestamentViolenceRoute: typeof OldTestamentViolenceRoute
@@ -1962,6 +1988,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewMuslimHubRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learning-path': {
+      id: '/learning-path'
+      path: '/learning-path'
+      fullPath: '/learning-path'
+      preLoaderRoute: typeof LearningPathRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ko': {
       id: '/ko'
       path: '/ko'
@@ -2037,6 +2070,13 @@ declare module '@tanstack/react-router' {
       path: '/hadith-authority'
       fullPath: '/hadith-authority'
       preLoaderRoute: typeof HadithAuthorityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guidance-session': {
+      id: '/guidance-session'
+      path: '/guidance-session'
+      fullPath: '/guidance-session'
+      preLoaderRoute: typeof GuidanceSessionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gift-send': {
@@ -2852,6 +2892,7 @@ const rootRouteChildren: RootRouteChildren = {
   ForChristiansRoute: ForChristiansRoute,
   FrRoute: FrRouteWithChildren,
   GiftSendRoute: GiftSendRoute,
+  GuidanceSessionRoute: GuidanceSessionRoute,
   HadithAuthorityRoute: HadithAuthorityRoute,
   HereafterRoute: HereafterRoute,
   HiRoute: HiRouteWithChildren,
@@ -2863,6 +2904,7 @@ const rootRouteChildren: RootRouteChildren = {
   JourneyRoute: JourneyRoute,
   JudaismIslamRoute: JudaismIslamRoute,
   KoRoute: KoRoute,
+  LearningPathRoute: LearningPathRoute,
   NewMuslimHubRoute: NewMuslimHubRoute,
   ObjectionsRoute: ObjectionsRoute,
   OldTestamentViolenceRoute: OldTestamentViolenceRoute,

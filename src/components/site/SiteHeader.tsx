@@ -9,6 +9,8 @@ import {
 } from "@/components/ui/sheet";
 import { LANG_LIST } from "@/lib/translations";
 import { Logomark } from "@/components/site/Logomark";
+import { SiteSearch } from "@/components/site/SiteSearch";
+
 
 type Lang = "ar" | "en";
 
@@ -21,8 +23,11 @@ const GROUPS: Record<Lang, NavGroup[]> = {
       title: "ابدأ من هنا",
       items: [
         { href: "/explore", label: "استكشِف" },
+        { href: "/learning-path", label: "مسار تعلّم تفاعليّ" },
+        { href: "/guidance-session", label: "احجز جلسة إرشاد" },
         { href: "/questions", label: "أسئلة وشُبهات" },
         { href: "/new-muslim-hub", label: "المسلم الجديد" },
+
         { href: "#why", label: "لماذا الإسلام؟" },
         { href: "#shahada", label: "الشهادة" },
         { href: "#pre-faq", label: "قبل الشهادة" },
@@ -110,8 +115,11 @@ const GROUPS: Record<Lang, NavGroup[]> = {
       title: "Start here",
       items: [
         { href: "/explore", label: "Explore" },
+        { href: "/learning-path", label: "Learning Path" },
+        { href: "/guidance-session", label: "Book a Session" },
         { href: "/questions", label: "Questions & Doubts" },
         { href: "/new-muslim-hub", label: "New Muslim Hub" },
+
         { href: "#why", label: "Why Islam?" },
         { href: "#shahada", label: "Shahada" },
         { href: "#pre-faq", label: "Before Shahada" },
@@ -193,10 +201,12 @@ const GROUPS: Record<Lang, NavGroup[]> = {
 // Everything else lives in the hamburger to reduce cognitive overload.
 const PRIMARY_HREFS = new Set([
   "/explore",
+  "/learning-path",
   "/questions",
   "/new-muslim-hub",
   "#shahada",
 ]);
+
 
 function ThemeToggle() {
   const [dark, setDark] = useState(false);
@@ -329,7 +339,9 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
+          <SiteSearch lang={lang} />
           <LanguageMenu />
+
           <a
             href={otherTo}
             aria-label={`Switch to ${otherLang}`}
