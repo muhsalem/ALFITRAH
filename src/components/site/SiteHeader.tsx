@@ -337,7 +337,9 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
+          <SiteSearch lang={lang} />
           <LanguageMenu />
+
           <a
             href={otherTo}
             aria-label={`Switch to ${otherLang}`}
