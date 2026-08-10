@@ -25,6 +25,7 @@ const GROUPS: Record<Lang, NavGroup[]> = {
         { href: "/explore", label: "استكشِف" },
         { href: "/learning-path", label: "مسار تعلّم تفاعليّ" },
         { href: "/guidance-session", label: "احجز جلسة إرشاد" },
+        { href: "/favorites", label: "آياتي المفضّلة" },
         { href: "/questions", label: "أسئلة وشُبهات" },
         { href: "/new-muslim-hub", label: "المسلم الجديد" },
 

@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Play, Pause, BookOpen, Headphones, ExternalLink } from "lucide-react";
+import { FavoriteVerseButton } from "@/components/site/FavoriteVerseButton";
 
 type Track = {
   id: string;
@@ -9,6 +10,7 @@ type Track = {
   arabic: string;
   translation: string;
   ref: string;
+  surah: number;
 };
 
 const TRACKS: Track[] = [
