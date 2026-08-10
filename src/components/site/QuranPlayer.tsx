@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Play, Pause, BookOpen, Headphones, ExternalLink } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { FavoriteVerseButton } from "@/components/site/FavoriteVerseButton";
 
 type Track = {
@@ -215,12 +216,12 @@ export function QuranPlayer({ lang = "ar" }: { lang?: "ar" | "en" }) {
                       url: `https://quran.com/${t.surah}`,
                     }}
                   />
-                  <a
-                    href="/favorites"
+                  <Link
+                    to="/favorites"
                     className="text-[11px] text-muted-foreground underline-offset-4 hover:text-gold hover:underline"
                   >
                     {lang === "ar" ? "آياتي المفضّلة" : "My saved verses"}
-                  </a>
+                  </Link>
                 </div>
 
                 <audio
