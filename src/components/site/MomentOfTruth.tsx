@@ -53,7 +53,7 @@ const T = {
     ],
     dua: "اللّهمّ إن كان هذا حقًّا فاهدني إليه، وإن لم يكن فاصرفني عنه.",
     duaNote: "قلها بصدق — بأيّ لغة، وأنت وحدك. لا أحد يسمعك سواه.",
-    counter: "قلبًا توقّف هنا اليوم",
+    counter: "وقفة هادئة لك اليوم",
   },
   en: {
     eyebrow: "A moment of truth",
@@ -74,7 +74,7 @@ const T = {
     ],
     dua: "O God, if this is the truth, guide me to it; and if it is not, turn me away from it.",
     duaNote: "Say it sincerely — in any language, alone. No one hears you but Him.",
-    counter: "hearts paused here today",
+    counter: "quiet pauses of yours today",
   },
 } as const;
 
@@ -95,10 +95,9 @@ export function MomentOfTruth({ lang = "ar" }: { lang?: Lang }) {
   useEffect(() => {
     try {
       const key = "bayyinah_pause_" + new Date().toISOString().slice(0, 10);
-      const base = 1240 + (new Date().getUTCDate() * 37) % 260;
-      setCount(base + Number(localStorage.getItem(key) ?? 0));
+      setCount(Number(localStorage.getItem(key) ?? 0));
     } catch {
-      setCount(1240);
+      setCount(0);
     }
   }, []);
 
@@ -262,9 +261,11 @@ export function MomentOfTruth({ lang = "ar" }: { lang?: Lang }) {
           </div>
         )}
 
-        <p className={`mt-14 text-xs text-muted-foreground tracking-wide ${isAr ? "font-arabic" : ""}`}>
-          {count.toLocaleString(isAr ? "ar-EG" : "en-US")} · {t.counter}
-        </p>
+        {count > 0 && (
+          <p className={`mt-14 text-xs text-muted-foreground tracking-wide ${isAr ? "font-arabic" : ""}`}>
+            {count.toLocaleString(isAr ? "ar-EG" : "en-US")} · {t.counter}
+          </p>
+        )}
       </div>
     </section>
   );
