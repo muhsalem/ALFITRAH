@@ -203,6 +203,26 @@ export function QuranPlayer({ lang = "ar" }: { lang?: "ar" | "en" }) {
                   </p>
                 )}
 
+                <div className="mt-5 flex flex-wrap items-center gap-2">
+                  <FavoriteVerseButton
+                    lang={lang}
+                    verse={{
+                      id: `quran:${t.surah}`,
+                      arabic: t.arabic,
+                      translation: t.translation,
+                      refAr: t.arName,
+                      refEn: t.enName,
+                      url: `https://quran.com/${t.surah}`,
+                    }}
+                  />
+                  <a
+                    href="/favorites"
+                    className="text-[11px] text-muted-foreground underline-offset-4 hover:text-gold hover:underline"
+                  >
+                    {lang === "ar" ? "آياتي المفضّلة" : "My saved verses"}
+                  </a>
+                </div>
+
                 <audio
                   ref={(el) => {
                     audios.current[t.id] = el;
