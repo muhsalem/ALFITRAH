@@ -9,6 +9,7 @@ import { DawahChat } from "@/components/site/DawahChat";
 import { WeeklyEmail } from "@/components/site/WeeklyEmail";
 import { ExploreOnly } from "@/components/site/ExploreOnly";
 import { FirstImpression } from "@/components/site/FirstImpression";
+import { MomentOfTruth } from "@/components/site/MomentOfTruth";
 import { InteractiveStory } from "@/components/site/InteractiveStory";
 import { SensitiveTopics } from "@/components/site/SensitiveTopics";
 import { JourneyHub } from "@/components/site/JourneyHub";
@@ -131,6 +132,9 @@ function Index() {
 
         {/* FIRST IMPRESSION */}
         <FirstImpression lang="ar" />
+
+        {/* MOMENT OF TRUTH — tactile pause */}
+        <MomentOfTruth lang="ar" />
 
         {/* 30-SECOND INTERACTIVE STORY */}
         <InteractiveStory lang="ar" />
