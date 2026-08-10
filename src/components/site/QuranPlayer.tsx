@@ -16,6 +16,7 @@ type Track = {
 const TRACKS: Track[] = [
   {
     id: "fatiha",
+    surah: 1,
     arName: "سورة الفاتحة",
     enName: "Al-Fātiḥa · The Opening",
     src: "https://server8.mp3quran.net/afs/001.mp3",
@@ -27,6 +28,7 @@ const TRACKS: Track[] = [
   },
   {
     id: "ikhlas",
+    surah: 112,
     arName: "سورة الإخلاص",
     enName: "Al-Ikhlāṣ · Pure Sincerity",
     src: "https://server8.mp3quran.net/afs/112.mp3",
@@ -38,6 +40,7 @@ const TRACKS: Track[] = [
   },
   {
     id: "falaq",
+    surah: 113,
     arName: "سورة الفلق",
     enName: "Al-Falaq · The Daybreak",
     src: "https://server8.mp3quran.net/afs/113.mp3",
@@ -49,6 +52,7 @@ const TRACKS: Track[] = [
   },
   {
     id: "nas",
+    surah: 114,
     arName: "سورة الناس",
     enName: "An-Nās · Mankind",
     src: "https://server8.mp3quran.net/afs/114.mp3",
@@ -60,6 +64,7 @@ const TRACKS: Track[] = [
   },
   {
     id: "kawthar",
+    surah: 108,
     arName: "سورة الكوثر",
     enName: "Al-Kawthar · Abundance",
     src: "https://server8.mp3quran.net/afs/108.mp3",
@@ -71,6 +76,7 @@ const TRACKS: Track[] = [
   },
   {
     id: "asr",
+    surah: 103,
     arName: "سورة العصر",
     enName: "Al-ʿAsr · The Time",
     src: "https://server8.mp3quran.net/afs/103.mp3",
