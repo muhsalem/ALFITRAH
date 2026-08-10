@@ -235,7 +235,7 @@ export function MomentOfTruth({ lang = "ar" }: { lang?: Lang }) {
                 <div className="mt-6 rounded-2xl border border-gold/40 bg-gold/5 p-6 animate-fade-up">
                   <p className={`text-foreground/90 leading-loose mb-5 ${isAr ? "font-arabic" : ""}`}>{chosen.reply}</p>
                   <Link
-                    to={chosen.href}
+                    to={chosen.href as never}
                     className="inline-block px-6 py-3 rounded-full bg-gold-gradient text-primary font-semibold hover:scale-[1.02] transition-transform"
                   >
                     {chosen.cta}
