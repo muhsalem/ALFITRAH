@@ -62,6 +62,7 @@ import { Route as GiftSendRouteImport } from './routes/gift-send'
 import { Route as FrRouteImport } from './routes/fr'
 import { Route as ForChristiansRouteImport } from './routes/for-christians'
 import { Route as ForAtheistsRouteImport } from './routes/for-atheists'
+import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as FastingRouteImport } from './routes/fasting'
 import { Route as FaqNonMuslimsRouteImport } from './routes/faq-non-muslims'
 import { Route as ExploreRouteImport } from './routes/explore'
@@ -408,6 +409,11 @@ const ForChristiansRoute = ForChristiansRouteImport.update({
 const ForAtheistsRoute = ForAtheistsRouteImport.update({
   id: '/for-atheists',
   path: '/for-atheists',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavoritesRoute = FavoritesRouteImport.update({
+  id: '/favorites',
+  path: '/favorites',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FastingRoute = FastingRouteImport.update({
@@ -842,6 +848,7 @@ export interface FileRoutesByFullPath {
   '/explore': typeof ExploreRoute
   '/faq-non-muslims': typeof FaqNonMuslimsRoute
   '/fasting': typeof FastingRoute
+  '/favorites': typeof FavoritesRoute
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
@@ -979,6 +986,7 @@ export interface FileRoutesByTo {
   '/explore': typeof ExploreRoute
   '/faq-non-muslims': typeof FaqNonMuslimsRoute
   '/fasting': typeof FastingRoute
+  '/favorites': typeof FavoritesRoute
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
@@ -1117,6 +1125,7 @@ export interface FileRoutesById {
   '/explore': typeof ExploreRoute
   '/faq-non-muslims': typeof FaqNonMuslimsRoute
   '/fasting': typeof FastingRoute
+  '/favorites': typeof FavoritesRoute
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
@@ -1256,6 +1265,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/faq-non-muslims'
     | '/fasting'
+    | '/favorites'
     | '/for-atheists'
     | '/for-christians'
     | '/fr'
@@ -1393,6 +1403,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/faq-non-muslims'
     | '/fasting'
+    | '/favorites'
     | '/for-atheists'
     | '/for-christians'
     | '/fr'
@@ -1530,6 +1541,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/faq-non-muslims'
     | '/fasting'
+    | '/favorites'
     | '/for-atheists'
     | '/for-christians'
     | '/fr'
@@ -1668,6 +1680,7 @@ export interface RootRouteChildren {
   ExploreRoute: typeof ExploreRoute
   FaqNonMuslimsRoute: typeof FaqNonMuslimsRoute
   FastingRoute: typeof FastingRoute
+  FavoritesRoute: typeof FavoritesRoute
   ForAtheistsRoute: typeof ForAtheistsRoute
   ForChristiansRoute: typeof ForChristiansRoute
   FrRoute: typeof FrRouteWithChildren
@@ -2105,6 +2118,13 @@ declare module '@tanstack/react-router' {
       path: '/for-atheists'
       fullPath: '/for-atheists'
       preLoaderRoute: typeof ForAtheistsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favorites': {
+      id: '/favorites'
+      path: '/favorites'
+      fullPath: '/favorites'
+      preLoaderRoute: typeof FavoritesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fasting': {
@@ -2888,6 +2908,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExploreRoute: ExploreRoute,
   FaqNonMuslimsRoute: FaqNonMuslimsRoute,
   FastingRoute: FastingRoute,
+  FavoritesRoute: FavoritesRoute,
   ForAtheistsRoute: ForAtheistsRoute,
   ForChristiansRoute: ForChristiansRoute,
   FrRoute: FrRouteWithChildren,
