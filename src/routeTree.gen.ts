@@ -30,6 +30,7 @@ import { Route as ShariaMythsRouteImport } from './routes/sharia-myths'
 import { Route as SeerahRouteImport } from './routes/seerah'
 import { Route as ScienceQuranRouteImport } from './routes/science-quran'
 import { Route as SahabahRouteImport } from './routes/sahabah'
+import { Route as SafeguardingRouteImport } from './routes/safeguarding'
 import { Route as RuRouteImport } from './routes/ru'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ResourcesRouteImport } from './routes/resources'
@@ -251,6 +252,11 @@ const ScienceQuranRoute = ScienceQuranRouteImport.update({
 const SahabahRoute = SahabahRouteImport.update({
   id: '/sahabah',
   path: '/sahabah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SafeguardingRoute = SafeguardingRouteImport.update({
+  id: '/safeguarding',
+  path: '/safeguarding',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RuRoute = RuRouteImport.update({
@@ -895,6 +901,7 @@ export interface FileRoutesByFullPath {
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
+  '/safeguarding': typeof SafeguardingRoute
   '/sahabah': typeof SahabahRoute
   '/science-quran': typeof ScienceQuranRoute
   '/seerah': typeof SeerahRoute
@@ -1035,6 +1042,7 @@ export interface FileRoutesByTo {
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
+  '/safeguarding': typeof SafeguardingRoute
   '/sahabah': typeof SahabahRoute
   '/science-quran': typeof ScienceQuranRoute
   '/seerah': typeof SeerahRoute
@@ -1176,6 +1184,7 @@ export interface FileRoutesById {
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
+  '/safeguarding': typeof SafeguardingRoute
   '/sahabah': typeof SahabahRoute
   '/science-quran': typeof ScienceQuranRoute
   '/seerah': typeof SeerahRoute
@@ -1318,6 +1327,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/robots.txt'
     | '/ru'
+    | '/safeguarding'
     | '/sahabah'
     | '/science-quran'
     | '/seerah'
@@ -1458,6 +1468,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/robots.txt'
     | '/ru'
+    | '/safeguarding'
     | '/sahabah'
     | '/science-quran'
     | '/seerah'
@@ -1598,6 +1609,7 @@ export interface FileRouteTypes {
     | '/resources'
     | '/robots.txt'
     | '/ru'
+    | '/safeguarding'
     | '/sahabah'
     | '/science-quran'
     | '/seerah'
@@ -1739,6 +1751,7 @@ export interface RootRouteChildren {
   ResourcesRoute: typeof ResourcesRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   RuRoute: typeof RuRouteWithChildren
+  SafeguardingRoute: typeof SafeguardingRoute
   SahabahRoute: typeof SahabahRoute
   ScienceQuranRoute: typeof ScienceQuranRoute
   SeerahRoute: typeof SeerahRoute
@@ -1920,6 +1933,13 @@ declare module '@tanstack/react-router' {
       path: '/sahabah'
       fullPath: '/sahabah'
       preLoaderRoute: typeof SahabahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/safeguarding': {
+      id: '/safeguarding'
+      path: '/safeguarding'
+      fullPath: '/safeguarding'
+      preLoaderRoute: typeof SafeguardingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ru': {
@@ -2983,6 +3003,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesRoute: ResourcesRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   RuRoute: RuRouteWithChildren,
+  SafeguardingRoute: SafeguardingRoute,
   SahabahRoute: SahabahRoute,
   ScienceQuranRoute: ScienceQuranRoute,
   SeerahRoute: SeerahRoute,
