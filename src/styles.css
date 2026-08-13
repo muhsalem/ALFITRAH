@@ -170,3 +170,44 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ---- Accessibility preferences (AccessibilityBar) ---- */
+:root { --a11y-scale: 1; }
+
+html { font-size: calc(16px * var(--a11y-scale)); }
+
+html.a11y-dyslexic body,
+html.a11y-dyslexic .font-arabic,
+html.a11y-dyslexic .font-display {
+  font-family: "Atkinson Hyperlegible", "Tahoma", "Verdana", system-ui, sans-serif !important;
+  letter-spacing: 0.02em;
+  word-spacing: 0.08em;
+  line-height: 1.9;
+}
+
+html.a11y-contrast {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.12 0 0);
+  --muted-foreground: oklch(0.3 0 0);
+  --border: oklch(0.35 0 0);
+}
+html.a11y-contrast.dark {
+  --background: oklch(0.08 0 0);
+  --foreground: oklch(0.99 0 0);
+  --muted-foreground: oklch(0.85 0 0);
+  --border: oklch(0.7 0 0);
+}
+html.a11y-contrast a:focus-visible,
+html.a11y-contrast button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+/* Visible keyboard focus everywhere (WCAG 2.2 AA) */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-gold, currentColor);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
