@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MythPage, type MythBlock } from "@/components/site/MythPage";
-import { TrustBar } from "@/components/site/TrustBar";
 
 const BLOCKS: MythBlock[] = [
   {
@@ -108,9 +107,6 @@ function SeekingMeaningPage() {
           </div>
         }
       />
-      <div className="px-6 pb-20 bg-background">
-        <TrustBar path="/seeking-meaning" />
-      </div>
     </>
   );
 }
