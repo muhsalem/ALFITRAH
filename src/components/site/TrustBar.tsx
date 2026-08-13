@@ -77,7 +77,6 @@ export function TrustBar({ path, lang = "ar" }: { path: string; lang?: "ar" | "e
       <div className="mt-4 flex flex-wrap gap-3 text-xs">
         <Link
           to="/contact"
-          search={{ topic: "correction", page: path } as never}
           className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 hover:border-gold hover:text-gold transition"
         >
           <Flag className="w-3.5 h-3.5" aria-hidden="true" />
