@@ -66,6 +66,20 @@ const upsertSchema = z
   .refine(
     (v) => v.weights.length === 0 || v.weights.reduce((a, b) => a + b, 0) > 0,
     { message: "مجموع النسب يجب أن يكون أكبر من صفر", path: ["weights"] },
+  )
+  // Ethics guard (see /ai-policy): experimentation is allowed for clarity and
+  // comprehension only. Optimizing the rate of a religious decision is
+  // psychological pressure and is refused at the system level.
+  .refine(
+    (v) =>
+      !/shahada|shahadah|convert|conversion|islam_now|اسلم|أسلم|شهادة/i.test(
+        v.primary_event ?? "",
+      ),
+    {
+      message:
+        "ممنوع أخلاقيًّا: لا يجوز جعل الشهادة/الاعتناق حدثًا أساسيًّا لتجربة A/B. التجريب مسموح لقياس الوضوح والفهم فقط.",
+      path: ["primary_event"],
+    },
   );
 
 
