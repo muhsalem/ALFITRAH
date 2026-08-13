@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { useRouterState } from "@tanstack/react-router";
+import { TrustBar } from "./TrustBar";
 import { CitationRow, type CitationProps } from "@/components/site/Citation";
 import { AlertTriangle, Check, Link as LinkIcon } from "lucide-react";
 import { Link } from "@tanstack/react-router";
@@ -124,6 +126,10 @@ export function MythPage({
             <LinkIcon className="w-4 h-4" />
             {t.cta}
           </Link>
+        </section>
+
+        <section className="max-w-3xl mx-auto mt-12">
+          <TrustBar path={pathname} lang={lang === "ar" ? "ar" : "en"} />
         </section>
       </main>
     </div>
