@@ -81,6 +81,7 @@ import { Route as AtheismResponseRouteImport } from './routes/atheism-response'
 import { Route as AskRouteImport } from './routes/ask'
 import { Route as ApostasyFreedomRouteImport } from './routes/apostasy-freedom'
 import { Route as AkhlaqRouteImport } from './routes/akhlaq'
+import { Route as AiPolicyRouteImport } from './routes/ai-policy'
 import { Route as AdvisoryBoardRouteImport } from './routes/advisory-board'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -507,6 +508,11 @@ const AkhlaqRoute = AkhlaqRouteImport.update({
   path: '/akhlaq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AiPolicyRoute = AiPolicyRouteImport.update({
+  id: '/ai-policy',
+  path: '/ai-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdvisoryBoardRoute = AdvisoryBoardRouteImport.update({
   id: '/advisory-board',
   path: '/advisory-board',
@@ -837,6 +843,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/advisory-board': typeof AdvisoryBoardRoute
+  '/ai-policy': typeof AiPolicyRoute
   '/akhlaq': typeof AkhlaqRoute
   '/apostasy-freedom': typeof ApostasyFreedomRoute
   '/ask': typeof AskRoute
@@ -976,6 +983,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/advisory-board': typeof AdvisoryBoardRoute
+  '/ai-policy': typeof AiPolicyRoute
   '/akhlaq': typeof AkhlaqRoute
   '/apostasy-freedom': typeof ApostasyFreedomRoute
   '/ask': typeof AskRoute
@@ -1116,6 +1124,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/advisory-board': typeof AdvisoryBoardRoute
+  '/ai-policy': typeof AiPolicyRoute
   '/akhlaq': typeof AkhlaqRoute
   '/apostasy-freedom': typeof ApostasyFreedomRoute
   '/ask': typeof AskRoute
@@ -1257,6 +1266,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/advisory-board'
+    | '/ai-policy'
     | '/akhlaq'
     | '/apostasy-freedom'
     | '/ask'
@@ -1396,6 +1406,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/advisory-board'
+    | '/ai-policy'
     | '/akhlaq'
     | '/apostasy-freedom'
     | '/ask'
@@ -1535,6 +1546,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/advisory-board'
+    | '/ai-policy'
     | '/akhlaq'
     | '/apostasy-freedom'
     | '/ask'
@@ -1675,6 +1687,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdvisoryBoardRoute: typeof AdvisoryBoardRoute
+  AiPolicyRoute: typeof AiPolicyRoute
   AkhlaqRoute: typeof AkhlaqRoute
   ApostasyFreedomRoute: typeof ApostasyFreedomRoute
   AskRoute: typeof AskRoute
@@ -2264,6 +2277,13 @@ declare module '@tanstack/react-router' {
       path: '/akhlaq'
       fullPath: '/akhlaq'
       preLoaderRoute: typeof AkhlaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-policy': {
+      id: '/ai-policy'
+      path: '/ai-policy'
+      fullPath: '/ai-policy'
+      preLoaderRoute: typeof AiPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/advisory-board': {
@@ -2911,6 +2931,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdvisoryBoardRoute: AdvisoryBoardRoute,
+  AiPolicyRoute: AiPolicyRoute,
   AkhlaqRoute: AkhlaqRoute,
   ApostasyFreedomRoute: ApostasyFreedomRoute,
   AskRoute: AskRoute,
