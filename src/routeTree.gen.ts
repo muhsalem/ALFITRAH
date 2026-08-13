@@ -72,6 +72,7 @@ import { Route as ElRouteImport } from './routes/el'
 import { Route as DonationStatusRouteImport } from './routes/donation-status'
 import { Route as DonateRouteImport } from './routes/donate'
 import { Route as DeRouteImport } from './routes/de'
+import { Route as CorrectionsRouteImport } from './routes/corrections'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as BuddyMatchRouteImport } from './routes/buddy-match'
 import { Route as BuddhismIslamRouteImport } from './routes/buddhism-islam'
@@ -461,6 +462,11 @@ const DeRoute = DeRouteImport.update({
   path: '/de',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CorrectionsRoute = CorrectionsRouteImport.update({
+  id: '/corrections',
+  path: '/corrections',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -839,6 +845,7 @@ export interface FileRoutesByFullPath {
   '/buddhism-islam': typeof BuddhismIslamRoute
   '/buddy-match': typeof BuddyMatchRoute
   '/contact': typeof ContactRoute
+  '/corrections': typeof CorrectionsRoute
   '/de': typeof DeRouteWithChildren
   '/donate': typeof DonateRoute
   '/donation-status': typeof DonationStatusRoute
@@ -977,6 +984,7 @@ export interface FileRoutesByTo {
   '/buddhism-islam': typeof BuddhismIslamRoute
   '/buddy-match': typeof BuddyMatchRoute
   '/contact': typeof ContactRoute
+  '/corrections': typeof CorrectionsRoute
   '/de': typeof DeRouteWithChildren
   '/donate': typeof DonateRoute
   '/donation-status': typeof DonationStatusRoute
@@ -1116,6 +1124,7 @@ export interface FileRoutesById {
   '/buddhism-islam': typeof BuddhismIslamRoute
   '/buddy-match': typeof BuddyMatchRoute
   '/contact': typeof ContactRoute
+  '/corrections': typeof CorrectionsRoute
   '/de': typeof DeRouteWithChildren
   '/donate': typeof DonateRoute
   '/donation-status': typeof DonationStatusRoute
@@ -1256,6 +1265,7 @@ export interface FileRouteTypes {
     | '/buddhism-islam'
     | '/buddy-match'
     | '/contact'
+    | '/corrections'
     | '/de'
     | '/donate'
     | '/donation-status'
@@ -1394,6 +1404,7 @@ export interface FileRouteTypes {
     | '/buddhism-islam'
     | '/buddy-match'
     | '/contact'
+    | '/corrections'
     | '/de'
     | '/donate'
     | '/donation-status'
@@ -1532,6 +1543,7 @@ export interface FileRouteTypes {
     | '/buddhism-islam'
     | '/buddy-match'
     | '/contact'
+    | '/corrections'
     | '/de'
     | '/donate'
     | '/donation-status'
@@ -1671,6 +1683,7 @@ export interface RootRouteChildren {
   BuddhismIslamRoute: typeof BuddhismIslamRoute
   BuddyMatchRoute: typeof BuddyMatchRoute
   ContactRoute: typeof ContactRoute
+  CorrectionsRoute: typeof CorrectionsRoute
   DeRoute: typeof DeRouteWithChildren
   DonateRoute: typeof DonateRoute
   DonationStatusRoute: typeof DonationStatusRoute
@@ -2188,6 +2201,13 @@ declare module '@tanstack/react-router' {
       path: '/de'
       fullPath: '/de'
       preLoaderRoute: typeof DeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/corrections': {
+      id: '/corrections'
+      path: '/corrections'
+      fullPath: '/corrections'
+      preLoaderRoute: typeof CorrectionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -2899,6 +2919,7 @@ const rootRouteChildren: RootRouteChildren = {
   BuddhismIslamRoute: BuddhismIslamRoute,
   BuddyMatchRoute: BuddyMatchRoute,
   ContactRoute: ContactRoute,
+  CorrectionsRoute: CorrectionsRoute,
   DeRoute: DeRouteWithChildren,
   DonateRoute: DonateRoute,
   DonationStatusRoute: DonationStatusRoute,
