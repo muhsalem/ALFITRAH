@@ -28,6 +28,7 @@ import { Route as SlaveryIslamRouteImport } from './routes/slavery-islam'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShariaMythsRouteImport } from './routes/sharia-myths'
 import { Route as SeerahRouteImport } from './routes/seerah'
+import { Route as SeekingMeaningRouteImport } from './routes/seeking-meaning'
 import { Route as ScienceQuranRouteImport } from './routes/science-quran'
 import { Route as SahabahRouteImport } from './routes/sahabah'
 import { Route as SafeguardingRouteImport } from './routes/safeguarding'
@@ -244,6 +245,11 @@ const ShariaMythsRoute = ShariaMythsRouteImport.update({
 const SeerahRoute = SeerahRouteImport.update({
   id: '/seerah',
   path: '/seerah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeekingMeaningRoute = SeekingMeaningRouteImport.update({
+  id: '/seeking-meaning',
+  path: '/seeking-meaning',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScienceQuranRoute = ScienceQuranRouteImport.update({
@@ -918,6 +924,7 @@ export interface FileRoutesByFullPath {
   '/safeguarding': typeof SafeguardingRoute
   '/sahabah': typeof SahabahRoute
   '/science-quran': typeof ScienceQuranRoute
+  '/seeking-meaning': typeof SeekingMeaningRoute
   '/seerah': typeof SeerahRoute
   '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -1061,6 +1068,7 @@ export interface FileRoutesByTo {
   '/safeguarding': typeof SafeguardingRoute
   '/sahabah': typeof SahabahRoute
   '/science-quran': typeof ScienceQuranRoute
+  '/seeking-meaning': typeof SeekingMeaningRoute
   '/seerah': typeof SeerahRoute
   '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -1205,6 +1213,7 @@ export interface FileRoutesById {
   '/safeguarding': typeof SafeguardingRoute
   '/sahabah': typeof SahabahRoute
   '/science-quran': typeof ScienceQuranRoute
+  '/seeking-meaning': typeof SeekingMeaningRoute
   '/seerah': typeof SeerahRoute
   '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -1350,6 +1359,7 @@ export interface FileRouteTypes {
     | '/safeguarding'
     | '/sahabah'
     | '/science-quran'
+    | '/seeking-meaning'
     | '/seerah'
     | '/sharia-myths'
     | '/sitemap.xml'
@@ -1493,6 +1503,7 @@ export interface FileRouteTypes {
     | '/safeguarding'
     | '/sahabah'
     | '/science-quran'
+    | '/seeking-meaning'
     | '/seerah'
     | '/sharia-myths'
     | '/sitemap.xml'
@@ -1636,6 +1647,7 @@ export interface FileRouteTypes {
     | '/safeguarding'
     | '/sahabah'
     | '/science-quran'
+    | '/seeking-meaning'
     | '/seerah'
     | '/sharia-myths'
     | '/sitemap.xml'
@@ -1780,6 +1792,7 @@ export interface RootRouteChildren {
   SafeguardingRoute: typeof SafeguardingRoute
   SahabahRoute: typeof SahabahRoute
   ScienceQuranRoute: typeof ScienceQuranRoute
+  SeekingMeaningRoute: typeof SeekingMeaningRoute
   SeerahRoute: typeof SeerahRoute
   ShariaMythsRoute: typeof ShariaMythsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -1945,6 +1958,13 @@ declare module '@tanstack/react-router' {
       path: '/seerah'
       fullPath: '/seerah'
       preLoaderRoute: typeof SeerahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seeking-meaning': {
+      id: '/seeking-meaning'
+      path: '/seeking-meaning'
+      fullPath: '/seeking-meaning'
+      preLoaderRoute: typeof SeekingMeaningRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/science-quran': {
@@ -3048,6 +3068,7 @@ const rootRouteChildren: RootRouteChildren = {
   SafeguardingRoute: SafeguardingRoute,
   SahabahRoute: SahabahRoute,
   ScienceQuranRoute: ScienceQuranRoute,
+  SeekingMeaningRoute: SeekingMeaningRoute,
   SeerahRoute: SeerahRoute,
   ShariaMythsRoute: ShariaMythsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
