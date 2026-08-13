@@ -84,6 +84,7 @@ export const TRUST_REGISTRY: Record<string, TrustRecord> = {
   "/buddhism-islam": rec({ sources: 3, certainty: "informational" }),
   "/old-testament-violence": rec({ sources: 4, certainty: "informational" }),
   "/agnostic": rec({ sources: 3, certainty: "informational" }),
+  "/seeking-meaning": rec({ sources: 5, certainty: "informational" }),
   "/seeking-meaning": rec({ sources: 3, certainty: "informational" }),
   "/playbook": rec({ sources: 4, certainty: "informational" }),
   "/ai-policy": rec({ sources: 0, certainty: "informational", reviewer: BOARD, reviewerEn: BOARD_EN }),
