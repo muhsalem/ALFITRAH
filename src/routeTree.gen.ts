@@ -28,8 +28,10 @@ import { Route as SlaveryIslamRouteImport } from './routes/slavery-islam'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ShariaMythsRouteImport } from './routes/sharia-myths'
 import { Route as SeerahRouteImport } from './routes/seerah'
+import { Route as SeekingMeaningRouteImport } from './routes/seeking-meaning'
 import { Route as ScienceQuranRouteImport } from './routes/science-quran'
 import { Route as SahabahRouteImport } from './routes/sahabah'
+import { Route as SafeguardingRouteImport } from './routes/safeguarding'
 import { Route as RuRouteImport } from './routes/ru'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ResourcesRouteImport } from './routes/resources'
@@ -40,6 +42,7 @@ import { Route as PtRouteImport } from './routes/pt'
 import { Route as PrivacyTrackingRouteImport } from './routes/privacy-tracking'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PrayerRouteImport } from './routes/prayer'
+import { Route as PlaybookRouteImport } from './routes/playbook'
 import { Route as OsoulBooksRouteImport } from './routes/osoul-books'
 import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as OldTestamentViolenceRouteImport } from './routes/old-testament-violence'
@@ -72,6 +75,7 @@ import { Route as ElRouteImport } from './routes/el'
 import { Route as DonationStatusRouteImport } from './routes/donation-status'
 import { Route as DonateRouteImport } from './routes/donate'
 import { Route as DeRouteImport } from './routes/de'
+import { Route as CorrectionsRouteImport } from './routes/corrections'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as BuddyMatchRouteImport } from './routes/buddy-match'
 import { Route as BuddhismIslamRouteImport } from './routes/buddhism-islam'
@@ -80,6 +84,8 @@ import { Route as AtheismResponseRouteImport } from './routes/atheism-response'
 import { Route as AskRouteImport } from './routes/ask'
 import { Route as ApostasyFreedomRouteImport } from './routes/apostasy-freedom'
 import { Route as AkhlaqRouteImport } from './routes/akhlaq'
+import { Route as AiPolicyRouteImport } from './routes/ai-policy'
+import { Route as AgnosticRouteImport } from './routes/agnostic'
 import { Route as AdvisoryBoardRouteImport } from './routes/advisory-board'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -241,6 +247,11 @@ const SeerahRoute = SeerahRouteImport.update({
   path: '/seerah',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SeekingMeaningRoute = SeekingMeaningRouteImport.update({
+  id: '/seeking-meaning',
+  path: '/seeking-meaning',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScienceQuranRoute = ScienceQuranRouteImport.update({
   id: '/science-quran',
   path: '/science-quran',
@@ -249,6 +260,11 @@ const ScienceQuranRoute = ScienceQuranRouteImport.update({
 const SahabahRoute = SahabahRouteImport.update({
   id: '/sahabah',
   path: '/sahabah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SafeguardingRoute = SafeguardingRouteImport.update({
+  id: '/safeguarding',
+  path: '/safeguarding',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RuRoute = RuRouteImport.update({
@@ -299,6 +315,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const PrayerRoute = PrayerRouteImport.update({
   id: '/prayer',
   path: '/prayer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlaybookRoute = PlaybookRouteImport.update({
+  id: '/playbook',
+  path: '/playbook',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OsoulBooksRoute = OsoulBooksRouteImport.update({
@@ -461,6 +482,11 @@ const DeRoute = DeRouteImport.update({
   path: '/de',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CorrectionsRoute = CorrectionsRouteImport.update({
+  id: '/corrections',
+  path: '/corrections',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -499,6 +525,16 @@ const ApostasyFreedomRoute = ApostasyFreedomRouteImport.update({
 const AkhlaqRoute = AkhlaqRouteImport.update({
   id: '/akhlaq',
   path: '/akhlaq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiPolicyRoute = AiPolicyRouteImport.update({
+  id: '/ai-policy',
+  path: '/ai-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgnosticRoute = AgnosticRouteImport.update({
+  id: '/agnostic',
+  path: '/agnostic',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdvisoryBoardRoute = AdvisoryBoardRouteImport.update({
@@ -831,6 +867,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/advisory-board': typeof AdvisoryBoardRoute
+  '/agnostic': typeof AgnosticRoute
+  '/ai-policy': typeof AiPolicyRoute
   '/akhlaq': typeof AkhlaqRoute
   '/apostasy-freedom': typeof ApostasyFreedomRoute
   '/ask': typeof AskRoute
@@ -839,6 +877,7 @@ export interface FileRoutesByFullPath {
   '/buddhism-islam': typeof BuddhismIslamRoute
   '/buddy-match': typeof BuddyMatchRoute
   '/contact': typeof ContactRoute
+  '/corrections': typeof CorrectionsRoute
   '/de': typeof DeRouteWithChildren
   '/donate': typeof DonateRoute
   '/donation-status': typeof DonationStatusRoute
@@ -871,6 +910,7 @@ export interface FileRoutesByFullPath {
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/osoul-books': typeof OsoulBooksRoute
+  '/playbook': typeof PlaybookRoute
   '/prayer': typeof PrayerRoute
   '/privacy': typeof PrivacyRoute
   '/privacy-tracking': typeof PrivacyTrackingRoute
@@ -881,8 +921,10 @@ export interface FileRoutesByFullPath {
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
+  '/safeguarding': typeof SafeguardingRoute
   '/sahabah': typeof SahabahRoute
   '/science-quran': typeof ScienceQuranRoute
+  '/seeking-meaning': typeof SeekingMeaningRoute
   '/seerah': typeof SeerahRoute
   '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -969,6 +1011,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/advisory-board': typeof AdvisoryBoardRoute
+  '/agnostic': typeof AgnosticRoute
+  '/ai-policy': typeof AiPolicyRoute
   '/akhlaq': typeof AkhlaqRoute
   '/apostasy-freedom': typeof ApostasyFreedomRoute
   '/ask': typeof AskRoute
@@ -977,6 +1021,7 @@ export interface FileRoutesByTo {
   '/buddhism-islam': typeof BuddhismIslamRoute
   '/buddy-match': typeof BuddyMatchRoute
   '/contact': typeof ContactRoute
+  '/corrections': typeof CorrectionsRoute
   '/de': typeof DeRouteWithChildren
   '/donate': typeof DonateRoute
   '/donation-status': typeof DonationStatusRoute
@@ -1009,6 +1054,7 @@ export interface FileRoutesByTo {
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/osoul-books': typeof OsoulBooksRoute
+  '/playbook': typeof PlaybookRoute
   '/prayer': typeof PrayerRoute
   '/privacy': typeof PrivacyRoute
   '/privacy-tracking': typeof PrivacyTrackingRoute
@@ -1019,8 +1065,10 @@ export interface FileRoutesByTo {
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
+  '/safeguarding': typeof SafeguardingRoute
   '/sahabah': typeof SahabahRoute
   '/science-quran': typeof ScienceQuranRoute
+  '/seeking-meaning': typeof SeekingMeaningRoute
   '/seerah': typeof SeerahRoute
   '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -1108,6 +1156,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/advisory-board': typeof AdvisoryBoardRoute
+  '/agnostic': typeof AgnosticRoute
+  '/ai-policy': typeof AiPolicyRoute
   '/akhlaq': typeof AkhlaqRoute
   '/apostasy-freedom': typeof ApostasyFreedomRoute
   '/ask': typeof AskRoute
@@ -1116,6 +1166,7 @@ export interface FileRoutesById {
   '/buddhism-islam': typeof BuddhismIslamRoute
   '/buddy-match': typeof BuddyMatchRoute
   '/contact': typeof ContactRoute
+  '/corrections': typeof CorrectionsRoute
   '/de': typeof DeRouteWithChildren
   '/donate': typeof DonateRoute
   '/donation-status': typeof DonationStatusRoute
@@ -1148,6 +1199,7 @@ export interface FileRoutesById {
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/osoul-books': typeof OsoulBooksRoute
+  '/playbook': typeof PlaybookRoute
   '/prayer': typeof PrayerRoute
   '/privacy': typeof PrivacyRoute
   '/privacy-tracking': typeof PrivacyTrackingRoute
@@ -1158,8 +1210,10 @@ export interface FileRoutesById {
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
+  '/safeguarding': typeof SafeguardingRoute
   '/sahabah': typeof SahabahRoute
   '/science-quran': typeof ScienceQuranRoute
+  '/seeking-meaning': typeof SeekingMeaningRoute
   '/seerah': typeof SeerahRoute
   '/sharia-myths': typeof ShariaMythsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -1248,6 +1302,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/advisory-board'
+    | '/agnostic'
+    | '/ai-policy'
     | '/akhlaq'
     | '/apostasy-freedom'
     | '/ask'
@@ -1256,6 +1312,7 @@ export interface FileRouteTypes {
     | '/buddhism-islam'
     | '/buddy-match'
     | '/contact'
+    | '/corrections'
     | '/de'
     | '/donate'
     | '/donation-status'
@@ -1288,6 +1345,7 @@ export interface FileRouteTypes {
     | '/old-testament-violence'
     | '/order-status'
     | '/osoul-books'
+    | '/playbook'
     | '/prayer'
     | '/privacy'
     | '/privacy-tracking'
@@ -1298,8 +1356,10 @@ export interface FileRouteTypes {
     | '/resources'
     | '/robots.txt'
     | '/ru'
+    | '/safeguarding'
     | '/sahabah'
     | '/science-quran'
+    | '/seeking-meaning'
     | '/seerah'
     | '/sharia-myths'
     | '/sitemap.xml'
@@ -1386,6 +1446,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/advisory-board'
+    | '/agnostic'
+    | '/ai-policy'
     | '/akhlaq'
     | '/apostasy-freedom'
     | '/ask'
@@ -1394,6 +1456,7 @@ export interface FileRouteTypes {
     | '/buddhism-islam'
     | '/buddy-match'
     | '/contact'
+    | '/corrections'
     | '/de'
     | '/donate'
     | '/donation-status'
@@ -1426,6 +1489,7 @@ export interface FileRouteTypes {
     | '/old-testament-violence'
     | '/order-status'
     | '/osoul-books'
+    | '/playbook'
     | '/prayer'
     | '/privacy'
     | '/privacy-tracking'
@@ -1436,8 +1500,10 @@ export interface FileRouteTypes {
     | '/resources'
     | '/robots.txt'
     | '/ru'
+    | '/safeguarding'
     | '/sahabah'
     | '/science-quran'
+    | '/seeking-meaning'
     | '/seerah'
     | '/sharia-myths'
     | '/sitemap.xml'
@@ -1524,6 +1590,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/advisory-board'
+    | '/agnostic'
+    | '/ai-policy'
     | '/akhlaq'
     | '/apostasy-freedom'
     | '/ask'
@@ -1532,6 +1600,7 @@ export interface FileRouteTypes {
     | '/buddhism-islam'
     | '/buddy-match'
     | '/contact'
+    | '/corrections'
     | '/de'
     | '/donate'
     | '/donation-status'
@@ -1564,6 +1633,7 @@ export interface FileRouteTypes {
     | '/old-testament-violence'
     | '/order-status'
     | '/osoul-books'
+    | '/playbook'
     | '/prayer'
     | '/privacy'
     | '/privacy-tracking'
@@ -1574,8 +1644,10 @@ export interface FileRouteTypes {
     | '/resources'
     | '/robots.txt'
     | '/ru'
+    | '/safeguarding'
     | '/sahabah'
     | '/science-quran'
+    | '/seeking-meaning'
     | '/seerah'
     | '/sharia-myths'
     | '/sitemap.xml'
@@ -1663,6 +1735,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdvisoryBoardRoute: typeof AdvisoryBoardRoute
+  AgnosticRoute: typeof AgnosticRoute
+  AiPolicyRoute: typeof AiPolicyRoute
   AkhlaqRoute: typeof AkhlaqRoute
   ApostasyFreedomRoute: typeof ApostasyFreedomRoute
   AskRoute: typeof AskRoute
@@ -1671,6 +1745,7 @@ export interface RootRouteChildren {
   BuddhismIslamRoute: typeof BuddhismIslamRoute
   BuddyMatchRoute: typeof BuddyMatchRoute
   ContactRoute: typeof ContactRoute
+  CorrectionsRoute: typeof CorrectionsRoute
   DeRoute: typeof DeRouteWithChildren
   DonateRoute: typeof DonateRoute
   DonationStatusRoute: typeof DonationStatusRoute
@@ -1703,6 +1778,7 @@ export interface RootRouteChildren {
   OldTestamentViolenceRoute: typeof OldTestamentViolenceRoute
   OrderStatusRoute: typeof OrderStatusRoute
   OsoulBooksRoute: typeof OsoulBooksRoute
+  PlaybookRoute: typeof PlaybookRoute
   PrayerRoute: typeof PrayerRoute
   PrivacyRoute: typeof PrivacyRoute
   PrivacyTrackingRoute: typeof PrivacyTrackingRoute
@@ -1713,8 +1789,10 @@ export interface RootRouteChildren {
   ResourcesRoute: typeof ResourcesRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   RuRoute: typeof RuRouteWithChildren
+  SafeguardingRoute: typeof SafeguardingRoute
   SahabahRoute: typeof SahabahRoute
   ScienceQuranRoute: typeof ScienceQuranRoute
+  SeekingMeaningRoute: typeof SeekingMeaningRoute
   SeerahRoute: typeof SeerahRoute
   ShariaMythsRoute: typeof ShariaMythsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -1882,6 +1960,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeerahRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/seeking-meaning': {
+      id: '/seeking-meaning'
+      path: '/seeking-meaning'
+      fullPath: '/seeking-meaning'
+      preLoaderRoute: typeof SeekingMeaningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/science-quran': {
       id: '/science-quran'
       path: '/science-quran'
@@ -1894,6 +1979,13 @@ declare module '@tanstack/react-router' {
       path: '/sahabah'
       fullPath: '/sahabah'
       preLoaderRoute: typeof SahabahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/safeguarding': {
+      id: '/safeguarding'
+      path: '/safeguarding'
+      fullPath: '/safeguarding'
+      preLoaderRoute: typeof SafeguardingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ru': {
@@ -1964,6 +2056,13 @@ declare module '@tanstack/react-router' {
       path: '/prayer'
       fullPath: '/prayer'
       preLoaderRoute: typeof PrayerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/playbook': {
+      id: '/playbook'
+      path: '/playbook'
+      fullPath: '/playbook'
+      preLoaderRoute: typeof PlaybookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/osoul-books': {
@@ -2190,6 +2289,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/corrections': {
+      id: '/corrections'
+      path: '/corrections'
+      fullPath: '/corrections'
+      preLoaderRoute: typeof CorrectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -2244,6 +2350,20 @@ declare module '@tanstack/react-router' {
       path: '/akhlaq'
       fullPath: '/akhlaq'
       preLoaderRoute: typeof AkhlaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-policy': {
+      id: '/ai-policy'
+      path: '/ai-policy'
+      fullPath: '/ai-policy'
+      preLoaderRoute: typeof AiPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agnostic': {
+      id: '/agnostic'
+      path: '/agnostic'
+      fullPath: '/agnostic'
+      preLoaderRoute: typeof AgnosticRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/advisory-board': {
@@ -2891,6 +3011,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdvisoryBoardRoute: AdvisoryBoardRoute,
+  AgnosticRoute: AgnosticRoute,
+  AiPolicyRoute: AiPolicyRoute,
   AkhlaqRoute: AkhlaqRoute,
   ApostasyFreedomRoute: ApostasyFreedomRoute,
   AskRoute: AskRoute,
@@ -2899,6 +3021,7 @@ const rootRouteChildren: RootRouteChildren = {
   BuddhismIslamRoute: BuddhismIslamRoute,
   BuddyMatchRoute: BuddyMatchRoute,
   ContactRoute: ContactRoute,
+  CorrectionsRoute: CorrectionsRoute,
   DeRoute: DeRouteWithChildren,
   DonateRoute: DonateRoute,
   DonationStatusRoute: DonationStatusRoute,
@@ -2931,6 +3054,7 @@ const rootRouteChildren: RootRouteChildren = {
   OldTestamentViolenceRoute: OldTestamentViolenceRoute,
   OrderStatusRoute: OrderStatusRoute,
   OsoulBooksRoute: OsoulBooksRoute,
+  PlaybookRoute: PlaybookRoute,
   PrayerRoute: PrayerRoute,
   PrivacyRoute: PrivacyRoute,
   PrivacyTrackingRoute: PrivacyTrackingRoute,
@@ -2941,8 +3065,10 @@ const rootRouteChildren: RootRouteChildren = {
   ResourcesRoute: ResourcesRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   RuRoute: RuRouteWithChildren,
+  SafeguardingRoute: SafeguardingRoute,
   SahabahRoute: SahabahRoute,
   ScienceQuranRoute: ScienceQuranRoute,
+  SeekingMeaningRoute: SeekingMeaningRoute,
   SeerahRoute: SeerahRoute,
   ShariaMythsRoute: ShariaMythsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

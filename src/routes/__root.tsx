@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ConsentBanner } from "../components/site/ConsentBanner";
+import { AccessibilityBar } from "../components/site/AccessibilityBar";
 
 
 function NotFoundComponent() {
@@ -173,6 +174,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <ConsentBanner />
+      <AccessibilityBar />
     </QueryClientProvider>
   );
 
