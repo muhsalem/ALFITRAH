@@ -46,6 +46,7 @@ export function MythPage({
   const isAr = lang === "ar";
   const t = LABELS[lang];
   const font = isAr ? "font-arabic" : "font-display";
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   return (
     <div dir={isAr ? "rtl" : "ltr"} className="min-h-screen bg-background">
