@@ -218,6 +218,81 @@ export type Database = {
         }
         Relationships: []
       }
+      content_reports: {
+        Row: {
+          created_at: string
+          email: string | null
+          id: string
+          kind: string
+          lang: string
+          message: string
+          page_title: string | null
+          path: string
+          reference_number: string
+          status: string
+          status_note: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          kind?: string
+          lang?: string
+          message: string
+          page_title?: string | null
+          path: string
+          reference_number?: string
+          status?: string
+          status_note?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          kind?: string
+          lang?: string
+          message?: string
+          page_title?: string | null
+          path?: string
+          reference_number?: string
+          status?: string
+          status_note?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      content_review_audit: {
+        Row: {
+          action: string
+          actor: string
+          created_at: string
+          id: string
+          meta: Json | null
+          note: string | null
+          path: string
+        }
+        Insert: {
+          action: string
+          actor?: string
+          created_at?: string
+          id?: string
+          meta?: Json | null
+          note?: string | null
+          path: string
+        }
+        Update: {
+          action?: string
+          actor?: string
+          created_at?: string
+          id?: string
+          meta?: Json | null
+          note?: string | null
+          path?: string
+        }
+        Relationships: []
+      }
       donation_notification_logs: {
         Row: {
           channel: string
@@ -531,6 +606,51 @@ export type Database = {
           created_at?: string
           id?: string
           lang?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      translation_reviews: {
+        Row: {
+          created_at: string
+          id: string
+          issues: Json
+          lang: string
+          path: string
+          reviewed_at: string | null
+          reviewer: string | null
+          reviewer_note: string | null
+          score: number | null
+          source: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          issues?: Json
+          lang: string
+          path: string
+          reviewed_at?: string | null
+          reviewer?: string | null
+          reviewer_note?: string | null
+          score?: number | null
+          source?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          issues?: Json
+          lang?: string
+          path?: string
+          reviewed_at?: string | null
+          reviewer?: string | null
+          reviewer_note?: string | null
+          score?: number | null
+          source?: string
           status?: string
           updated_at?: string
         }
