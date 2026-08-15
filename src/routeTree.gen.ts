@@ -40,6 +40,7 @@ import { Route as QuestionsRouteImport } from './routes/questions'
 import { Route as QadarRouteImport } from './routes/qadar'
 import { Route as PtRouteImport } from './routes/pt'
 import { Route as PrivacyTrackingRouteImport } from './routes/privacy-tracking'
+import { Route as PrivacySettingsRouteImport } from './routes/privacy-settings'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PrayerRouteImport } from './routes/prayer'
 import { Route as PlaybookRouteImport } from './routes/playbook'
@@ -305,6 +306,11 @@ const PtRoute = PtRouteImport.update({
 const PrivacyTrackingRoute = PrivacyTrackingRouteImport.update({
   id: '/privacy-tracking',
   path: '/privacy-tracking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacySettingsRoute = PrivacySettingsRouteImport.update({
+  id: '/privacy-settings',
+  path: '/privacy-settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -913,6 +919,7 @@ export interface FileRoutesByFullPath {
   '/playbook': typeof PlaybookRoute
   '/prayer': typeof PrayerRoute
   '/privacy': typeof PrivacyRoute
+  '/privacy-settings': typeof PrivacySettingsRoute
   '/privacy-tracking': typeof PrivacyTrackingRoute
   '/pt': typeof PtRouteWithChildren
   '/qadar': typeof QadarRoute
@@ -1057,6 +1064,7 @@ export interface FileRoutesByTo {
   '/playbook': typeof PlaybookRoute
   '/prayer': typeof PrayerRoute
   '/privacy': typeof PrivacyRoute
+  '/privacy-settings': typeof PrivacySettingsRoute
   '/privacy-tracking': typeof PrivacyTrackingRoute
   '/pt': typeof PtRouteWithChildren
   '/qadar': typeof QadarRoute
@@ -1202,6 +1210,7 @@ export interface FileRoutesById {
   '/playbook': typeof PlaybookRoute
   '/prayer': typeof PrayerRoute
   '/privacy': typeof PrivacyRoute
+  '/privacy-settings': typeof PrivacySettingsRoute
   '/privacy-tracking': typeof PrivacyTrackingRoute
   '/pt': typeof PtRouteWithChildren
   '/qadar': typeof QadarRoute
@@ -1348,6 +1357,7 @@ export interface FileRouteTypes {
     | '/playbook'
     | '/prayer'
     | '/privacy'
+    | '/privacy-settings'
     | '/privacy-tracking'
     | '/pt'
     | '/qadar'
@@ -1492,6 +1502,7 @@ export interface FileRouteTypes {
     | '/playbook'
     | '/prayer'
     | '/privacy'
+    | '/privacy-settings'
     | '/privacy-tracking'
     | '/pt'
     | '/qadar'
@@ -1636,6 +1647,7 @@ export interface FileRouteTypes {
     | '/playbook'
     | '/prayer'
     | '/privacy'
+    | '/privacy-settings'
     | '/privacy-tracking'
     | '/pt'
     | '/qadar'
@@ -1781,6 +1793,7 @@ export interface RootRouteChildren {
   PlaybookRoute: typeof PlaybookRoute
   PrayerRoute: typeof PrayerRoute
   PrivacyRoute: typeof PrivacyRoute
+  PrivacySettingsRoute: typeof PrivacySettingsRoute
   PrivacyTrackingRoute: typeof PrivacyTrackingRoute
   PtRoute: typeof PtRouteWithChildren
   QadarRoute: typeof QadarRoute
@@ -2042,6 +2055,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy-tracking'
       fullPath: '/privacy-tracking'
       preLoaderRoute: typeof PrivacyTrackingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-settings': {
+      id: '/privacy-settings'
+      path: '/privacy-settings'
+      fullPath: '/privacy-settings'
+      preLoaderRoute: typeof PrivacySettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -3057,6 +3077,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlaybookRoute: PlaybookRoute,
   PrayerRoute: PrayerRoute,
   PrivacyRoute: PrivacyRoute,
+  PrivacySettingsRoute: PrivacySettingsRoute,
   PrivacyTrackingRoute: PrivacyTrackingRoute,
   PtRoute: PtRouteWithChildren,
   QadarRoute: QadarRoute,
