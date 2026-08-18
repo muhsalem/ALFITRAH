@@ -18,6 +18,7 @@ export const SITE_INDEX: SiteEntry[] = [
   { href: "/playbook", title: "دليل الداعية", desc: "كيف تدعو بحكمة: الإنصات، الاعتراض، متى تصمت.", keywords: "playbook دليل داعية دعوة مهارات", group: "الموارد والمجتمع" },
   { href: "/ai-policy", title: "حوكمة المساعد الآليّ", desc: "حدود الذكاء الاصطناعيّ: لا فتوى ولا اختلاق.", keywords: "ai policy ذكاء اصطناعي حوكمة نور", group: "الموارد والمجتمع" },
   { href: "/safeguarding", title: "سياسة الحماية والسلامة", desc: "حماية المهتدين في برنامج المرافقة.", keywords: "safeguarding حماية سلامة مرافق بلاغ", group: "الموارد والمجتمع" },
+  { href: "/privacy-settings", title: "إعدادات الخصوصيّة", desc: "ما نجمعه، مسح الأثر، وتصدير بياناتك.", keywords: "privacy خصوصية بيانات حذف تصدير", group: "الموارد والمجتمع" },
   { href: "/corrections", title: "سياسة التصحيح", desc: "كيف نصحّح أخطاءنا ومهلة الاستجابة.", keywords: "corrections تصحيح خطأ بلاغ", group: "الموارد والمجتمع" },
   { href: "/questions", title: "أسئلة وشُبهات", desc: "أشهر الأسئلة والردود الهادئة.", keywords: "questions اسئلة شبهات", group: "شبهات وردود" },
   { href: "/objections", title: "فهرس الشبهات", desc: "كلّ الشبهات في مكانٍ واحد.", keywords: "objections شبهات اعتراضات فهرس", group: "شبهات وردود" },
