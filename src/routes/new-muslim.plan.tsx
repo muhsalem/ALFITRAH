@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { FollowUpReminders } from "@/components/site/FollowUpReminders";
 import { FOLLOW_UP_PLAN, TOTAL_DAYS } from "@/lib/follow-up-plan";
 import { subscribeFollowUp } from "@/lib/follow-up.functions";
 import { Sparkles, Calendar, Mail, Check } from "lucide-react";
