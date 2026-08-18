@@ -98,6 +98,10 @@ function PlanPage() {
 
           <SubscribeCard lang={lang} />
 
+          <div className="mt-8">
+            <FollowUpReminders lang={lang} />
+          </div>
+
           <div className="mt-14 grid gap-3 md:grid-cols-2">
             {FOLLOW_UP_PLAN.map((d) => {
               const l = d[lang];
