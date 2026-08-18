@@ -149,6 +149,7 @@ import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AdminNotifyTemplatesRouteImport } from './routes/admin.notify-templates'
 import { Route as AdminKpisRouteImport } from './routes/admin.kpis'
 import { Route as AdminExperimentsRouteImport } from './routes/admin.experiments'
+import { Route as AdminContentReviewRouteImport } from './routes/admin.content-review'
 import { Route as AdminAbStatsRouteImport } from './routes/admin.ab-stats'
 import { Route as NewMuslimDayDayRouteImport } from './routes/new-muslim.day.$day'
 import { Route as GiftManageTokenRouteImport } from './routes/gift.manage.$token'
@@ -853,6 +854,11 @@ const AdminExperimentsRoute = AdminExperimentsRouteImport.update({
   path: '/admin/experiments',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminContentReviewRoute = AdminContentReviewRouteImport.update({
+  id: '/admin/content-review',
+  path: '/admin/content-review',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminAbStatsRoute = AdminAbStatsRouteImport.update({
   id: '/admin/ab-stats',
   path: '/admin/ab-stats',
@@ -952,6 +958,7 @@ export interface FileRoutesByFullPath {
   '/zakat': typeof ZakatRoute
   '/zh': typeof ZhRouteWithChildren
   '/admin/ab-stats': typeof AdminAbStatsRoute
+  '/admin/content-review': typeof AdminContentReviewRoute
   '/admin/experiments': typeof AdminExperimentsRoute
   '/admin/kpis': typeof AdminKpisRoute
   '/admin/notify-templates': typeof AdminNotifyTemplatesRoute
@@ -1097,6 +1104,7 @@ export interface FileRoutesByTo {
   '/zakat': typeof ZakatRoute
   '/zh': typeof ZhRouteWithChildren
   '/admin/ab-stats': typeof AdminAbStatsRoute
+  '/admin/content-review': typeof AdminContentReviewRoute
   '/admin/experiments': typeof AdminExperimentsRoute
   '/admin/kpis': typeof AdminKpisRoute
   '/admin/notify-templates': typeof AdminNotifyTemplatesRoute
@@ -1243,6 +1251,7 @@ export interface FileRoutesById {
   '/zakat': typeof ZakatRoute
   '/zh': typeof ZhRouteWithChildren
   '/admin/ab-stats': typeof AdminAbStatsRoute
+  '/admin/content-review': typeof AdminContentReviewRoute
   '/admin/experiments': typeof AdminExperimentsRoute
   '/admin/kpis': typeof AdminKpisRoute
   '/admin/notify-templates': typeof AdminNotifyTemplatesRoute
@@ -1390,6 +1399,7 @@ export interface FileRouteTypes {
     | '/zakat'
     | '/zh'
     | '/admin/ab-stats'
+    | '/admin/content-review'
     | '/admin/experiments'
     | '/admin/kpis'
     | '/admin/notify-templates'
@@ -1535,6 +1545,7 @@ export interface FileRouteTypes {
     | '/zakat'
     | '/zh'
     | '/admin/ab-stats'
+    | '/admin/content-review'
     | '/admin/experiments'
     | '/admin/kpis'
     | '/admin/notify-templates'
@@ -1680,6 +1691,7 @@ export interface FileRouteTypes {
     | '/zakat'
     | '/zh'
     | '/admin/ab-stats'
+    | '/admin/content-review'
     | '/admin/experiments'
     | '/admin/kpis'
     | '/admin/notify-templates'
@@ -1826,6 +1838,7 @@ export interface RootRouteChildren {
   ZakatRoute: typeof ZakatRoute
   ZhRoute: typeof ZhRouteWithChildren
   AdminAbStatsRoute: typeof AdminAbStatsRoute
+  AdminContentReviewRoute: typeof AdminContentReviewRoute
   AdminExperimentsRoute: typeof AdminExperimentsRoute
   AdminKpisRoute: typeof AdminKpisRoute
   AdminNotifyTemplatesRoute: typeof AdminNotifyTemplatesRoute
@@ -2820,6 +2833,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminExperimentsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/content-review': {
+      id: '/admin/content-review'
+      path: '/admin/content-review'
+      fullPath: '/admin/content-review'
+      preLoaderRoute: typeof AdminContentReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/ab-stats': {
       id: '/admin/ab-stats'
       path: '/admin/ab-stats'
@@ -3110,6 +3130,7 @@ const rootRouteChildren: RootRouteChildren = {
   ZakatRoute: ZakatRoute,
   ZhRoute: ZhRouteWithChildren,
   AdminAbStatsRoute: AdminAbStatsRoute,
+  AdminContentReviewRoute: AdminContentReviewRoute,
   AdminExperimentsRoute: AdminExperimentsRoute,
   AdminKpisRoute: AdminKpisRoute,
   AdminNotifyTemplatesRoute: AdminNotifyTemplatesRoute,
