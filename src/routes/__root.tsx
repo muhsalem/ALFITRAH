@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ConsentBanner } from "../components/site/ConsentBanner";
 import { AccessibilityBar } from "../components/site/AccessibilityBar";
+import { ReportButton } from "../components/site/ReportButton";
 
 
 function NotFoundComponent() {
@@ -175,6 +176,7 @@ function RootComponent() {
       <Outlet />
       <ConsentBanner />
       <AccessibilityBar />
+      <ReportButton />
     </QueryClientProvider>
   );
 

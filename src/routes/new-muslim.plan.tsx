@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { FollowUpReminders } from "@/components/site/FollowUpReminders";
 import { FOLLOW_UP_PLAN, TOTAL_DAYS } from "@/lib/follow-up-plan";
 import { subscribeFollowUp } from "@/lib/follow-up.functions";
 import { Sparkles, Calendar, Mail, Check } from "lucide-react";
@@ -97,6 +98,10 @@ function PlanPage() {
           </header>
 
           <SubscribeCard lang={lang} />
+
+          <div className="mt-8">
+            <FollowUpReminders lang={lang} />
+          </div>
 
           <div className="mt-14 grid gap-3 md:grid-cols-2">
             {FOLLOW_UP_PLAN.map((d) => {

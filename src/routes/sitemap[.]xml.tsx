@@ -93,6 +93,7 @@ const AR_ROUTES = [
   "/ai-policy",
   "/safeguarding",
   "/corrections",
+  "/privacy-settings",
 ] as const;
 
 function langHref(origin: string, lang: Lang, path: string) {

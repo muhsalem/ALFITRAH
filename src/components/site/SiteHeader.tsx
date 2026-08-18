@@ -103,6 +103,7 @@ const GROUPS: Record<Lang, NavGroup[]> = {
         { href: "/ai-policy", label: "حوكمة المساعد الآليّ" },
         { href: "/safeguarding", label: "الحماية والسلامة" },
         { href: "/corrections", label: "سياسة التصحيح" },
+        { href: "/privacy-settings", label: "إعدادات الخصوصيّة" },
         { href: "/#downloads", label: "تنزيلات" },
         { href: "/order-status", label: "تتبّع الطلب" },
       ],
