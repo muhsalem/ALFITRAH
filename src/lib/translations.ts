@@ -3,6 +3,8 @@
 // populations exploring Islam). Extended beyond a landing page to include
 // misconceptions, pre-conversion fears, and after-Shahada next steps.
 
+import { EXTRA_LANGS } from "./translations-extra";
+
 export type QA = { q: string; a: string };
 export type Step = { t: string; b: string };
 
@@ -947,6 +949,8 @@ export const LANGS: Record<string, LangContent> = {
     footer: "이 사이트는 지속적인 자선입니다. 하나님께서 이를 통해 마음들을 인도하시길 기원합니다.",
   },
 };
+
+Object.assign(LANGS, EXTRA_LANGS);
 
 export const LANG_LIST: { code: string; name: string; to: string }[] = [
   { code: "ar", name: "العربية", to: "/" },
