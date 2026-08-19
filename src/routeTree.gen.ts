@@ -13,6 +13,7 @@ import { Route as ZhRouteImport } from './routes/zh'
 import { Route as ZakatRouteImport } from './routes/zakat'
 import { Route as WomenInIslamRouteImport } from './routes/women-in-islam'
 import { Route as WomenRouteImport } from './routes/women'
+import { Route as WhyBayyinahRouteImport } from './routes/why-bayyinah'
 import { Route as WaqfRouteImport } from './routes/waqf'
 import { Route as ViRouteImport } from './routes/vi'
 import { Route as UrRouteImport } from './routes/ur'
@@ -178,6 +179,11 @@ const WomenInIslamRoute = WomenInIslamRouteImport.update({
 const WomenRoute = WomenRouteImport.update({
   id: '/women',
   path: '/women',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhyBayyinahRoute = WhyBayyinahRouteImport.update({
+  id: '/why-bayyinah',
+  path: '/why-bayyinah',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WaqfRoute = WaqfRouteImport.update({
@@ -995,6 +1001,7 @@ export interface FileRoutesByFullPath {
   '/ur': typeof UrRoute
   '/vi': typeof ViRoute
   '/waqf': typeof WaqfRoute
+  '/why-bayyinah': typeof WhyBayyinahRoute
   '/women': typeof WomenRoute
   '/women-in-islam': typeof WomenInIslamRoute
   '/zakat': typeof ZakatRoute
@@ -1147,6 +1154,7 @@ export interface FileRoutesByTo {
   '/ur': typeof UrRoute
   '/vi': typeof ViRoute
   '/waqf': typeof WaqfRoute
+  '/why-bayyinah': typeof WhyBayyinahRoute
   '/women': typeof WomenRoute
   '/women-in-islam': typeof WomenInIslamRoute
   '/zakat': typeof ZakatRoute
@@ -1300,6 +1308,7 @@ export interface FileRoutesById {
   '/ur': typeof UrRoute
   '/vi': typeof ViRoute
   '/waqf': typeof WaqfRoute
+  '/why-bayyinah': typeof WhyBayyinahRoute
   '/women': typeof WomenRoute
   '/women-in-islam': typeof WomenInIslamRoute
   '/zakat': typeof ZakatRoute
@@ -1454,6 +1463,7 @@ export interface FileRouteTypes {
     | '/ur'
     | '/vi'
     | '/waqf'
+    | '/why-bayyinah'
     | '/women'
     | '/women-in-islam'
     | '/zakat'
@@ -1606,6 +1616,7 @@ export interface FileRouteTypes {
     | '/ur'
     | '/vi'
     | '/waqf'
+    | '/why-bayyinah'
     | '/women'
     | '/women-in-islam'
     | '/zakat'
@@ -1758,6 +1769,7 @@ export interface FileRouteTypes {
     | '/ur'
     | '/vi'
     | '/waqf'
+    | '/why-bayyinah'
     | '/women'
     | '/women-in-islam'
     | '/zakat'
@@ -1911,6 +1923,7 @@ export interface RootRouteChildren {
   UrRoute: typeof UrRoute
   ViRoute: typeof ViRoute
   WaqfRoute: typeof WaqfRoute
+  WhyBayyinahRoute: typeof WhyBayyinahRoute
   WomenRoute: typeof WomenRoute
   WomenInIslamRoute: typeof WomenInIslamRoute
   ZakatRoute: typeof ZakatRoute
@@ -1957,6 +1970,13 @@ declare module '@tanstack/react-router' {
       path: '/women'
       fullPath: '/women'
       preLoaderRoute: typeof WomenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/why-bayyinah': {
+      id: '/why-bayyinah'
+      path: '/why-bayyinah'
+      fullPath: '/why-bayyinah'
+      preLoaderRoute: typeof WhyBayyinahRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/waqf': {
@@ -3251,6 +3271,7 @@ const rootRouteChildren: RootRouteChildren = {
   UrRoute: UrRoute,
   ViRoute: ViRoute,
   WaqfRoute: WaqfRoute,
+  WhyBayyinahRoute: WhyBayyinahRoute,
   WomenRoute: WomenRoute,
   WomenInIslamRoute: WomenInIslamRoute,
   ZakatRoute: ZakatRoute,

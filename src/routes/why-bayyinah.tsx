@@ -66,14 +66,6 @@ const PILLARS: { ar: string; en: string; body: string; num: string }[] = [
   },
 ];
 
-type Row = { label: string; bayyinah: string; others: string };
-
-const COMPARE: { name: string; strength: string; rows: Row[] } = {
-  name: "",
-  strength: "",
-  rows: [],
-};
-
 const TABLE: { platform: string; best: string; gap: string }[] = [
   {
     platform: "IslamReligion.com",
@@ -111,7 +103,6 @@ const PROMISES = [
 ];
 
 function WhyBayyinah() {
-  void COMPARE;
   return (
     <div dir="rtl" className="min-h-screen bg-background">
       <SiteHeader lang="ar" />

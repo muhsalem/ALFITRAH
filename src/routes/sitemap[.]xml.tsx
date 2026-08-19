@@ -75,6 +75,7 @@ const AR_ROUTES = [
   "/buddhism-islam",
   "/atheism-response",
   "/old-testament-violence",
+  "/why-bayyinah",
   "/trusted-sources",
   "/advisory-board",
   "/buddy-match",

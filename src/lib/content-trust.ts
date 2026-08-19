@@ -88,6 +88,7 @@ export const TRUST_REGISTRY: Record<string, TrustRecord> = {
   "/playbook": rec({ sources: 4, certainty: "informational" }),
   "/ai-policy": rec({ sources: 0, certainty: "informational", reviewer: BOARD, reviewerEn: BOARD_EN }),
   "/safeguarding": rec({ sources: 0, certainty: "informational" }),
+  "/why-bayyinah": rec({ sources: 0, certainty: "informational", note: "صفحة تعريفيّة بتموضع المنصّة وسياساتها، لا محتوى شرعيًّا.", noteEn: "Editorial positioning page, not religious content." }),
 };
 
 export function getTrust(path: string): TrustRecord | null {

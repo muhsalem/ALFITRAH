@@ -55,6 +55,7 @@ export const SITE_INDEX: SiteEntry[] = [
   { href: "/reflect", title: "بوّابة التأمّل", desc: "جلسات تأمّل قصيرة.", keywords: "reflect تأمل جلسات", group: "الموارد" },
   { href: "/resources", title: "المصادر الموثّقة", desc: "كتب وروابط معتمدة.", keywords: "resources مصادر مراجع", group: "الموارد" },
   { href: "/osoul-books", title: "مكتبة أصول", desc: "كتب منهجيّة حسب المستوى.", keywords: "osoul كتب مكتبة اصول", group: "الموارد" },
+  { href: "/why-bayyinah", title: "لماذا البيّنة؟", desc: "تموضع المنصّة ومقارنتها بمنصّات التعريف بالإسلام.", keywords: "why bayyinah تموضع مقارنة تميز", group: "الموارد والمجتمع" },
   { href: "/trusted-sources", title: "شركاء موثوقون", desc: "جهات موصى بها.", keywords: "trusted شركاء جهات", group: "الموارد" },
   { href: "/advisory-board", title: "المجلس الاستشاريّ", desc: "من يراجع المحتوى.", keywords: "advisory مجلس مراجعة", group: "الموارد" },
   { href: "/donate", title: "تبرّع", desc: "ادعم الدعوة بصدقةٍ جارية.", keywords: "donate تبرع صدقة", group: "ادعم" },
