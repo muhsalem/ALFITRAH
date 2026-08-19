@@ -96,6 +96,7 @@ const GROUPS: Record<Lang, NavGroup[]> = {
       title: "الموارد والمجتمع",
       items: [
         { href: "/resources", label: "المصادر" },
+        { href: "/why-bayyinah", label: "لماذا البيّنة؟" },
         { href: "/trusted-sources", label: "شركاء موثوقون" },
         { href: "/osoul-books", label: "مكتبة أصول" },
         { href: "/advisory-board", label: "المجلس الاستشاريّ" },
@@ -187,6 +188,7 @@ const GROUPS: Record<Lang, NavGroup[]> = {
       title: "Resources & Community",
       items: [
         { href: "/resources", label: "Resources" },
+        { href: "/why-bayyinah", label: "Why Al-Bayyinah?" },
         { href: "/trusted-sources", label: "Trusted Partners" },
         { href: "/en/advisory-board", label: "Advisory Board" },
         { href: "/#downloads", label: "Downloads" },

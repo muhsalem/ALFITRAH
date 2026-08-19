@@ -317,6 +317,9 @@ function Index() {
             <nav className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs">
               <Link to="/explore" className="text-muted-foreground hover:text-gold transition font-arabic">استكشِف</Link>
               <span className="text-border">•</span>
+              <Link to="/why-bayyinah" className="text-muted-foreground hover:text-gold transition font-arabic">لماذا البيّنة؟</Link>
+              <span className="text-border">•</span>
+
               <Link to="/questions" className="text-muted-foreground hover:text-gold transition font-arabic">أسئلة</Link>
               <span className="text-border">•</span>
               <Link to="/new-muslim-hub" className="text-muted-foreground hover:text-gold transition font-arabic">مسلم جديد</Link>
