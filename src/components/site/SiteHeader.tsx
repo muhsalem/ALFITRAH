@@ -188,7 +188,7 @@ const GROUPS: Record<Lang, NavGroup[]> = {
       title: "Resources & Community",
       items: [
         { href: "/resources", label: "Resources" },
-        { href: "/why-bayyinah", label: "Why Al-Bayyinah?" },
+        { href: "/en/why-bayyinah", label: "Why Al-Bayyinah?" },
         { href: "/trusted-sources", label: "Trusted Partners" },
         { href: "/en/advisory-board", label: "Advisory Board" },
         { href: "/#downloads", label: "Downloads" },

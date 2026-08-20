@@ -130,6 +130,7 @@ import { Route as EsScienceQuranRouteImport } from './routes/es.science-quran'
 import { Route as EsJihadRouteImport } from './routes/es.jihad'
 import { Route as EsAtheismResponseRouteImport } from './routes/es.atheism-response'
 import { Route as EnWomenInIslamRouteImport } from './routes/en.women-in-islam'
+import { Route as EnWhyBayyinahRouteImport } from './routes/en.why-bayyinah'
 import { Route as EnTransparencyRouteImport } from './routes/en.transparency'
 import { Route as EnTerrorismIslamRouteImport } from './routes/en.terrorism-islam'
 import { Route as EnSlaveryIslamRouteImport } from './routes/en.slavery-islam'
@@ -766,6 +767,11 @@ const EnWomenInIslamRoute = EnWomenInIslamRouteImport.update({
   path: '/women-in-islam',
   getParentRoute: () => EnRoute,
 } as any)
+const EnWhyBayyinahRoute = EnWhyBayyinahRouteImport.update({
+  id: '/why-bayyinah',
+  path: '/why-bayyinah',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnTransparencyRoute = EnTransparencyRouteImport.update({
   id: '/transparency',
   path: '/transparency',
@@ -1034,6 +1040,7 @@ export interface FileRoutesByFullPath {
   '/en/slavery-islam': typeof EnSlaveryIslamRoute
   '/en/terrorism-islam': typeof EnTerrorismIslamRoute
   '/en/transparency': typeof EnTransparencyRoute
+  '/en/why-bayyinah': typeof EnWhyBayyinahRoute
   '/en/women-in-islam': typeof EnWomenInIslamRoute
   '/es/atheism-response': typeof EsAtheismResponseRoute
   '/es/jihad': typeof EsJihadRoute
@@ -1187,6 +1194,7 @@ export interface FileRoutesByTo {
   '/en/slavery-islam': typeof EnSlaveryIslamRoute
   '/en/terrorism-islam': typeof EnTerrorismIslamRoute
   '/en/transparency': typeof EnTransparencyRoute
+  '/en/why-bayyinah': typeof EnWhyBayyinahRoute
   '/en/women-in-islam': typeof EnWomenInIslamRoute
   '/es/atheism-response': typeof EsAtheismResponseRoute
   '/es/jihad': typeof EsJihadRoute
@@ -1341,6 +1349,7 @@ export interface FileRoutesById {
   '/en/slavery-islam': typeof EnSlaveryIslamRoute
   '/en/terrorism-islam': typeof EnTerrorismIslamRoute
   '/en/transparency': typeof EnTransparencyRoute
+  '/en/why-bayyinah': typeof EnWhyBayyinahRoute
   '/en/women-in-islam': typeof EnWomenInIslamRoute
   '/es/atheism-response': typeof EsAtheismResponseRoute
   '/es/jihad': typeof EsJihadRoute
@@ -1496,6 +1505,7 @@ export interface FileRouteTypes {
     | '/en/slavery-islam'
     | '/en/terrorism-islam'
     | '/en/transparency'
+    | '/en/why-bayyinah'
     | '/en/women-in-islam'
     | '/es/atheism-response'
     | '/es/jihad'
@@ -1649,6 +1659,7 @@ export interface FileRouteTypes {
     | '/en/slavery-islam'
     | '/en/terrorism-islam'
     | '/en/transparency'
+    | '/en/why-bayyinah'
     | '/en/women-in-islam'
     | '/es/atheism-response'
     | '/es/jihad'
@@ -1802,6 +1813,7 @@ export interface FileRouteTypes {
     | '/en/slavery-islam'
     | '/en/terrorism-islam'
     | '/en/transparency'
+    | '/en/why-bayyinah'
     | '/en/women-in-islam'
     | '/es/atheism-response'
     | '/es/jihad'
@@ -2791,6 +2803,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnWomenInIslamRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/why-bayyinah': {
+      id: '/en/why-bayyinah'
+      path: '/why-bayyinah'
+      fullPath: '/en/why-bayyinah'
+      preLoaderRoute: typeof EnWhyBayyinahRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/transparency': {
       id: '/en/transparency'
       path: '/transparency'
@@ -3038,6 +3057,7 @@ interface EnRouteChildren {
   EnSlaveryIslamRoute: typeof EnSlaveryIslamRoute
   EnTerrorismIslamRoute: typeof EnTerrorismIslamRoute
   EnTransparencyRoute: typeof EnTransparencyRoute
+  EnWhyBayyinahRoute: typeof EnWhyBayyinahRoute
   EnWomenInIslamRoute: typeof EnWomenInIslamRoute
 }
 
@@ -3059,6 +3079,7 @@ const EnRouteChildren: EnRouteChildren = {
   EnSlaveryIslamRoute: EnSlaveryIslamRoute,
   EnTerrorismIslamRoute: EnTerrorismIslamRoute,
   EnTransparencyRoute: EnTransparencyRoute,
+  EnWhyBayyinahRoute: EnWhyBayyinahRoute,
   EnWomenInIslamRoute: EnWomenInIslamRoute,
 }
 

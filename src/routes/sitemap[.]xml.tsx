@@ -23,6 +23,7 @@ const EN_TOPICS = [
   "buddy-match",
   "advisory-board",
   "transparency",
+  "why-bayyinah",
   "science-quran",
   "terrorism-islam",
   "women-in-islam",
