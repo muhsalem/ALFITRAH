@@ -113,8 +113,14 @@ function WaqfPage() {
               تبرّع الآن
             </Link>
             <Link
-              to="/transparency"
+              to="/waqf-plans"
               className="px-8 py-3 rounded-full border-2 border-gold/60 text-gold hover:bg-gold/10 font-semibold transition"
+            >
+              خطّة شهريّة أو تقسيط
+            </Link>
+            <Link
+              to="/transparency"
+              className="px-8 py-3 rounded-full border border-border/60 hover:border-gold/60 font-semibold transition"
             >
               كيف تُصرَف تبرّعاتك؟
             </Link>
