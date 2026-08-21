@@ -114,6 +114,7 @@ const GROUPS: Record<Lang, NavGroup[]> = {
       items: [
         { href: "/donate", label: "تبرّع" },
         { href: "/waqf", label: "الوقف الرقميّ" },
+        { href: "/waqf-plans", label: "مخطّط دفع الوقف" },
         { href: "/transparency", label: "الشفافيّة" },
         { href: "#contact", label: "تواصل" },
       ],
