@@ -919,6 +919,12 @@ function DonatePage() {
         </h1>
         <p className={`text-lg text-foreground/80 max-w-2xl mx-auto leading-loose ${arFont}`}>{t.heroSub}</p>
         <p className="text-sm text-muted-foreground mt-3">{t.quote}</p>
+        <Link
+          to="/waqf-plans"
+          className={`inline-flex items-center gap-2 mt-6 px-6 py-2.5 rounded-full border-2 border-gold/60 text-gold hover:bg-gold/10 text-sm font-semibold transition ${arFont}`}
+        >
+          {lang === "ar" ? "تفضّل خطّة شهريّة أو تقسيطًا؟ مخطّط دفع الوقف" : "Prefer monthly or installments? Waqf payment plans"}
+        </Link>
       </section>
 
       <section className="max-w-4xl mx-auto px-6 pb-12">
