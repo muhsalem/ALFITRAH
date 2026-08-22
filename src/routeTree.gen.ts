@@ -162,6 +162,7 @@ import { Route as AdminContentReviewRouteImport } from './routes/admin.content-r
 import { Route as AdminAbStatsRouteImport } from './routes/admin.ab-stats'
 import { Route as NewMuslimDayDayRouteImport } from './routes/new-muslim.day.$day'
 import { Route as GiftManageTokenRouteImport } from './routes/gift.manage.$token'
+import { Route as ApiPublicPaymentWebhookRouteImport } from './routes/api/public/payment-webhook'
 
 const ZhRoute = ZhRouteImport.update({
   id: '/zh',
@@ -928,6 +929,11 @@ const GiftManageTokenRoute = GiftManageTokenRouteImport.update({
   path: '/gift/manage/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPaymentWebhookRoute = ApiPublicPaymentWebhookRouteImport.update({
+  id: '/api/public/payment-webhook',
+  path: '/api/public/payment-webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -1081,6 +1087,7 @@ export interface FileRoutesByFullPath {
   '/zh/jihad': typeof ZhJihadRoute
   '/zh/science-quran': typeof ZhScienceQuranRoute
   '/zh/women-in-islam': typeof ZhWomenInIslamRoute
+  '/api/public/payment-webhook': typeof ApiPublicPaymentWebhookRoute
   '/gift/manage/$token': typeof GiftManageTokenRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
 }
@@ -1236,6 +1243,7 @@ export interface FileRoutesByTo {
   '/zh/jihad': typeof ZhJihadRoute
   '/zh/science-quran': typeof ZhScienceQuranRoute
   '/zh/women-in-islam': typeof ZhWomenInIslamRoute
+  '/api/public/payment-webhook': typeof ApiPublicPaymentWebhookRoute
   '/gift/manage/$token': typeof GiftManageTokenRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
 }
@@ -1392,6 +1400,7 @@ export interface FileRoutesById {
   '/zh/jihad': typeof ZhJihadRoute
   '/zh/science-quran': typeof ZhScienceQuranRoute
   '/zh/women-in-islam': typeof ZhWomenInIslamRoute
+  '/api/public/payment-webhook': typeof ApiPublicPaymentWebhookRoute
   '/gift/manage/$token': typeof GiftManageTokenRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
 }
@@ -1549,6 +1558,7 @@ export interface FileRouteTypes {
     | '/zh/jihad'
     | '/zh/science-quran'
     | '/zh/women-in-islam'
+    | '/api/public/payment-webhook'
     | '/gift/manage/$token'
     | '/new-muslim/day/$day'
   fileRoutesByTo: FileRoutesByTo
@@ -1704,6 +1714,7 @@ export interface FileRouteTypes {
     | '/zh/jihad'
     | '/zh/science-quran'
     | '/zh/women-in-islam'
+    | '/api/public/payment-webhook'
     | '/gift/manage/$token'
     | '/new-muslim/day/$day'
   id:
@@ -1859,6 +1870,7 @@ export interface FileRouteTypes {
     | '/zh/jihad'
     | '/zh/science-quran'
     | '/zh/women-in-islam'
+    | '/api/public/payment-webhook'
     | '/gift/manage/$token'
     | '/new-muslim/day/$day'
   fileRoutesById: FileRoutesById
@@ -1963,6 +1975,7 @@ export interface RootRouteChildren {
   GiftTokenRoute: typeof GiftTokenRoute
   NewMuslimManageRoute: typeof NewMuslimManageRoute
   NewMuslimPlanRoute: typeof NewMuslimPlanRoute
+  ApiPublicPaymentWebhookRoute: typeof ApiPublicPaymentWebhookRoute
   GiftManageTokenRoute: typeof GiftManageTokenRoute
   NewMuslimDayDayRoute: typeof NewMuslimDayDayRoute
 }
@@ -3040,6 +3053,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GiftManageTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payment-webhook': {
+      id: '/api/public/payment-webhook'
+      path: '/api/public/payment-webhook'
+      fullPath: '/api/public/payment-webhook'
+      preLoaderRoute: typeof ApiPublicPaymentWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -3328,6 +3348,7 @@ const rootRouteChildren: RootRouteChildren = {
   GiftTokenRoute: GiftTokenRoute,
   NewMuslimManageRoute: NewMuslimManageRoute,
   NewMuslimPlanRoute: NewMuslimPlanRoute,
+  ApiPublicPaymentWebhookRoute: ApiPublicPaymentWebhookRoute,
   GiftManageTokenRoute: GiftManageTokenRoute,
   NewMuslimDayDayRoute: NewMuslimDayDayRoute,
 }
