@@ -40,6 +40,7 @@ import { Route as SafeguardingRouteImport } from './routes/safeguarding'
 import { Route as RuRouteImport } from './routes/ru'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as ReflectRouteImport } from './routes/reflect'
 import { Route as QuestionsRouteImport } from './routes/questions'
 import { Route as QadarRouteImport } from './routes/qadar'
@@ -317,6 +318,11 @@ const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
 const ResourcesRoute = ResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReflectRoute = ReflectRouteImport.update({
@@ -994,6 +1000,7 @@ export interface FileRoutesByFullPath {
   '/qadar': typeof QadarRoute
   '/questions': typeof QuestionsRoute
   '/reflect': typeof ReflectRouteWithChildren
+  '/reports': typeof ReportsRoute
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
@@ -1150,6 +1157,7 @@ export interface FileRoutesByTo {
   '/qadar': typeof QadarRoute
   '/questions': typeof QuestionsRoute
   '/reflect': typeof ReflectRouteWithChildren
+  '/reports': typeof ReportsRoute
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
@@ -1307,6 +1315,7 @@ export interface FileRoutesById {
   '/qadar': typeof QadarRoute
   '/questions': typeof QuestionsRoute
   '/reflect': typeof ReflectRouteWithChildren
+  '/reports': typeof ReportsRoute
   '/resources': typeof ResourcesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
@@ -1465,6 +1474,7 @@ export interface FileRouteTypes {
     | '/qadar'
     | '/questions'
     | '/reflect'
+    | '/reports'
     | '/resources'
     | '/robots.txt'
     | '/ru'
@@ -1621,6 +1631,7 @@ export interface FileRouteTypes {
     | '/qadar'
     | '/questions'
     | '/reflect'
+    | '/reports'
     | '/resources'
     | '/robots.txt'
     | '/ru'
@@ -1777,6 +1788,7 @@ export interface FileRouteTypes {
     | '/qadar'
     | '/questions'
     | '/reflect'
+    | '/reports'
     | '/resources'
     | '/robots.txt'
     | '/ru'
@@ -1934,6 +1946,7 @@ export interface RootRouteChildren {
   QadarRoute: typeof QadarRoute
   QuestionsRoute: typeof QuestionsRoute
   ReflectRoute: typeof ReflectRouteWithChildren
+  ReportsRoute: typeof ReportsRoute
   ResourcesRoute: typeof ResourcesRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   RuRoute: typeof RuRouteWithChildren
@@ -2197,6 +2210,13 @@ declare module '@tanstack/react-router' {
       path: '/resources'
       fullPath: '/resources'
       preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reflect': {
@@ -3307,6 +3327,7 @@ const rootRouteChildren: RootRouteChildren = {
   QadarRoute: QadarRoute,
   QuestionsRoute: QuestionsRoute,
   ReflectRoute: ReflectRouteWithChildren,
+  ReportsRoute: ReportsRoute,
   ResourcesRoute: ResourcesRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   RuRoute: RuRouteWithChildren,
