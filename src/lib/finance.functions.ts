@@ -73,7 +73,7 @@ export const getImpactReport = createServerFn({ method: "GET" })
     ]);
 
     const donations = ((donRes.data ?? []) as Row[]).filter((d) => d.status !== "cancelled");
-    const payments = (payRes.data ?? []) as Array<{
+    const payments = (payRes.data ?? []) as unknown as Array<{
       receipt_number: string;
       amount: number | string | null;
       status: string;
@@ -172,7 +172,7 @@ export const getImpactReport = createServerFn({ method: "GET" })
 export const listReportPeriods = createServerFn({ method: "GET" }).handler(async () => {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const db = supabaseAdmin as any;
-  const { data } = await supabaseAdmin
+  const { data } = await db
     .from("donations")
     .select("created_at")
     .order("created_at", { ascending: false })
@@ -218,7 +218,7 @@ export const getTransparencyBoard = createServerFn({ method: "GET" }).handler(as
   ]);
 
   const donations = ((donRes.data ?? []) as Row[]).filter((d) => d.status !== "cancelled");
-  const payments = (payRes.data ?? []) as Array<{
+  const payments = (payRes.data ?? []) as unknown as Array<{
     receipt_number: string;
     amount: number | string | null;
     status: string;
