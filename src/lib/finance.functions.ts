@@ -49,22 +49,23 @@ export const getImpactReport = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => reportSchema.parse(d))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const db = supabaseAdmin as any;
     const { from, to } = periodRange(data.period_type, data.period_key);
 
     const [donRes, payRes, docRes] = await Promise.all([
-      supabaseAdmin
+      db
         .from("donations")
         .select(
           "receipt_number, amount, currency, donation_type, status, created_at, plan_cadence, plan_installments, plan_total_amount",
         )
         .gte("created_at", from.toISOString())
         .lt("created_at", to.toISOString()),
-      supabaseAdmin
+      db
         .from("donation_payments")
         .select("receipt_number, amount, status, occurred_at, provider, installment_no")
         .gte("occurred_at", from.toISOString())
         .lt("occurred_at", to.toISOString()),
-      supabaseAdmin
+      db
         .from("impact_documents")
         .select("period_type, period_key, destination, title, source, url, note, published_at")
         .eq("period_type", data.period_type)
@@ -170,6 +171,7 @@ export const getImpactReport = createServerFn({ method: "GET" })
 /** List of periods that actually contain data, newest first. */
 export const listReportPeriods = createServerFn({ method: "GET" }).handler(async () => {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const db = supabaseAdmin as any;
   const { data } = await supabaseAdmin
     .from("donations")
     .select("created_at")
@@ -195,19 +197,20 @@ export const listReportPeriods = createServerFn({ method: "GET" }).handler(async
 /** Live public transparency board: totals, realized payments, remaining per plan. */
 export const getTransparencyBoard = createServerFn({ method: "GET" }).handler(async () => {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const db = supabaseAdmin as any;
 
   const [donRes, payRes, evtRes] = await Promise.all([
-    supabaseAdmin
+    db
       .from("donations")
       .select(
         "receipt_number, amount, currency, donation_type, status, created_at, plan_cadence, plan_installments, plan_total_amount",
       )
       .limit(10000),
-    supabaseAdmin
+    db
       .from("donation_payments")
       .select("receipt_number, amount, status, occurred_at")
       .limit(10000),
-    supabaseAdmin
+    db
       .from("payment_webhook_events")
       .select("created_at, processed, signature_valid")
       .order("created_at", { ascending: false })
@@ -271,7 +274,7 @@ export const getTransparencyBoard = createServerFn({ method: "GET" }).handler(as
   const lastPaymentAt = payments
     .map((p) => new Date(p.occurred_at).getTime())
     .sort((a, b) => b - a)[0];
-  const events = (evtRes.data ?? []) as Array<{ created_at: string; processed: boolean }>;
+  const events = (evtRes.data ?? []) as unknown as Array<{ created_at: string; processed: boolean }>;
 
   return {
     byDestination,
