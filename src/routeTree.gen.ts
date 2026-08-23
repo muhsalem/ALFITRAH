@@ -19,6 +19,7 @@ import { Route as WaqfRouteImport } from './routes/waqf'
 import { Route as ViRouteImport } from './routes/vi'
 import { Route as UrRouteImport } from './routes/ur'
 import { Route as TrustedSourcesRouteImport } from './routes/trusted-sources'
+import { Route as TransparencyBoardRouteImport } from './routes/transparency-board'
 import { Route as TransparencyRouteImport } from './routes/transparency'
 import { Route as TrRouteImport } from './routes/tr'
 import { Route as TlRouteImport } from './routes/tl'
@@ -213,6 +214,11 @@ const UrRoute = UrRouteImport.update({
 const TrustedSourcesRoute = TrustedSourcesRouteImport.update({
   id: '/trusted-sources',
   path: '/trusted-sources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransparencyBoardRoute = TransparencyBoardRouteImport.update({
+  id: '/transparency-board',
+  path: '/transparency-board',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TransparencyRoute = TransparencyRouteImport.update({
@@ -1022,6 +1028,7 @@ export interface FileRoutesByFullPath {
   '/tl': typeof TlRoute
   '/tr': typeof TrRoute
   '/transparency': typeof TransparencyRoute
+  '/transparency-board': typeof TransparencyBoardRoute
   '/trusted-sources': typeof TrustedSourcesRoute
   '/ur': typeof UrRoute
   '/vi': typeof ViRoute
@@ -1179,6 +1186,7 @@ export interface FileRoutesByTo {
   '/tl': typeof TlRoute
   '/tr': typeof TrRoute
   '/transparency': typeof TransparencyRoute
+  '/transparency-board': typeof TransparencyBoardRoute
   '/trusted-sources': typeof TrustedSourcesRoute
   '/ur': typeof UrRoute
   '/vi': typeof ViRoute
@@ -1337,6 +1345,7 @@ export interface FileRoutesById {
   '/tl': typeof TlRoute
   '/tr': typeof TrRoute
   '/transparency': typeof TransparencyRoute
+  '/transparency-board': typeof TransparencyBoardRoute
   '/trusted-sources': typeof TrustedSourcesRoute
   '/ur': typeof UrRoute
   '/vi': typeof ViRoute
@@ -1496,6 +1505,7 @@ export interface FileRouteTypes {
     | '/tl'
     | '/tr'
     | '/transparency'
+    | '/transparency-board'
     | '/trusted-sources'
     | '/ur'
     | '/vi'
@@ -1653,6 +1663,7 @@ export interface FileRouteTypes {
     | '/tl'
     | '/tr'
     | '/transparency'
+    | '/transparency-board'
     | '/trusted-sources'
     | '/ur'
     | '/vi'
@@ -1810,6 +1821,7 @@ export interface FileRouteTypes {
     | '/tl'
     | '/tr'
     | '/transparency'
+    | '/transparency-board'
     | '/trusted-sources'
     | '/ur'
     | '/vi'
@@ -1968,6 +1980,7 @@ export interface RootRouteChildren {
   TlRoute: typeof TlRoute
   TrRoute: typeof TrRoute
   TransparencyRoute: typeof TransparencyRoute
+  TransparencyBoardRoute: typeof TransparencyBoardRoute
   TrustedSourcesRoute: typeof TrustedSourcesRoute
   UrRoute: typeof UrRoute
   ViRoute: typeof ViRoute
@@ -2063,6 +2076,13 @@ declare module '@tanstack/react-router' {
       path: '/trusted-sources'
       fullPath: '/trusted-sources'
       preLoaderRoute: typeof TrustedSourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transparency-board': {
+      id: '/transparency-board'
+      path: '/transparency-board'
+      fullPath: '/transparency-board'
+      preLoaderRoute: typeof TransparencyBoardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/transparency': {
@@ -3349,6 +3369,7 @@ const rootRouteChildren: RootRouteChildren = {
   TlRoute: TlRoute,
   TrRoute: TrRoute,
   TransparencyRoute: TransparencyRoute,
+  TransparencyBoardRoute: TransparencyBoardRoute,
   TrustedSourcesRoute: TrustedSourcesRoute,
   UrRoute: UrRoute,
   ViRoute: ViRoute,
