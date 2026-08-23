@@ -81,6 +81,8 @@ const AR_ROUTES = [
   "/advisory-board",
   "/buddy-match",
   "/transparency",
+  "/transparency-board",
+  "/reports",
   "/waqf",
   "/waqf-plans",
   "/new-muslim/plan",

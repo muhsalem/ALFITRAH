@@ -116,6 +116,8 @@ const GROUPS: Record<Lang, NavGroup[]> = {
         { href: "/waqf", label: "الوقف الرقميّ" },
         { href: "/waqf-plans", label: "مخطّط دفع الوقف" },
         { href: "/transparency", label: "الشفافيّة" },
+        { href: "/transparency-board", label: "لوحة الشفافيّة الحيّة" },
+        { href: "/reports", label: "تقارير الأثر (PDF)" },
         { href: "#contact", label: "تواصل" },
       ],
     },

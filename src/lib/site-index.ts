@@ -62,6 +62,8 @@ export const SITE_INDEX: SiteEntry[] = [
   { href: "/waqf", title: "الوقف الرقميّ", desc: "وقفٌ يستمرّ أجره.", keywords: "waqf وقف", group: "ادعم" },
   { href: "/waqf-plans", title: "مخطّط دفع الوقف", desc: "دفعة واحدة أو شهريّ أو تقسيط.", keywords: "waqf plans تقسيط شهري خطة دفع", group: "ادعم" },
   { href: "/impact", title: "مؤشّرات الأثر", desc: "أرقام حيّة عن الأثر.", keywords: "impact اثر ارقام", group: "ادعم" },
+  { href: "/transparency-board", title: "لوحة الشفافيّة الحيّة", desc: "إجمالي التبرّعات والدفعات المتحقّقة والمتبقّي لكلّ خطّة.", keywords: "transparency board لوحة شفافية دفعات متبقي live", group: "ادعم" },
+  { href: "/reports", title: "تقارير أثر التبرّعات", desc: "تقارير شهريّة وسنويّة PDF لكلّ وجهة مع المصادر والمستندات.", keywords: "reports تقارير شهري سنوي pdf أثر مستندات", group: "ادعم" },
   { href: "/transparency", title: "الشفافيّة", desc: "أين تذهب التبرّعات.", keywords: "transparency شفافية تقارير", group: "ادعم" },
   { href: "/order-status", title: "تتبّع الطلب", desc: "حالة طلب الهديّة.", keywords: "order طلب تتبع هدية", group: "ادعم" },
   { href: "/donation-status", title: "حالة التبرّع", desc: "تابع مراحل تبرّعك.", keywords: "donation حالة تبرع ايصال", group: "ادعم" },
