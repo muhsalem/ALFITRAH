@@ -114,7 +114,7 @@ export const getImpactReport = createServerFn({ method: "GET" })
       };
     });
 
-    const documents = (docRes.data ?? []).map((d: any) => ({
+    const documents = ((docRes.data ?? []) as any[]).map((d: any) => ({
       destination: d.destination as string,
       title: d.title as string,
       source: (d.source ?? null) as string | null,
