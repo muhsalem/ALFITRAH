@@ -29,6 +29,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TellFamilyRouteImport } from './routes/tell-family'
 import { Route as TaharahRouteImport } from './routes/taharah'
 import { Route as SwRouteImport } from './routes/sw'
+import { Route as SteadfastRouteImport } from './routes/steadfast'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as SlaveryIslamRouteImport } from './routes/slavery-islam'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -40,6 +41,7 @@ import { Route as SahabahRouteImport } from './routes/sahabah'
 import { Route as SafeguardingRouteImport } from './routes/safeguarding'
 import { Route as RuRouteImport } from './routes/ru'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as ReturnToAllahRouteImport } from './routes/return-to-allah'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as ReflectRouteImport } from './routes/reflect'
@@ -63,6 +65,7 @@ import { Route as JourneyRouteImport } from './routes/journey'
 import { Route as JihadRouteImport } from './routes/jihad'
 import { Route as JaRouteImport } from './routes/ja'
 import { Route as ItRouteImport } from './routes/it'
+import { Route as Islam10RouteImport } from './routes/islam-10'
 import { Route as ImpactRouteImport } from './routes/impact'
 import { Route as IdRouteImport } from './routes/id'
 import { Route as HinduismIslamRouteImport } from './routes/hinduism-islam'
@@ -70,6 +73,7 @@ import { Route as HiRouteImport } from './routes/hi'
 import { Route as HereafterRouteImport } from './routes/hereafter'
 import { Route as HadithAuthorityRouteImport } from './routes/hadith-authority'
 import { Route as GuidanceSessionRouteImport } from './routes/guidance-session'
+import { Route as GlossaryRouteImport } from './routes/glossary'
 import { Route as GiftSendRouteImport } from './routes/gift-send'
 import { Route as FrRouteImport } from './routes/fr'
 import { Route as ForChristiansRouteImport } from './routes/for-christians'
@@ -123,6 +127,7 @@ import { Route as HiWomenInIslamRouteImport } from './routes/hi.women-in-islam'
 import { Route as HiScienceQuranRouteImport } from './routes/hi.science-quran'
 import { Route as HiJihadRouteImport } from './routes/hi.jihad'
 import { Route as HiAtheismResponseRouteImport } from './routes/hi.atheism-response'
+import { Route as GlossaryTermRouteImport } from './routes/glossary.$term'
 import { Route as GiftTokenRouteImport } from './routes/gift.$token'
 import { Route as FrWomenInIslamRouteImport } from './routes/fr.women-in-islam'
 import { Route as FrScienceQuranRouteImport } from './routes/fr.science-quran'
@@ -266,6 +271,11 @@ const SwRoute = SwRouteImport.update({
   path: '/sw',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SteadfastRoute = SteadfastRouteImport.update({
+  id: '/steadfast',
+  path: '/steadfast',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StartRoute = StartRouteImport.update({
   id: '/start',
   path: '/start',
@@ -319,6 +329,11 @@ const RuRoute = RuRouteImport.update({
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReturnToAllahRoute = ReturnToAllahRouteImport.update({
+  id: '/return-to-allah',
+  path: '/return-to-allah',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResourcesRoute = ResourcesRouteImport.update({
@@ -436,6 +451,11 @@ const ItRoute = ItRouteImport.update({
   path: '/it',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Islam10Route = Islam10RouteImport.update({
+  id: '/islam-10',
+  path: '/islam-10',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImpactRoute = ImpactRouteImport.update({
   id: '/impact',
   path: '/impact',
@@ -469,6 +489,11 @@ const HadithAuthorityRoute = HadithAuthorityRouteImport.update({
 const GuidanceSessionRoute = GuidanceSessionRouteImport.update({
   id: '/guidance-session',
   path: '/guidance-session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GlossaryRoute = GlossaryRouteImport.update({
+  id: '/glossary',
+  path: '/glossary',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GiftSendRoute = GiftSendRouteImport.update({
@@ -736,6 +761,11 @@ const HiAtheismResponseRoute = HiAtheismResponseRouteImport.update({
   path: '/atheism-response',
   getParentRoute: () => HiRoute,
 } as any)
+const GlossaryTermRoute = GlossaryTermRouteImport.update({
+  id: '/$term',
+  path: '/$term',
+  getParentRoute: () => GlossaryRoute,
+} as any)
 const GiftTokenRoute = GiftTokenRouteImport.update({
   id: '/gift/$token',
   path: '/gift/$token',
@@ -978,6 +1008,7 @@ export interface FileRoutesByFullPath {
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
   '/gift-send': typeof GiftSendRoute
+  '/glossary': typeof GlossaryRouteWithChildren
   '/guidance-session': typeof GuidanceSessionRoute
   '/hadith-authority': typeof HadithAuthorityRoute
   '/hereafter': typeof HereafterRoute
@@ -985,6 +1016,7 @@ export interface FileRoutesByFullPath {
   '/hinduism-islam': typeof HinduismIslamRoute
   '/id': typeof IdRoute
   '/impact': typeof ImpactRoute
+  '/islam-10': typeof Islam10Route
   '/it': typeof ItRoute
   '/ja': typeof JaRouteWithChildren
   '/jihad': typeof JihadRoute
@@ -1008,6 +1040,7 @@ export interface FileRoutesByFullPath {
   '/reflect': typeof ReflectRouteWithChildren
   '/reports': typeof ReportsRoute
   '/resources': typeof ResourcesRoute
+  '/return-to-allah': typeof ReturnToAllahRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
   '/safeguarding': typeof SafeguardingRoute
@@ -1019,6 +1052,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slavery-islam': typeof SlaveryIslamRoute
   '/start': typeof StartRoute
+  '/steadfast': typeof SteadfastRoute
   '/sw': typeof SwRoute
   '/taharah': typeof TaharahRoute
   '/tell-family': typeof TellFamilyRoute
@@ -1078,6 +1112,7 @@ export interface FileRoutesByFullPath {
   '/fr/science-quran': typeof FrScienceQuranRoute
   '/fr/women-in-islam': typeof FrWomenInIslamRoute
   '/gift/$token': typeof GiftTokenRoute
+  '/glossary/$term': typeof GlossaryTermRoute
   '/hi/atheism-response': typeof HiAtheismResponseRoute
   '/hi/jihad': typeof HiJihadRoute
   '/hi/science-quran': typeof HiScienceQuranRoute
@@ -1136,6 +1171,7 @@ export interface FileRoutesByTo {
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
   '/gift-send': typeof GiftSendRoute
+  '/glossary': typeof GlossaryRouteWithChildren
   '/guidance-session': typeof GuidanceSessionRoute
   '/hadith-authority': typeof HadithAuthorityRoute
   '/hereafter': typeof HereafterRoute
@@ -1143,6 +1179,7 @@ export interface FileRoutesByTo {
   '/hinduism-islam': typeof HinduismIslamRoute
   '/id': typeof IdRoute
   '/impact': typeof ImpactRoute
+  '/islam-10': typeof Islam10Route
   '/it': typeof ItRoute
   '/ja': typeof JaRouteWithChildren
   '/jihad': typeof JihadRoute
@@ -1166,6 +1203,7 @@ export interface FileRoutesByTo {
   '/reflect': typeof ReflectRouteWithChildren
   '/reports': typeof ReportsRoute
   '/resources': typeof ResourcesRoute
+  '/return-to-allah': typeof ReturnToAllahRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
   '/safeguarding': typeof SafeguardingRoute
@@ -1177,6 +1215,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slavery-islam': typeof SlaveryIslamRoute
   '/start': typeof StartRoute
+  '/steadfast': typeof SteadfastRoute
   '/sw': typeof SwRoute
   '/taharah': typeof TaharahRoute
   '/tell-family': typeof TellFamilyRoute
@@ -1236,6 +1275,7 @@ export interface FileRoutesByTo {
   '/fr/science-quran': typeof FrScienceQuranRoute
   '/fr/women-in-islam': typeof FrWomenInIslamRoute
   '/gift/$token': typeof GiftTokenRoute
+  '/glossary/$term': typeof GlossaryTermRoute
   '/hi/atheism-response': typeof HiAtheismResponseRoute
   '/hi/jihad': typeof HiJihadRoute
   '/hi/science-quran': typeof HiScienceQuranRoute
@@ -1295,6 +1335,7 @@ export interface FileRoutesById {
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
   '/gift-send': typeof GiftSendRoute
+  '/glossary': typeof GlossaryRouteWithChildren
   '/guidance-session': typeof GuidanceSessionRoute
   '/hadith-authority': typeof HadithAuthorityRoute
   '/hereafter': typeof HereafterRoute
@@ -1302,6 +1343,7 @@ export interface FileRoutesById {
   '/hinduism-islam': typeof HinduismIslamRoute
   '/id': typeof IdRoute
   '/impact': typeof ImpactRoute
+  '/islam-10': typeof Islam10Route
   '/it': typeof ItRoute
   '/ja': typeof JaRouteWithChildren
   '/jihad': typeof JihadRoute
@@ -1325,6 +1367,7 @@ export interface FileRoutesById {
   '/reflect': typeof ReflectRouteWithChildren
   '/reports': typeof ReportsRoute
   '/resources': typeof ResourcesRoute
+  '/return-to-allah': typeof ReturnToAllahRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
   '/safeguarding': typeof SafeguardingRoute
@@ -1336,6 +1379,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/slavery-islam': typeof SlaveryIslamRoute
   '/start': typeof StartRoute
+  '/steadfast': typeof SteadfastRoute
   '/sw': typeof SwRoute
   '/taharah': typeof TaharahRoute
   '/tell-family': typeof TellFamilyRoute
@@ -1395,6 +1439,7 @@ export interface FileRoutesById {
   '/fr/science-quran': typeof FrScienceQuranRoute
   '/fr/women-in-islam': typeof FrWomenInIslamRoute
   '/gift/$token': typeof GiftTokenRoute
+  '/glossary/$term': typeof GlossaryTermRoute
   '/hi/atheism-response': typeof HiAtheismResponseRoute
   '/hi/jihad': typeof HiJihadRoute
   '/hi/science-quran': typeof HiScienceQuranRoute
@@ -1455,6 +1500,7 @@ export interface FileRouteTypes {
     | '/for-christians'
     | '/fr'
     | '/gift-send'
+    | '/glossary'
     | '/guidance-session'
     | '/hadith-authority'
     | '/hereafter'
@@ -1462,6 +1508,7 @@ export interface FileRouteTypes {
     | '/hinduism-islam'
     | '/id'
     | '/impact'
+    | '/islam-10'
     | '/it'
     | '/ja'
     | '/jihad'
@@ -1485,6 +1532,7 @@ export interface FileRouteTypes {
     | '/reflect'
     | '/reports'
     | '/resources'
+    | '/return-to-allah'
     | '/robots.txt'
     | '/ru'
     | '/safeguarding'
@@ -1496,6 +1544,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/slavery-islam'
     | '/start'
+    | '/steadfast'
     | '/sw'
     | '/taharah'
     | '/tell-family'
@@ -1555,6 +1604,7 @@ export interface FileRouteTypes {
     | '/fr/science-quran'
     | '/fr/women-in-islam'
     | '/gift/$token'
+    | '/glossary/$term'
     | '/hi/atheism-response'
     | '/hi/jihad'
     | '/hi/science-quran'
@@ -1613,6 +1663,7 @@ export interface FileRouteTypes {
     | '/for-christians'
     | '/fr'
     | '/gift-send'
+    | '/glossary'
     | '/guidance-session'
     | '/hadith-authority'
     | '/hereafter'
@@ -1620,6 +1671,7 @@ export interface FileRouteTypes {
     | '/hinduism-islam'
     | '/id'
     | '/impact'
+    | '/islam-10'
     | '/it'
     | '/ja'
     | '/jihad'
@@ -1643,6 +1695,7 @@ export interface FileRouteTypes {
     | '/reflect'
     | '/reports'
     | '/resources'
+    | '/return-to-allah'
     | '/robots.txt'
     | '/ru'
     | '/safeguarding'
@@ -1654,6 +1707,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/slavery-islam'
     | '/start'
+    | '/steadfast'
     | '/sw'
     | '/taharah'
     | '/tell-family'
@@ -1713,6 +1767,7 @@ export interface FileRouteTypes {
     | '/fr/science-quran'
     | '/fr/women-in-islam'
     | '/gift/$token'
+    | '/glossary/$term'
     | '/hi/atheism-response'
     | '/hi/jihad'
     | '/hi/science-quran'
@@ -1771,6 +1826,7 @@ export interface FileRouteTypes {
     | '/for-christians'
     | '/fr'
     | '/gift-send'
+    | '/glossary'
     | '/guidance-session'
     | '/hadith-authority'
     | '/hereafter'
@@ -1778,6 +1834,7 @@ export interface FileRouteTypes {
     | '/hinduism-islam'
     | '/id'
     | '/impact'
+    | '/islam-10'
     | '/it'
     | '/ja'
     | '/jihad'
@@ -1801,6 +1858,7 @@ export interface FileRouteTypes {
     | '/reflect'
     | '/reports'
     | '/resources'
+    | '/return-to-allah'
     | '/robots.txt'
     | '/ru'
     | '/safeguarding'
@@ -1812,6 +1870,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/slavery-islam'
     | '/start'
+    | '/steadfast'
     | '/sw'
     | '/taharah'
     | '/tell-family'
@@ -1871,6 +1930,7 @@ export interface FileRouteTypes {
     | '/fr/science-quran'
     | '/fr/women-in-islam'
     | '/gift/$token'
+    | '/glossary/$term'
     | '/hi/atheism-response'
     | '/hi/jihad'
     | '/hi/science-quran'
@@ -1930,6 +1990,7 @@ export interface RootRouteChildren {
   ForChristiansRoute: typeof ForChristiansRoute
   FrRoute: typeof FrRouteWithChildren
   GiftSendRoute: typeof GiftSendRoute
+  GlossaryRoute: typeof GlossaryRouteWithChildren
   GuidanceSessionRoute: typeof GuidanceSessionRoute
   HadithAuthorityRoute: typeof HadithAuthorityRoute
   HereafterRoute: typeof HereafterRoute
@@ -1937,6 +1998,7 @@ export interface RootRouteChildren {
   HinduismIslamRoute: typeof HinduismIslamRoute
   IdRoute: typeof IdRoute
   ImpactRoute: typeof ImpactRoute
+  Islam10Route: typeof Islam10Route
   ItRoute: typeof ItRoute
   JaRoute: typeof JaRouteWithChildren
   JihadRoute: typeof JihadRoute
@@ -1960,6 +2022,7 @@ export interface RootRouteChildren {
   ReflectRoute: typeof ReflectRouteWithChildren
   ReportsRoute: typeof ReportsRoute
   ResourcesRoute: typeof ResourcesRoute
+  ReturnToAllahRoute: typeof ReturnToAllahRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   RuRoute: typeof RuRouteWithChildren
   SafeguardingRoute: typeof SafeguardingRoute
@@ -1971,6 +2034,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SlaveryIslamRoute: typeof SlaveryIslamRoute
   StartRoute: typeof StartRoute
+  SteadfastRoute: typeof SteadfastRoute
   SwRoute: typeof SwRoute
   TaharahRoute: typeof TaharahRoute
   TellFamilyRoute: typeof TellFamilyRoute
@@ -2148,6 +2212,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SwRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/steadfast': {
+      id: '/steadfast'
+      path: '/steadfast'
+      fullPath: '/steadfast'
+      preLoaderRoute: typeof SteadfastRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/start': {
       id: '/start'
       path: '/start'
@@ -2223,6 +2294,13 @@ declare module '@tanstack/react-router' {
       path: '/robots.txt'
       fullPath: '/robots.txt'
       preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/return-to-allah': {
+      id: '/return-to-allah'
+      path: '/return-to-allah'
+      fullPath: '/return-to-allah'
+      preLoaderRoute: typeof ReturnToAllahRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resources': {
@@ -2386,6 +2464,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ItRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/islam-10': {
+      id: '/islam-10'
+      path: '/islam-10'
+      fullPath: '/islam-10'
+      preLoaderRoute: typeof Islam10RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/impact': {
       id: '/impact'
       path: '/impact'
@@ -2433,6 +2518,13 @@ declare module '@tanstack/react-router' {
       path: '/guidance-session'
       fullPath: '/guidance-session'
       preLoaderRoute: typeof GuidanceSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/glossary': {
+      id: '/glossary'
+      path: '/glossary'
+      fullPath: '/glossary'
+      preLoaderRoute: typeof GlossaryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gift-send': {
@@ -2805,6 +2897,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/hi/atheism-response'
       preLoaderRoute: typeof HiAtheismResponseRouteImport
       parentRoute: typeof HiRoute
+    }
+    '/glossary/$term': {
+      id: '/glossary/$term'
+      path: '/$term'
+      fullPath: '/glossary/$term'
+      preLoaderRoute: typeof GlossaryTermRouteImport
+      parentRoute: typeof GlossaryRoute
     }
     '/gift/$token': {
       id: '/gift/$token'
@@ -3197,6 +3296,18 @@ const FrRouteChildren: FrRouteChildren = {
 
 const FrRouteWithChildren = FrRoute._addFileChildren(FrRouteChildren)
 
+interface GlossaryRouteChildren {
+  GlossaryTermRoute: typeof GlossaryTermRoute
+}
+
+const GlossaryRouteChildren: GlossaryRouteChildren = {
+  GlossaryTermRoute: GlossaryTermRoute,
+}
+
+const GlossaryRouteWithChildren = GlossaryRoute._addFileChildren(
+  GlossaryRouteChildren,
+)
+
 interface HiRouteChildren {
   HiAtheismResponseRoute: typeof HiAtheismResponseRoute
   HiJihadRoute: typeof HiJihadRoute
@@ -3319,6 +3430,7 @@ const rootRouteChildren: RootRouteChildren = {
   ForChristiansRoute: ForChristiansRoute,
   FrRoute: FrRouteWithChildren,
   GiftSendRoute: GiftSendRoute,
+  GlossaryRoute: GlossaryRouteWithChildren,
   GuidanceSessionRoute: GuidanceSessionRoute,
   HadithAuthorityRoute: HadithAuthorityRoute,
   HereafterRoute: HereafterRoute,
@@ -3326,6 +3438,7 @@ const rootRouteChildren: RootRouteChildren = {
   HinduismIslamRoute: HinduismIslamRoute,
   IdRoute: IdRoute,
   ImpactRoute: ImpactRoute,
+  Islam10Route: Islam10Route,
   ItRoute: ItRoute,
   JaRoute: JaRouteWithChildren,
   JihadRoute: JihadRoute,
@@ -3349,6 +3462,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReflectRoute: ReflectRouteWithChildren,
   ReportsRoute: ReportsRoute,
   ResourcesRoute: ResourcesRoute,
+  ReturnToAllahRoute: ReturnToAllahRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   RuRoute: RuRouteWithChildren,
   SafeguardingRoute: SafeguardingRoute,
@@ -3360,6 +3474,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SlaveryIslamRoute: SlaveryIslamRoute,
   StartRoute: StartRoute,
+  SteadfastRoute: SteadfastRoute,
   SwRoute: SwRoute,
   TaharahRoute: TaharahRoute,
   TellFamilyRoute: TellFamilyRoute,
