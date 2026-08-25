@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { ReportButton } from "@/components/site/ReportButton";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/steadfast")({
@@ -157,9 +156,6 @@ function SteadfastPage() {
           </Button>
         </div>
 
-        <div className="mt-8 flex justify-center">
-          <ReportButton lang="ar" />
-        </div>
       </section>
     </main>
   );

@@ -1,6 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { ReportButton } from "@/components/site/ReportButton";
 import { glossaryBySlug, GLOSSARY_TERMS } from "@/lib/glossary-terms";
 
 export const Route = createFileRoute("/glossary/$term")({
@@ -130,9 +129,6 @@ function TermPage() {
           </section>
         )}
 
-        <div className="flex justify-center">
-          <ReportButton lang="ar" />
-        </div>
       </article>
     </main>
   );
