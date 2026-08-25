@@ -1,0 +1,64 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { Stories } from "@/components/site/Stories";
+import { VideoStories } from "@/components/site/VideoStories";
+import { ReportButton } from "@/components/site/ReportButton";
+import { Heart } from "lucide-react";
+
+export const Route = createFileRoute("/stories")({
+  head: () => ({
+    meta: [
+      { title: "قصص من اهتدى — شهادات حقيقيّة | البيّنة" },
+      {
+        name: "description",
+        content:
+          "قصص حقيقيّة لأشخاص من خلفيّات مختلفة اعتنقوا الإسلام: كيف بدأت الرحلة، ما الذي غيّرهم، وكيف تجاوزوا الخوف من الخطوة الأولى.",
+      },
+      { property: "og:title", content: "قصص من اهتدى — شهادات حقيقيّة | البيّنة" },
+      { property: "og:description", content: "شهادات حيّة من حول العالم لمن وجدوا الطريق." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "/stories" }],
+  }),
+  component: StoriesPage,
+});
+
+function StoriesPage() {
+  return (
+    <main dir="rtl" className="min-h-screen bg-background text-foreground">
+      <SiteHeader lang="ar" />
+
+      <section className="max-w-4xl mx-auto px-6 pt-28 pb-10 text-center">
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gold-gradient mb-4">
+          <Heart className="w-7 h-7 text-white" />
+        </div>
+        <h1 className="font-arabic text-3xl md:text-5xl font-bold text-primary mb-3">قصص من اهتدى</h1>
+        <p className="font-arabic text-foreground/75 leading-loose max-w-2xl mx-auto">
+          لستَ أوّل من وقف على هذا الطريق. هؤلاء جاؤوا من الإلحاد والمسيحيّة والهندوسيّة وغيرها — وكلّ واحد منهم كان
+          خائفًا يومًا كما تشعر الآن.
+        </p>
+      </section>
+
+      <Stories lang="ar" />
+      <VideoStories />
+
+      <section className="max-w-3xl mx-auto px-6 pb-20">
+        <div className="bg-card border border-gold/40 rounded-3xl p-7 text-center shadow-elegant">
+          <h2 className="font-arabic text-2xl font-bold text-primary mb-2">وأنت — أين قصّتك؟</h2>
+          <p className="font-arabic text-foreground/70 mb-5">ابدأ خطوتك الأولى اليوم، أو تحدّث مع من يرافقك في الطريق.</p>
+          <div className="flex flex-wrap gap-3 justify-center">
+            <Link to="/journey" className="px-6 py-3 rounded-full bg-gold-gradient text-white font-arabic font-bold">
+              ابدأ الرحلة
+            </Link>
+            <Link to="/buddy-match" className="px-6 py-3 rounded-full border border-gold/50 font-arabic font-bold text-primary">
+              اطلب مرافقًا
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <ReportButton />
+    </main>
+  );
+}

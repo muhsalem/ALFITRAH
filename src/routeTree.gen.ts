@@ -29,6 +29,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TellFamilyRouteImport } from './routes/tell-family'
 import { Route as TaharahRouteImport } from './routes/taharah'
 import { Route as SwRouteImport } from './routes/sw'
+import { Route as StoriesRouteImport } from './routes/stories'
 import { Route as SteadfastRouteImport } from './routes/steadfast'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as SlaveryIslamRouteImport } from './routes/slavery-islam'
@@ -45,6 +46,7 @@ import { Route as ReturnToAllahRouteImport } from './routes/return-to-allah'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as ReflectRouteImport } from './routes/reflect'
+import { Route as QuranFirstTimeRouteImport } from './routes/quran-first-time'
 import { Route as QuestionsRouteImport } from './routes/questions'
 import { Route as QadarRouteImport } from './routes/qadar'
 import { Route as PtRouteImport } from './routes/pt'
@@ -271,6 +273,11 @@ const SwRoute = SwRouteImport.update({
   path: '/sw',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StoriesRoute = StoriesRouteImport.update({
+  id: '/stories',
+  path: '/stories',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SteadfastRoute = SteadfastRouteImport.update({
   id: '/steadfast',
   path: '/steadfast',
@@ -349,6 +356,11 @@ const ReportsRoute = ReportsRouteImport.update({
 const ReflectRoute = ReflectRouteImport.update({
   id: '/reflect',
   path: '/reflect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuranFirstTimeRoute = QuranFirstTimeRouteImport.update({
+  id: '/quran-first-time',
+  path: '/quran-first-time',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QuestionsRoute = QuestionsRouteImport.update({
@@ -1037,6 +1049,7 @@ export interface FileRoutesByFullPath {
   '/pt': typeof PtRouteWithChildren
   '/qadar': typeof QadarRoute
   '/questions': typeof QuestionsRoute
+  '/quran-first-time': typeof QuranFirstTimeRoute
   '/reflect': typeof ReflectRouteWithChildren
   '/reports': typeof ReportsRoute
   '/resources': typeof ResourcesRoute
@@ -1053,6 +1066,7 @@ export interface FileRoutesByFullPath {
   '/slavery-islam': typeof SlaveryIslamRoute
   '/start': typeof StartRoute
   '/steadfast': typeof SteadfastRoute
+  '/stories': typeof StoriesRoute
   '/sw': typeof SwRoute
   '/taharah': typeof TaharahRoute
   '/tell-family': typeof TellFamilyRoute
@@ -1200,6 +1214,7 @@ export interface FileRoutesByTo {
   '/pt': typeof PtRouteWithChildren
   '/qadar': typeof QadarRoute
   '/questions': typeof QuestionsRoute
+  '/quran-first-time': typeof QuranFirstTimeRoute
   '/reflect': typeof ReflectRouteWithChildren
   '/reports': typeof ReportsRoute
   '/resources': typeof ResourcesRoute
@@ -1216,6 +1231,7 @@ export interface FileRoutesByTo {
   '/slavery-islam': typeof SlaveryIslamRoute
   '/start': typeof StartRoute
   '/steadfast': typeof SteadfastRoute
+  '/stories': typeof StoriesRoute
   '/sw': typeof SwRoute
   '/taharah': typeof TaharahRoute
   '/tell-family': typeof TellFamilyRoute
@@ -1364,6 +1380,7 @@ export interface FileRoutesById {
   '/pt': typeof PtRouteWithChildren
   '/qadar': typeof QadarRoute
   '/questions': typeof QuestionsRoute
+  '/quran-first-time': typeof QuranFirstTimeRoute
   '/reflect': typeof ReflectRouteWithChildren
   '/reports': typeof ReportsRoute
   '/resources': typeof ResourcesRoute
@@ -1380,6 +1397,7 @@ export interface FileRoutesById {
   '/slavery-islam': typeof SlaveryIslamRoute
   '/start': typeof StartRoute
   '/steadfast': typeof SteadfastRoute
+  '/stories': typeof StoriesRoute
   '/sw': typeof SwRoute
   '/taharah': typeof TaharahRoute
   '/tell-family': typeof TellFamilyRoute
@@ -1529,6 +1547,7 @@ export interface FileRouteTypes {
     | '/pt'
     | '/qadar'
     | '/questions'
+    | '/quran-first-time'
     | '/reflect'
     | '/reports'
     | '/resources'
@@ -1545,6 +1564,7 @@ export interface FileRouteTypes {
     | '/slavery-islam'
     | '/start'
     | '/steadfast'
+    | '/stories'
     | '/sw'
     | '/taharah'
     | '/tell-family'
@@ -1692,6 +1712,7 @@ export interface FileRouteTypes {
     | '/pt'
     | '/qadar'
     | '/questions'
+    | '/quran-first-time'
     | '/reflect'
     | '/reports'
     | '/resources'
@@ -1708,6 +1729,7 @@ export interface FileRouteTypes {
     | '/slavery-islam'
     | '/start'
     | '/steadfast'
+    | '/stories'
     | '/sw'
     | '/taharah'
     | '/tell-family'
@@ -1855,6 +1877,7 @@ export interface FileRouteTypes {
     | '/pt'
     | '/qadar'
     | '/questions'
+    | '/quran-first-time'
     | '/reflect'
     | '/reports'
     | '/resources'
@@ -1871,6 +1894,7 @@ export interface FileRouteTypes {
     | '/slavery-islam'
     | '/start'
     | '/steadfast'
+    | '/stories'
     | '/sw'
     | '/taharah'
     | '/tell-family'
@@ -2019,6 +2043,7 @@ export interface RootRouteChildren {
   PtRoute: typeof PtRouteWithChildren
   QadarRoute: typeof QadarRoute
   QuestionsRoute: typeof QuestionsRoute
+  QuranFirstTimeRoute: typeof QuranFirstTimeRoute
   ReflectRoute: typeof ReflectRouteWithChildren
   ReportsRoute: typeof ReportsRoute
   ResourcesRoute: typeof ResourcesRoute
@@ -2035,6 +2060,7 @@ export interface RootRouteChildren {
   SlaveryIslamRoute: typeof SlaveryIslamRoute
   StartRoute: typeof StartRoute
   SteadfastRoute: typeof SteadfastRoute
+  StoriesRoute: typeof StoriesRoute
   SwRoute: typeof SwRoute
   TaharahRoute: typeof TaharahRoute
   TellFamilyRoute: typeof TellFamilyRoute
@@ -2212,6 +2238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SwRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stories': {
+      id: '/stories'
+      path: '/stories'
+      fullPath: '/stories'
+      preLoaderRoute: typeof StoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/steadfast': {
       id: '/steadfast'
       path: '/steadfast'
@@ -2322,6 +2355,13 @@ declare module '@tanstack/react-router' {
       path: '/reflect'
       fullPath: '/reflect'
       preLoaderRoute: typeof ReflectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quran-first-time': {
+      id: '/quran-first-time'
+      path: '/quran-first-time'
+      fullPath: '/quran-first-time'
+      preLoaderRoute: typeof QuranFirstTimeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/questions': {
@@ -3459,6 +3499,7 @@ const rootRouteChildren: RootRouteChildren = {
   PtRoute: PtRouteWithChildren,
   QadarRoute: QadarRoute,
   QuestionsRoute: QuestionsRoute,
+  QuranFirstTimeRoute: QuranFirstTimeRoute,
   ReflectRoute: ReflectRouteWithChildren,
   ReportsRoute: ReportsRoute,
   ResourcesRoute: ResourcesRoute,
@@ -3475,6 +3516,7 @@ const rootRouteChildren: RootRouteChildren = {
   SlaveryIslamRoute: SlaveryIslamRoute,
   StartRoute: StartRoute,
   SteadfastRoute: SteadfastRoute,
+  StoriesRoute: StoriesRoute,
   SwRoute: SwRoute,
   TaharahRoute: TaharahRoute,
   TellFamilyRoute: TellFamilyRoute,
