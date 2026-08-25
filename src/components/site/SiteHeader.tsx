@@ -29,6 +29,11 @@ const GROUPS: Record<Lang, NavGroup[]> = {
         { href: "/seeking-meaning", label: "أبحث عن معنى" },
         { href: "/questions", label: "أسئلة وشُبهات" },
         { href: "/new-muslim-hub", label: "المسلم الجديد" },
+        { href: "/islam-10", label: "الإسلام في ١٠ دقائق" },
+        { href: "/return-to-allah", label: "عودة إلى الله" },
+        { href: "/steadfast", label: "برنامج «أثبت»" },
+        { href: "/glossary", label: "المعجم الإسلاميّ" },
+
 
         { href: "#why", label: "لماذا الإسلام؟" },
         { href: "#shahada", label: "الشهادة" },

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { GLOSSARY_TERMS } from "@/lib/glossary-terms";
 
 // Multilingual sitemap with hreflang alternates.
 // Languages that have dedicated landing pages under /<lang>.
@@ -99,6 +100,11 @@ const AR_ROUTES = [
   "/safeguarding",
   "/corrections",
   "/privacy-settings",
+  "/islam-10",
+  "/return-to-allah",
+  "/steadfast",
+  "/glossary",
+  ...GLOSSARY_TERMS.map((t) => `/glossary/${t.slug}`),
 ] as const;
 
 function langHref(origin: string, lang: Lang, path: string) {

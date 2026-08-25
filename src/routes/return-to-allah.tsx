@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { ReportButton } from "@/components/site/ReportButton";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/return-to-allah")({
@@ -160,16 +159,13 @@ function ReturnPage() {
 
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Button asChild variant="outline" className="font-arabic">
-            <Link to="/glossary/tawbah">معنى «التوبة» في المعجم</Link>
+            <Link to="/glossary/$term" params={{ term: "tawbah" }}>معنى «التوبة» في المعجم</Link>
           </Button>
           <Button asChild variant="outline" className="font-arabic">
             <Link to="/guidance-session">أحتاج إلى شخصٍ أتحدّث معه</Link>
           </Button>
         </div>
 
-        <div className="mt-8 flex justify-center">
-          <ReportButton lang="ar" />
-        </div>
       </section>
     </main>
   );
