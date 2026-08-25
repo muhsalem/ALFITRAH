@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { GLOSSARY_TERMS } from "@/lib/glossary-terms";
 
 // Multilingual sitemap with hreflang alternates.
 // Languages that have dedicated landing pages under /<lang>.
