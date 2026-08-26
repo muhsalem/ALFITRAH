@@ -33,7 +33,8 @@ const GROUPS: Record<Lang, NavGroup[]> = {
         { href: "/return-to-allah", label: "عودة إلى الله" },
         { href: "/steadfast", label: "برنامج «أثبت»" },
         { href: "/glossary", label: "المعجم الإسلاميّ" },
-
+        { href: "/quran-first-time", label: "القرآن لأوّل مرّة" },
+        { href: "/stories", label: "قصص من اهتدى" },
 
         { href: "#why", label: "لماذا الإسلام؟" },
         { href: "#shahada", label: "الشهادة" },

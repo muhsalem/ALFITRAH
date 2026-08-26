@@ -105,6 +105,8 @@ const AR_ROUTES = [
   "/steadfast",
   "/glossary",
   ...GLOSSARY_TERMS.map((t) => `/glossary/${t.slug}`),
+  "/quran-first-time",
+  "/stories",
 ] as const;
 
 function langHref(origin: string, lang: Lang, path: string) {
