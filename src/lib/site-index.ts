@@ -18,6 +18,8 @@ export const SITE_INDEX: SiteEntry[] = [
   { href: "/return-to-allah", title: "عودة إلى الله", desc: "طريق التوبة بلا لوم — خطوات أولى ورحمة واسعة.", keywords: "return توبة عودة رجوع ذنوب مغفرة", group: "ابدأ من هنا" },
   { href: "/steadfast", title: "برنامج «أثبت»", desc: "١٢ محورًا للثبات بعد الإسلام مع متابعة تقدّمك.", keywords: "steadfast ثبات استقامة متابعة برنامج", group: "بعد الشهادة" },
   { href: "/glossary", title: "المعجم الإسلاميّ", desc: "شرح مبسّط ومتقدّم لأهمّ المصطلحات مع الأدلّة.", keywords: "glossary معجم مصطلحات تعريف شرح", group: "الموارد" },
+  { href: "/quran-first-time", title: "القرآن لأوّل مرّة", desc: "من أين تبدأ في القرآن وكيف تقرؤه دون سوء فهم.", keywords: "quran قرآن اول مرة قراءة سور", group: "ابدأ من هنا" },
+  { href: "/stories", title: "قصص من اهتدى", desc: "شهادات حقيقيّة لأشخاص اعتنقوا الإسلام من خلفيّات مختلفة.", keywords: "stories قصص مهتدي شهادات تحول", group: "ابدأ من هنا" },
   { href: "/agnostic", title: "للاأدريّين", desc: "هل يمكن معرفة الحقيقة أصلًا؟", keywords: "agnostic لاادري شك لا ادري doubt", group: "شبهات وردود" },
   { href: "/playbook", title: "دليل الداعية", desc: "كيف تدعو بحكمة: الإنصات، الاعتراض، متى تصمت.", keywords: "playbook دليل داعية دعوة مهارات", group: "الموارد والمجتمع" },
   { href: "/ai-policy", title: "حوكمة المساعد الآليّ", desc: "حدود الذكاء الاصطناعيّ: لا فتوى ولا اختلاق.", keywords: "ai policy ذكاء اصطناعي حوكمة نور", group: "الموارد والمجتمع" },
