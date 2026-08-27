@@ -20,6 +20,41 @@ export const Route = createFileRoute("/stories")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/stories" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "هل قصص المهتدين هذه حقيقيّة؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "نعم، جميعها شهادات لأشخاص حقيقيّين من خلفيّات مختلفة، وبعضها مصوَّر بالفيديو بأصواتهم.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "كيف تجاوز هؤلاء خوفهم من إخبار الأسرة؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "أغلبهم بدأ بخطوة صغيرة وتدرّج في المصارحة مع دعم مرافق. صفحة «كيف تخبر أسرتك» تعرض خطوات عمليّة لذلك.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "ما الخطوة التالية بعد قراءة القصص؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "ابدأ رحلتك المنظّمة عبر صفحة «الرحلة»، أو اطلب مرافقًا يجيب عن أسئلتك خطوة بخطوة.",
+              },
+            },
+          ],
+        }),
+      },
+    ],
   }),
   component: StoriesPage,
 });
