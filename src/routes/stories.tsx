@@ -3,7 +3,17 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { Stories } from "@/components/site/Stories";
 import { VideoStories } from "@/components/site/VideoStories";
 import { ReportButton } from "@/components/site/ReportButton";
+import { ProgressChecklist } from "@/components/site/ProgressChecklist";
 import { Heart } from "lucide-react";
+
+const STORY_STEPS = [
+  { id: "atheist", label: "قصّة قادم من الإلحاد", hint: "كيف تحوّل من إنكار الخالق إلى اليقين؟" },
+  { id: "christian", label: "قصّة قادم من المسيحيّة", hint: "ما الذي غيّر فهمه لعيسى عليه السلام؟" },
+  { id: "hindu", label: "قصّة قادم من الهندوسيّة", hint: "رحلة من تعدّد الآلهة إلى التوحيد." },
+  { id: "video", label: "شاهد شهادة فيديو واحدة", hint: "صوت صاحب التجربة أصدق من أيّ نصّ." },
+  { id: "fear", label: "دوِّن أكبر مخاوفك", hint: "اكتب ما يمنعك — ثمّ اسأل عنه في صفحة الأسئلة." },
+  { id: "next", label: "اختر خطوتك التالية", hint: "ابدأ الرحلة أو اطلب مرافقًا يمشي معك." },
+];
 
 export const Route = createFileRoute("/stories")({
   head: () => ({
