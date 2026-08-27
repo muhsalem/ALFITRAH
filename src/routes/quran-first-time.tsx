@@ -19,6 +19,41 @@ export const Route = createFileRoute("/quran-first-time")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/quran-first-time" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "من أين أبدأ قراءة القرآن لأوّل مرّة؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "ابدأ بسورة الفاتحة ثمّ الإخلاص ثمّ الرحمن، ولا تبدأ بالبقرة قبل أن تألف الأسلوب. الصفحة تعرض ترتيبًا مقترحًا لأوّل عشر قراءات.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "هل يلزم غير المسلم وضوء لقراءة القرآن؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "قراءة ترجمة المعاني لا تلزمها طهارة، والأولى نظافة عامّة واحترام للنصّ.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "لماذا لا يبدو القرآن مرتّبًا زمنيًّا؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "القرآن خطاب هداية متجدّد لا سرد تاريخيّ متسلسل؛ لذلك تتكرّر المعاني وتتنقّل الموضوعات لغرض التثبيت والتذكير.",
+              },
+            },
+          ],
+        }),
+      },
+    ],
   }),
   component: QuranFirstTime,
 });
