@@ -3,7 +3,17 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { Stories } from "@/components/site/Stories";
 import { VideoStories } from "@/components/site/VideoStories";
 import { ReportButton } from "@/components/site/ReportButton";
+import { ProgressChecklist } from "@/components/site/ProgressChecklist";
 import { Heart } from "lucide-react";
+
+const STORY_STEPS = [
+  { id: "atheist", label: "قصّة قادم من الإلحاد", hint: "كيف تحوّل من إنكار الخالق إلى اليقين؟" },
+  { id: "christian", label: "قصّة قادم من المسيحيّة", hint: "ما الذي غيّر فهمه لعيسى عليه السلام؟" },
+  { id: "hindu", label: "قصّة قادم من الهندوسيّة", hint: "رحلة من تعدّد الآلهة إلى التوحيد." },
+  { id: "video", label: "شاهد شهادة فيديو واحدة", hint: "صوت صاحب التجربة أصدق من أيّ نصّ." },
+  { id: "fear", label: "دوِّن أكبر مخاوفك", hint: "اكتب ما يمنعك — ثمّ اسأل عنه في صفحة الأسئلة." },
+  { id: "next", label: "اختر خطوتك التالية", hint: "ابدأ الرحلة أو اطلب مرافقًا يمشي معك." },
+];
 
 export const Route = createFileRoute("/stories")({
   head: () => ({
@@ -20,6 +30,41 @@ export const Route = createFileRoute("/stories")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/stories" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "هل قصص المهتدين هذه حقيقيّة؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "نعم، جميعها شهادات لأشخاص حقيقيّين من خلفيّات مختلفة، وبعضها مصوَّر بالفيديو بأصواتهم.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "كيف تجاوز هؤلاء خوفهم من إخبار الأسرة؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "أغلبهم بدأ بخطوة صغيرة وتدرّج في المصارحة مع دعم مرافق. صفحة «كيف تخبر أسرتك» تعرض خطوات عمليّة لذلك.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "ما الخطوة التالية بعد قراءة القصص؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "ابدأ رحلتك المنظّمة عبر صفحة «الرحلة»، أو اطلب مرافقًا يجيب عن أسئلتك خطوة بخطوة.",
+              },
+            },
+          ],
+        }),
+      },
+    ],
   }),
   component: StoriesPage,
 });
@@ -42,6 +87,18 @@ function StoriesPage() {
 
       <Stories lang="ar" />
       <VideoStories />
+
+      <section className="max-w-3xl mx-auto px-6 pb-12">
+        <ProgressChecklist
+          track="stories"
+          title="تتبّع ما أتممتَه"
+          intro="علّم على ما قرأتَه أو شاهدتَه — نحفظ الترتيب في جهازك ونقترح خطوتك التالية."
+          items={STORY_STEPS}
+          doneHref="/journey"
+          doneLabel="ابدأ الرحلة"
+        />
+      </section>
+
 
       <section className="max-w-3xl mx-auto px-6 pb-20">
         <div className="bg-card border border-gold/40 rounded-3xl p-7 text-center shadow-elegant">

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ReportButton } from "@/components/site/ReportButton";
+import { ProgressChecklist } from "@/components/site/ProgressChecklist";
 import { BookOpen, ArrowLeft, CheckCircle2, AlertTriangle } from "lucide-react";
 
 export const Route = createFileRoute("/quran-first-time")({
@@ -18,6 +19,41 @@ export const Route = createFileRoute("/quran-first-time")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/quran-first-time" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "من أين أبدأ قراءة القرآن لأوّل مرّة؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "ابدأ بسورة الفاتحة ثمّ الإخلاص ثمّ الرحمن، ولا تبدأ بالبقرة قبل أن تألف الأسلوب. الصفحة تعرض ترتيبًا مقترحًا لأوّل عشر قراءات.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "هل يلزم غير المسلم وضوء لقراءة القرآن؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "قراءة ترجمة المعاني لا تلزمها طهارة، والأولى نظافة عامّة واحترام للنصّ.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "لماذا لا يبدو القرآن مرتّبًا زمنيًّا؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "القرآن خطاب هداية متجدّد لا سرد تاريخيّ متسلسل؛ لذلك تتكرّر المعاني وتتنقّل الموضوعات لغرض التثبيت والتذكير.",
+              },
+            },
+          ],
+        }),
+      },
+    ],
   }),
   component: QuranFirstTime,
 });
@@ -63,6 +99,21 @@ function QuranFirstTime() {
           <p className="font-arabic text-foreground/75 leading-loose">
             تفتح المصحف ولا تعرف من أين تبدأ؟ هذه صفحة قصيرة تُجنّبك أشهر أخطاء القراءة الأولى.
           </p>
+        </div>
+
+        <div className="mb-8">
+          <ProgressChecklist
+            track="quran-first-time"
+            title="تقدّمك في القراءة الأولى"
+            intro="علّم على كلّ سورة أتممتها — يُحفظ الترتيب في جهازك، ونقترح عليك الخطوة التالية."
+            items={FIRST_READS.map((r) => ({
+              id: `s-${r.n}`,
+              label: `سورة ${r.s} (${r.n})`,
+              hint: r.why,
+            }))}
+            doneHref="/learning-path"
+            doneLabel="انتقل إلى مسار التعلّم"
+          />
         </div>
 
         <div className="bg-card border border-border/60 rounded-3xl p-7 shadow-elegant mb-8">
