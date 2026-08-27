@@ -88,6 +88,18 @@ function StoriesPage() {
       <Stories lang="ar" />
       <VideoStories />
 
+      <section className="max-w-3xl mx-auto px-6 pb-12">
+        <ProgressChecklist
+          track="stories"
+          title="تتبّع ما أتممتَه"
+          intro="علّم على ما قرأتَه أو شاهدتَه — نحفظ الترتيب في جهازك ونقترح خطوتك التالية."
+          items={STORY_STEPS}
+          doneHref="/journey"
+          doneLabel="ابدأ الرحلة"
+        />
+      </section>
+
+
       <section className="max-w-3xl mx-auto px-6 pb-20">
         <div className="bg-card border border-gold/40 rounded-3xl p-7 text-center shadow-elegant">
           <h2 className="font-arabic text-2xl font-bold text-primary mb-2">وأنت — أين قصّتك؟</h2>
