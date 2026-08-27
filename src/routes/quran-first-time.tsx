@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ReportButton } from "@/components/site/ReportButton";
+import { ProgressChecklist } from "@/components/site/ProgressChecklist";
 import { BookOpen, ArrowLeft, CheckCircle2, AlertTriangle } from "lucide-react";
 
 export const Route = createFileRoute("/quran-first-time")({
