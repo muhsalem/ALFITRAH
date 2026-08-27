@@ -101,6 +101,21 @@ function QuranFirstTime() {
           </p>
         </div>
 
+        <div className="mb-8">
+          <ProgressChecklist
+            track="quran-first-time"
+            title="تقدّمك في القراءة الأولى"
+            intro="علّم على كلّ سورة أتممتها — يُحفظ الترتيب في جهازك، ونقترح عليك الخطوة التالية."
+            items={FIRST_READS.map((r) => ({
+              id: `s-${r.n}`,
+              label: `سورة ${r.s} (${r.n})`,
+              hint: r.why,
+            }))}
+            doneHref="/learning-path"
+            doneLabel="انتقل إلى مسار التعلّم"
+          />
+        </div>
+
         <div className="bg-card border border-border/60 rounded-3xl p-7 shadow-elegant mb-8">
           <h2 className="font-arabic text-2xl font-bold text-primary mb-4">أوّل عشر قراءات — بالترتيب</h2>
           <ol className="space-y-3">
