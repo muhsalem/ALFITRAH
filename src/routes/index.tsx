@@ -3,6 +3,7 @@ import heroBg from "@/assets/hero-bayyinah.jpg";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ContactForm } from "@/components/site/ContactForm";
 import { ConvertNow } from "@/components/site/ConvertNow";
+import { WhereAreYouQuiz } from "@/components/site/WhereAreYouQuiz";
 import { TrustedSources } from "@/components/site/TrustedSources";
 import { FiqhDisclaimer } from "@/components/site/FiqhDisclaimer";
 import { DawahChat } from "@/components/site/DawahChat";
@@ -292,6 +293,9 @@ function Index() {
 
         {/* CONTACT */}
         <ContactForm lang="ar" />
+
+        {/* اختبار الدخول القصير: أين أنت الآن؟ */}
+        <WhereAreYouQuiz />
 
         {/* Floating CTA */}
         <ConvertNow lang="ar" />

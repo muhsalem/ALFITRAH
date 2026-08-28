@@ -1,21 +1,60 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { RecurringWaqfForm } from "@/components/site/RecurringWaqfForm";
 import { Landmark, Infinity as InfinityIcon, ShieldCheck, Sprout, HandHeart, FileText } from "lucide-react";
 
 export const Route = createFileRoute("/waqf")({
   head: () => ({
     meta: [
       { title: "الوقف الرقميّ — صدقة جارية تعيش بعدك | البيّنة" },
-      { name: "description", content: "شارك في وقف «البيّنة» الرقميّ: منظومة دعوية عالميّة تُموّل الخوادم والترجمة والمحتوى — أجرٌ يستمرّ ما بقيت المنصّة." },
-      { property: "og:title", content: "الوقف الرقميّ للبيّنة" },
-      { property: "og:description", content: "صدقة جارية تدعم دعوة الإسلام في أكثر من ١٥ لغة." },
+      { name: "description", content: "شارك في وقف «البيّنة» الرقميّ: أهداف واضحة، آليّة صرف معلنة، وتحديثات دوريّة — مع نموذج تبرّع متكرّر شهريّ أو سنويّ." },
+      { property: "og:title", content: "الوقف الرقميّ للبيّنة — الأهداف وآليّة الصرف" },
+      { property: "og:description", content: "صدقة جارية شفّافة: أهداف التمويل، كيف يُصرف كلّ دولار، وتحديثات دوريّة معلنة." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/waqf" },
       { property: "og:locale", content: "ar_AR" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "الوقف الرقميّ للبيّنة" },
+      { name: "twitter:description", content: "أهداف التمويل، آليّة الصرف، والتحديثات — مع تبرّع متكرّر." },
     ],
     links: [
       { rel: "canonical", href: "/waqf" },
       { rel: "alternate", hrefLang: "ar", href: "/waqf" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "ما الفرق بين الوقف والصدقة الجارية في البيّنة؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "الوقف يُحبس أصله ويُنفَق من ريعه على تشغيل المنصّة، أمّا الصدقة الجارية فتُصرف مباشرةً على بندٍ مستمرّ الأثر كالترجمة أو هدايا المسلمين الجدد.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "كيف تُصرف التبرّعات وكيف أتحقّق من ذلك؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "تُصرف وفق نسب معلنة على التقنية والترجمة والهدايا والمراجعة الشرعيّة، وتُنشر الأرقام المتحقّقة في لوحة الشفافيّة الحيّة وتقارير شهريّة وسنويّة قابلة للتحميل.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "هل يمكنني إيقاف التبرّع المتكرّر؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "نعم، يمكن إيقاف الاشتراك في أيّ وقت دون رسوم، وتسجيل التعهّد لا يخصم أيّ مبلغ قبل تأكيدك.",
+              },
+            },
+          ],
+        }),
+      },
     ],
   }),
   component: WaqfPage,
@@ -26,6 +65,27 @@ const PILLARS = [
   { icon: FileText, title: "الترجمة إلى ١٠٠+ لغة", desc: "ترجمة احترافيّة تراعي السياق الثقافي، لا حرفيّة، تصل بالرسالة إلى كلّ قلب." },
   { icon: HandHeart, title: "هدايا المسلمين الجدد", desc: "مصحف، سجّادة، كتب أذكار، ولباس شرعي — هدية مادّية تصل إلى بيت كلّ من أسلم." },
   { icon: ShieldCheck, title: "المراجعة العلميّة والشرعيّة", desc: "مكافأة لجنة علماء وباحثين يراجعون كلّ محتوى قبل النشر." },
+];
+
+const GOALS = [
+  { title: "تشغيل المنصّة سنة كاملة", target: "٣٦٬٠٠٠$", desc: "خوادم، نطاقات، تخزين، واستدعاءات الذكاء الاصطناعيّ لخدمة الزوّار على مدار الساعة." },
+  { title: "ترجمة المحتوى الأساسيّ", target: "٢٤٬٠٠٠$", desc: "ترجمة ومراجعة المحتوى الجوهريّ إلى اللغات الأكثر طلبًا بين الباحثين عن الإسلام." },
+  { title: "هدايا المسلمين الجدد", target: "١٨٬٠٠٠$", desc: "صناديق هدايا تصل إلى بيوت من أسلموا حديثًا: مصحف، كتب أذكار، وأساسيّات العبادة." },
+];
+
+const ALLOCATION = [
+  { label: "التقنية والتشغيل", pct: 35, note: "خوادم، نطاقات، أمان، ونماذج الذكاء الاصطناعيّ." },
+  { label: "الترجمة والمحتوى", pct: 30, note: "مترجمون ومحرّرون ومراجعة لغويّة." },
+  { label: "هدايا المسلمين الجدد", pct: 20, note: "تجهيز الصناديق وشحنها." },
+  { label: "المراجعة الشرعيّة", pct: 10, note: "لجنة علميّة تراجع كلّ محتوى قبل النشر." },
+  { label: "احتياطيّ الطوارئ", pct: 5, note: "يُحفظ لتغطية انقطاع التمويل ويُعلن استخدامه." },
+];
+
+const UPDATES = [
+  { state: "قيد التحصيل", desc: "سُجِّل تعهّدك وأُصدر رقم إيصال، ولم تُستلم الدفعة بعد." },
+  { state: "مؤكَّد", desc: "وصلت الدفعة وتحقّق منها إشعار مزوّد الدفع الموقَّع، وظهرت في لوحة الشفافيّة." },
+  { state: "مخصَّص لبند", desc: "أُدرج المبلغ ضمن بندٍ معلن من بنود الصرف أعلاه." },
+  { state: "تقرير أثر", desc: "نُشر في التقرير الدوريّ ما تحقّق فعليًّا بهذا المبلغ من ترجمة أو هدايا أو تشغيل." },
 ];
 
 const LEVELS = [
@@ -96,6 +156,72 @@ function WaqfPage() {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* الأهداف */}
+        <section className="max-w-5xl mx-auto mb-20">
+          <h2 className="text-2xl md:text-3xl font-bold text-primary text-center mb-3">أهداف الوقف المعلنة</h2>
+          <p className="text-center text-sm text-foreground/70 mb-10">
+            أهداف تشغيليّة سنويّة نُعلنها مسبقًا، ونُحدّث نسبة تحقّقها في لوحة الشفافيّة الحيّة.
+          </p>
+          <div className="grid md:grid-cols-3 gap-5">
+            {GOALS.map((g) => (
+              <div key={g.title} className="rounded-2xl border border-border/60 bg-card p-6">
+                <div className="text-sm font-semibold text-primary mb-2">{g.title}</div>
+                <div className="text-2xl font-display text-gold mb-3">{g.target}</div>
+                <p className="text-sm text-foreground/70 leading-relaxed">{g.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* آلية الصرف */}
+        <section className="max-w-5xl mx-auto mb-20">
+          <h2 className="text-2xl md:text-3xl font-bold text-primary text-center mb-10">آليّة الصرف</h2>
+          <div className="rounded-3xl border border-border/60 bg-card p-6 md:p-8 space-y-5">
+            {ALLOCATION.map((a) => (
+              <div key={a.label}>
+                <div className="flex items-center justify-between text-sm mb-1.5">
+                  <span className="text-primary font-semibold">{a.label}</span>
+                  <span className="text-gold font-display">{a.pct}%</span>
+                </div>
+                <div className="h-2 rounded-full bg-muted overflow-hidden">
+                  <div className="h-full bg-gold" style={{ width: `${a.pct}%` }} />
+                </div>
+                <p className="text-xs text-foreground/65 mt-1.5 leading-relaxed">{a.note}</p>
+              </div>
+            ))}
+            <p className="text-xs text-muted-foreground leading-relaxed pt-2 border-t border-border/60">
+              لا تُصرف أيّ مبالغ خارج هذه البنود إلّا بقرار معلن يُنشر في التقارير الدوريّة، وتُوثَّق كلّ دفعة
+              بإيصال يمكن تتبّعه عبر رقمه.
+            </p>
+          </div>
+        </section>
+
+        {/* حالات التحديث */}
+        <section className="max-w-5xl mx-auto mb-20">
+          <h2 className="text-2xl md:text-3xl font-bold text-primary text-center mb-10">حالات التحديث</h2>
+          <ol className="relative space-y-5">
+            {UPDATES.map((u) => (
+              <li key={u.state} className="rounded-2xl border border-border/60 bg-card p-5 flex gap-4">
+                <span className="w-2.5 h-2.5 mt-2 rounded-full bg-gold shrink-0" />
+                <div>
+                  <div className="text-primary font-semibold mb-1">{u.state}</div>
+                  <p className="text-sm text-foreground/70 leading-relaxed">{u.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="text-center mt-6 flex flex-wrap gap-4 justify-center text-sm">
+            <Link to="/transparency-board" className="text-gold hover:underline">لوحة الشفافيّة الحيّة</Link>
+            <Link to="/reports" className="text-gold hover:underline">التقارير الشهريّة والسنويّة</Link>
+            <Link to="/donation-status" className="text-gold hover:underline">تتبّع حالة تبرّعك</Link>
+          </div>
+        </section>
+
+        {/* نموذج تبرّع متكرّر */}
+        <section id="recurring" className="max-w-2xl mx-auto mb-20">
+          <RecurringWaqfForm />
         </section>
 
         <section className="max-w-2xl mx-auto text-center bg-gradient-to-br from-gold/10 to-transparent border border-gold/40 rounded-3xl p-8 md:p-12">
