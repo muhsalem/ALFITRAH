@@ -293,6 +293,9 @@ function Index() {
         {/* CONTACT */}
         <ContactForm lang="ar" />
 
+        {/* اختبار الدخول القصير: أين أنت الآن؟ */}
+        <WhereAreYouQuiz />
+
         {/* Floating CTA */}
         <ConvertNow lang="ar" />
 
