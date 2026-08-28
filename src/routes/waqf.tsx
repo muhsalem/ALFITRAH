@@ -1,21 +1,60 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { RecurringWaqfForm } from "@/components/site/RecurringWaqfForm";
 import { Landmark, Infinity as InfinityIcon, ShieldCheck, Sprout, HandHeart, FileText } from "lucide-react";
 
 export const Route = createFileRoute("/waqf")({
   head: () => ({
     meta: [
       { title: "الوقف الرقميّ — صدقة جارية تعيش بعدك | البيّنة" },
-      { name: "description", content: "شارك في وقف «البيّنة» الرقميّ: منظومة دعوية عالميّة تُموّل الخوادم والترجمة والمحتوى — أجرٌ يستمرّ ما بقيت المنصّة." },
-      { property: "og:title", content: "الوقف الرقميّ للبيّنة" },
-      { property: "og:description", content: "صدقة جارية تدعم دعوة الإسلام في أكثر من ١٥ لغة." },
+      { name: "description", content: "شارك في وقف «البيّنة» الرقميّ: أهداف واضحة، آليّة صرف معلنة، وتحديثات دوريّة — مع نموذج تبرّع متكرّر شهريّ أو سنويّ." },
+      { property: "og:title", content: "الوقف الرقميّ للبيّنة — الأهداف وآليّة الصرف" },
+      { property: "og:description", content: "صدقة جارية شفّافة: أهداف التمويل، كيف يُصرف كلّ دولار، وتحديثات دوريّة معلنة." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/waqf" },
       { property: "og:locale", content: "ar_AR" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "الوقف الرقميّ للبيّنة" },
+      { name: "twitter:description", content: "أهداف التمويل، آليّة الصرف، والتحديثات — مع تبرّع متكرّر." },
     ],
     links: [
       { rel: "canonical", href: "/waqf" },
       { rel: "alternate", hrefLang: "ar", href: "/waqf" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "ما الفرق بين الوقف والصدقة الجارية في البيّنة؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "الوقف يُحبس أصله ويُنفَق من ريعه على تشغيل المنصّة، أمّا الصدقة الجارية فتُصرف مباشرةً على بندٍ مستمرّ الأثر كالترجمة أو هدايا المسلمين الجدد.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "كيف تُصرف التبرّعات وكيف أتحقّق من ذلك؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "تُصرف وفق نسب معلنة على التقنية والترجمة والهدايا والمراجعة الشرعيّة، وتُنشر الأرقام المتحقّقة في لوحة الشفافيّة الحيّة وتقارير شهريّة وسنويّة قابلة للتحميل.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "هل يمكنني إيقاف التبرّع المتكرّر؟",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "نعم، يمكن إيقاف الاشتراك في أيّ وقت دون رسوم، وتسجيل التعهّد لا يخصم أيّ مبلغ قبل تأكيدك.",
+              },
+            },
+          ],
+        }),
+      },
     ],
   }),
   component: WaqfPage,
