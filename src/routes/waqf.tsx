@@ -137,6 +137,72 @@ function WaqfPage() {
           </div>
         </section>
 
+        {/* الأهداف */}
+        <section className="max-w-5xl mx-auto mb-20">
+          <h2 className="text-2xl md:text-3xl font-bold text-primary text-center mb-3">أهداف الوقف المعلنة</h2>
+          <p className="text-center text-sm text-foreground/70 mb-10">
+            أهداف تشغيليّة سنويّة نُعلنها مسبقًا، ونُحدّث نسبة تحقّقها في لوحة الشفافيّة الحيّة.
+          </p>
+          <div className="grid md:grid-cols-3 gap-5">
+            {GOALS.map((g) => (
+              <div key={g.title} className="rounded-2xl border border-border/60 bg-card p-6">
+                <div className="text-sm font-semibold text-primary mb-2">{g.title}</div>
+                <div className="text-2xl font-display text-gold mb-3">{g.target}</div>
+                <p className="text-sm text-foreground/70 leading-relaxed">{g.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* آلية الصرف */}
+        <section className="max-w-5xl mx-auto mb-20">
+          <h2 className="text-2xl md:text-3xl font-bold text-primary text-center mb-10">آليّة الصرف</h2>
+          <div className="rounded-3xl border border-border/60 bg-card p-6 md:p-8 space-y-5">
+            {ALLOCATION.map((a) => (
+              <div key={a.label}>
+                <div className="flex items-center justify-between text-sm mb-1.5">
+                  <span className="text-primary font-semibold">{a.label}</span>
+                  <span className="text-gold font-display">{a.pct}%</span>
+                </div>
+                <div className="h-2 rounded-full bg-muted overflow-hidden">
+                  <div className="h-full bg-gold" style={{ width: `${a.pct}%` }} />
+                </div>
+                <p className="text-xs text-foreground/65 mt-1.5 leading-relaxed">{a.note}</p>
+              </div>
+            ))}
+            <p className="text-xs text-muted-foreground leading-relaxed pt-2 border-t border-border/60">
+              لا تُصرف أيّ مبالغ خارج هذه البنود إلّا بقرار معلن يُنشر في التقارير الدوريّة، وتُوثَّق كلّ دفعة
+              بإيصال يمكن تتبّعه عبر رقمه.
+            </p>
+          </div>
+        </section>
+
+        {/* حالات التحديث */}
+        <section className="max-w-5xl mx-auto mb-20">
+          <h2 className="text-2xl md:text-3xl font-bold text-primary text-center mb-10">حالات التحديث</h2>
+          <ol className="relative space-y-5">
+            {UPDATES.map((u) => (
+              <li key={u.state} className="rounded-2xl border border-border/60 bg-card p-5 flex gap-4">
+                <span className="w-2.5 h-2.5 mt-2 rounded-full bg-gold shrink-0" />
+                <div>
+                  <div className="text-primary font-semibold mb-1">{u.state}</div>
+                  <p className="text-sm text-foreground/70 leading-relaxed">{u.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="text-center mt-6 flex flex-wrap gap-4 justify-center text-sm">
+            <Link to="/transparency-board" className="text-gold hover:underline">لوحة الشفافيّة الحيّة</Link>
+            <Link to="/reports" className="text-gold hover:underline">التقارير الشهريّة والسنويّة</Link>
+            <Link to="/donation-status" className="text-gold hover:underline">تتبّع حالة تبرّعك</Link>
+          </div>
+        </section>
+
+        {/* نموذج تبرّع متكرّر */}
+        <section id="recurring" className="max-w-2xl mx-auto mb-20">
+          <RecurringWaqfForm />
+        </section>
+
         <section className="max-w-2xl mx-auto text-center bg-gradient-to-br from-gold/10 to-transparent border border-gold/40 rounded-3xl p-8 md:p-12">
           <h2 className="text-2xl md:text-3xl font-bold text-primary mb-4">
             شارك في الوقف الآن
