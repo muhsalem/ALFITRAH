@@ -1,3 +1,4 @@
+import { landingHeadLinks } from "@/lib/hreflang";
 import { createFileRoute } from "@tanstack/react-router";
 import heroBg from "@/assets/hero-bg.jpg";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -49,11 +50,7 @@ export const Route = createFileRoute("/en")({
       { name: "twitter:description", content: "A peaceful invitation to discover Islam." },
       { name: "twitter:image", content: heroBg },
     ],
-    links: [
-      { rel: "canonical", href: "/en" },
-      { rel: "alternate", hrefLang: "ar", href: "/" },
-      { rel: "alternate", hrefLang: "en", href: "/en" },
-    ],
+    links: landingHeadLinks("en"),
   }),
   component: EnglishPage,
 });
