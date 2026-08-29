@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { setLangPref, applyDocumentLang, isRtlLang } from "@/lib/lang-pref";
 import { LANGS, LANG_LIST, type LangContent } from "@/lib/translations";
 import { LocalizedQuranPlayer } from "@/components/site/LocalizedQuranPlayer";
 import heroBg from "@/assets/hero-bg.jpg";
@@ -8,9 +9,16 @@ export function LanguageLanding({ code }: { code: keyof typeof LANGS }) {
   const c: LangContent = LANGS[code];
   const [open, setOpen] = useState(false);
 
+  // Remember the visitor's language and keep <html lang/dir> in sync so
+  // headings, margins and alignment behave correctly (incl. ur / fa RTL).
+  useEffect(() => {
+    setLangPref(c.code);
+    applyDocumentLang(c.code);
+  }, [c.code]);
+
   return (
     <main
-      className="min-h-screen bg-background text-foreground"
+      className={`min-h-screen bg-background text-foreground ${isRtlLang(c.code) ? "font-arabic text-right" : ""}`}
       dir={c.dir}
       lang={c.code}
     >
@@ -39,7 +47,10 @@ export function LanguageLanding({ code }: { code: keyof typeof LANGS }) {
                   <Link
                     key={l.code}
                     to={l.to}
-                    onClick={() => setOpen(false)}
+                    onClick={() => {
+                      setLangPref(l.code);
+                      setOpen(false);
+                    }}
                     className="block px-4 py-2 text-sm hover:bg-accent hover:text-gold transition"
                   >
                     {l.name}

@@ -10,6 +10,7 @@ import {
 import { LANG_LIST } from "@/lib/translations";
 import { Logomark } from "@/components/site/Logomark";
 import { SiteSearch } from "@/components/site/SiteSearch";
+import { setLangPref, applyDocumentLang } from "@/lib/lang-pref";
 
 
 type Lang = "ar" | "en";
@@ -269,7 +270,10 @@ function LanguageMenu() {
             <Link
               key={l.code}
               to={l.to}
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setLangPref(l.code);
+                setOpen(false);
+              }}
               className="block px-4 py-2 text-sm hover:bg-accent hover:text-gold transition"
             >
               {l.name}
@@ -335,6 +339,11 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
     }
   }, [otherLang]);
 
+  useEffect(() => {
+    setLangPref(lang);
+    applyDocumentLang(lang);
+  }, [lang]);
+
   const inlineNav = groups
     .flatMap((g) => g.items)
     .filter((i) => PRIMARY_HREFS.has(i.href));
@@ -363,6 +372,7 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
 
           <a
             href={otherTo}
+            onClick={() => setLangPref(otherLang)}
             aria-label={`Switch to ${otherLang}`}
             className="text-xs font-display font-bold tracking-widest px-3 h-9 inline-flex items-center rounded-full border border-border/60 hover:border-gold/60 hover:text-gold transition"
           >
