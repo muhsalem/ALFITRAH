@@ -1,3 +1,4 @@
+import { topicAlternates, DEEP_HREFLANGS } from "@/lib/hreflang";
 import { createFileRoute } from "@tanstack/react-router";
 import { MythPage, type MythBlock } from "@/components/site/MythPage";
 
@@ -15,7 +16,10 @@ export const Route = createFileRoute("/science-quran")({
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/science-quran" },
     ],
-    links: [{ rel: "canonical", href: "/science-quran" }],
+    links: [
+      { rel: "canonical", href: "/science-quran" },
+      ...topicAlternates("science-quran", DEEP_HREFLANGS),
+    ],
     scripts: [
       {
         type: "application/ld+json",

@@ -19,7 +19,7 @@ export const Route = createFileRoute("/waqf")({
     ],
     links: [
       { rel: "canonical", href: "/waqf" },
-      { rel: "alternate", hrefLang: "ar", href: "/waqf" },
+      { rel: "alternate", hreflang: "ar", href: "/waqf" },
     ],
     scripts: [
       {

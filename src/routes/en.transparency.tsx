@@ -15,8 +15,8 @@ export const Route = createFileRoute("/en/transparency")({
     ],
     links: [
       { rel: "canonical", href: "/en/transparency" },
-      { rel: "alternate", hrefLang: "ar", href: "/transparency" },
-      { rel: "alternate", hrefLang: "en", href: "/en/transparency" },
+      { rel: "alternate", hreflang: "ar", href: "/transparency" },
+      { rel: "alternate", hreflang: "en", href: "/en/transparency" },
     ],
   }),
   component: TransparencyPage,

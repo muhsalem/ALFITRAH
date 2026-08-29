@@ -73,8 +73,8 @@ export const Route = createFileRoute("/old-testament-violence")({
     ],
     links: [
       { rel: "canonical", href: "/old-testament-violence" },
-      { rel: "alternate", hrefLang: "ar", href: "/old-testament-violence" },
-      { rel: "alternate", hrefLang: "en", href: "/en/old-testament-violence" },
+      { rel: "alternate", hreflang: "ar", href: "/old-testament-violence" },
+      { rel: "alternate", hreflang: "en", href: "/en/old-testament-violence" },
     ],
     scripts: [
       {

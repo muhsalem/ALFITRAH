@@ -17,8 +17,8 @@ export const Route = createFileRoute("/en/buddy-match")({
     ],
     links: [
       { rel: "canonical", href: "/en/buddy-match" },
-      { rel: "alternate", hrefLang: "ar", href: "/buddy-match" },
-      { rel: "alternate", hrefLang: "en", href: "/en/buddy-match" },
+      { rel: "alternate", hreflang: "ar", href: "/buddy-match" },
+      { rel: "alternate", hreflang: "en", href: "/en/buddy-match" },
     ],
   }),
   component: BuddyMatchPage,

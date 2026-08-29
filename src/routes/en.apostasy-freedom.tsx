@@ -56,8 +56,8 @@ export const Route = createFileRoute("/en/apostasy-freedom")({
     ],
     links: [
       { rel: "canonical", href: "/en/apostasy-freedom" },
-      { rel: "alternate", hrefLang: "ar", href: "/apostasy-freedom" },
-      { rel: "alternate", hrefLang: "en", href: "/en/apostasy-freedom" },
+      { rel: "alternate", hreflang: "ar", href: "/apostasy-freedom" },
+      { rel: "alternate", hreflang: "en", href: "/en/apostasy-freedom" },
     ],
   }),
   component: () => (

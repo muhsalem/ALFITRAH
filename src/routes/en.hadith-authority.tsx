@@ -56,8 +56,8 @@ export const Route = createFileRoute("/en/hadith-authority")({
     ],
     links: [
       { rel: "canonical", href: "/en/hadith-authority" },
-      { rel: "alternate", hrefLang: "ar", href: "/hadith-authority" },
-      { rel: "alternate", hrefLang: "en", href: "/en/hadith-authority" },
+      { rel: "alternate", hreflang: "ar", href: "/hadith-authority" },
+      { rel: "alternate", hreflang: "en", href: "/en/hadith-authority" },
     ],
   }),
   component: () => (

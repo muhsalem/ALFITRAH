@@ -1,3 +1,4 @@
+import { topicAlternates, DEEP_HREFLANGS } from "@/lib/hreflang";
 import { createFileRoute } from "@tanstack/react-router";
 import { MythPage } from "@/components/site/MythPage";
 import { getDeepContent } from "@/lib/deep-content";
@@ -16,9 +17,7 @@ export const Route = createFileRoute("/ru/atheism-response")({
     ],
     links: [
       { rel: "canonical", href: "/ru/atheism-response" },
-      { rel: "alternate", hrefLang: "ar", href: "/atheism-response" },
-      { rel: "alternate", hrefLang: "en", href: "/en/atheism-response" },
-      { rel: "alternate", hrefLang: "ru", href: "/ru/atheism-response" },
+      ...topicAlternates("atheism-response", DEEP_HREFLANGS),
     ],
   }),
   component: () => (

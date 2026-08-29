@@ -123,8 +123,23 @@
   [dir="rtl"] body, .font-arabic { font-family: var(--font-arabic); }
   .font-display { font-family: var(--font-display); letter-spacing: 0.02em; }
 
+  /* Unified RTL handling (ar, ur, fa): headings, lists, margins and
+     alignment mirror correctly on every page. */
+  [dir="rtl"] { text-align: right; }
+  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3,
+  [dir="rtl"] h4, [dir="rtl"] p, [dir="rtl"] li { text-align: inherit; }
+  [dir="rtl"] ul, [dir="rtl"] ol { padding-inline-start: 1.25rem; padding-inline-end: 0; }
+  [dir="rtl"] .text-left { text-align: right; }
+  [dir="rtl"] .text-right { text-align: right; }
+  [dir="rtl"] blockquote { border-inline-start-width: 3px; border-inline-end-width: 0; }
+  [dir="rtl"] svg.lucide-arrow-left,
+  [dir="rtl"] svg.lucide-arrow-right,
+  [dir="rtl"] svg.lucide-chevron-left,
+  [dir="rtl"] svg.lucide-chevron-right { transform: scaleX(-1); }
+
   ::selection { background: var(--gold); color: var(--gold-foreground); }
 }
+
 
 @utility text-balance { text-wrap: balance; }
 

@@ -74,8 +74,8 @@ export const Route = createFileRoute("/buddhism-islam")({
     ],
     links: [
       { rel: "canonical", href: "/buddhism-islam" },
-      { rel: "alternate", hrefLang: "ar", href: "/buddhism-islam" },
-      { rel: "alternate", hrefLang: "en", href: "/en/buddhism-islam" },
+      { rel: "alternate", hreflang: "ar", href: "/buddhism-islam" },
+      { rel: "alternate", hreflang: "en", href: "/en/buddhism-islam" },
     ],
     scripts: [
       {

@@ -106,6 +106,15 @@ import { Route as AgnosticRouteImport } from './routes/agnostic'
 import { Route as AdvisoryBoardRouteImport } from './routes/advisory-board'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ZhIndexRouteImport } from './routes/zh.index'
+import { Route as RuIndexRouteImport } from './routes/ru.index'
+import { Route as PtIndexRouteImport } from './routes/pt.index'
+import { Route as JaIndexRouteImport } from './routes/ja.index'
+import { Route as HiIndexRouteImport } from './routes/hi.index'
+import { Route as FrIndexRouteImport } from './routes/fr.index'
+import { Route as EsIndexRouteImport } from './routes/es.index'
+import { Route as EnIndexRouteImport } from './routes/en.index'
+import { Route as DeIndexRouteImport } from './routes/de.index'
 import { Route as ZhWomenInIslamRouteImport } from './routes/zh.women-in-islam'
 import { Route as ZhScienceQuranRouteImport } from './routes/zh.science-quran'
 import { Route as ZhJihadRouteImport } from './routes/zh.jihad'
@@ -658,6 +667,51 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ZhIndexRoute = ZhIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ZhRoute,
+} as any)
+const RuIndexRoute = RuIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => RuRoute,
+} as any)
+const PtIndexRoute = PtIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PtRoute,
+} as any)
+const JaIndexRoute = JaIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => JaRoute,
+} as any)
+const HiIndexRoute = HiIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => HiRoute,
+} as any)
+const FrIndexRoute = FrIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => FrRoute,
+} as any)
+const EsIndexRoute = EsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => EsRoute,
+} as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => EnRoute,
+} as any)
+const DeIndexRoute = DeIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DeRoute,
+} as any)
 const ZhWomenInIslamRoute = ZhWomenInIslamRouteImport.update({
   id: '/women-in-islam',
   path: '/women-in-islam',
@@ -1150,6 +1204,15 @@ export interface FileRoutesByFullPath {
   '/zh/jihad': typeof ZhJihadRoute
   '/zh/science-quran': typeof ZhScienceQuranRoute
   '/zh/women-in-islam': typeof ZhWomenInIslamRoute
+  '/de/': typeof DeIndexRoute
+  '/en/': typeof EnIndexRoute
+  '/es/': typeof EsIndexRoute
+  '/fr/': typeof FrIndexRoute
+  '/hi/': typeof HiIndexRoute
+  '/ja/': typeof JaIndexRoute
+  '/pt/': typeof PtIndexRoute
+  '/ru/': typeof RuIndexRoute
+  '/zh/': typeof ZhIndexRoute
   '/api/public/payment-webhook': typeof ApiPublicPaymentWebhookRoute
   '/gift/manage/$token': typeof GiftManageTokenRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
@@ -1170,12 +1233,9 @@ export interface FileRoutesByTo {
   '/buddy-match': typeof BuddyMatchRoute
   '/contact': typeof ContactRoute
   '/corrections': typeof CorrectionsRoute
-  '/de': typeof DeRouteWithChildren
   '/donate': typeof DonateRoute
   '/donation-status': typeof DonationStatusRoute
   '/el': typeof ElRoute
-  '/en': typeof EnRouteWithChildren
-  '/es': typeof EsRouteWithChildren
   '/explore': typeof ExploreRoute
   '/fa': typeof FaRoute
   '/faq-non-muslims': typeof FaqNonMuslimsRoute
@@ -1183,19 +1243,16 @@ export interface FileRoutesByTo {
   '/favorites': typeof FavoritesRoute
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
-  '/fr': typeof FrRouteWithChildren
   '/gift-send': typeof GiftSendRoute
   '/glossary': typeof GlossaryRouteWithChildren
   '/guidance-session': typeof GuidanceSessionRoute
   '/hadith-authority': typeof HadithAuthorityRoute
   '/hereafter': typeof HereafterRoute
-  '/hi': typeof HiRouteWithChildren
   '/hinduism-islam': typeof HinduismIslamRoute
   '/id': typeof IdRoute
   '/impact': typeof ImpactRoute
   '/islam-10': typeof Islam10Route
   '/it': typeof ItRoute
-  '/ja': typeof JaRouteWithChildren
   '/jihad': typeof JihadRoute
   '/journey': typeof JourneyRoute
   '/judaism-islam': typeof JudaismIslamRoute
@@ -1211,7 +1268,6 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/privacy-settings': typeof PrivacySettingsRoute
   '/privacy-tracking': typeof PrivacyTrackingRoute
-  '/pt': typeof PtRouteWithChildren
   '/qadar': typeof QadarRoute
   '/questions': typeof QuestionsRoute
   '/quran-first-time': typeof QuranFirstTimeRoute
@@ -1220,7 +1276,6 @@ export interface FileRoutesByTo {
   '/resources': typeof ResourcesRoute
   '/return-to-allah': typeof ReturnToAllahRoute
   '/robots.txt': typeof RobotsDottxtRoute
-  '/ru': typeof RuRouteWithChildren
   '/safeguarding': typeof SafeguardingRoute
   '/sahabah': typeof SahabahRoute
   '/science-quran': typeof ScienceQuranRoute
@@ -1251,7 +1306,6 @@ export interface FileRoutesByTo {
   '/women': typeof WomenRoute
   '/women-in-islam': typeof WomenInIslamRoute
   '/zakat': typeof ZakatRoute
-  '/zh': typeof ZhRouteWithChildren
   '/admin/ab-stats': typeof AdminAbStatsRoute
   '/admin/content-review': typeof AdminContentReviewRoute
   '/admin/experiments': typeof AdminExperimentsRoute
@@ -1315,6 +1369,15 @@ export interface FileRoutesByTo {
   '/zh/jihad': typeof ZhJihadRoute
   '/zh/science-quran': typeof ZhScienceQuranRoute
   '/zh/women-in-islam': typeof ZhWomenInIslamRoute
+  '/de': typeof DeIndexRoute
+  '/en': typeof EnIndexRoute
+  '/es': typeof EsIndexRoute
+  '/fr': typeof FrIndexRoute
+  '/hi': typeof HiIndexRoute
+  '/ja': typeof JaIndexRoute
+  '/pt': typeof PtIndexRoute
+  '/ru': typeof RuIndexRoute
+  '/zh': typeof ZhIndexRoute
   '/api/public/payment-webhook': typeof ApiPublicPaymentWebhookRoute
   '/gift/manage/$token': typeof GiftManageTokenRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
@@ -1481,6 +1544,15 @@ export interface FileRoutesById {
   '/zh/jihad': typeof ZhJihadRoute
   '/zh/science-quran': typeof ZhScienceQuranRoute
   '/zh/women-in-islam': typeof ZhWomenInIslamRoute
+  '/de/': typeof DeIndexRoute
+  '/en/': typeof EnIndexRoute
+  '/es/': typeof EsIndexRoute
+  '/fr/': typeof FrIndexRoute
+  '/hi/': typeof HiIndexRoute
+  '/ja/': typeof JaIndexRoute
+  '/pt/': typeof PtIndexRoute
+  '/ru/': typeof RuIndexRoute
+  '/zh/': typeof ZhIndexRoute
   '/api/public/payment-webhook': typeof ApiPublicPaymentWebhookRoute
   '/gift/manage/$token': typeof GiftManageTokenRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
@@ -1648,6 +1720,15 @@ export interface FileRouteTypes {
     | '/zh/jihad'
     | '/zh/science-quran'
     | '/zh/women-in-islam'
+    | '/de/'
+    | '/en/'
+    | '/es/'
+    | '/fr/'
+    | '/hi/'
+    | '/ja/'
+    | '/pt/'
+    | '/ru/'
+    | '/zh/'
     | '/api/public/payment-webhook'
     | '/gift/manage/$token'
     | '/new-muslim/day/$day'
@@ -1668,12 +1749,9 @@ export interface FileRouteTypes {
     | '/buddy-match'
     | '/contact'
     | '/corrections'
-    | '/de'
     | '/donate'
     | '/donation-status'
     | '/el'
-    | '/en'
-    | '/es'
     | '/explore'
     | '/fa'
     | '/faq-non-muslims'
@@ -1681,19 +1759,16 @@ export interface FileRouteTypes {
     | '/favorites'
     | '/for-atheists'
     | '/for-christians'
-    | '/fr'
     | '/gift-send'
     | '/glossary'
     | '/guidance-session'
     | '/hadith-authority'
     | '/hereafter'
-    | '/hi'
     | '/hinduism-islam'
     | '/id'
     | '/impact'
     | '/islam-10'
     | '/it'
-    | '/ja'
     | '/jihad'
     | '/journey'
     | '/judaism-islam'
@@ -1709,7 +1784,6 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/privacy-settings'
     | '/privacy-tracking'
-    | '/pt'
     | '/qadar'
     | '/questions'
     | '/quran-first-time'
@@ -1718,7 +1792,6 @@ export interface FileRouteTypes {
     | '/resources'
     | '/return-to-allah'
     | '/robots.txt'
-    | '/ru'
     | '/safeguarding'
     | '/sahabah'
     | '/science-quran'
@@ -1749,7 +1822,6 @@ export interface FileRouteTypes {
     | '/women'
     | '/women-in-islam'
     | '/zakat'
-    | '/zh'
     | '/admin/ab-stats'
     | '/admin/content-review'
     | '/admin/experiments'
@@ -1813,6 +1885,15 @@ export interface FileRouteTypes {
     | '/zh/jihad'
     | '/zh/science-quran'
     | '/zh/women-in-islam'
+    | '/de'
+    | '/en'
+    | '/es'
+    | '/fr'
+    | '/hi'
+    | '/ja'
+    | '/pt'
+    | '/ru'
+    | '/zh'
     | '/api/public/payment-webhook'
     | '/gift/manage/$token'
     | '/new-muslim/day/$day'
@@ -1978,6 +2059,15 @@ export interface FileRouteTypes {
     | '/zh/jihad'
     | '/zh/science-quran'
     | '/zh/women-in-islam'
+    | '/de/'
+    | '/en/'
+    | '/es/'
+    | '/fr/'
+    | '/hi/'
+    | '/ja/'
+    | '/pt/'
+    | '/ru/'
+    | '/zh/'
     | '/api/public/payment-webhook'
     | '/gift/manage/$token'
     | '/new-muslim/day/$day'
@@ -2777,6 +2867,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/zh/': {
+      id: '/zh/'
+      path: '/'
+      fullPath: '/zh/'
+      preLoaderRoute: typeof ZhIndexRouteImport
+      parentRoute: typeof ZhRoute
+    }
+    '/ru/': {
+      id: '/ru/'
+      path: '/'
+      fullPath: '/ru/'
+      preLoaderRoute: typeof RuIndexRouteImport
+      parentRoute: typeof RuRoute
+    }
+    '/pt/': {
+      id: '/pt/'
+      path: '/'
+      fullPath: '/pt/'
+      preLoaderRoute: typeof PtIndexRouteImport
+      parentRoute: typeof PtRoute
+    }
+    '/ja/': {
+      id: '/ja/'
+      path: '/'
+      fullPath: '/ja/'
+      preLoaderRoute: typeof JaIndexRouteImport
+      parentRoute: typeof JaRoute
+    }
+    '/hi/': {
+      id: '/hi/'
+      path: '/'
+      fullPath: '/hi/'
+      preLoaderRoute: typeof HiIndexRouteImport
+      parentRoute: typeof HiRoute
+    }
+    '/fr/': {
+      id: '/fr/'
+      path: '/'
+      fullPath: '/fr/'
+      preLoaderRoute: typeof FrIndexRouteImport
+      parentRoute: typeof FrRoute
+    }
+    '/es/': {
+      id: '/es/'
+      path: '/'
+      fullPath: '/es/'
+      preLoaderRoute: typeof EsIndexRouteImport
+      parentRoute: typeof EsRoute
+    }
+    '/en/': {
+      id: '/en/'
+      path: '/'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/de/': {
+      id: '/de/'
+      path: '/'
+      fullPath: '/de/'
+      preLoaderRoute: typeof DeIndexRouteImport
+      parentRoute: typeof DeRoute
+    }
     '/zh/women-in-islam': {
       id: '/zh/women-in-islam'
       path: '/women-in-islam'
@@ -3247,6 +3400,7 @@ interface DeRouteChildren {
   DeJihadRoute: typeof DeJihadRoute
   DeScienceQuranRoute: typeof DeScienceQuranRoute
   DeWomenInIslamRoute: typeof DeWomenInIslamRoute
+  DeIndexRoute: typeof DeIndexRoute
 }
 
 const DeRouteChildren: DeRouteChildren = {
@@ -3254,6 +3408,7 @@ const DeRouteChildren: DeRouteChildren = {
   DeJihadRoute: DeJihadRoute,
   DeScienceQuranRoute: DeScienceQuranRoute,
   DeWomenInIslamRoute: DeWomenInIslamRoute,
+  DeIndexRoute: DeIndexRoute,
 }
 
 const DeRouteWithChildren = DeRoute._addFileChildren(DeRouteChildren)
@@ -3278,6 +3433,7 @@ interface EnRouteChildren {
   EnTransparencyRoute: typeof EnTransparencyRoute
   EnWhyBayyinahRoute: typeof EnWhyBayyinahRoute
   EnWomenInIslamRoute: typeof EnWomenInIslamRoute
+  EnIndexRoute: typeof EnIndexRoute
 }
 
 const EnRouteChildren: EnRouteChildren = {
@@ -3300,6 +3456,7 @@ const EnRouteChildren: EnRouteChildren = {
   EnTransparencyRoute: EnTransparencyRoute,
   EnWhyBayyinahRoute: EnWhyBayyinahRoute,
   EnWomenInIslamRoute: EnWomenInIslamRoute,
+  EnIndexRoute: EnIndexRoute,
 }
 
 const EnRouteWithChildren = EnRoute._addFileChildren(EnRouteChildren)
@@ -3309,6 +3466,7 @@ interface EsRouteChildren {
   EsJihadRoute: typeof EsJihadRoute
   EsScienceQuranRoute: typeof EsScienceQuranRoute
   EsWomenInIslamRoute: typeof EsWomenInIslamRoute
+  EsIndexRoute: typeof EsIndexRoute
 }
 
 const EsRouteChildren: EsRouteChildren = {
@@ -3316,6 +3474,7 @@ const EsRouteChildren: EsRouteChildren = {
   EsJihadRoute: EsJihadRoute,
   EsScienceQuranRoute: EsScienceQuranRoute,
   EsWomenInIslamRoute: EsWomenInIslamRoute,
+  EsIndexRoute: EsIndexRoute,
 }
 
 const EsRouteWithChildren = EsRoute._addFileChildren(EsRouteChildren)
@@ -3325,6 +3484,7 @@ interface FrRouteChildren {
   FrJihadRoute: typeof FrJihadRoute
   FrScienceQuranRoute: typeof FrScienceQuranRoute
   FrWomenInIslamRoute: typeof FrWomenInIslamRoute
+  FrIndexRoute: typeof FrIndexRoute
 }
 
 const FrRouteChildren: FrRouteChildren = {
@@ -3332,6 +3492,7 @@ const FrRouteChildren: FrRouteChildren = {
   FrJihadRoute: FrJihadRoute,
   FrScienceQuranRoute: FrScienceQuranRoute,
   FrWomenInIslamRoute: FrWomenInIslamRoute,
+  FrIndexRoute: FrIndexRoute,
 }
 
 const FrRouteWithChildren = FrRoute._addFileChildren(FrRouteChildren)
@@ -3353,6 +3514,7 @@ interface HiRouteChildren {
   HiJihadRoute: typeof HiJihadRoute
   HiScienceQuranRoute: typeof HiScienceQuranRoute
   HiWomenInIslamRoute: typeof HiWomenInIslamRoute
+  HiIndexRoute: typeof HiIndexRoute
 }
 
 const HiRouteChildren: HiRouteChildren = {
@@ -3360,6 +3522,7 @@ const HiRouteChildren: HiRouteChildren = {
   HiJihadRoute: HiJihadRoute,
   HiScienceQuranRoute: HiScienceQuranRoute,
   HiWomenInIslamRoute: HiWomenInIslamRoute,
+  HiIndexRoute: HiIndexRoute,
 }
 
 const HiRouteWithChildren = HiRoute._addFileChildren(HiRouteChildren)
@@ -3369,6 +3532,7 @@ interface JaRouteChildren {
   JaJihadRoute: typeof JaJihadRoute
   JaScienceQuranRoute: typeof JaScienceQuranRoute
   JaWomenInIslamRoute: typeof JaWomenInIslamRoute
+  JaIndexRoute: typeof JaIndexRoute
 }
 
 const JaRouteChildren: JaRouteChildren = {
@@ -3376,6 +3540,7 @@ const JaRouteChildren: JaRouteChildren = {
   JaJihadRoute: JaJihadRoute,
   JaScienceQuranRoute: JaScienceQuranRoute,
   JaWomenInIslamRoute: JaWomenInIslamRoute,
+  JaIndexRoute: JaIndexRoute,
 }
 
 const JaRouteWithChildren = JaRoute._addFileChildren(JaRouteChildren)
@@ -3385,6 +3550,7 @@ interface PtRouteChildren {
   PtJihadRoute: typeof PtJihadRoute
   PtScienceQuranRoute: typeof PtScienceQuranRoute
   PtWomenInIslamRoute: typeof PtWomenInIslamRoute
+  PtIndexRoute: typeof PtIndexRoute
 }
 
 const PtRouteChildren: PtRouteChildren = {
@@ -3392,6 +3558,7 @@ const PtRouteChildren: PtRouteChildren = {
   PtJihadRoute: PtJihadRoute,
   PtScienceQuranRoute: PtScienceQuranRoute,
   PtWomenInIslamRoute: PtWomenInIslamRoute,
+  PtIndexRoute: PtIndexRoute,
 }
 
 const PtRouteWithChildren = PtRoute._addFileChildren(PtRouteChildren)
@@ -3412,6 +3579,7 @@ interface RuRouteChildren {
   RuJihadRoute: typeof RuJihadRoute
   RuScienceQuranRoute: typeof RuScienceQuranRoute
   RuWomenInIslamRoute: typeof RuWomenInIslamRoute
+  RuIndexRoute: typeof RuIndexRoute
 }
 
 const RuRouteChildren: RuRouteChildren = {
@@ -3419,6 +3587,7 @@ const RuRouteChildren: RuRouteChildren = {
   RuJihadRoute: RuJihadRoute,
   RuScienceQuranRoute: RuScienceQuranRoute,
   RuWomenInIslamRoute: RuWomenInIslamRoute,
+  RuIndexRoute: RuIndexRoute,
 }
 
 const RuRouteWithChildren = RuRoute._addFileChildren(RuRouteChildren)
@@ -3428,6 +3597,7 @@ interface ZhRouteChildren {
   ZhJihadRoute: typeof ZhJihadRoute
   ZhScienceQuranRoute: typeof ZhScienceQuranRoute
   ZhWomenInIslamRoute: typeof ZhWomenInIslamRoute
+  ZhIndexRoute: typeof ZhIndexRoute
 }
 
 const ZhRouteChildren: ZhRouteChildren = {
@@ -3435,6 +3605,7 @@ const ZhRouteChildren: ZhRouteChildren = {
   ZhJihadRoute: ZhJihadRoute,
   ZhScienceQuranRoute: ZhScienceQuranRoute,
   ZhWomenInIslamRoute: ZhWomenInIslamRoute,
+  ZhIndexRoute: ZhIndexRoute,
 }
 
 const ZhRouteWithChildren = ZhRoute._addFileChildren(ZhRouteChildren)
