@@ -1,3 +1,4 @@
+import { topicAlternates, DEEP_HREFLANGS } from "@/lib/hreflang";
 import { createFileRoute } from "@tanstack/react-router";
 import { MythPage } from "@/components/site/MythPage";
 import { getDeepContent } from "@/lib/deep-content";
@@ -16,9 +17,7 @@ export const Route = createFileRoute("/pt/jihad")({
     ],
     links: [
       { rel: "canonical", href: "/pt/jihad" },
-      { rel: "alternate", hrefLang: "ar", href: "/jihad" },
-      { rel: "alternate", hrefLang: "en", href: "/en/jihad" },
-      { rel: "alternate", hrefLang: "pt", href: "/pt/jihad" },
+      ...topicAlternates("jihad", DEEP_HREFLANGS),
     ],
   }),
   component: () => (

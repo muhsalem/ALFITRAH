@@ -1,3 +1,4 @@
+import { topicAlternates, DEEP_HREFLANGS } from "@/lib/hreflang";
 import { createFileRoute } from "@tanstack/react-router";
 import { MythPage, type MythBlock } from "@/components/site/MythPage";
 
@@ -52,8 +53,7 @@ export const Route = createFileRoute("/en/jihad")({
     ],
     links: [
       { rel: "canonical", href: "/en/jihad" },
-      { rel: "alternate", hrefLang: "ar", href: "/jihad" },
-      { rel: "alternate", hrefLang: "en", href: "/en/jihad" },
+      ...topicAlternates("jihad", DEEP_HREFLANGS),
     ],
   }),
   component: () => (

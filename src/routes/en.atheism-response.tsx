@@ -1,3 +1,4 @@
+import { topicAlternates, DEEP_HREFLANGS } from "@/lib/hreflang";
 import { createFileRoute } from "@tanstack/react-router";
 import { MythPage, type MythBlock } from "@/components/site/MythPage";
 
@@ -73,8 +74,7 @@ export const Route = createFileRoute("/en/atheism-response")({
     ],
     links: [
       { rel: "canonical", href: "/en/atheism-response" },
-      { rel: "alternate", hrefLang: "ar", href: "/atheism-response" },
-      { rel: "alternate", hrefLang: "en", href: "/en/atheism-response" },
+      ...topicAlternates("atheism-response", DEEP_HREFLANGS),
     ],
     scripts: [{
       type: "application/ld+json",
