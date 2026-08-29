@@ -15,11 +15,12 @@ export type SiteLang = (typeof SITE_LANGS)[number];
  * x-default — which is exactly what sitemap.xml emits, so no conflicts.
  */
 export function landingAlternates() {
-  const links = SITE_LANGS.map((l) => ({
-    rel: "alternate",
-    hrefLang: l,
-    href: langPath(l),
-  }));
+  const links: { rel: string; hrefLang: string; href: string }[] =
+    SITE_LANGS.map((l) => ({
+      rel: "alternate",
+      hrefLang: l as string,
+      href: langPath(l),
+    }));
   links.push({ rel: "alternate", hrefLang: "x-default", href: "/" });
   return links;
 }
@@ -32,7 +33,7 @@ export function landingHeadLinks(code: SiteLang) {
 /** hreflang cluster for a deep topic translated into `langs`. */
 export function topicAlternates(slug: string, langs: readonly string[]) {
   const href = (l: string) => (l === "ar" ? `/${slug}` : `/${l}/${slug}`);
-  const links = langs.map((l) => ({
+  const links: { rel: string; hrefLang: string; href: string }[] = langs.map((l) => ({
     rel: "alternate",
     hrefLang: l,
     href: href(l),
