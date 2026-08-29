@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LanguageLanding } from "@/components/site/LanguageLanding";
 import { LANGS } from "@/lib/translations";
+import { landingHeadLinks } from "@/lib/hreflang";
 
 export const Route = createFileRoute("/ru")({
   head: () => {
@@ -11,13 +12,12 @@ export const Route = createFileRoute("/ru")({
         { name: "description", content: c.subtitle },
         { property: "og:title", content: `Al-Bayyinah — ${c.allahH}` },
         { property: "og:description", content: c.subtitle },
+        { property: "og:type", content: "website" },
         { property: "og:url", content: "/ru" },
         { property: "og:locale", content: "ru" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
-      links: [
-        { rel: "canonical", href: "/ru" },
-        { rel: "alternate", hrefLang: "ru", href: "/ru" },
-      ],
+      links: landingHeadLinks("ru"),
     };
   },
   component: () => <LanguageLanding code="ru" />,
