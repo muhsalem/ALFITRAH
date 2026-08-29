@@ -41,3 +41,8 @@ export function topicAlternates(slug: string, langs: readonly string[]) {
   links.push({ rel: "alternate", hrefLang: "x-default", href: href("ar") });
   return links;
 }
+
+/** Languages the deep topic pages are translated into. */
+export const DEEP_HREFLANGS = [
+  "ar", "en", "es", "fr", "de", "pt", "ru", "hi", "zh", "ja",
+] as const;
