@@ -141,8 +141,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // Derive language + direction from the URL so SSR output is already correct
+  // for crawlers (client-side sync happens in SiteHeader / LanguageLanding).
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const seg = pathname.split("/")[1] ?? "";
+  const lang = SITE_LANGS.includes(seg as never) ? seg : "ar";
+  const dir = isRtlLang(lang) ? "rtl" : "ltr";
+
   return (
-    <html lang="ar" dir="rtl">
+    <html lang={lang} dir={dir} suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -153,6 +160,7 @@ function RootShell({ children }: { children: ReactNode }) {
     </html>
   );
 }
+
 
 
 function RootComponent() {
