@@ -46,8 +46,8 @@ export const Route = createFileRoute("/en/sharia-myths")({
     ],
     links: [
       { rel: "canonical", href: "/en/sharia-myths" },
-      { rel: "alternate", hrefLang: "ar", href: "/sharia-myths" },
-      { rel: "alternate", hrefLang: "en", href: "/en/sharia-myths" },
+      { rel: "alternate", hreflang: "ar", href: "/sharia-myths" },
+      { rel: "alternate", hreflang: "en", href: "/en/sharia-myths" },
     ],
   }),
   component: () => (

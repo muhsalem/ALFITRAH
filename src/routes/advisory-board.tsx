@@ -14,8 +14,8 @@ export const Route = createFileRoute("/advisory-board")({
     ],
     links: [
       { rel: "canonical", href: "/advisory-board" },
-      { rel: "alternate", hrefLang: "ar", href: "/advisory-board" },
-      { rel: "alternate", hrefLang: "en", href: "/en/advisory-board" },
+      { rel: "alternate", hreflang: "ar", href: "/advisory-board" },
+      { rel: "alternate", hreflang: "en", href: "/en/advisory-board" },
     ],
   }),
   component: AdvisoryBoardPage,

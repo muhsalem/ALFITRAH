@@ -47,8 +47,8 @@ export const Route = createFileRoute("/en/slavery-islam")({
     ],
     links: [
       { rel: "canonical", href: "/en/slavery-islam" },
-      { rel: "alternate", hrefLang: "ar", href: "/slavery-islam" },
-      { rel: "alternate", hrefLang: "en", href: "/en/slavery-islam" },
+      { rel: "alternate", hreflang: "ar", href: "/slavery-islam" },
+      { rel: "alternate", hreflang: "en", href: "/en/slavery-islam" },
     ],
   }),
   component: () => (

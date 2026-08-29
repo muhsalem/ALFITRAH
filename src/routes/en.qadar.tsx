@@ -52,8 +52,8 @@ export const Route = createFileRoute("/en/qadar")({
     ],
     links: [
       { rel: "canonical", href: "/en/qadar" },
-      { rel: "alternate", hrefLang: "ar", href: "/qadar" },
-      { rel: "alternate", hrefLang: "en", href: "/en/qadar" },
+      { rel: "alternate", hreflang: "ar", href: "/qadar" },
+      { rel: "alternate", hreflang: "en", href: "/en/qadar" },
     ],
   }),
   component: () => (

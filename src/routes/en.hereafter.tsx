@@ -64,8 +64,8 @@ export const Route = createFileRoute("/en/hereafter")({
     ],
     links: [
       { rel: "canonical", href: "/en/hereafter" },
-      { rel: "alternate", hrefLang: "ar", href: "/hereafter" },
-      { rel: "alternate", hrefLang: "en", href: "/en/hereafter" },
+      { rel: "alternate", hreflang: "ar", href: "/hereafter" },
+      { rel: "alternate", hreflang: "en", href: "/en/hereafter" },
     ],
   }),
   component: () => (

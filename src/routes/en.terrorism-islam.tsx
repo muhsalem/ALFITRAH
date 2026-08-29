@@ -62,8 +62,8 @@ export const Route = createFileRoute("/en/terrorism-islam")({
     ],
     links: [
       { rel: "canonical", href: "/en/terrorism-islam" },
-      { rel: "alternate", hrefLang: "ar", href: "/terrorism-islam" },
-      { rel: "alternate", hrefLang: "en", href: "/en/terrorism-islam" },
+      { rel: "alternate", hreflang: "ar", href: "/terrorism-islam" },
+      { rel: "alternate", hreflang: "en", href: "/en/terrorism-islam" },
     ],
     scripts: [{
       type: "application/ld+json",

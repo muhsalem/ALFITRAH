@@ -71,8 +71,8 @@ export const Route = createFileRoute("/judaism-islam")({
     ],
     links: [
       { rel: "canonical", href: "/judaism-islam" },
-      { rel: "alternate", hrefLang: "ar", href: "/judaism-islam" },
-      { rel: "alternate", hrefLang: "en", href: "/en/judaism-islam" },
+      { rel: "alternate", hreflang: "ar", href: "/judaism-islam" },
+      { rel: "alternate", hreflang: "en", href: "/en/judaism-islam" },
     ],
     scripts: [
       {
