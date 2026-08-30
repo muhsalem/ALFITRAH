@@ -15,7 +15,6 @@ import { MomentOfTruth } from "@/components/site/MomentOfTruth";
 import { InteractiveStory } from "@/components/site/InteractiveStory";
 import { SensitiveTopics } from "@/components/site/SensitiveTopics";
 import { JourneyHub } from "@/components/site/JourneyHub";
-import { Logomark } from "@/components/site/Logomark";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import {
   PersonaProvider,
