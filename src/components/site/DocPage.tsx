@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { TrustBar } from "@/components/site/TrustBar";
 
 export type DocSection = {
@@ -70,6 +71,7 @@ export function DocPage({
 
         <TrustBar path={path} lang={lang} />
       </main>
+      <SiteFooter lang={lang} />
     </div>
   );
 }
