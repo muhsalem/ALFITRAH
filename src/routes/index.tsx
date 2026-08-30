@@ -15,7 +15,7 @@ import { MomentOfTruth } from "@/components/site/MomentOfTruth";
 import { InteractiveStory } from "@/components/site/InteractiveStory";
 import { SensitiveTopics } from "@/components/site/SensitiveTopics";
 import { JourneyHub } from "@/components/site/JourneyHub";
-import { Logomark } from "@/components/site/Logomark";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import {
   PersonaProvider,
   PersonaOnly,
@@ -305,38 +305,7 @@ function Index() {
         <DawahChat lang="ar" />
 
         {/* FOOTER */}
-        <footer className="bg-background border-t border-border/50 py-14 px-6">
-          <div className="max-w-6xl mx-auto text-center">
-            <div className="flex items-center justify-center gap-3 mb-6">
-              <Logomark className="w-10 h-10" />
-              <span className="font-display text-lg font-semibold text-primary tracking-widest">AL-BAYYINAH</span>
-            </div>
-            <p className="font-arabic text-foreground/85 max-w-2xl mx-auto leading-loose mb-4 text-balance">
-              هذا الموقعُ صُنِعَ بحبٍّ ورعايةٍ واهتمام — رجاءَ أن يكون سببًا في هداية قلبٍ، ورحمةً وشفقةً بالعالمين.
-              <br />
-              لا أبتغي به أجرًا ولا شكرًا ولا ثناءً من أحد، وأرجو أن يبقى من بعد موتي صدقةً جارية وسببًا للهداية.
-            </p>
-            <p className="text-xs text-muted-foreground tracking-wider" dir="ltr">
-              Made with love, mercy, and the sincere hope it guides one heart · Sadaqah Jāriyah · Free to share
-            </p>
-            <nav className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs">
-              <Link to="/explore" className="text-muted-foreground hover:text-gold transition font-arabic">استكشِف</Link>
-              <span className="text-border">•</span>
-              <Link to="/why-bayyinah" className="text-muted-foreground hover:text-gold transition font-arabic">لماذا البيّنة؟</Link>
-              <span className="text-border">•</span>
-
-              <Link to="/questions" className="text-muted-foreground hover:text-gold transition font-arabic">أسئلة</Link>
-              <span className="text-border">•</span>
-              <Link to="/new-muslim-hub" className="text-muted-foreground hover:text-gold transition font-arabic">مسلم جديد</Link>
-              <span className="text-border">•</span>
-              <Link to="/privacy" className="text-muted-foreground hover:text-gold transition">سياسة الخصوصية</Link>
-              <span className="text-border">•</span>
-              <Link to="/terms" className="text-muted-foreground hover:text-gold transition">شروط الاستخدام</Link>
-              <span className="text-border">•</span>
-              <Link to="/en" className="text-muted-foreground hover:text-gold transition">English</Link>
-            </nav>
-          </div>
-        </footer>
+        <SiteFooter lang="ar" />
       </main>
     </PersonaProvider>
   );

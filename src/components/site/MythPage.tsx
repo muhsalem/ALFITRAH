@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { useRouterState } from "@tanstack/react-router";
 import { TrustBar } from "./TrustBar";
 import { CitationRow, type CitationProps } from "@/components/site/Citation";
@@ -133,6 +134,7 @@ export function MythPage({
           <TrustBar path={pathname} lang={lang === "ar" ? "ar" : "en"} />
         </section>
       </main>
+      <SiteFooter lang={lang === "ar" ? "ar" : "en"} />
     </div>
   );
 }
