@@ -14,6 +14,7 @@ export const SITE_INDEX: SiteEntry[] = [
   { href: "/journey", title: "مسار القراءة الموجَّه", desc: "٤ مسارات متدرّجة مع حفظ التقدّم.", keywords: "journey مسار قراءة تقدم", group: "ابدأ من هنا" },
   { href: "/ask", title: "أسئلة دعويّة موجّهة", desc: "نموذج قصير يعطيك خطّة شخصيّة.", keywords: "ask quiz اسئلة استبيان", group: "ابدأ من هنا" },
   { href: "/seeking-meaning", title: "أبحث عن معنى", desc: "أسئلة المعنى والفراغ والخوف من الموت.", keywords: "meaning معنى فراغ سكينة قلق موت purpose", group: "ابدأ من هنا" },
+  { href: "/where-are-you", title: "أين أنت الآن؟", desc: "اختر حالتك وسنوجّهك إلى المسار المناسب.", keywords: "أين أنت الآن مسار بداية where are you", group: "ابدأ من هنا" },
   { href: "/islam-10", title: "الإسلام في ١٠ دقائق", desc: "جولة تفاعليّة سريعة تشرح الإسلام من الصفر.", keywords: "islam 10 عشر دقائق تعريف سريع قصة", group: "ابدأ من هنا" },
   { href: "/return-to-allah", title: "عودة إلى الله", desc: "طريق التوبة بلا لوم — خطوات أولى ورحمة واسعة.", keywords: "return توبة عودة رجوع ذنوب مغفرة", group: "ابدأ من هنا" },
   { href: "/steadfast", title: "برنامج «أثبت»", desc: "١٢ محورًا للثبات بعد الإسلام مع متابعة تقدّمك.", keywords: "steadfast ثبات استقامة متابعة برنامج", group: "بعد الشهادة" },

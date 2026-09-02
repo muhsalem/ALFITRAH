@@ -7,7 +7,6 @@ import {
   SheetTrigger,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { LANG_LIST } from "@/lib/translations";
 import { Logomark } from "@/components/site/Logomark";
 import { SiteSearch } from "@/components/site/SiteSearch";
 import { setLangPref, applyDocumentLang } from "@/lib/lang-pref";
@@ -41,8 +40,13 @@ function ThemeToggle() {
   );
 }
 
-function LanguageMenu() {
+// The site interface is offered in Arabic and English only.
+function LanguageMenu({ current }: { current: Lang }) {
   const [open, setOpen] = useState(false);
+  const options: { code: Lang; name: string; to: string }[] = [
+    { code: "ar", name: "العربية", to: "/" },
+    { code: "en", name: "English", to: "/en" },
+  ];
   return (
     <div className="relative">
       <button
@@ -53,25 +57,28 @@ function LanguageMenu() {
         <Globe className="w-4 h-4" />
       </button>
       {open && (
-        <div className="absolute end-0 mt-2 w-52 max-h-[70vh] overflow-auto rounded-xl border border-border/60 bg-background/95 backdrop-blur-xl shadow-elegant py-2 z-50">
-          {LANG_LIST.map((l) => (
-            <Link
+        <div className="absolute end-0 mt-2 w-44 rounded-xl border border-border/60 bg-background/95 backdrop-blur-xl shadow-elegant py-2 z-50">
+          {options.map((l) => (
+            <a
               key={l.code}
-              to={l.to}
+              href={l.to}
               onClick={() => {
                 setLangPref(l.code);
                 setOpen(false);
               }}
-              className="block px-4 py-2 text-sm hover:bg-accent hover:text-gold transition"
+              className={`block px-4 py-2 text-sm hover:bg-accent hover:text-gold transition ${
+                l.code === current ? "text-gold" : ""
+              }`}
             >
               {l.name}
-            </Link>
+            </a>
           ))}
         </div>
       )}
     </div>
   );
 }
+
 
 // Map an AR path to its EN counterpart (and vice versa) so the toggle stays on the same page.
 const BILINGUAL_ROUTES = [
@@ -154,7 +161,7 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
 
         <div className="flex items-center gap-2 shrink-0">
           <SiteSearch lang={lang} />
-          <LanguageMenu />
+          <LanguageMenu current={lang} />
 
           <a
             href={otherTo}

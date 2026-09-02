@@ -108,6 +108,15 @@ const AR_ROUTES = [
   "/quran-first-time",
   "/stories",
   "/map",
+  "/where-are-you",
+  "/en/where-are-you",
+  "/en/islam-10",
+  "/en/return-to-allah",
+  "/en/steadfast",
+  "/fr/where-are-you",
+  "/fr/islam-10",
+  "/fr/return-to-allah",
+  "/fr/steadfast",
 ] as const;
 
 function langHref(origin: string, lang: Lang, path: string) {
