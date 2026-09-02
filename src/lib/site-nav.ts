@@ -16,6 +16,7 @@ export const NAV_GROUPS: Record<NavLang, NavGroup[]> = {
       title: "ابدأ من هنا",
       items: [
         { href: "/explore", label: "استكشِف", desc: "جولة هادئة في الإسلام بلا ضغط." },
+        { href: "/where-are-you", label: "أين أنت الآن؟", desc: "اختر حالتك ونوجّهك فورًا." },
         { href: "/islam-10", label: "الإسلام في ١٠ دقائق", desc: "تعريف سريع ومبسّط." },
         { href: "/learning-path", label: "مسار تعلّم تفاعليّ", desc: "خطوات مرتّبة حسب حالتك." },
         { href: "/journey", label: "المسار الموجَّه", desc: "٤ مسارات مع حفظ التقدّم." },
