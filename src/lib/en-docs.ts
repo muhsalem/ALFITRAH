@@ -311,3 +311,28 @@ export const EN_DOCS: Record<string, EnDoc> = {
     ],
   },
 };
+
+/** Head metadata (meta + canonical + hreflang pair) for an English doc route. */
+export function enDocHead(slug: string) {
+  const d = EN_DOCS[slug];
+  return {
+    meta: [
+      { title: d.metaTitle },
+      { name: "description", content: d.metaDescription },
+      { property: "og:title", content: d.metaTitle },
+      { property: "og:description", content: d.metaDescription },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: `/en/${slug}` },
+      { property: "og:locale", content: "en_US" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: d.metaTitle },
+      { name: "twitter:description", content: d.metaDescription },
+    ],
+    links: [
+      { rel: "canonical", href: `/en/${slug}` },
+      { rel: "alternate", hreflang: "en", href: `/en/${slug}` },
+      { rel: "alternate", hreflang: "ar", href: `/${slug}` },
+      { rel: "alternate", hreflang: "x-default", href: `/${slug}` },
+    ],
+  };
+}
