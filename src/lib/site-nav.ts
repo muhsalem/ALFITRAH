@@ -148,8 +148,12 @@ export const NAV_GROUPS: Record<NavLang, NavGroup[]> = {
       title: "Start here",
       items: [
         { href: "/explore", label: "Explore", desc: "A calm tour of Islam." },
+        { href: "/en/where-are-you", label: "Where are you now?" },
+        { href: "/en/islam-10", label: "Islam in 10 minutes" },
+        { href: "/en/quran-first-time", label: "Qur'an for the first time" },
         { href: "/learning-path", label: "Learning Path" },
-        { href: "/questions", label: "Questions & Doubts" },
+        { href: "/en/faq-non-muslims", label: "FAQ for non-Muslims" },
+        { href: "/en/objections", label: "Objections index" },
         { href: "/new-muslim-hub", label: "New Muslim Hub" },
         { href: "/#shahada", label: "Shahada" },
         { href: "/journey", label: "Journey" },
@@ -173,6 +177,7 @@ export const NAV_GROUPS: Record<NavLang, NavGroup[]> = {
       id: "doubts",
       title: "Doubts & Answers",
       items: [
+        { href: "/en/objections", label: "All objections" },
         { href: "/en/atheism-response", label: "Atheism" },
         { href: "/for-atheists", label: "Is there a God?" },
         { href: "/en/science-quran", label: "Science & Qur'an" },
@@ -199,7 +204,10 @@ export const NAV_GROUPS: Record<NavLang, NavGroup[]> = {
       id: "after",
       title: "After Shahada",
       items: [
-        { href: "/prayer", label: "Prayer" },
+        { href: "/en/prayer", label: "How to pray" },
+        { href: "/en/tell-family", label: "Telling your family" },
+        { href: "/en/steadfast", label: "Steadfast programme" },
+        { href: "/en/return-to-allah", label: "Return to God" },
         { href: "/#bundle", label: "Starter Pack" },
         { href: "/#gift", label: "Free Gift" },
         { href: "/en/buddy-match", label: "Request Buddy" },
@@ -231,7 +239,7 @@ export const NAV_GROUPS: Record<NavLang, NavGroup[]> = {
       id: "policies",
       title: "Policies",
       items: [
-        { href: "/about", label: "About" },
+        { href: "/en/about", label: "About" },
         { href: "/privacy", label: "Privacy" },
         { href: "/terms", label: "Terms" },
       ],

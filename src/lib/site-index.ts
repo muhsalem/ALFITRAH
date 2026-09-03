@@ -75,6 +75,12 @@ export const SITE_INDEX: SiteEntry[] = [
   { href: "/order-status", title: "تتبّع الطلب", desc: "حالة طلب الهديّة.", keywords: "order طلب تتبع هدية", group: "ادعم" },
   { href: "/map", title: "خريطة الموقع", desc: "فهرس منظّم لكلّ أقسام المنصّة.", keywords: "map خريطة فهرس صفحات sitemap", group: "الموارد والمجتمع" },
   { href: "/donation-status", title: "حالة التبرّع", desc: "تابع مراحل تبرّعك.", keywords: "donation حالة تبرع ايصال", group: "ادعم" },
+  { href: "/en/about", title: "About Al-Bayyinah (EN)", desc: "Who we are, our principles and funding — English.", keywords: "about english من نحن انجليزي", group: "الموارد والمجتمع" },
+  { href: "/en/faq-non-muslims", title: "FAQ for non-Muslims (EN)", desc: "Sourced answers to the most common questions — English.", keywords: "faq english اسئلة انجليزي", group: "شبهات وردود" },
+  { href: "/en/objections", title: "Objections index (EN)", desc: "Every objection answered, in English.", keywords: "objections english شبهات انجليزي", group: "شبهات وردود" },
+  { href: "/en/prayer", title: "How to pray (EN)", desc: "Wudu and salah step by step — English.", keywords: "prayer salah wudu english صلاة انجليزي", group: "بعد الشهادة" },
+  { href: "/en/quran-first-time", title: "Qur'an for the first time (EN)", desc: "Where to start reading — English.", keywords: "quran english قرآن انجليزي", group: "ابدأ من هنا" },
+  { href: "/en/tell-family", title: "Telling your family (EN)", desc: "Disclosing your conversion with care — English.", keywords: "family english عائلة انجليزي", group: "بعد الشهادة" },
 ];
 
 function norm(s: string) {
