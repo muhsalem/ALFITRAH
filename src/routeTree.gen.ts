@@ -159,24 +159,30 @@ import { Route as EnWhyBayyinahRouteImport } from './routes/en.why-bayyinah'
 import { Route as EnWhereAreYouRouteImport } from './routes/en.where-are-you'
 import { Route as EnTransparencyRouteImport } from './routes/en.transparency'
 import { Route as EnTerrorismIslamRouteImport } from './routes/en.terrorism-islam'
+import { Route as EnTellFamilyRouteImport } from './routes/en.tell-family'
 import { Route as EnSteadfastRouteImport } from './routes/en.steadfast'
 import { Route as EnSlaveryIslamRouteImport } from './routes/en.slavery-islam'
 import { Route as EnShariaMythsRouteImport } from './routes/en.sharia-myths'
 import { Route as EnScienceQuranRouteImport } from './routes/en.science-quran'
 import { Route as EnReturnToAllahRouteImport } from './routes/en.return-to-allah'
+import { Route as EnQuranFirstTimeRouteImport } from './routes/en.quran-first-time'
 import { Route as EnQadarRouteImport } from './routes/en.qadar'
+import { Route as EnPrayerRouteImport } from './routes/en.prayer'
 import { Route as EnOldTestamentViolenceRouteImport } from './routes/en.old-testament-violence'
+import { Route as EnObjectionsRouteImport } from './routes/en.objections'
 import { Route as EnJudaismIslamRouteImport } from './routes/en.judaism-islam'
 import { Route as EnJihadRouteImport } from './routes/en.jihad'
 import { Route as EnIslam10RouteImport } from './routes/en.islam-10'
 import { Route as EnHinduismIslamRouteImport } from './routes/en.hinduism-islam'
 import { Route as EnHereafterRouteImport } from './routes/en.hereafter'
 import { Route as EnHadithAuthorityRouteImport } from './routes/en.hadith-authority'
+import { Route as EnFaqNonMuslimsRouteImport } from './routes/en.faq-non-muslims'
 import { Route as EnBuddyMatchRouteImport } from './routes/en.buddy-match'
 import { Route as EnBuddhismIslamRouteImport } from './routes/en.buddhism-islam'
 import { Route as EnAtheismResponseRouteImport } from './routes/en.atheism-response'
 import { Route as EnApostasyFreedomRouteImport } from './routes/en.apostasy-freedom'
 import { Route as EnAdvisoryBoardRouteImport } from './routes/en.advisory-board'
+import { Route as EnAboutRouteImport } from './routes/en.about'
 import { Route as DeWomenInIslamRouteImport } from './routes/de.women-in-islam'
 import { Route as DeScienceQuranRouteImport } from './routes/de.science-quran'
 import { Route as DeJihadRouteImport } from './routes/de.jihad'
@@ -943,6 +949,11 @@ const EnTerrorismIslamRoute = EnTerrorismIslamRouteImport.update({
   path: '/terrorism-islam',
   getParentRoute: () => EnRoute,
 } as any)
+const EnTellFamilyRoute = EnTellFamilyRouteImport.update({
+  id: '/tell-family',
+  path: '/tell-family',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnSteadfastRoute = EnSteadfastRouteImport.update({
   id: '/steadfast',
   path: '/steadfast',
@@ -968,14 +979,29 @@ const EnReturnToAllahRoute = EnReturnToAllahRouteImport.update({
   path: '/return-to-allah',
   getParentRoute: () => EnRoute,
 } as any)
+const EnQuranFirstTimeRoute = EnQuranFirstTimeRouteImport.update({
+  id: '/quran-first-time',
+  path: '/quran-first-time',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnQadarRoute = EnQadarRouteImport.update({
   id: '/qadar',
   path: '/qadar',
   getParentRoute: () => EnRoute,
 } as any)
+const EnPrayerRoute = EnPrayerRouteImport.update({
+  id: '/prayer',
+  path: '/prayer',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnOldTestamentViolenceRoute = EnOldTestamentViolenceRouteImport.update({
   id: '/old-testament-violence',
   path: '/old-testament-violence',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnObjectionsRoute = EnObjectionsRouteImport.update({
+  id: '/objections',
+  path: '/objections',
   getParentRoute: () => EnRoute,
 } as any)
 const EnJudaismIslamRoute = EnJudaismIslamRouteImport.update({
@@ -1008,6 +1034,11 @@ const EnHadithAuthorityRoute = EnHadithAuthorityRouteImport.update({
   path: '/hadith-authority',
   getParentRoute: () => EnRoute,
 } as any)
+const EnFaqNonMuslimsRoute = EnFaqNonMuslimsRouteImport.update({
+  id: '/faq-non-muslims',
+  path: '/faq-non-muslims',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnBuddyMatchRoute = EnBuddyMatchRouteImport.update({
   id: '/buddy-match',
   path: '/buddy-match',
@@ -1031,6 +1062,11 @@ const EnApostasyFreedomRoute = EnApostasyFreedomRouteImport.update({
 const EnAdvisoryBoardRoute = EnAdvisoryBoardRouteImport.update({
   id: '/advisory-board',
   path: '/advisory-board',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnAboutRoute = EnAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => EnRoute,
 } as any)
 const DeWomenInIslamRoute = DeWomenInIslamRouteImport.update({
@@ -1221,24 +1257,30 @@ export interface FileRoutesByFullPath {
   '/de/jihad': typeof DeJihadRoute
   '/de/science-quran': typeof DeScienceQuranRoute
   '/de/women-in-islam': typeof DeWomenInIslamRoute
+  '/en/about': typeof EnAboutRoute
   '/en/advisory-board': typeof EnAdvisoryBoardRoute
   '/en/apostasy-freedom': typeof EnApostasyFreedomRoute
   '/en/atheism-response': typeof EnAtheismResponseRoute
   '/en/buddhism-islam': typeof EnBuddhismIslamRoute
   '/en/buddy-match': typeof EnBuddyMatchRoute
+  '/en/faq-non-muslims': typeof EnFaqNonMuslimsRoute
   '/en/hadith-authority': typeof EnHadithAuthorityRoute
   '/en/hereafter': typeof EnHereafterRoute
   '/en/hinduism-islam': typeof EnHinduismIslamRoute
   '/en/islam-10': typeof EnIslam10Route
   '/en/jihad': typeof EnJihadRoute
   '/en/judaism-islam': typeof EnJudaismIslamRoute
+  '/en/objections': typeof EnObjectionsRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
+  '/en/prayer': typeof EnPrayerRoute
   '/en/qadar': typeof EnQadarRoute
+  '/en/quran-first-time': typeof EnQuranFirstTimeRoute
   '/en/return-to-allah': typeof EnReturnToAllahRoute
   '/en/science-quran': typeof EnScienceQuranRoute
   '/en/sharia-myths': typeof EnShariaMythsRoute
   '/en/slavery-islam': typeof EnSlaveryIslamRoute
   '/en/steadfast': typeof EnSteadfastRoute
+  '/en/tell-family': typeof EnTellFamilyRoute
   '/en/terrorism-islam': typeof EnTerrorismIslamRoute
   '/en/transparency': typeof EnTransparencyRoute
   '/en/where-are-you': typeof EnWhereAreYouRoute
@@ -1397,24 +1439,30 @@ export interface FileRoutesByTo {
   '/de/jihad': typeof DeJihadRoute
   '/de/science-quran': typeof DeScienceQuranRoute
   '/de/women-in-islam': typeof DeWomenInIslamRoute
+  '/en/about': typeof EnAboutRoute
   '/en/advisory-board': typeof EnAdvisoryBoardRoute
   '/en/apostasy-freedom': typeof EnApostasyFreedomRoute
   '/en/atheism-response': typeof EnAtheismResponseRoute
   '/en/buddhism-islam': typeof EnBuddhismIslamRoute
   '/en/buddy-match': typeof EnBuddyMatchRoute
+  '/en/faq-non-muslims': typeof EnFaqNonMuslimsRoute
   '/en/hadith-authority': typeof EnHadithAuthorityRoute
   '/en/hereafter': typeof EnHereafterRoute
   '/en/hinduism-islam': typeof EnHinduismIslamRoute
   '/en/islam-10': typeof EnIslam10Route
   '/en/jihad': typeof EnJihadRoute
   '/en/judaism-islam': typeof EnJudaismIslamRoute
+  '/en/objections': typeof EnObjectionsRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
+  '/en/prayer': typeof EnPrayerRoute
   '/en/qadar': typeof EnQadarRoute
+  '/en/quran-first-time': typeof EnQuranFirstTimeRoute
   '/en/return-to-allah': typeof EnReturnToAllahRoute
   '/en/science-quran': typeof EnScienceQuranRoute
   '/en/sharia-myths': typeof EnShariaMythsRoute
   '/en/slavery-islam': typeof EnSlaveryIslamRoute
   '/en/steadfast': typeof EnSteadfastRoute
+  '/en/tell-family': typeof EnTellFamilyRoute
   '/en/terrorism-islam': typeof EnTerrorismIslamRoute
   '/en/transparency': typeof EnTransparencyRoute
   '/en/where-are-you': typeof EnWhereAreYouRoute
@@ -1583,24 +1631,30 @@ export interface FileRoutesById {
   '/de/jihad': typeof DeJihadRoute
   '/de/science-quran': typeof DeScienceQuranRoute
   '/de/women-in-islam': typeof DeWomenInIslamRoute
+  '/en/about': typeof EnAboutRoute
   '/en/advisory-board': typeof EnAdvisoryBoardRoute
   '/en/apostasy-freedom': typeof EnApostasyFreedomRoute
   '/en/atheism-response': typeof EnAtheismResponseRoute
   '/en/buddhism-islam': typeof EnBuddhismIslamRoute
   '/en/buddy-match': typeof EnBuddyMatchRoute
+  '/en/faq-non-muslims': typeof EnFaqNonMuslimsRoute
   '/en/hadith-authority': typeof EnHadithAuthorityRoute
   '/en/hereafter': typeof EnHereafterRoute
   '/en/hinduism-islam': typeof EnHinduismIslamRoute
   '/en/islam-10': typeof EnIslam10Route
   '/en/jihad': typeof EnJihadRoute
   '/en/judaism-islam': typeof EnJudaismIslamRoute
+  '/en/objections': typeof EnObjectionsRoute
   '/en/old-testament-violence': typeof EnOldTestamentViolenceRoute
+  '/en/prayer': typeof EnPrayerRoute
   '/en/qadar': typeof EnQadarRoute
+  '/en/quran-first-time': typeof EnQuranFirstTimeRoute
   '/en/return-to-allah': typeof EnReturnToAllahRoute
   '/en/science-quran': typeof EnScienceQuranRoute
   '/en/sharia-myths': typeof EnShariaMythsRoute
   '/en/slavery-islam': typeof EnSlaveryIslamRoute
   '/en/steadfast': typeof EnSteadfastRoute
+  '/en/tell-family': typeof EnTellFamilyRoute
   '/en/terrorism-islam': typeof EnTerrorismIslamRoute
   '/en/transparency': typeof EnTransparencyRoute
   '/en/where-are-you': typeof EnWhereAreYouRoute
@@ -1770,24 +1824,30 @@ export interface FileRouteTypes {
     | '/de/jihad'
     | '/de/science-quran'
     | '/de/women-in-islam'
+    | '/en/about'
     | '/en/advisory-board'
     | '/en/apostasy-freedom'
     | '/en/atheism-response'
     | '/en/buddhism-islam'
     | '/en/buddy-match'
+    | '/en/faq-non-muslims'
     | '/en/hadith-authority'
     | '/en/hereafter'
     | '/en/hinduism-islam'
     | '/en/islam-10'
     | '/en/jihad'
     | '/en/judaism-islam'
+    | '/en/objections'
     | '/en/old-testament-violence'
+    | '/en/prayer'
     | '/en/qadar'
+    | '/en/quran-first-time'
     | '/en/return-to-allah'
     | '/en/science-quran'
     | '/en/sharia-myths'
     | '/en/slavery-islam'
     | '/en/steadfast'
+    | '/en/tell-family'
     | '/en/terrorism-islam'
     | '/en/transparency'
     | '/en/where-are-you'
@@ -1946,24 +2006,30 @@ export interface FileRouteTypes {
     | '/de/jihad'
     | '/de/science-quran'
     | '/de/women-in-islam'
+    | '/en/about'
     | '/en/advisory-board'
     | '/en/apostasy-freedom'
     | '/en/atheism-response'
     | '/en/buddhism-islam'
     | '/en/buddy-match'
+    | '/en/faq-non-muslims'
     | '/en/hadith-authority'
     | '/en/hereafter'
     | '/en/hinduism-islam'
     | '/en/islam-10'
     | '/en/jihad'
     | '/en/judaism-islam'
+    | '/en/objections'
     | '/en/old-testament-violence'
+    | '/en/prayer'
     | '/en/qadar'
+    | '/en/quran-first-time'
     | '/en/return-to-allah'
     | '/en/science-quran'
     | '/en/sharia-myths'
     | '/en/slavery-islam'
     | '/en/steadfast'
+    | '/en/tell-family'
     | '/en/terrorism-islam'
     | '/en/transparency'
     | '/en/where-are-you'
@@ -2131,24 +2197,30 @@ export interface FileRouteTypes {
     | '/de/jihad'
     | '/de/science-quran'
     | '/de/women-in-islam'
+    | '/en/about'
     | '/en/advisory-board'
     | '/en/apostasy-freedom'
     | '/en/atheism-response'
     | '/en/buddhism-islam'
     | '/en/buddy-match'
+    | '/en/faq-non-muslims'
     | '/en/hadith-authority'
     | '/en/hereafter'
     | '/en/hinduism-islam'
     | '/en/islam-10'
     | '/en/jihad'
     | '/en/judaism-islam'
+    | '/en/objections'
     | '/en/old-testament-violence'
+    | '/en/prayer'
     | '/en/qadar'
+    | '/en/quran-first-time'
     | '/en/return-to-allah'
     | '/en/science-quran'
     | '/en/sharia-myths'
     | '/en/slavery-islam'
     | '/en/steadfast'
+    | '/en/tell-family'
     | '/en/terrorism-islam'
     | '/en/transparency'
     | '/en/where-are-you'
@@ -3373,6 +3445,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnTerrorismIslamRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/tell-family': {
+      id: '/en/tell-family'
+      path: '/tell-family'
+      fullPath: '/en/tell-family'
+      preLoaderRoute: typeof EnTellFamilyRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/steadfast': {
       id: '/en/steadfast'
       path: '/steadfast'
@@ -3408,6 +3487,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnReturnToAllahRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/quran-first-time': {
+      id: '/en/quran-first-time'
+      path: '/quran-first-time'
+      fullPath: '/en/quran-first-time'
+      preLoaderRoute: typeof EnQuranFirstTimeRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/qadar': {
       id: '/en/qadar'
       path: '/qadar'
@@ -3415,11 +3501,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnQadarRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/prayer': {
+      id: '/en/prayer'
+      path: '/prayer'
+      fullPath: '/en/prayer'
+      preLoaderRoute: typeof EnPrayerRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/old-testament-violence': {
       id: '/en/old-testament-violence'
       path: '/old-testament-violence'
       fullPath: '/en/old-testament-violence'
       preLoaderRoute: typeof EnOldTestamentViolenceRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/objections': {
+      id: '/en/objections'
+      path: '/objections'
+      fullPath: '/en/objections'
+      preLoaderRoute: typeof EnObjectionsRouteImport
       parentRoute: typeof EnRoute
     }
     '/en/judaism-islam': {
@@ -3464,6 +3564,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnHadithAuthorityRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/faq-non-muslims': {
+      id: '/en/faq-non-muslims'
+      path: '/faq-non-muslims'
+      fullPath: '/en/faq-non-muslims'
+      preLoaderRoute: typeof EnFaqNonMuslimsRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/buddy-match': {
       id: '/en/buddy-match'
       path: '/buddy-match'
@@ -3497,6 +3604,13 @@ declare module '@tanstack/react-router' {
       path: '/advisory-board'
       fullPath: '/en/advisory-board'
       preLoaderRoute: typeof EnAdvisoryBoardRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/about': {
+      id: '/en/about'
+      path: '/about'
+      fullPath: '/en/about'
+      preLoaderRoute: typeof EnAboutRouteImport
       parentRoute: typeof EnRoute
     }
     '/de/women-in-islam': {
@@ -3626,24 +3740,30 @@ const DeRouteChildren: DeRouteChildren = {
 const DeRouteWithChildren = DeRoute._addFileChildren(DeRouteChildren)
 
 interface EnRouteChildren {
+  EnAboutRoute: typeof EnAboutRoute
   EnAdvisoryBoardRoute: typeof EnAdvisoryBoardRoute
   EnApostasyFreedomRoute: typeof EnApostasyFreedomRoute
   EnAtheismResponseRoute: typeof EnAtheismResponseRoute
   EnBuddhismIslamRoute: typeof EnBuddhismIslamRoute
   EnBuddyMatchRoute: typeof EnBuddyMatchRoute
+  EnFaqNonMuslimsRoute: typeof EnFaqNonMuslimsRoute
   EnHadithAuthorityRoute: typeof EnHadithAuthorityRoute
   EnHereafterRoute: typeof EnHereafterRoute
   EnHinduismIslamRoute: typeof EnHinduismIslamRoute
   EnIslam10Route: typeof EnIslam10Route
   EnJihadRoute: typeof EnJihadRoute
   EnJudaismIslamRoute: typeof EnJudaismIslamRoute
+  EnObjectionsRoute: typeof EnObjectionsRoute
   EnOldTestamentViolenceRoute: typeof EnOldTestamentViolenceRoute
+  EnPrayerRoute: typeof EnPrayerRoute
   EnQadarRoute: typeof EnQadarRoute
+  EnQuranFirstTimeRoute: typeof EnQuranFirstTimeRoute
   EnReturnToAllahRoute: typeof EnReturnToAllahRoute
   EnScienceQuranRoute: typeof EnScienceQuranRoute
   EnShariaMythsRoute: typeof EnShariaMythsRoute
   EnSlaveryIslamRoute: typeof EnSlaveryIslamRoute
   EnSteadfastRoute: typeof EnSteadfastRoute
+  EnTellFamilyRoute: typeof EnTellFamilyRoute
   EnTerrorismIslamRoute: typeof EnTerrorismIslamRoute
   EnTransparencyRoute: typeof EnTransparencyRoute
   EnWhereAreYouRoute: typeof EnWhereAreYouRoute
@@ -3653,24 +3773,30 @@ interface EnRouteChildren {
 }
 
 const EnRouteChildren: EnRouteChildren = {
+  EnAboutRoute: EnAboutRoute,
   EnAdvisoryBoardRoute: EnAdvisoryBoardRoute,
   EnApostasyFreedomRoute: EnApostasyFreedomRoute,
   EnAtheismResponseRoute: EnAtheismResponseRoute,
   EnBuddhismIslamRoute: EnBuddhismIslamRoute,
   EnBuddyMatchRoute: EnBuddyMatchRoute,
+  EnFaqNonMuslimsRoute: EnFaqNonMuslimsRoute,
   EnHadithAuthorityRoute: EnHadithAuthorityRoute,
   EnHereafterRoute: EnHereafterRoute,
   EnHinduismIslamRoute: EnHinduismIslamRoute,
   EnIslam10Route: EnIslam10Route,
   EnJihadRoute: EnJihadRoute,
   EnJudaismIslamRoute: EnJudaismIslamRoute,
+  EnObjectionsRoute: EnObjectionsRoute,
   EnOldTestamentViolenceRoute: EnOldTestamentViolenceRoute,
+  EnPrayerRoute: EnPrayerRoute,
   EnQadarRoute: EnQadarRoute,
+  EnQuranFirstTimeRoute: EnQuranFirstTimeRoute,
   EnReturnToAllahRoute: EnReturnToAllahRoute,
   EnScienceQuranRoute: EnScienceQuranRoute,
   EnShariaMythsRoute: EnShariaMythsRoute,
   EnSlaveryIslamRoute: EnSlaveryIslamRoute,
   EnSteadfastRoute: EnSteadfastRoute,
+  EnTellFamilyRoute: EnTellFamilyRoute,
   EnTerrorismIslamRoute: EnTerrorismIslamRoute,
   EnTransparencyRoute: EnTransparencyRoute,
   EnWhereAreYouRoute: EnWhereAreYouRoute,

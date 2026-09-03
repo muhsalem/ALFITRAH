@@ -100,6 +100,16 @@ const BILINGUAL_ROUTES = [
   "hadith-authority",
   "slavery-islam",
   "apostasy-freedom",
+  "where-are-you",
+  "islam-10",
+  "return-to-allah",
+  "steadfast",
+  "about",
+  "faq-non-muslims",
+  "prayer",
+  "quran-first-time",
+  "tell-family",
+  "objections",
 ];
 
 function counterpartHref(currentPath: string | undefined, target: Lang): string {
