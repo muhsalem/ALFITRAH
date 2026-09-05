@@ -132,14 +132,20 @@ function Index() {
           </div>
         </section>
 
+        {/* ماذا تحتاج الآن؟ — المدخل الوحيد بعد الواجهة */}
+        <WhereAreYou />
+
+        {/* ضمانات الثقة */}
+        <TrustStrip lang="ar" />
+
         {/* FIRST IMPRESSION */}
         <FirstImpression lang="ar" />
 
-        {/* MOMENT OF TRUTH — tactile pause */}
-        <MomentOfTruth lang="ar" />
-
         {/* 30-SECOND INTERACTIVE STORY */}
         <InteractiveStory lang="ar" />
+
+        {/* MOMENT OF TRUTH — tactile pause */}
+        <MomentOfTruth lang="ar" />
 
         {/* AYAH BANNER */}
         <section className="relative py-20 px-6 arabesque border-y border-border/50">
@@ -154,8 +160,6 @@ function Index() {
           </div>
         </section>
 
-        {/* JOURNEY HUB — three doors */}
-        <JourneyHub />
 
         {/* EXPLORE ONLY — for seekers */}
         <PersonaOnly show={["curious", "seeker", "doubts"]}>
