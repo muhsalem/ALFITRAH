@@ -93,11 +93,41 @@ function norm(s: string) {
     .replace(/[ّـ]/g, "");
 }
 
+// بحث بالحال لا بالكلمة: عبارات يكتبها الزائر حين يصف شعوره، لا اسم الصفحة.
+const INTENTS: { phrases: string[]; hrefs: string[] }[] = [
+  { phrases: ["اشعر بالذنب", "ذنب", "ذنوبي", "تبت", "توبه", "ندمان", "guilt", "sin", "repent"], hrefs: ["/return-to-allah"] },
+  { phrases: ["حزين", "مكتئب", "ضايق", "قلق", "خايف", "وحيد", "تعبان نفسيا", "sad", "anxious", "depressed", "lonely"], hrefs: ["/seeking-meaning", "/reflect"] },
+  { phrases: ["مش لاقي معني", "لماذا انا هنا", "الهدف من الحياه", "فراغ", "meaning", "purpose"], hrefs: ["/seeking-meaning", "/islam-10"] },
+  { phrases: ["عايز اسلم", "اريد ان اسلم", "كيف اسلم", "الشهاده", "convert", "become muslim", "shahada"], hrefs: ["/new-muslim-hub", "/islam-10"] },
+  { phrases: ["اسلمت", "مسلم جديد", "اول يوم", "new muslim", "just converted"], hrefs: ["/new-muslim-hub", "/steadfast"] },
+  { phrases: ["اهلي", "عائلتي", "ابويا", "امي", "family", "parents", "tell my family"], hrefs: ["/tell-family"] },
+  { phrases: ["مش عارف اصلي", "كيف اصلي", "الصلاه", "how to pray", "prayer"], hrefs: ["/prayer", "/taharah"] },
+  { phrases: ["عندي شك", "شكوك", "مش مقتنع", "doubt", "not convinced"], hrefs: ["/questions", "/objections"] },
+  { phrases: ["ملحد", "لا ادري", "atheist", "agnostic", "god exist"], hrefs: ["/for-atheists", "/atheism-response"] },
+  { phrases: ["مسيحي", "عيسي", "المسيح", "christian", "jesus", "bible"], hrefs: ["/for-christians"] },
+  { phrases: ["ارهاب", "عنف", "terror", "violence", "jihad"], hrefs: ["/terrorism-islam", "/jihad"] },
+  { phrases: ["المراه", "النساء", "حجاب", "women", "hijab"], hrefs: ["/women-in-islam"] },
+  { phrases: ["رجعت اذنب", "مش ثابت", "ضعيف الايمان", "steadfast", "keep faith"], hrefs: ["/steadfast"] },
+];
+
+function intentHrefs(q: string): string[] {
+  const hits: string[] = [];
+  for (const it of INTENTS) {
+    if (it.phrases.some((p) => q.includes(norm(p)))) hits.push(...it.hrefs);
+  }
+  return [...new Set(hits)];
+}
+
 export function searchSite(query: string): SiteEntry[] {
   const q = norm(query.trim());
   if (!q) return SITE_INDEX.slice(0, 8);
   const tokens = q.split(/\s+/).filter(Boolean);
-  return SITE_INDEX.map((e) => {
+  const intents = intentHrefs(q);
+  const byIntent = intents
+    .map((h) => SITE_INDEX.find((e) => e.href === h))
+    .filter((e): e is SiteEntry => Boolean(e));
+
+  const byText = SITE_INDEX.map((e) => {
     const hay = norm(`${e.title} ${e.desc} ${e.keywords} ${e.href} ${e.group}`);
     let score = 0;
     for (const t of tokens) {
@@ -108,6 +138,10 @@ export function searchSite(query: string): SiteEntry[] {
   })
     .filter((r) => r.score > 0)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 12)
     .map((r) => r.e);
+
+  const seen = new Set<string>();
+  return [...byIntent, ...byText]
+    .filter((e) => (seen.has(e.href) ? false : (seen.add(e.href), true)))
+    .slice(0, 12);
 }

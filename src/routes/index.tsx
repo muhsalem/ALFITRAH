@@ -14,7 +14,9 @@ import { FirstImpression } from "@/components/site/FirstImpression";
 import { MomentOfTruth } from "@/components/site/MomentOfTruth";
 import { InteractiveStory } from "@/components/site/InteractiveStory";
 import { SensitiveTopics } from "@/components/site/SensitiveTopics";
-import { JourneyHub } from "@/components/site/JourneyHub";
+import { WhereAreYou } from "@/components/site/WhereAreYou";
+import { TrustStrip } from "@/components/site/TrustStrip";
+
 import { SiteFooter } from "@/components/site/SiteFooter";
 import {
   PersonaProvider,
@@ -132,14 +134,20 @@ function Index() {
           </div>
         </section>
 
+        {/* ماذا تحتاج الآن؟ — المدخل الوحيد بعد الواجهة */}
+        <WhereAreYou />
+
+        {/* ضمانات الثقة */}
+        <TrustStrip lang="ar" />
+
         {/* FIRST IMPRESSION */}
         <FirstImpression lang="ar" />
 
-        {/* MOMENT OF TRUTH — tactile pause */}
-        <MomentOfTruth lang="ar" />
-
         {/* 30-SECOND INTERACTIVE STORY */}
         <InteractiveStory lang="ar" />
+
+        {/* MOMENT OF TRUTH — tactile pause */}
+        <MomentOfTruth lang="ar" />
 
         {/* AYAH BANNER */}
         <section className="relative py-20 px-6 arabesque border-y border-border/50">
@@ -154,8 +162,6 @@ function Index() {
           </div>
         </section>
 
-        {/* JOURNEY HUB — three doors */}
-        <JourneyHub />
 
         {/* EXPLORE ONLY — for seekers */}
         <PersonaOnly show={["curious", "seeker", "doubts"]}>
