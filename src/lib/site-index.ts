@@ -122,7 +122,12 @@ export function searchSite(query: string): SiteEntry[] {
   const q = norm(query.trim());
   if (!q) return SITE_INDEX.slice(0, 8);
   const tokens = q.split(/\s+/).filter(Boolean);
-  return SITE_INDEX.map((e) => {
+  const intents = intentHrefs(q);
+  const byIntent = intents
+    .map((h) => SITE_INDEX.find((e) => e.href === h))
+    .filter((e): e is SiteEntry => Boolean(e));
+
+  const byText = SITE_INDEX.map((e) => {
     const hay = norm(`${e.title} ${e.desc} ${e.keywords} ${e.href} ${e.group}`);
     let score = 0;
     for (const t of tokens) {
@@ -133,6 +138,10 @@ export function searchSite(query: string): SiteEntry[] {
   })
     .filter((r) => r.score > 0)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 12)
     .map((r) => r.e);
+
+  const seen = new Set<string>();
+  return [...byIntent, ...byText]
+    .filter((e) => (seen.has(e.href) ? false : (seen.add(e.href), true)))
+    .slice(0, 12);
 }
