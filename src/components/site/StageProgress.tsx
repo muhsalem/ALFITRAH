@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 
 /**
- * شريط تقدّم على الصفحة الرئيسيّة يوضّح مرحلة الزائر
+ * شريط تقدّم يوضّح مرحلة الزائر
  * (غير مسلم · مسلم جديد · مسلم متردّد · مسلم ممارس) ويوجّهه إلى خطوته التالية.
  * الاختيار يُحفَظ محليًّا فقط على جهاز الزائر.
  */
@@ -16,18 +16,18 @@ type Stage = {
   id: StageId;
   ar: string;
   en: string;
-  next: { ar: string; href: string }[];
+  next: { ar: string; en: string; href: string }[];
 };
 
-const STAGES: Stage[] = [
+export const STAGES: Stage[] = [
   {
     id: "non-muslim",
     ar: "غير مسلم — أستكشف",
     en: "Exploring Islam",
     next: [
-      { ar: "الإسلام في ١٠ دقائق", href: "/islam-10" },
-      { ar: "أسئلة وشُبهات", href: "/questions" },
-      { ar: "تحدَّث إلى مرافق", href: "/companions" },
+      { ar: "الإسلام في ١٠ دقائق", en: "Islam in 10 minutes", href: "/islam-10" },
+      { ar: "أسئلة وشُبهات", en: "Questions & objections", href: "/questions" },
+      { ar: "استكشِف بهدوء", en: "Explore quietly", href: "/explore" },
     ],
   },
   {
@@ -35,9 +35,9 @@ const STAGES: Stage[] = [
     ar: "مسلم جديد",
     en: "New Muslim",
     next: [
-      { ar: "دليل المسلم الجديد", href: "/new-muslim-hub" },
-      { ar: "تعلَّم الصلاة", href: "/prayer" },
-      { ar: "كيف أخبر أهلي؟", href: "/tell-family" },
+      { ar: "دليل المسلم الجديد", en: "New Muslim hub", href: "/new-muslim-hub" },
+      { ar: "تعلَّم الصلاة", en: "Learn to pray", href: "/prayer" },
+      { ar: "كيف أخبر أهلي؟", en: "Telling my family", href: "/tell-family" },
     ],
   },
   {
@@ -45,9 +45,9 @@ const STAGES: Stage[] = [
     ar: "مسلم متردّد أو مبتعد",
     en: "Hesitant or distant",
     next: [
-      { ar: "عودة إلى الله", href: "/return-to-allah" },
-      { ar: "بوّابة التأمل", href: "/reflect" },
-      { ar: "برنامج «أثبت»", href: "/steadfast" },
+      { ar: "عودة إلى الله", en: "Return to Allah", href: "/return-to-allah" },
+      { ar: "بوّابة التأمل", en: "Reflection portal", href: "/reflect" },
+      { ar: "برنامج «أثبت»", en: "Steadfast programme", href: "/steadfast" },
     ],
   },
   {
@@ -55,14 +55,15 @@ const STAGES: Stage[] = [
     ar: "مسلم ممارس",
     en: "Practising Muslim",
     next: [
-      { ar: "دليل الداعية", href: "/playbook" },
-      { ar: "أهدِ صندوق المسلم الجديد", href: "/gift-send" },
-      { ar: "وقف وصدقة جارية", href: "/waqf" },
+      { ar: "دليل الداعية", en: "Dawah playbook", href: "/playbook" },
+      { ar: "أهدِ صندوق المسلم الجديد", en: "Gift a New Muslim box", href: "/gift-send" },
+      { ar: "وقف وصدقة جارية", en: "Waqf & ongoing charity", href: "/waqf" },
     ],
   },
 ];
 
-export function StageProgress() {
+export function StageProgress({ lang = "ar" }: { lang?: "ar" | "en" }) {
+  const isAr = lang === "ar";
   const [stage, setStage] = useState<StageId | null>(null);
 
   useEffect(() => {
@@ -84,18 +85,22 @@ export function StageProgress() {
 
   return (
     <section
-      dir="rtl"
-      aria-label="مرحلتك الآن"
-      className="px-6 py-12 border-b border-border/50 bg-secondary/10 font-arabic"
+      dir={isAr ? "rtl" : "ltr"}
+      aria-label={isAr ? "مرحلتك الآن" : "Your stage"}
+      className={`px-6 py-12 border-b border-border/50 bg-secondary/10 ${isAr ? "font-arabic" : ""}`}
     >
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-6">
-          <div className="text-xs tracking-[0.3em] text-gold uppercase mb-2">مرحلتك الآن</div>
+          <div className="text-xs tracking-[0.3em] text-gold uppercase mb-2">
+            {isAr ? "مرحلتك الآن" : "Your stage"}
+          </div>
           <h2 className="text-2xl md:text-3xl font-bold text-primary">
-            أين أنت في الطريق؟
+            {isAr ? "أين أنت في الطريق؟" : "Where are you on the path?"}
           </h2>
           <p className="text-sm text-muted-foreground mt-2">
-            اختر مرحلتك، ونعرض لك الخطوة التالية مباشرةً — بلا تسجيل، ويبقى الاختيار على جهازك.
+            {isAr
+              ? "اختر مرحلتك، ونعرض لك الخطوة التالية مباشرةً — بلا تسجيل، ويبقى الاختيار على جهازك."
+              : "Pick your stage and we show the next step — no sign-up, the choice stays on your device."}
           </p>
         </div>
 
@@ -125,10 +130,10 @@ export function StageProgress() {
                     >
                       {isDone ? <Check className="w-3.5 h-3.5" /> : i + 1}
                     </span>
-                    <span className="text-sm font-semibold text-foreground">{s.ar}</span>
+                    <span className="text-sm font-semibold text-foreground">{isAr ? s.ar : s.en}</span>
                   </div>
-                  <span className="text-[11px] text-muted-foreground" dir="ltr">
-                    {s.en}
+                  <span className="text-[11px] text-muted-foreground" dir={isAr ? "ltr" : "rtl"}>
+                    {isAr ? s.en : s.ar}
                   </span>
                 </button>
               </li>
@@ -146,7 +151,8 @@ export function StageProgress() {
         {active && (
           <div className="mt-6 rounded-2xl border border-gold/40 bg-card/70 p-5">
             <p className="text-sm text-foreground/80 mb-3">
-              خطوتك التالية بصفتك <span className="text-gold font-semibold">{active.ar}</span>:
+              {isAr ? "خطوتك التالية بصفتك " : "Your next step as "}
+              <span className="text-gold font-semibold">{isAr ? active.ar : active.en}</span>:
             </p>
             <div className="flex flex-wrap gap-2">
               {active.next.map((n) => (
@@ -155,10 +161,13 @@ export function StageProgress() {
                   to={n.href}
                   className="rounded-full border border-gold/50 text-gold px-4 py-2 text-sm hover:bg-gold/10 transition"
                 >
-                  {n.ar}
+                  {isAr ? n.ar : n.en}
                 </Link>
               ))}
             </div>
+            <Link to="/paths" className="inline-block mt-4 text-xs text-muted-foreground hover:text-gold underline">
+              {isAr ? "شاهد لوحة المسارات كاملة ←" : "See the full path board →"}
+            </Link>
           </div>
         )}
       </div>
