@@ -145,3 +145,169 @@ export function searchSite(query: string): SiteEntry[] {
     .filter((e) => (seen.has(e.href) ? false : (seen.add(e.href), true)))
     .slice(0, 12);
 }
+
+/**
+ * شجرة المفاهيم: كلّ مفهوم جذر له فروع (أسئلة فرعيّة) وصفحات مرتبطة،
+ * ثم «مسار الدعوة» الذي ينتمي إليه — لربط نتيجة البحث بالخطوة التالية.
+ */
+export type ConceptNode = {
+  id: string;
+  ar: string;
+  en: string;
+  path: string; // مسار الدعوة المرتبط
+  pathLabel: string;
+  words: string[];
+  children: { ar: string; href: string }[];
+};
+
+export const CONCEPT_TREE: ConceptNode[] = [
+  {
+    id: "god",
+    ar: "الإيمان بالله",
+    en: "Belief in God",
+    path: "/islam-10",
+    pathLabel: "مسار: غير مسلم — أستكشف",
+    words: ["الله", "اله", "خالق", "وجود", "توحيد", "god", "allah", "creator", "tawhid"],
+    children: [
+      { ar: "أدلّة وجود الله", href: "/atheism-response" },
+      { ar: "الإسلام في ١٠ دقائق", href: "/islam-10" },
+      { ar: "للملحدين", href: "/for-atheists" },
+      { ar: "القدر", href: "/qadar" },
+    ],
+  },
+  {
+    id: "quran",
+    ar: "القرآن والوحي",
+    en: "Quran & revelation",
+    path: "/quran-first-time",
+    pathLabel: "مسار: غير مسلم — أستكشف",
+    words: ["قران", "قرآن", "وحي", "سوره", "تلاوه", "quran", "revelation", "surah"],
+    children: [
+      { ar: "القرآن لأوّل مرّة", href: "/quran-first-time" },
+      { ar: "العلم والقرآن", href: "/science-quran" },
+      { ar: "حجّيّة السنّة", href: "/hadith-authority" },
+    ],
+  },
+  {
+    id: "prophet",
+    ar: "النبيّ ﷺ والسنّة",
+    en: "The Prophet & Sunnah",
+    path: "/seerah",
+    pathLabel: "مسار: مسلم جديد",
+    words: ["محمد", "النبي", "الرسول", "سيره", "حديث", "سنه", "prophet", "muhammad", "seerah", "hadith"],
+    children: [
+      { ar: "السيرة النبويّة", href: "/seerah" },
+      { ar: "حجّيّة السنّة", href: "/hadith-authority" },
+      { ar: "الصحابة", href: "/sahabah" },
+    ],
+  },
+  {
+    id: "worship",
+    ar: "العبادة العمليّة",
+    en: "Practical worship",
+    path: "/prayer",
+    pathLabel: "مسار: مسلم جديد",
+    words: ["صلاه", "وضوء", "غسل", "صيام", "رمضان", "زكاه", "عباده", "prayer", "wudu", "fasting", "zakat"],
+    children: [
+      { ar: "الصلاة والوضوء", href: "/prayer" },
+      { ar: "الطهارة", href: "/taharah" },
+      { ar: "الصيام ورمضان", href: "/fasting" },
+      { ar: "الزكاة", href: "/zakat" },
+    ],
+  },
+  {
+    id: "doubts",
+    ar: "الشبهات والاعتراضات",
+    en: "Doubts & objections",
+    path: "/questions",
+    pathLabel: "مسار: غير مسلم — أستكشف",
+    words: ["شبهه", "شبهات", "اعتراض", "شك", "عنف", "ارهاب", "جهاد", "رق", "حريه", "doubt", "objection", "violence"],
+    children: [
+      { ar: "أسئلة وشُبهات", href: "/questions" },
+      { ar: "فهرس الشبهات", href: "/objections" },
+      { ar: "الإسلام والإرهاب", href: "/terrorism-islam" },
+      { ar: "الجهاد", href: "/jihad" },
+      { ar: "حرّيّة الاعتقاد والردّة", href: "/apostasy-freedom" },
+    ],
+  },
+  {
+    id: "religions",
+    ar: "مقارنة الأديان",
+    en: "Comparative religion",
+    path: "/for-christians",
+    pathLabel: "مسار: غير مسلم — أستكشف",
+    words: ["مسيحيه", "مسيحي", "عيسي", "يهوديه", "هندوسيه", "بوذيه", "انجيل", "christian", "jesus", "judaism", "hindu", "buddh"],
+    children: [
+      { ar: "للمسيحيّين", href: "/for-christians" },
+      { ar: "اليهوديّة والإسلام", href: "/judaism-islam" },
+      { ar: "الهندوسيّة والإسلام", href: "/hinduism-islam" },
+      { ar: "البوذيّة والإسلام", href: "/buddhism-islam" },
+    ],
+  },
+  {
+    id: "convert",
+    ar: "الدخول في الإسلام",
+    en: "Becoming Muslim",
+    path: "/new-muslim-hub",
+    pathLabel: "مسار: مقتنع — على عتبة الشهادة",
+    words: ["اسلم", "شهاده", "اعتنق", "مسلم جديد", "convert", "shahada", "new muslim"],
+    children: [
+      { ar: "دليل المسلم الجديد", href: "/new-muslim-hub" },
+      { ar: "كيف أخبر أهلي؟", href: "/tell-family" },
+      { ar: "برنامج «أثبت»", href: "/steadfast" },
+      { ar: "تحدَّث إلى مرافق", href: "/companions" },
+    ],
+  },
+  {
+    id: "return",
+    ar: "التوبة والعودة",
+    en: "Repentance & return",
+    path: "/return-to-allah",
+    pathLabel: "مسار: متردّد أو مبتعد",
+    words: ["توبه", "ذنب", "ذنوب", "فتور", "بعيد", "رجوع", "repent", "sin", "guilt", "return"],
+    children: [
+      { ar: "عودة إلى الله", href: "/return-to-allah" },
+      { ar: "بوّابة التأمل", href: "/reflect" },
+      { ar: "برنامج «أثبت»", href: "/steadfast" },
+    ],
+  },
+  {
+    id: "life",
+    ar: "الحياة والأسرة والنفس",
+    en: "Life, family & self",
+    path: "/akhlaq",
+    pathLabel: "مسار: مسلم جديد",
+    words: ["اسره", "اهل", "زواج", "المراه", "قلق", "حزن", "اخلاق", "غضب", "family", "women", "anxiety", "character"],
+    children: [
+      { ar: "الأخلاق", href: "/akhlaq" },
+      { ar: "كيف أخبر أهلي؟", href: "/tell-family" },
+      { ar: "المرأة في الإسلام", href: "/women-in-islam" },
+      { ar: "أبحث عن معنى", href: "/seeking-meaning" },
+    ],
+  },
+  {
+    id: "dawah",
+    ar: "الدعوة ونفع الآخرين",
+    en: "Dawah & serving others",
+    path: "/playbook",
+    pathLabel: "مسار: ممارس",
+    words: ["دعوه", "داعيه", "اقنع", "اصدقاء", "هديه", "وقف", "dawah", "invite", "gift", "waqf"],
+    children: [
+      { ar: "دليل الداعية", href: "/playbook" },
+      { ar: "أهدِ صندوق المسلم الجديد", href: "/gift-send" },
+      { ar: "وقف وصدقة جارية", href: "/waqf" },
+    ],
+  },
+];
+
+/** يُرجع فروع شجرة المفاهيم المطابقة لاستعلام الزائر. */
+export function conceptsFor(query: string): ConceptNode[] {
+  const q = norm(query.trim());
+  if (!q) return CONCEPT_TREE.slice(0, 4);
+  return CONCEPT_TREE.filter(
+    (c) =>
+      c.words.some((w) => q.includes(norm(w)) || norm(w).includes(q)) ||
+      norm(c.ar).includes(q) ||
+      norm(c.en).includes(q),
+  );
+}
