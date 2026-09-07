@@ -8,6 +8,8 @@ import { ForYourBackground } from "@/components/site/ForYourBackground";
 import { Proofs } from "@/components/site/Proofs";
 import { SensitiveTopics } from "@/components/site/SensitiveTopics";
 import { ConvertNow } from "@/components/site/ConvertNow";
+import { TrustBar } from "@/components/site/TrustBar";
+import { CompanionPanel } from "@/components/site/CompanionPanel";
 
 export const Route = createFileRoute("/questions")({
   head: () => ({
@@ -44,6 +46,10 @@ function QuestionsPage() {
       <Compare lang="ar" />
       <Proofs lang="ar" />
       <SensitiveTopics lang="ar" />
+      <CompanionPanel lang="ar" topic="doubts" compact />
+      <div className="px-6 pb-16">
+        <TrustBar path="/questions" lang="ar" />
+      </div>
       <ConvertNow lang="ar" />
     </main>
   );

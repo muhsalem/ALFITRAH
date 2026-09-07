@@ -4,6 +4,8 @@ import { PrayerGuide } from "@/components/site/PrayerGuide";
 import { PrayerTimes } from "@/components/site/PrayerTimes";
 import { FiqhDisclaimer } from "@/components/site/FiqhDisclaimer";
 import { ConvertNow } from "@/components/site/ConvertNow";
+import { TrustBar } from "@/components/site/TrustBar";
+import { CompanionPanel } from "@/components/site/CompanionPanel";
 
 export const Route = createFileRoute("/prayer")({
   head: () => ({
@@ -50,6 +52,10 @@ function PrayerPage() {
       <PrayerGuide lang="ar" />
       <PrayerTimes />
       <FiqhDisclaimer lang="ar" />
+      <CompanionPanel lang="ar" topic="worship" compact />
+      <div className="px-6 pb-16">
+        <TrustBar path="/prayer" lang="ar" />
+      </div>
       <ConvertNow lang="ar" />
     </main>
   );
