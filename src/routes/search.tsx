@@ -1,18 +1,15 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { zodValidator, fallback } from "@tanstack/zod-adapter";
-import { z } from "zod";
 import { Search } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { searchSite, conceptsFor } from "@/lib/site-index";
 
-const schema = z.object({
-  q: fallback(z.string(), "").default(""),
-});
-
 export const Route = createFileRoute("/search")({
-  validateSearch: zodValidator(schema),
+  validateSearch: (search: Record<string, unknown>): { q: string } => ({
+    q: typeof search["q"] === "string" ? search["q"] : "",
+  }),
+
   head: () => ({
     meta: [
       { title: "نتائج البحث — ابحث بالمعنى لا بالكلمة · البيّنة" },
