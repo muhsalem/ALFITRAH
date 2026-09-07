@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
+import { TrustBar } from "@/components/site/TrustBar";
+import { CompanionPanel } from "@/components/site/CompanionPanel";
 
 export const Route = createFileRoute("/return-to-allah")({
   head: () => ({
@@ -166,7 +168,10 @@ function ReturnPage() {
           </Button>
         </div>
 
+        <TrustBar path="/return-to-allah" lang="ar" />
       </section>
+
+      <CompanionPanel lang="ar" topic="new-muslim" compact />
     </main>
   );
 }

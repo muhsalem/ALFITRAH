@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { TrustBar } from "@/components/site/TrustBar";
 import { SiteFooter } from "@/components/site/SiteFooter";
 
 /**
@@ -316,6 +317,7 @@ function PathsPage() {
             </li>
           ))}
         </ol>
+        <TrustBar path="/paths" lang={lang === "ar" ? "ar" : "en"} />
       </section>
 
       <SiteFooter lang={lang === "ar" ? "ar" : "en"} />

@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Copy, Check, ChevronDown, HelpCircle, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
+import { TrustBar } from "@/components/site/TrustBar";
+import { CompanionPanel } from "@/components/site/CompanionPanel";
 
 export const Route = createFileRoute("/faq-non-muslims")({
   head: () => ({
@@ -219,6 +221,11 @@ function FAQNonMuslims() {
           )}
         </div>
       </section>
+
+      <CompanionPanel lang="ar" topic="comparative" compact />
+      <div className="px-6 pb-16">
+        <TrustBar path="/faq-non-muslims" lang="ar" />
+      </div>
     </main>
   );
 }

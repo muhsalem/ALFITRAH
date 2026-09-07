@@ -89,6 +89,11 @@ export const TRUST_REGISTRY: Record<string, TrustRecord> = {
   "/ai-policy": rec({ sources: 0, certainty: "informational", reviewer: BOARD, reviewerEn: BOARD_EN }),
   "/safeguarding": rec({ sources: 0, certainty: "informational" }),
   "/en/why-bayyinah": rec({ sources: 0, certainty: "informational", note: "صفحة تعريفيّة بتموضع المنصّة وسياساتها، لا محتوى شرعيًّا.", noteEn: "Editorial positioning page, not religious content." }),
+  "/questions": rec({ sources: 6, certainty: "disputed", note: "عرضٌ للشبهات والأجوبة؛ بعض المسائل فيها خلافٌ معتبر بين أهل العلم.", noteEn: "Objections and answers; some issues carry valid scholarly differences." }),
+  "/faq-non-muslims": rec({ sources: 8, certainty: "informational", note: "أجوبة تعريفيّة موجزة لغير المسلمين مع مصادرها.", noteEn: "Concise introductory answers for non-Muslims, with sources." }),
+  "/return-to-allah": rec({ sources: 5, certainty: "agreed" }),
+  "/paths": rec({ sources: 0, certainty: "informational", note: "خريطة مسارات تنقلك إلى الصفحات المُراجَعة، وليست محتوى شرعيًّا مستقلًّا.", noteEn: "A navigation map into reviewed pages, not standalone religious content." }),
+  "/companions": rec({ sources: 0, certainty: "informational", note: "خدمة مرافقة بشريّة تخضع لسياسة الحماية؛ لا تُقدَّم فيها فتاوى.", noteEn: "Human companionship service under our safeguarding policy; no fatwas are issued." }),
   "/why-bayyinah": rec({ sources: 0, certainty: "informational", note: "صفحة تعريفيّة بتموضع المنصّة وسياساتها، لا محتوى شرعيًّا.", noteEn: "Editorial positioning page, not religious content." }),
 };
 
