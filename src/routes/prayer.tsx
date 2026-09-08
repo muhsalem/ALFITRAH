@@ -6,6 +6,7 @@ import { FiqhDisclaimer } from "@/components/site/FiqhDisclaimer";
 import { ConvertNow } from "@/components/site/ConvertNow";
 import { TrustBar } from "@/components/site/TrustBar";
 import { CompanionPanel } from "@/components/site/CompanionPanel";
+import { StageProgress } from "@/components/site/StageProgress";
 
 export const Route = createFileRoute("/prayer")({
   head: () => ({
@@ -49,6 +50,7 @@ function PrayerPage() {
         </Link>
       </section>
 
+      <StageProgress lang="ar" />
       <PrayerGuide lang="ar" />
       <PrayerTimes />
       <FiqhDisclaimer lang="ar" />

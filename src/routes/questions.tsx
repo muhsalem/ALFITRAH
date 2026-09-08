@@ -10,6 +10,7 @@ import { SensitiveTopics } from "@/components/site/SensitiveTopics";
 import { ConvertNow } from "@/components/site/ConvertNow";
 import { TrustBar } from "@/components/site/TrustBar";
 import { CompanionPanel } from "@/components/site/CompanionPanel";
+import { StageProgress } from "@/components/site/StageProgress";
 
 export const Route = createFileRoute("/questions")({
   head: () => ({
@@ -39,6 +40,7 @@ function QuestionsPage() {
         <Link to="/" className="inline-block mt-6 text-sm text-gold hover:underline font-arabic">← عودة للرئيسية</Link>
       </section>
 
+      <StageProgress lang="ar" />
       <DawahQuiz />
       <DeepDoubts lang="ar" />
       <PreConversionFAQ lang="ar" />

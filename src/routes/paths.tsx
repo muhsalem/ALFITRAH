@@ -3,6 +3,7 @@ import { useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { TrustBar } from "@/components/site/TrustBar";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { StageProgress } from "@/components/site/StageProgress";
 
 /**
  * لوحة مسارات الدعوة: خمس مراحل من «غير مسلم» إلى «ممارس»،
@@ -317,6 +318,7 @@ function PathsPage() {
             </li>
           ))}
         </ol>
+        <StageProgress lang={lang === "ar" ? "ar" : "en"} />
         <TrustBar path="/paths" lang={lang === "ar" ? "ar" : "en"} />
       </section>
 
