@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { TrustBar } from "@/components/site/TrustBar";
 import { CompanionPanel } from "@/components/site/CompanionPanel";
+import { StageProgress } from "@/components/site/StageProgress";
 
 export const Route = createFileRoute("/return-to-allah")({
   head: () => ({
@@ -171,6 +172,7 @@ function ReturnPage() {
         <TrustBar path="/return-to-allah" lang="ar" />
       </section>
 
+      <StageProgress lang="ar" />
       <CompanionPanel lang="ar" topic="new-muslim" compact />
     </main>
   );
