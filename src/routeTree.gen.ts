@@ -192,6 +192,7 @@ import { Route as DeJihadRouteImport } from './routes/de.jihad'
 import { Route as DeAtheismResponseRouteImport } from './routes/de.atheism-response'
 import { Route as ApiSendDailyEmailsRouteImport } from './routes/api/send-daily-emails'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as AdminTranslationsRouteImport } from './routes/admin.translations'
 import { Route as AdminNotifyTemplatesRouteImport } from './routes/admin.notify-templates'
 import { Route as AdminKpisRouteImport } from './routes/admin.kpis'
 import { Route as AdminExperimentsRouteImport } from './routes/admin.experiments'
@@ -1117,6 +1118,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminTranslationsRoute = AdminTranslationsRouteImport.update({
+  id: '/admin/translations',
+  path: '/admin/translations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminNotifyTemplatesRoute = AdminNotifyTemplatesRouteImport.update({
   id: '/admin/notify-templates',
   path: '/admin/notify-templates',
@@ -1272,6 +1278,7 @@ export interface FileRoutesByFullPath {
   '/admin/experiments': typeof AdminExperimentsRoute
   '/admin/kpis': typeof AdminKpisRoute
   '/admin/notify-templates': typeof AdminNotifyTemplatesRoute
+  '/admin/translations': typeof AdminTranslationsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/send-daily-emails': typeof ApiSendDailyEmailsRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
@@ -1457,6 +1464,7 @@ export interface FileRoutesByTo {
   '/admin/experiments': typeof AdminExperimentsRoute
   '/admin/kpis': typeof AdminKpisRoute
   '/admin/notify-templates': typeof AdminNotifyTemplatesRoute
+  '/admin/translations': typeof AdminTranslationsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/send-daily-emails': typeof ApiSendDailyEmailsRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
@@ -1652,6 +1660,7 @@ export interface FileRoutesById {
   '/admin/experiments': typeof AdminExperimentsRoute
   '/admin/kpis': typeof AdminKpisRoute
   '/admin/notify-templates': typeof AdminNotifyTemplatesRoute
+  '/admin/translations': typeof AdminTranslationsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/send-daily-emails': typeof ApiSendDailyEmailsRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
@@ -1848,6 +1857,7 @@ export interface FileRouteTypes {
     | '/admin/experiments'
     | '/admin/kpis'
     | '/admin/notify-templates'
+    | '/admin/translations'
     | '/api/chat'
     | '/api/send-daily-emails'
     | '/de/atheism-response'
@@ -2033,6 +2043,7 @@ export interface FileRouteTypes {
     | '/admin/experiments'
     | '/admin/kpis'
     | '/admin/notify-templates'
+    | '/admin/translations'
     | '/api/chat'
     | '/api/send-daily-emails'
     | '/de/atheism-response'
@@ -2227,6 +2238,7 @@ export interface FileRouteTypes {
     | '/admin/experiments'
     | '/admin/kpis'
     | '/admin/notify-templates'
+    | '/admin/translations'
     | '/api/chat'
     | '/api/send-daily-emails'
     | '/de/atheism-response'
@@ -2422,6 +2434,7 @@ export interface RootRouteChildren {
   AdminExperimentsRoute: typeof AdminExperimentsRoute
   AdminKpisRoute: typeof AdminKpisRoute
   AdminNotifyTemplatesRoute: typeof AdminNotifyTemplatesRoute
+  AdminTranslationsRoute: typeof AdminTranslationsRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiSendDailyEmailsRoute: typeof ApiSendDailyEmailsRoute
   GiftTokenRoute: typeof GiftTokenRoute
@@ -3715,6 +3728,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/translations': {
+      id: '/admin/translations'
+      path: '/admin/translations'
+      fullPath: '/admin/translations'
+      preLoaderRoute: typeof AdminTranslationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/notify-templates': {
       id: '/admin/notify-templates'
       path: '/admin/notify-templates'
@@ -4133,6 +4153,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminExperimentsRoute: AdminExperimentsRoute,
   AdminKpisRoute: AdminKpisRoute,
   AdminNotifyTemplatesRoute: AdminNotifyTemplatesRoute,
+  AdminTranslationsRoute: AdminTranslationsRoute,
   ApiChatRoute: ApiChatRoute,
   ApiSendDailyEmailsRoute: ApiSendDailyEmailsRoute,
   GiftTokenRoute: GiftTokenRoute,

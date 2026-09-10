@@ -179,9 +179,9 @@ function TranslationsAdmin() {
             <RefreshCw className={`w-4 h-4 ${busy ? "animate-spin" : ""}`} /> تحديث
           </button>
 
-          <Link to={page.path} className="h-10 px-4 rounded-lg border border-gold/50 text-gold inline-flex items-center font-arabic">
+          <a href={page.path} className="h-10 px-4 rounded-lg border border-gold/50 text-gold inline-flex items-center font-arabic">
             معاينة الصفحة الأصليّة
-          </Link>
+          </a>
         </div>
 
         {error && <p className="mb-4 text-sm text-destructive font-arabic">{error}</p>}
