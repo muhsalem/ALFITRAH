@@ -318,6 +318,20 @@ function PathsPage() {
             </li>
           ))}
         </ol>
+        <div className="mt-8 rounded-2xl border border-border/60 bg-secondary/30 p-5 text-center">
+          <p className={`text-sm text-foreground/80 mb-3 ${font}`}>
+            {lang === "ar"
+              ? "تنقص لغتك مسارٌ أو ترجمة؟ أضف مسارًا عربيًّا أو إنجليزيًّا من صفحة الترجمة."
+              : "Missing a path or a translation in your language? Add an Arabic or English version from the translation board."}
+          </p>
+          <Link
+            to="/admin/translations"
+            className="inline-flex items-center gap-2 rounded-full border border-gold/60 text-gold px-5 py-2 text-sm hover:bg-gold/10 transition"
+          >
+            {lang === "ar" ? "صفحة الترجمة في لوحة المحتوى" : "Translation board in /admin/cms"}
+          </Link>
+        </div>
+
         <StageProgress lang={lang === "ar" ? "ar" : "en"} />
         <TrustBar path="/paths" lang={lang === "ar" ? "ar" : "en"} />
       </section>
