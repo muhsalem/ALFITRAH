@@ -74,6 +74,35 @@ export function TrustBar({ path, lang = "ar" }: { path: string; lang?: "ar" | "e
 
       {note && <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{note}</p>}
 
+      {refs.length > 0 && (
+        <details className="mt-3 text-xs">
+          <summary className="cursor-pointer text-gold hover:underline">
+            {isAr ? `المراجع المعتمدة (${refs.length})` : `Cited references (${refs.length})`}
+          </summary>
+          <ul className="mt-2 space-y-1.5 list-none p-0 text-foreground/75">
+            {refs.map((r) => (
+              <li key={r.id} className="leading-relaxed">
+                <span className="inline-block rounded border border-border/60 px-1.5 py-0.5 text-[10px] text-muted-foreground me-2">
+                  {isAr ? REFERENCE_KIND_LABEL[r.kind].ar : REFERENCE_KIND_LABEL[r.kind].en}
+                </span>
+                {r.url ? (
+                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="hover:text-gold underline">
+                    {isAr ? r.title.ar : r.title.en}
+                  </a>
+                ) : (
+                  <span>{isAr ? r.title.ar : r.title.en}</span>
+                )}
+                <span className="text-muted-foreground">
+                  {" — "}
+                  {isAr ? r.author.ar : r.author.en}
+                  {r.year ? ` (${r.year})` : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
       <div className="mt-4 flex flex-wrap gap-3 text-xs">
         <Link
           to="/contact"
