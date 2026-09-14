@@ -16,6 +16,12 @@ export type Companion = {
   languages: string[];
   topics: CompanionTopic[];
   hours: { ar: string; en: string };
+  /** الجهة التي وثّقت المرافق. */
+  verifiedBy?: { ar: string; en: string };
+  /** تاريخ التوثيق YYYY-MM. */
+  verifiedAt?: string;
+  /** اجتاز فحص سياسة الحماية. */
+  safeguarded?: boolean;
 };
 
 export const TOPIC_LABEL: Record<CompanionTopic, { ar: string; en: string }> = {
@@ -35,6 +41,9 @@ export const COMPANIONS: Companion[] = [
     languages: ["العربية", "English"],
     topics: ["new-muslim", "worship"],
     hours: { ar: "يوميًّا ١٦:٠٠–٢٢:٠٠ (توقيت مكّة)", en: "Daily 16:00–22:00 (Makkah)" },
+    verifiedBy: { ar: "المجلس الاستشاريّ الشرعيّ", en: "Scholarly advisory board" },
+    verifiedAt: "2026-05",
+    safeguarded: true,
   },
   {
     id: "sarah",
@@ -43,6 +52,9 @@ export const COMPANIONS: Companion[] = [
     languages: ["العربية", "English", "Français"],
     topics: ["women", "family", "new-muslim"],
     hours: { ar: "السبت–الأربعاء ١٠:٠٠–١٨:٠٠", en: "Sat–Wed 10:00–18:00" },
+    verifiedBy: { ar: "لجنة حماية المستفيدين", en: "Safeguarding committee" },
+    verifiedAt: "2026-06",
+    safeguarded: true,
   },
   {
     id: "dr-omar",
@@ -51,6 +63,9 @@ export const COMPANIONS: Companion[] = [
     languages: ["العربية", "English"],
     topics: ["comparative", "doubts"],
     hours: { ar: "الاثنين والخميس ١٩:٠٠–٢٣:٠٠", en: "Mon & Thu 19:00–23:00" },
+    verifiedBy: { ar: "المجلس الاستشاريّ الشرعيّ", en: "Scholarly advisory board" },
+    verifiedAt: "2026-04",
+    safeguarded: true,
   },
   {
     id: "ibrahim",
@@ -59,6 +74,9 @@ export const COMPANIONS: Companion[] = [
     languages: ["English", "Español"],
     topics: ["new-muslim", "family"],
     hours: { ar: "يوميًّا ٢٠:٠٠–٢٣:٠٠", en: "Daily 20:00–23:00" },
+    verifiedBy: { ar: "لجنة حماية المستفيدين", en: "Safeguarding committee" },
+    verifiedAt: "2026-07",
+    safeguarded: true,
   },
 ];
 
