@@ -16,6 +16,12 @@ export type Companion = {
   languages: string[];
   topics: CompanionTopic[];
   hours: { ar: string; en: string };
+  /** الجهة التي وثّقت المرافق. */
+  verifiedBy?: { ar: string; en: string };
+  /** تاريخ التوثيق YYYY-MM. */
+  verifiedAt?: string;
+  /** اجتاز فحص سياسة الحماية. */
+  safeguarded?: boolean;
 };
 
 export const TOPIC_LABEL: Record<CompanionTopic, { ar: string; en: string }> = {
