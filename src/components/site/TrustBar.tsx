@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { BadgeCheck, CalendarDays, BookOpen, Flag, PenLine, ShieldQuestion } from "lucide-react";
 import { CERTAINTY_LABEL, getTrust } from "@/lib/content-trust";
+import { REFERENCE_KIND_LABEL, referencesForPath } from "@/lib/references";
 
 /**
  * Content provenance bar — who wrote this page, who reviewed it religiously,
@@ -10,6 +11,7 @@ import { CERTAINTY_LABEL, getTrust } from "@/lib/content-trust";
 export function TrustBar({ path, lang = "ar" }: { path: string; lang?: "ar" | "en" }) {
   const isAr = lang === "ar";
   const t = getTrust(path);
+  const refs = referencesForPath(path);
   const font = isAr ? "font-arabic" : "font-display";
 
   if (!t) {
