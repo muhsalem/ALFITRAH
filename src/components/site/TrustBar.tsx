@@ -49,7 +49,7 @@ function useCmsReferences(path: string): ScholarlyReference[] {
 export function TrustBar({ path, lang = "ar" }: { path: string; lang?: "ar" | "en" }) {
   const isAr = lang === "ar";
   const t = getTrust(path);
-  const refs = referencesForPath(path);
+  const refs = [...referencesForPath(path), ...useCmsReferences(path)];
   const font = isAr ? "font-arabic" : "font-display";
 
   if (!t) {
