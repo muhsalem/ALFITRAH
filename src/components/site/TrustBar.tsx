@@ -1,7 +1,45 @@
 import { Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { BadgeCheck, CalendarDays, BookOpen, Flag, PenLine, ShieldQuestion } from "lucide-react";
 import { CERTAINTY_LABEL, getTrust } from "@/lib/content-trust";
-import { REFERENCE_KIND_LABEL, referencesForPath } from "@/lib/references";
+import {
+  REFERENCE_KIND_LABEL,
+  REFERENCE_CMS_KIND,
+  REFERENCE_CMS_LOCALE,
+  decodeReference,
+  referencesForPath,
+  type ScholarlyReference,
+} from "@/lib/references";
+import { getPublishedCms } from "@/lib/cms.functions";
+
+/** المراجع التي أضافها المسؤولون من /admin/references وتخصّ هذه الصفحة. */
+function useCmsReferences(path: string): ScholarlyReference[] {
+  const fetchCms = useServerFn(getPublishedCms);
+  const { data } = useQuery({
+    queryKey: ["cms-references"],
+    queryFn: () => fetchCms({ data: { kind: REFERENCE_CMS_KIND, locale: REFERENCE_CMS_LOCALE } }),
+    staleTime: 5 * 60 * 1000,
+    retry: false,
+  });
+
+  return (data ?? []).flatMap((entry) => {
+    const stored = decodeReference(entry.body ?? "");
+    if (!stored || !stored.paths.includes(path)) return [];
+    return [
+      {
+        id: entry.id,
+        kind: stored.kind,
+        title: { ar: entry.title, en: entry.title },
+        author: { ar: stored.author, en: stored.author },
+        publisher: stored.publisher,
+        year: stored.year,
+        url: stored.url,
+        paths: stored.paths,
+      } satisfies ScholarlyReference,
+    ];
+  });
+}
 
 /**
  * Content provenance bar — who wrote this page, who reviewed it religiously,
