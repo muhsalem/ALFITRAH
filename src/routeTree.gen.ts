@@ -200,6 +200,7 @@ import { Route as AdminExperimentsRouteImport } from './routes/admin.experiments
 import { Route as AdminContentReviewRouteImport } from './routes/admin.content-review'
 import { Route as AdminCmsRouteImport } from './routes/admin.cms'
 import { Route as AdminAbStatsRouteImport } from './routes/admin.ab-stats'
+import { Route as TLocaleSlugRouteImport } from './routes/t.$locale.$slug'
 import { Route as NewMuslimDayDayRouteImport } from './routes/new-muslim.day.$day'
 import { Route as GiftManageTokenRouteImport } from './routes/gift.manage.$token'
 import { Route as ApiPublicPaymentWebhookRouteImport } from './routes/api/public/payment-webhook'
@@ -1159,6 +1160,11 @@ const AdminAbStatsRoute = AdminAbStatsRouteImport.update({
   path: '/admin/ab-stats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TLocaleSlugRoute = TLocaleSlugRouteImport.update({
+  id: '/t/$locale/$slug',
+  path: '/t/$locale/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NewMuslimDayDayRoute = NewMuslimDayDayRouteImport.update({
   id: '/new-muslim/day/$day',
   path: '/new-muslim/day/$day',
@@ -1370,6 +1376,7 @@ export interface FileRoutesByFullPath {
   '/api/public/payment-webhook': typeof ApiPublicPaymentWebhookRoute
   '/gift/manage/$token': typeof GiftManageTokenRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
+  '/t/$locale/$slug': typeof TLocaleSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -1557,6 +1564,7 @@ export interface FileRoutesByTo {
   '/api/public/payment-webhook': typeof ApiPublicPaymentWebhookRoute
   '/gift/manage/$token': typeof GiftManageTokenRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
+  '/t/$locale/$slug': typeof TLocaleSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -1754,6 +1762,7 @@ export interface FileRoutesById {
   '/api/public/payment-webhook': typeof ApiPublicPaymentWebhookRoute
   '/gift/manage/$token': typeof GiftManageTokenRoute
   '/new-muslim/day/$day': typeof NewMuslimDayDayRoute
+  '/t/$locale/$slug': typeof TLocaleSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1952,6 +1961,7 @@ export interface FileRouteTypes {
     | '/api/public/payment-webhook'
     | '/gift/manage/$token'
     | '/new-muslim/day/$day'
+    | '/t/$locale/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -2139,6 +2149,7 @@ export interface FileRouteTypes {
     | '/api/public/payment-webhook'
     | '/gift/manage/$token'
     | '/new-muslim/day/$day'
+    | '/t/$locale/$slug'
   id:
     | '__root__'
     | '/'
@@ -2335,6 +2346,7 @@ export interface FileRouteTypes {
     | '/api/public/payment-webhook'
     | '/gift/manage/$token'
     | '/new-muslim/day/$day'
+    | '/t/$locale/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -2456,6 +2468,7 @@ export interface RootRouteChildren {
   ApiPublicPaymentWebhookRoute: typeof ApiPublicPaymentWebhookRoute
   GiftManageTokenRoute: typeof GiftManageTokenRoute
   NewMuslimDayDayRoute: typeof NewMuslimDayDayRoute
+  TLocaleSlugRoute: typeof TLocaleSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -3797,6 +3810,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAbStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/t/$locale/$slug': {
+      id: '/t/$locale/$slug'
+      path: '/t/$locale/$slug'
+      fullPath: '/t/$locale/$slug'
+      preLoaderRoute: typeof TLocaleSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/new-muslim/day/$day': {
       id: '/new-muslim/day/$day'
       path: '/new-muslim/day/$day'
@@ -4183,6 +4203,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicPaymentWebhookRoute: ApiPublicPaymentWebhookRoute,
   GiftManageTokenRoute: GiftManageTokenRoute,
   NewMuslimDayDayRoute: NewMuslimDayDayRoute,
+  TLocaleSlugRoute: TLocaleSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
