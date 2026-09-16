@@ -141,9 +141,14 @@ function CmsAdmin() {
           <p className="font-arabic text-foreground/70">
             حرّر المقالات والأسئلة والمعجم بأيّ لغة. المحتوى المنشور يُقرأ مباشرةً من قاعدة البيانات — بلا إعادة بناء.
           </p>
-          <Link to="/admin/translations" className="inline-block mt-3 text-sm text-gold font-arabic hover:underline">
-            ← صفحة ترجمة الصفحات الستّ (اختر الصفحة واللغة مع شارة ثقة)
-          </Link>
+          <div className="flex flex-wrap gap-4 mt-3">
+            <Link to="/admin/translations" className="text-sm text-gold font-arabic hover:underline">
+              ← صفحة ترجمة الصفحات الستّ (اختر الصفحة واللغة مع شارة ثقة)
+            </Link>
+            <Link to="/admin/references" className="text-sm text-gold font-arabic hover:underline">
+              ← لوحة المراجع الشرعيّة (أضف مرجعًا واربطه بالصفحات)
+            </Link>
+          </div>
         </header>
 
         <div className="flex flex-wrap items-center gap-3 mb-6">
