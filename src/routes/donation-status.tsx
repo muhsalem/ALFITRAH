@@ -51,13 +51,13 @@ export const Route = createFileRoute("/donation-status")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: "حالة التبرّع — البيّنة | Donation Status — Al-Bayyinah" },
+      { title: "حالة التبرّع — الفرقان | Donation Status — Al-Furqan" },
       {
         name: "description",
         content:
           "تابع حالة تبرّعك خطوة بخطوة وتعرّف على ما سيحدث بعد ذلك. Track your donation status step-by-step and see what happens next.",
       },
-      { property: "og:title", content: "Donation Status — Al-Bayyinah" },
+      { property: "og:title", content: "Donation Status — Al-Furqan" },
       { name: "robots", content: "noindex, nofollow" },
     ],
     links: [{ rel: "canonical", href: "/donation-status" }],
@@ -98,7 +98,7 @@ const STEPS: StepDef[] = [
     },
     en: {
       title: "Payment confirmed",
-      desc: "We've actually received the funds; they are now part of Al-Bayyinah's Waqf / Sadaqah Jariyah pool.",
+      desc: "We've actually received the funds; they are now part of Al-Furqan's Waqf / Sadaqah Jariyah pool.",
       next: "Next: within 3–7 days it is allocated to a specific project (Qur'an printing, translation, new-Muslim kit…).",
     },
     icon: CheckCircle2,
@@ -352,7 +352,7 @@ function DonationStatusPage() {
       const w = pageW - margin * 2;
       const h = (canvas.height * w) / canvas.width;
       pdf.addImage(img, "PNG", margin, margin, w, Math.min(h, pageH - margin * 2));
-      pdf.save(`Al-Bayyinah-Receipt-${donation.receipt_number}.pdf`);
+      pdf.save(`Al-Furqan-Receipt-${donation.receipt_number}.pdf`);
       // eslint-disable-next-line no-alert
     } catch (e) {
       console.error(e);
@@ -394,7 +394,7 @@ function DonationStatusPage() {
               value={ref}
               onChange={(e) => setRef(e.target.value.toUpperCase())}
               dir="ltr"
-              placeholder="AL-BAYYINAH-XXXX-XXXX"
+              placeholder="AL-FURQAN-XXXX-XXXX"
               className="w-full rounded-lg border border-border bg-background px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold tracking-wider"
             />
           </div>
@@ -711,7 +711,7 @@ function buildReceiptNode(
   el.innerHTML = `
     <div style="border-bottom:3px solid #c9a227;padding-bottom:16px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;">
       <div>
-        <div style="font-size:24px;font-weight:800;color:#1a1a1a;">${isAr ? "منصة البيّنة" : "Al-Bayyinah"}</div>
+        <div style="font-size:24px;font-weight:800;color:#1a1a1a;">${isAr ? "منصة الفرقان" : "Al-Furqan"}</div>
         <div style="font-size:12px;color:#666;margin-top:4px;">${isAr ? "إيصال تبرّع رسمي" : "Official donation receipt"}</div>
       </div>
       <div style="text-align:${isAr ? "left" : "right"};">
@@ -734,11 +734,11 @@ function buildReceiptNode(
 
     <div style="margin-top:24px;padding:14px;background:#faf6ea;border:1px solid #e8d78a;border-radius:8px;font-size:12px;color:#4a3d10;line-height:1.7;">
       ${isAr
-        ? "جزاك الله خيرًا. يُصرف تبرّعك في أوجه الوقف والصدقة الجارية عبر منصة البيّنة، ويصلك تقرير الأثر عند تخصيصه لمشروع محدّد."
-        : "May Allah reward you. Your donation supports Al-Bayyinah's Waqf and Sadaqah Jariyah projects. You'll receive an impact report once it's allocated."}
+        ? "جزاك الله خيرًا. يُصرف تبرّعك في أوجه الوقف والصدقة الجارية عبر منصة الفرقان، ويصلك تقرير الأثر عند تخصيصه لمشروع محدّد."
+        : "May Allah reward you. Your donation supports Al-Furqan's Waqf and Sadaqah Jariyah projects. You'll receive an impact report once it's allocated."}
     </div>
 
-    <div style="margin-top:20px;text-align:center;font-size:10px;color:#888;">Al-Bayyinah — al-bayyinah.org</div>
+    <div style="margin-top:20px;text-align:center;font-size:10px;color:#888;">Al-Furqan — al-bayyinah.org</div>
   `;
   return el;
 }
@@ -771,7 +771,7 @@ function ImpactPreview({
         badge: "تقرير الأثر — معاينة",
         title: "ثمرة تبرّعك ظهرت — إليك أبرز النتائج",
         summary:
-          "خُصِّص تبرّعك ونُفِّذ ضمن مشاريع البيّنة للوقف والصدقة الجارية. الأرقام أدناه ملخّص أوّلي مبني على متوسّط تكلفة كل مشروع، وسيصلك التقرير الكامل بالتفاصيل والصور والمصادر.",
+          "خُصِّص تبرّعك ونُفِّذ ضمن مشاريع الفرقان للوقف والصدقة الجارية. الأرقام أدناه ملخّص أوّلي مبني على متوسّط تكلفة كل مشروع، وسيصلك التقرير الكامل بالتفاصيل والصور والمصادر.",
         mushafs: "مصحف مطبوع ومُوصَل",
         translations: "دفعة ترجمة/كتيّب دعوي",
         kits: "هدية مسلم جديد",
@@ -785,7 +785,7 @@ function ImpactPreview({
         badge: "Impact report — preview",
         title: "Your donation has borne fruit — here are the highlights",
         summary:
-          "Your donation was allocated and delivered through Al-Bayyinah's Waqf and Sadaqah Jariyah projects. The figures below are an initial summary based on average project unit costs; the full report will follow with detail, photos, and sources.",
+          "Your donation was allocated and delivered through Al-Furqan's Waqf and Sadaqah Jariyah projects. The figures below are an initial summary based on average project unit costs; the full report will follow with detail, photos, and sources.",
         mushafs: "Qur'ans printed & delivered",
         translations: "Translation / da'wah booklet batches",
         kits: "New-Muslim welcome kits",
@@ -806,8 +806,8 @@ function ImpactPreview({
   const shown = items.filter((i) => !i.hidden);
 
   const shareText = isAr
-    ? `تبرّعت عبر منصة البيّنة، وبفضل الله كان الأثر: ${mushafs} مصحف ${translations ? `و ${translations} دفعة ترجمة ` : ""}ووصلت الدعوة لنحو ${peopleReached.toLocaleString("ar")} شخص. #صدقة_جارية`
-    : `I donated through Al-Bayyinah — impact so far: ${mushafs} Qur'ans printed${translations ? `, ${translations} translation batches` : ""}, reaching ~${peopleReached.toLocaleString("en-US")} people. #SadaqahJariyah`;
+    ? `تبرّعت عبر منصة الفرقان، وبفضل الله كان الأثر: ${mushafs} مصحف ${translations ? `و ${translations} دفعة ترجمة ` : ""}ووصلت الدعوة لنحو ${peopleReached.toLocaleString("ar")} شخص. #صدقة_جارية`
+    : `I donated through Al-Furqan — impact so far: ${mushafs} Qur'ans printed${translations ? `, ${translations} translation batches` : ""}, reaching ~${peopleReached.toLocaleString("en-US")} people. #SadaqahJariyah`;
   const shareHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
 
   return (

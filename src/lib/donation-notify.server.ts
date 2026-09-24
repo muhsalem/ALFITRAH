@@ -115,8 +115,8 @@ export async function sendDonationNotification(opts: {
     const base = STATUS_MSG[opts.status] ?? STATUS_MSG.pending;
     body =
       opts.lang === "ar"
-        ? `البيّنة — ${base.ar}\nرقم الإيصال: ${opts.receipt_number}\nمتابعة: ${trackUrl}`
-        : `Al-Bayyinah — ${base.en}\nReceipt: ${opts.receipt_number}\nTrack: ${trackUrl}`;
+        ? `الفرقان — ${base.ar}\nرقم الإيصال: ${opts.receipt_number}\nمتابعة: ${trackUrl}`
+        : `Al-Furqan — ${base.en}\nReceipt: ${opts.receipt_number}\nTrack: ${trackUrl}`;
   }
 
   const LOVABLE_API_KEY = process.env.LOVABLE_API_KEY;

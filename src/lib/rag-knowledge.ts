@@ -1,4 +1,4 @@
-// Lightweight, curated knowledge base for grounding the Al-Bayyinah assistant.
+// Lightweight, curated knowledge base for grounding the Al-Furqan assistant.
 // Each entry has keywords (Arabic + English) and a vetted citation snippet
 // from Qur'an/Sunnah and mainstream Sunni scholarship. The chat API
 // matches the user's latest message and injects matching snippets into the

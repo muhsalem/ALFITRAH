@@ -8,7 +8,7 @@ import { Eye, Clock, CheckCircle2, Copy, Loader2, RefreshCw } from "lucide-react
 export const Route = createFileRoute("/gift/manage/$token")({
   head: () => ({
     meta: [
-      { title: "تتبّع الهديّة — البيّنة | Track Gift — Al-Bayyinah" },
+      { title: "تتبّع الهديّة — الفرقان | Track Gift — Al-Furqan" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

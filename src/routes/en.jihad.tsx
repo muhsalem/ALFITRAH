@@ -44,9 +44,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/en/jihad")({
   head: () => ({
     meta: [
-      { title: "Jihad — Its Real Meaning | Al-Bayyinah" },
+      { title: "Jihad — Its Real Meaning | Al-Furqan" },
       { name: "description", content: "What jihad actually means in the Qur'an and Sunnah — not what media headlines claim." },
-      { property: "og:title", content: "Jihad in Islam | Al-Bayyinah" },
+      { property: "og:title", content: "Jihad in Islam | Al-Furqan" },
       { property: "og:description", content: "Struggle, not holy war." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/en/jihad" },

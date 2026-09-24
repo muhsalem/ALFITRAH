@@ -1,4 +1,4 @@
-// Public-facing glossary ("معجم البيّنة").
+// Public-facing glossary ("معجم الفرقان").
 // Distinct from src/lib/glossary.ts, which is the internal translation-QA
 // registry. This file holds reader-facing definitions with stable slugs
 // so every term can be its own indexable page: /glossary/<slug>.

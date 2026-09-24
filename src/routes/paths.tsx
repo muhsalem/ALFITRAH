@@ -228,13 +228,13 @@ const PATHS: PathStage[] = [
 export const Route = createFileRoute("/paths")({
   head: () => ({
     meta: [
-      { title: "لوحة مسارات الدعوة — من الاستكشاف إلى الممارسة · البيّنة" },
+      { title: "لوحة مسارات الدعوة — من الاستكشاف إلى الممارسة · الفرقان" },
       {
         name: "description",
         content:
           "خمس مراحل واضحة: غير مسلم، مقتنع، مسلم جديد، متردّد، ممارس — بأربع لغات، لكلّ مرحلة سؤالها وشرحها ومحتواها وخطوتها.",
       },
-      { property: "og:title", content: "لوحة مسارات الدعوة — البيّنة" },
+      { property: "og:title", content: "لوحة مسارات الدعوة — الفرقان" },
       { property: "og:description", content: "اعرف مرحلتك، ثم امشِ خطوةً واحدة في كلّ مرّة — بالعربية والإنجليزية والفرنسية والعربي المكتوب." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

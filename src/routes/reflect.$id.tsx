@@ -18,12 +18,12 @@ export const Route = createFileRoute("/reflect/$id")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "جلسة تأمل | البيّنة" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "جلسة تأمل | الفرقان" }, { name: "robots", content: "noindex" }] };
     }
     const s = loaderData.session;
     return {
       meta: [
-        { title: `${s.title} — بوّابة التأمل | البيّنة` },
+        { title: `${s.title} — بوّابة التأمل | الفرقان` },
         { name: "description", content: s.intro },
         { property: "og:title", content: s.title },
         { property: "og:description", content: s.intro },

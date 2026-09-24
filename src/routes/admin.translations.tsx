@@ -17,7 +17,7 @@ import { ArrowRight, CheckCircle2, RefreshCw, Save, ShieldCheck } from "lucide-r
 export const Route = createFileRoute("/admin/translations")({
   head: () => ({
     meta: [
-      { title: "إدارة ترجمات الصفحات | البيّنة" },
+      { title: "إدارة ترجمات الصفحات | الفرقان" },
       {
         name: "description",
         content: "اختر الصفحة واللغة وأدخل النصّ المترجَم مع شارة ثقة لكلّ ترجمة.",

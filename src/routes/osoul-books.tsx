@@ -277,7 +277,7 @@ const LEVELS: { key: Level | "all"; label: string; hint: string; icon: React.Com
 export const Route = createFileRoute("/osoul-books")({
   head: () => ({
     meta: [
-      { title: "المكتبة المنهجيّة — مركز أصول | البيّنة" },
+      { title: "المكتبة المنهجيّة — مركز أصول | الفرقان" },
       {
         name: "description",
         content:

@@ -4,9 +4,9 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 export const Route = createFileRoute("/akhlaq")({
   head: () => ({
     meta: [
-      { title: "الأخلاق في الإسلام — الصدق والرحمة وحسن الخلق · البيّنة" },
+      { title: "الأخلاق في الإسلام — الصدق والرحمة وحسن الخلق · الفرقان" },
       { name: "description", content: "منظومة الأخلاق في الإسلام: الصدق، الأمانة، الرحمة، برّ الوالدين، حقّ الجار، الوفاء بالعهد — بنصوصها من القرآن والسنّة وتطبيقها اليوميّ." },
-      { property: "og:title", content: "الأخلاق في الإسلام — البيّنة" },
+      { property: "og:title", content: "الأخلاق في الإسلام — الفرقان" },
       { property: "og:description", content: "«إنّما بُعثت لأتمّم مكارم الأخلاق»." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -17,9 +17,9 @@ import { ConvertNow } from "@/components/site/ConvertNow";
 export const Route = createFileRoute("/new-muslim-hub")({
   head: () => ({
     meta: [
-      { title: "دليل المسلم الجديد — الخطوات الأولى · البيّنة" },
+      { title: "دليل المسلم الجديد — الخطوات الأولى · الفرقان" },
       { name: "description", content: "بعد الشهادة: أركان الإيمان، الصلاة، الوضوء، برنامج 40 يومًا، هدية مجانية، ودعمٌ حيّ." },
-      { property: "og:title", content: "دليل المسلم الجديد — البيّنة" },
+      { property: "og:title", content: "دليل المسلم الجديد — الفرقان" },
       { property: "og:description", content: "خطواتك الأولى في الإسلام، بلا تعقيد وبلا وحدة." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

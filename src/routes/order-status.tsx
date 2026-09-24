@@ -14,13 +14,13 @@ export const Route = createFileRoute("/order-status")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: "تتبّع الطلب — البيّنة | Track Your Request — Al-Bayyinah" },
+      { title: "تتبّع الطلب — الفرقان | Track Your Request — Al-Furqan" },
       {
         name: "description",
         content:
-          "تتبّع حالة طلب هديّة المسلم الجديد أو فلاشة البيّنة الدعويّة برقم الطلب. Track your New-Muslim gift or Al-Bayyinah Da'wah USB request.",
+          "تتبّع حالة طلب هديّة المسلم الجديد أو فلاشة الفرقان الدعويّة برقم الطلب. Track your New-Muslim gift or Al-Furqan Da'wah USB request.",
       },
-      { property: "og:title", content: "Track your request — Al-Bayyinah" },
+      { property: "og:title", content: "Track your request — Al-Furqan" },
       { name: "robots", content: "noindex, nofollow" },
     ],
     links: [{ rel: "canonical", href: "/order-status" }],
@@ -157,7 +157,7 @@ function OrderStatusPage() {
                 <p className="font-bold text-primary font-arabic">
                   {result.request.request_type === "gift_box"
                     ? "بوكس هديّة المسلم الجديد"
-                    : "فلاشة «البيّنة» الدعويّة"}
+                    : "فلاشة «الفرقان» الدعويّة"}
                 </p>
               </div>
               <div className="text-left">

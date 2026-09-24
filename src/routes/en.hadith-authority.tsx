@@ -47,9 +47,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/en/hadith-authority")({
   head: () => ({
     meta: [
-      { title: "The Authority of the Sunnah | Al-Bayyinah" },
+      { title: "The Authority of the Sunnah | Al-Furqan" },
       { name: "description", content: "Why the hadith are essential, how they were preserved, and why the 'Qur'an-only' movement is a modern deviation." },
-      { property: "og:title", content: "Authority of the Sunnah | Al-Bayyinah" },
+      { property: "og:title", content: "Authority of the Sunnah | Al-Furqan" },
       { property: "og:description", content: "The Prophet's words are law." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/en/hadith-authority" },

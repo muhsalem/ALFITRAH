@@ -11,9 +11,9 @@ import { CompanionPanel } from "@/components/site/CompanionPanel";
 export const Route = createFileRoute("/faq-non-muslims")({
   head: () => ({
     meta: [
-      { title: "أسئلة شائعة لغير المسلمين | البيّنة" },
+      { title: "أسئلة شائعة لغير المسلمين | الفرقان" },
       { name: "description", content: "إجابات مختصرة وواضحة لأكثر ما يسأله غير المسلمين عن الإسلام، مع مصادر موثوقة قابلة للنسخ." },
-      { property: "og:title", content: "أسئلة شائعة لغير المسلمين | البيّنة" },
+      { property: "og:title", content: "أسئلة شائعة لغير المسلمين | الفرقان" },
       { property: "og:description", content: "أجوبة مدروسة ومصادر يمكن نسخها بضغطة." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/faq-non-muslims" },

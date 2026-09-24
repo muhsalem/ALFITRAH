@@ -61,12 +61,12 @@ export const Route = createFileRoute("/api/send-daily-emails")({
           const pauseUrl = `https://al-bayyinah.org/new-muslim/manage?token=${encodeURIComponent(sub.unsubscribe_token)}&action=pause`;
 
           const subject = lang === "ar" 
-            ? `البيّنة — اليوم ${day}: ${details.title}`
-            : `Al-Bayyinah — Day ${day}: ${details.title}`;
+            ? `الفرقان — اليوم ${day}: ${details.title}`
+            : `Al-Furqan — Day ${day}: ${details.title}`;
 
           const html = lang === "ar" ? `
             <div dir="rtl" style="font-family: system-ui, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #1e293b; line-height: 1.6;">
-              <h2 style="color: #0f172a; border-bottom: 2px solid #d97706; padding-bottom: 10px; font-family: 'Amiri', serif;">منصة البيّنة — خطة 40 يومًا للمسلم الجديد</h2>
+              <h2 style="color: #0f172a; border-bottom: 2px solid #d97706; padding-bottom: 10px; font-family: 'Amiri', serif;">منصة الفرقان — خطة 40 يومًا للمسلم الجديد</h2>
               <p style="font-size: 16px; font-weight: bold;">السلام عليكم ورحمة الله وبركاته،</p>
               <p style="font-size: 16px;">مرحبًا <strong>${name}</strong>،</p>
               
@@ -86,7 +86,7 @@ export const Route = createFileRoute("/api/send-daily-emails")({
               </div>
 
               <p style="font-size: 13px; margin-top: 32px; border-top: 1px solid #e2e8f0; padding-top: 24px; color: #64748b; text-align: center;">
-                وصلك هذا البريد لأنك مشترك في برنامج المتابعة لـ 40 يومًا من منصة البيّنة.
+                وصلك هذا البريد لأنك مشترك في برنامج المتابعة لـ 40 يومًا من منصة الفرقان.
                 <br />
                 <a href="${pauseUrl}" style="color: #d97706; text-decoration: underline; margin: 0 5px;">إيقاف مؤقت للبرنامج</a> · 
                 <a href="${unsubscribeUrl}" style="color: #64748b; text-decoration: underline; margin: 0 5px;">إلغاء الاشتراك</a>
@@ -94,7 +94,7 @@ export const Route = createFileRoute("/api/send-daily-emails")({
             </div>
           ` : `
             <div dir="ltr" style="font-family: system-ui, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #1e293b; line-height: 1.6;">
-              <h2 style="color: #0f172a; border-bottom: 2px solid #d97706; padding-bottom: 10px;">Al-Bayyinah — 40-Day Follow-Up Plan</h2>
+              <h2 style="color: #0f172a; border-bottom: 2px solid #d97706; padding-bottom: 10px;">Al-Furqan — 40-Day Follow-Up Plan</h2>
               <p style="font-size: 16px; font-weight: bold;">Assalamu alaikum wa rahmatullahi wa barakatuh,</p>
               <p style="font-size: 16px;">Hello <strong>${name}</strong>,</p>
               
@@ -114,7 +114,7 @@ export const Route = createFileRoute("/api/send-daily-emails")({
               </div>
 
               <p style="font-size: 13px; margin-top: 32px; border-top: 1px solid #e2e8f0; padding-top: 24px; color: #64748b; text-align: center;">
-                You received this email because you subscribed to the 40-Day Follow-Up Plan on Al-Bayyinah.
+                You received this email because you subscribed to the 40-Day Follow-Up Plan on Al-Furqan.
                 <br />
                 <a href="${pauseUrl}" style="color: #d97706; text-decoration: underline; margin: 0 5px;">Pause Course</a> · 
                 <a href="${unsubscribeUrl}" style="color: #64748b; text-decoration: underline; margin: 0 5px;">Unsubscribe</a>

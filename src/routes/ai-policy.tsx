@@ -4,9 +4,9 @@ import { DocPage } from "@/components/site/DocPage";
 export const Route = createFileRoute("/ai-policy")({
   head: () => ({
     meta: [
-      { title: "حوكمة المساعد الآليّ — البيّنة | AI Governance" },
-      { name: "description", content: "ميثاق استخدام الذكاء الاصطناعيّ في البيّنة: مصادر مغلقة، منع الفتوى، إحالة إجبارية للمسائل الحسّاسة، إفصاح دائم، ومراجعة بشريّة." },
-      { property: "og:title", content: "حوكمة المساعد الآليّ — البيّنة" },
+      { title: "حوكمة المساعد الآليّ — الفرقان | AI Governance" },
+      { name: "description", content: "ميثاق استخدام الذكاء الاصطناعيّ في الفرقان: مصادر مغلقة، منع الفتوى، إحالة إجبارية للمسائل الحسّاسة، إفصاح دائم، ومراجعة بشريّة." },
+      { property: "og:title", content: "حوكمة المساعد الآليّ — الفرقان" },
       { property: "og:description", content: "لا يُفتي الذكاء الاصطناعيّ ولا يخترع نصًّا — هذه هي الحدود المعلنة." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

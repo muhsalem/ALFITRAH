@@ -44,7 +44,7 @@ export function SiteFooter({ lang = "ar" }: { lang?: NavLang }) {
           <div className="flex items-center justify-center gap-3 mb-6">
             <Logomark className="w-10 h-10" />
             <span className="font-display text-lg font-semibold text-primary tracking-widest">
-              AL-BAYYINAH
+              AL-FURQAN
             </span>
           </div>
           <p className="font-arabic text-foreground/85 max-w-2xl mx-auto leading-loose mb-4 text-balance">

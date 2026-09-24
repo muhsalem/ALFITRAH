@@ -6,13 +6,13 @@ import { ConvertNow } from "@/components/site/ConvertNow";
 export const Route = createFileRoute("/ask")({
   head: () => ({
     meta: [
-      { title: "اسأل عن الإسلام — مسارٌ مخصّص بثلاثة أسئلة · البيّنة" },
+      { title: "اسأل عن الإسلام — مسارٌ مخصّص بثلاثة أسئلة · الفرقان" },
       {
         name: "description",
         content:
           "نموذج أسئلة دعويّ لغير المسلمين: ثلاثة أسئلة قصيرة تُعطيك خطوات عمليّة وروابط تناسب خلفيتك وسؤالك.",
       },
-      { property: "og:title", content: "اسأل عن الإسلام — البيّنة" },
+      { property: "og:title", content: "اسأل عن الإسلام — الفرقان" },
       {
         property: "og:description",
         content: "ثلاثة أسئلة… ومسارٌ واضح خطوة بخطوة يناسب خلفيتك وأكبر ما يمنعك.",

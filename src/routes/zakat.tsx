@@ -5,9 +5,9 @@ import { FiqhDisclaimer } from "@/components/site/FiqhDisclaimer";
 export const Route = createFileRoute("/zakat")({
   head: () => ({
     meta: [
-      { title: "الزكاة — أساسياتها ونصابها وحاسبتها · البيّنة" },
+      { title: "الزكاة — أساسياتها ونصابها وحاسبتها · الفرقان" },
       { name: "description", content: "دليل مبسّط للزكاة: من تجب عليه، النصاب، المقدار (2.5%)، ومصارفها الثمانية، مع مثال حسابي." },
-      { property: "og:title", content: "أساسيات الزكاة — البيّنة" },
+      { property: "og:title", content: "أساسيات الزكاة — الفرقان" },
       { property: "og:description", content: "من تجب عليه، النصاب، النسبة، والمصارف الثمانية — بشكل بسيط." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

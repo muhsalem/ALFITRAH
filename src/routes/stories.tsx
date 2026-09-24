@@ -18,13 +18,13 @@ const STORY_STEPS = [
 export const Route = createFileRoute("/stories")({
   head: () => ({
     meta: [
-      { title: "قصص من اهتدى — شهادات حقيقيّة | البيّنة" },
+      { title: "قصص من اهتدى — شهادات حقيقيّة | الفرقان" },
       {
         name: "description",
         content:
           "قصص حقيقيّة لأشخاص من خلفيّات مختلفة اعتنقوا الإسلام: كيف بدأت الرحلة، ما الذي غيّرهم، وكيف تجاوزوا الخوف من الخطوة الأولى.",
       },
-      { property: "og:title", content: "قصص من اهتدى — شهادات حقيقيّة | البيّنة" },
+      { property: "og:title", content: "قصص من اهتدى — شهادات حقيقيّة | الفرقان" },
       { property: "og:description", content: "شهادات حيّة من حول العالم لمن وجدوا الطريق." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

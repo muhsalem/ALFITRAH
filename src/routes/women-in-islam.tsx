@@ -5,13 +5,13 @@ import { MythPage, type MythBlock } from "@/components/site/MythPage";
 export const Route = createFileRoute("/women-in-islam")({
   head: () => ({
     meta: [
-      { title: "المرأة في الإسلام — حقائق موثّقة | البيّنة" },
+      { title: "المرأة في الإسلام — حقائق موثّقة | الفرقان" },
       {
         name: "description",
         content:
           "هل ظلم الإسلام المرأة؟ حقائق قرآنيّة ونبويّة عن حقوق المرأة والحجاب والميراث وتعدّد الزوجات — بلا تحيّز.",
       },
-      { property: "og:title", content: "المرأة في الإسلام | البيّنة" },
+      { property: "og:title", content: "المرأة في الإسلام | الفرقان" },
       { property: "og:description", content: "حقوق المرأة في الإسلام — من المصادر الأصليّة." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/women-in-islam" },

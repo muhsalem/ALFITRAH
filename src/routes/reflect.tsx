@@ -11,13 +11,13 @@ export const Route = createFileRoute("/reflect")({
   component: ReflectHub,
   head: () => ({
     meta: [
-      { title: "بوّابة التأمل — رحلة روحية شخصية | البيّنة" },
+      { title: "بوّابة التأمل — رحلة روحية شخصية | الفرقان" },
       {
         name: "description",
         content:
           "٦ جلسات تأمليّة قصيرة للمستكشفين واللادينيّين — أسئلة صادقة، صمت، ونصوص هادئة. بلا وعظ، وبلا استعجال.",
       },
-      { property: "og:title", content: "بوّابة التأمل — البيّنة" },
+      { property: "og:title", content: "بوّابة التأمل — الفرقان" },
       {
         property: "og:description",
         content: "٦ جلسات تأمليّة قصيرة تفتح باب المعنى بلا ضغط ديني.",

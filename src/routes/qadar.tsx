@@ -4,13 +4,13 @@ import { MythPage, type MythBlock } from "@/components/site/MythPage";
 export const Route = createFileRoute("/qadar")({
   head: () => ({
     meta: [
-      { title: "القضاء والقدر في الإسلام — الحرّيّة والعلم الإلهيّ | البيّنة" },
+      { title: "القضاء والقدر في الإسلام — الحرّيّة والعلم الإلهيّ | الفرقان" },
       {
         name: "description",
         content:
           "هل نحن مُسيَّرون أم مُخيَّرون؟ فهم متوازن للقدر يجمع بين علم الله المطلق وحرّيّة اختيار الإنسان.",
       },
-      { property: "og:title", content: "القضاء والقدر — البيّنة" },
+      { property: "og:title", content: "القضاء والقدر — الفرقان" },
       { property: "og:description", content: "علم الله وحرّيّة الاختيار — كيف يتّفقان؟" },
       { property: "og:url", content: "/qadar" },
     ],

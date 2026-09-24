@@ -11,9 +11,9 @@ import { StageProgress } from "@/components/site/StageProgress";
 export const Route = createFileRoute("/prayer")({
   head: () => ({
     meta: [
-      { title: "كيف أُصلّي؟ دليل الوضوء والصلاة · البيّنة" },
+      { title: "كيف أُصلّي؟ دليل الوضوء والصلاة · الفرقان" },
       { name: "description", content: "دليل بصري خطوة بخطوة للوضوء والصلاة والغُسْل — للمسلم الجديد وللمتعلّم." },
-      { property: "og:title", content: "دليل الصلاة والوضوء — البيّنة" },
+      { property: "og:title", content: "دليل الصلاة والوضوء — الفرقان" },
       { property: "og:description", content: "٥ دقائق تكفيك لتتعلّم الصلاة والوضوء بشكل صحيح." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

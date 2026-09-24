@@ -6,13 +6,13 @@ import { Logomark } from "@/components/site/Logomark";
 export const Route = createFileRoute("/en/why-bayyinah")({
   head: () => ({
     meta: [
-      { title: "Why Al-Bayyinah? — How We Differ from Other Islam Sites" },
+      { title: "Why Al-Furqan? — How We Differ from Other Islam Sites" },
       {
         name: "description",
         content:
           "A journey, not an encyclopedia: transparent sourcing on every page, governed AI that never issues fatwas, privacy-first tools, and 22 languages — compared honestly with IslamReligion, WhyIslam, AboutIslam and IslamQA.",
       },
-      { property: "og:title", content: "Why Al-Bayyinah? — Our Positioning" },
+      { property: "og:title", content: "Why Al-Furqan? — Our Positioning" },
       {
         property: "og:description",
         content: "A journey, not an encyclopedia — transparent sourcing, governed AI, privacy-first, 22 languages.",
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/en/why-bayyinah")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://open-hearts-bridge.lovable.app/en/why-bayyinah" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Why Al-Bayyinah?" },
+      { name: "twitter:title", content: "Why Al-Furqan?" },
       { name: "twitter:description", content: "A journey, not an encyclopedia — transparent sourcing, governed AI, privacy-first." },
     ],
     links: [{ rel: "canonical", href: "https://open-hearts-bridge.lovable.app/en/why-bayyinah" }],
@@ -32,7 +32,7 @@ const PILLARS: { num: string; title: string; body: string }[] = [
   {
     num: "01",
     title: "A journey, not an encyclopedia",
-    body: "Most sites are archives of articles you reach from a search engine and leave immediately. Al-Bayyinah starts from where your heart is: a staged path that remembers where you stopped and suggests only the next step — not a hundred links at once.",
+    body: "Most sites are archives of articles you reach from a search engine and leave immediately. Al-Furqan starts from where your heart is: a staged path that remembers where you stopped and suggests only the next step — not a hundred links at once.",
   },
   {
     num: "02",
@@ -109,7 +109,7 @@ function WhyBayyinahEn() {
           </div>
           <p className="text-[10px] tracking-[0.4em] text-gold font-display uppercase mb-4">POSITIONING</p>
           <h1 className="font-display text-4xl md:text-5xl font-bold text-primary mb-5 text-balance leading-tight">
-            Why Al-Bayyinah?
+            Why Al-Furqan?
           </h1>
           <p className="text-lg text-foreground/80 leading-relaxed text-balance">
             Many sites explain Islam. We do not compete with them on article count — but on something else:
@@ -125,7 +125,7 @@ function WhyBayyinahEn() {
               Positioning statement
             </h2>
             <p className="text-xl md:text-2xl leading-relaxed text-foreground text-balance">
-              “Al-Bayyinah accompanies the seeker of truth — it does not lecture them — from the first honest
+              “Al-Furqan accompanies the seeker of truth — it does not lecture them — from the first honest
               question to the first prayer, with transparently sourced content and tools that respect their
               privacy and safety, in their own language.”
             </p>
@@ -158,17 +158,17 @@ function WhyBayyinahEn() {
           </h2>
           <p className="text-center text-foreground/70 leading-relaxed mb-8 max-w-2xl mx-auto">
             These platforms came before us and have served da'wah for decades — we recommend them. Here we state
-            honestly where each excels, and where Al-Bayyinah fits.
+            honestly where each excels, and where Al-Furqan fits.
           </p>
 
           <div className="overflow-x-auto rounded-2xl border border-border/60">
             <table className="w-full text-left border-collapse min-w-[640px]">
-              <caption className="sr-only">Comparison between Al-Bayyinah and other Islam-introduction platforms</caption>
+              <caption className="sr-only">Comparison between Al-Furqan and other Islam-introduction platforms</caption>
               <thead>
                 <tr className="bg-muted/50">
                   <th scope="col" className="font-display text-sm font-bold text-primary p-4 border-b border-border/60">Platform</th>
                   <th scope="col" className="font-display text-sm font-bold text-primary p-4 border-b border-border/60">Where it excels</th>
-                  <th scope="col" className="font-display text-sm font-bold text-primary p-4 border-b border-border/60">The gap Al-Bayyinah fills</th>
+                  <th scope="col" className="font-display text-sm font-bold text-primary p-4 border-b border-border/60">The gap Al-Furqan fills</th>
                 </tr>
               </thead>
               <tbody>
@@ -182,7 +182,7 @@ function WhyBayyinahEn() {
                   </tr>
                 ))}
                 <tr className="bg-gold/5">
-                  <th scope="row" className="p-4 align-top font-display text-sm text-gold">Al-Bayyinah</th>
+                  <th scope="row" className="p-4 align-top font-display text-sm text-gold">Al-Furqan</th>
                   <td className="p-4 align-top text-sm leading-relaxed text-foreground/85">
                     A staged personal path, a provenance trust bar, a governed AI assistant, privacy and safety first, 22 languages.
                   </td>

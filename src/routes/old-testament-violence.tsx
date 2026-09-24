@@ -64,9 +64,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/old-testament-violence")({
   head: () => ({
     meta: [
-      { title: "العنف في العهد القديم والقرآن — مقارنة عادلة | البيّنة" },
+      { title: "العنف في العهد القديم والقرآن — مقارنة عادلة | الفرقان" },
       { name: "description", content: "مقارنة نزيهة بين نصوص العنف في العهد القديم والقرآن الكريم — أرقام، سياقات، وأحكام النبيّ ﷺ." },
-      { property: "og:title", content: "العنف: العهد القديم والقرآن | البيّنة" },
+      { property: "og:title", content: "العنف: العهد القديم والقرآن | الفرقان" },
       { property: "og:description", content: "قراءة نزيهة لنصوص الحرب في الكتابين." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/old-testament-violence" },

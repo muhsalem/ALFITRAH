@@ -65,9 +65,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/buddhism-islam")({
   head: () => ({
     meta: [
-      { title: "الإسلام والبوذيّة — المعنى والغاية | البيّنة" },
+      { title: "الإسلام والبوذيّة — المعنى والغاية | الفرقان" },
       { name: "description", content: "الإسلام والبوذيّة: نقاط اللقاء والافتراق، ولماذا يعطي الإسلام الحياةَ معنى تتجاوز إخماد الرغبات." },
-      { property: "og:title", content: "الإسلام والبوذيّة | البيّنة" },
+      { property: "og:title", content: "الإسلام والبوذيّة | الفرقان" },
       { property: "og:description", content: "ما بعد المعاناة — معرفةُ الله." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/buddhism-islam" },

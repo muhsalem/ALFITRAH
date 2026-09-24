@@ -6,9 +6,9 @@ import { Link } from "@tanstack/react-router";
 export const Route = createFileRoute("/transparency")({
   head: () => ({
     meta: [
-      { title: "الشفافيّة الماليّة — أين تذهب تبرّعاتك | البيّنة" },
-      { name: "description", content: "بيانٌ تفصيليّ لأوجه صرف تبرّعات «البيّنة»: هدايا المسلمين الجدد، ترجمة المحتوى، ودعم الدعاة — بشفافيّةٍ كاملة." },
-      { property: "og:title", content: "الشفافيّة الماليّة | البيّنة" },
+      { title: "الشفافيّة الماليّة — أين تذهب تبرّعاتك | الفرقان" },
+      { name: "description", content: "بيانٌ تفصيليّ لأوجه صرف تبرّعات «الفرقان»: هدايا المسلمين الجدد، ترجمة المحتوى، ودعم الدعاة — بشفافيّةٍ كاملة." },
+      { property: "og:title", content: "الشفافيّة الماليّة | الفرقان" },
       { property: "og:description", content: "أين تذهب تبرّعاتك؟ نبيّن كلّ شيء." },
       { property: "og:url", content: "/transparency" },
       { property: "og:type", content: "website" },

@@ -19,7 +19,7 @@ import { ArrowRight, BookOpen, RefreshCw, Save, Trash2 } from "lucide-react";
 export const Route = createFileRoute("/admin/references")({
   head: () => ({
     meta: [
-      { title: "لوحة المراجع الشرعيّة | البيّنة" },
+      { title: "لوحة المراجع الشرعيّة | الفرقان" },
       { name: "description", content: "أضف مرجعًا شرعيًّا واربطه بصفحات الدعوة ليظهر في شارة الثقة." },
       { name: "robots", content: "noindex, nofollow" },
     ],
