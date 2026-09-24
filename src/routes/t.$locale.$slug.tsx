@@ -55,7 +55,11 @@ function TranslatedPage() {
 
   const { data, isLoading } = useQuery({
     queryKey: ["cms-translation", locale, slug],
-    queryFn: () => fetchCms({ data: { kind: "article", locale } }),
+    queryFn: () =>
+      Promise.race([
+        fetchCms({ data: { kind: "article", locale } }).catch(() => []),
+        new Promise<[]>((r) => setTimeout(() => r([]), 6000)),
+      ]),
     staleTime: 5 * 60 * 1000,
     retry: false,
   });
