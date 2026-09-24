@@ -117,13 +117,21 @@ export const getPublishedCms = createServerFn({ method: "GET" })
     const client = createClient(url, key, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
-    const { data: rows, error } = await (client as any)
+    const query = (client as any)
       .from("cms_entries")
       .select("id,kind,locale,slug,title,summary,body,status,sort_order,updated_at")
       .eq("kind", data.kind)
       .eq("locale", data.locale)
       .eq("status", "published")
-      .order("sort_order");
-    if (error) return [] as CmsEntry[];
+      .order("sort_order")
+      .abortSignal(AbortSignal.timeout(4000));
+    let rows: unknown[] | null = null;
+    try {
+      const res = await query;
+      if (res.error) return [] as CmsEntry[];
+      rows = res.data;
+    } catch {
+      return [] as CmsEntry[];
+    }
     return (rows ?? []) as CmsEntry[];
   });
