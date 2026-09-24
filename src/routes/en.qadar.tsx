@@ -43,9 +43,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/en/qadar")({
   head: () => ({
     meta: [
-      { title: "Divine Decree and Free Will — Al-Qadar | Al-Bayyinah" },
+      { title: "Divine Decree and Free Will — Al-Qadar | Al-Furqan" },
       { name: "description", content: "How does God's knowledge fit with human freedom? The most-asked question in theology, answered clearly." },
-      { property: "og:title", content: "Divine Decree | Al-Bayyinah" },
+      { property: "og:title", content: "Divine Decree | Al-Furqan" },
       { property: "og:description", content: "Knowledge does not compel." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/en/qadar" },

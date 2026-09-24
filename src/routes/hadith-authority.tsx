@@ -4,13 +4,13 @@ import { MythPage, type MythBlock } from "@/components/site/MythPage";
 export const Route = createFileRoute("/hadith-authority")({
   head: () => ({
     meta: [
-      { title: "حجّيّة السنّة — لماذا الحديث بجانب القرآن؟ | البيّنة" },
+      { title: "حجّيّة السنّة — لماذا الحديث بجانب القرآن؟ | الفرقان" },
       {
         name: "description",
         content:
           "لماذا لا يكفي القرآن وحده؟ كيف حُفظت السنّة؟ ولماذا الحديث ضروريّ لفهم الإسلام فهمًا صحيحًا.",
       },
-      { property: "og:title", content: "حجّيّة السنّة — البيّنة" },
+      { property: "og:title", content: "حجّيّة السنّة — الفرقان" },
       { property: "og:description", content: "دور الحديث النبويّ وحفظه العلميّ." },
       { property: "og:url", content: "/hadith-authority" },
     ],

@@ -8,13 +8,13 @@ import { getTransparencyBoard } from "@/lib/finance.functions";
 export const Route = createFileRoute("/transparency-board")({
   head: () => ({
     meta: [
-      { title: "لوحة الشفافيّة الحيّة — التبرّعات والدفعات المتحقّقة | البيّنة" },
+      { title: "لوحة الشفافيّة الحيّة — التبرّعات والدفعات المتحقّقة | الفرقان" },
       {
         name: "description",
         content:
           "لوحة عامّة تُظهر إجمالي التبرّعات والدفعات المتحقّقة والمبلغ المتبقّي لكلّ خطّة وقف أو صدقة جارية، مع تحديثٍ دوريّ تلقائيّ.",
       },
-      { property: "og:title", content: "لوحة الشفافيّة الحيّة | البيّنة" },
+      { property: "og:title", content: "لوحة الشفافيّة الحيّة | الفرقان" },
       {
         property: "og:description",
         content: "إجمالي التبرّعات والدفعات المتحقّقة والمتبقّي لكلّ خطّة — بتحديثٍ دوريّ.",

@@ -110,7 +110,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     ctaWhatsApp: "Hablar con alguien por WhatsApp",
     ctaQuran: "Leer el Corán en tu idioma",
-    ctaChat: "Pregúntale a Al-Bayyinah (IA)",
+    ctaChat: "Pregúntale a Al-Furqan (IA)",
     footer: "Esta web es una caridad continua. Pedimos a Dios que guíe los corazones a través de ella.",
   },
 
@@ -175,7 +175,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     ctaWhatsApp: "Parler à quelqu'un sur WhatsApp",
     ctaQuran: "Lire le Coran dans votre langue",
-    ctaChat: "Poser une question à Al-Bayyinah (IA)",
+    ctaChat: "Poser une question à Al-Furqan (IA)",
     footer: "Ce site est une œuvre de charité continue. Nous demandons à Dieu de guider les cœurs par elle.",
   },
 
@@ -240,7 +240,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     ctaWhatsApp: "Falar com alguém pelo WhatsApp",
     ctaQuran: "Ler o Alcorão no seu idioma",
-    ctaChat: "Perguntar à Al-Bayyinah (IA)",
+    ctaChat: "Perguntar à Al-Furqan (IA)",
     footer: "Este site é uma caridade contínua. Pedimos a Deus que guie corações através dele.",
   },
 
@@ -305,7 +305,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     ctaWhatsApp: "Mit jemandem auf WhatsApp sprechen",
     ctaQuran: "Den Koran in deiner Sprache lesen",
-    ctaChat: "Frag Al-Bayyinah (KI)",
+    ctaChat: "Frag Al-Furqan (KI)",
     footer: "Diese Website ist eine fortwährende Wohltätigkeit. Wir bitten Gott, dass Er Herzen durch sie führt.",
   },
 
@@ -370,7 +370,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     ctaWhatsApp: "Поговорить с кем-то в WhatsApp",
     ctaQuran: "Читать Коран на твоём языке",
-    ctaChat: "Спросить Al-Bayyinah (ИИ)",
+    ctaChat: "Спросить Al-Furqan (ИИ)",
     footer: "Этот сайт — непрерывная милостыня. Просим Бога вести через него сердца.",
   },
 
@@ -435,7 +435,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     ctaWhatsApp: "WhatsApp पर बात करें",
     ctaQuran: "अपनी भाषा में क़ुरआन पढ़ें",
-    ctaChat: "Al-Bayyinah (AI) से पूछें",
+    ctaChat: "Al-Furqan (AI) से पूछें",
     footer: "यह वेबसाइट एक निरंतर सदक़ा है। हम अल्लाह से प्रार्थना करते हैं कि वह दिलों को इसके माध्यम से मार्ग दिखाए।",
   },
 
@@ -500,7 +500,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     ctaWhatsApp: "在 WhatsApp 上与人交谈",
     ctaQuran: "用你的语言阅读《古兰经》",
-    ctaChat: "向 Al-Bayyinah(AI)提问",
+    ctaChat: "向 Al-Furqan(AI)提问",
     footer: "本网站是一份持续的施舍。我们祈求真主借此引导众心。",
   },
 
@@ -565,7 +565,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     ctaWhatsApp: "WhatsApp で相談する",
     ctaQuran: "あなたの言語でクルアーンを読む",
-    ctaChat: "Al-Bayyinah(AI)に質問する",
+    ctaChat: "Al-Furqan(AI)に質問する",
     footer: "このサイトは継続的な施しです。神がこれを通じて心を導かれるよう祈ります。",
   },
 
@@ -630,7 +630,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     ctaWhatsApp: "Μίλησε με κάποιον στο WhatsApp",
     ctaQuran: "Διάβασε το Κοράνι στη γλώσσα σου",
-    ctaChat: "Ρώτησε το Al-Bayyinah (AI)",
+    ctaChat: "Ρώτησε το Al-Furqan (AI)",
     footer: "Αυτός ο ιστότοπος είναι μια συνεχής ελεημοσύνη. Παρακαλούμε τον Θεό να καθοδηγήσει καρδιές μέσω αυτού.",
   },
 
@@ -693,7 +693,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     ctaWhatsApp: "WhatsApp üzerinden biriyle konuş",
     ctaQuran: "Kur'an'ı kendi dilinde oku",
-    ctaChat: "Al-Bayyinah'a (YZ) sor",
+    ctaChat: "Al-Furqan'a (YZ) sor",
     footer: "Bu site sürekli bir sadakadır. Allah'tan bu yolla kalpleri hidayete erdirmesini dileriz.",
   },
 
@@ -756,7 +756,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     ctaWhatsApp: "Bicara dengan seseorang via WhatsApp",
     ctaQuran: "Baca Al-Qur'an dalam bahasamu",
-    ctaChat: "Tanya Al-Bayyinah (AI)",
+    ctaChat: "Tanya Al-Furqan (AI)",
     footer: "Situs ini adalah sedekah jariyah. Kami memohon kepada Allah agar hati-hati dituntun melaluinya.",
   },
 
@@ -882,7 +882,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     ctaWhatsApp: "Zungumza na mtu kupitia WhatsApp",
     ctaQuran: "Soma Qur'an katika lugha yako",
-    ctaChat: "Uliza Al-Bayyinah (AI)",
+    ctaChat: "Uliza Al-Furqan (AI)",
     footer: "Tovuti hii ni sadaka jariyah. Tunamuomba Mungu aongoze mioyo kupitia hiyo.",
   },
 

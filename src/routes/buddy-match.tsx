@@ -8,9 +8,9 @@ import { UserPlus, Check } from "lucide-react";
 export const Route = createFileRoute("/buddy-match")({
   head: () => ({
     meta: [
-      { title: "مرشد للمسلم الجديد — Convert Buddy | البيّنة" },
+      { title: "مرشد للمسلم الجديد — Convert Buddy | الفرقان" },
       { name: "description", content: "احصل على مرشدٍ مسلمٍ يمشي معك أوّل الطريق: أسئلة، صلاة، قرآن، وحضورٌ هادئ. سرّيّ ومجّانيّ." },
-      { property: "og:title", content: "مرشد للمسلم الجديد | البيّنة" },
+      { property: "og:title", content: "مرشد للمسلم الجديد | الفرقان" },
       { property: "og:description", content: "لن تسير وحدك — لك مرشدٌ يمشي معك." },
       { property: "og:url", content: "/buddy-match" },
       { property: "og:type", content: "website" },

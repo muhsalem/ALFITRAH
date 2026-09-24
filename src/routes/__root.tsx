@@ -84,18 +84,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "البيّنة — Al-Bayyinah | تعرّف على الإسلام" },
-      { name: "description", content: "البيّنة — منصّة دعويّة هادئة للتعريف بالإسلام: مَن هو الله، مَن هو محمد ﷺ، ولماذا الإسلام؟ بلغات متعدّدة." },
-      { name: "author", content: "Al-Bayyinah — البيّنة" },
+      { title: "الفرقان — Al-Furqan | تعرّف على الإسلام" },
+      { name: "description", content: "الفرقان — منصّة دعويّة هادئة للتعريف بالإسلام: مَن هو الله، مَن هو محمد ﷺ، ولماذا الإسلام؟ بلغات متعدّدة." },
+      { name: "author", content: "Al-Furqan — الفرقان" },
       { name: "theme-color", content: "#14213D" },
-      { property: "og:site_name", content: "Al-Bayyinah — البيّنة" },
-      { property: "og:title", content: "البيّنة — Al-Bayyinah | Discover Islam" },
+      { property: "og:site_name", content: "Al-Furqan — الفرقان" },
+      { property: "og:title", content: "الفرقان — Al-Furqan | Discover Islam" },
       { property: "og:description", content: "A peaceful invitation to discover Islam — who is Allah, who is Muhammad ﷺ, and why Islam." },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "ar_AR" },
       { property: "og:locale:alternate", content: "en_US" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Al-Bayyinah — البيّنة" },
+      { name: "twitter:title", content: "Al-Furqan — الفرقان" },
       { name: "twitter:description", content: "A peaceful invitation to discover Islam." },
     ],
     links: [
@@ -119,7 +119,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             {
               "@type": "WebSite",
               "@id": "/#website",
-              name: "Al-Bayyinah — البيّنة",
+              name: "Al-Furqan — الفرقان",
               alternateName: "Discover Islam",
               inLanguage: ["ar", "en"],
               description:
@@ -128,7 +128,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             {
               "@type": "Organization",
               "@id": "/#org",
-              name: "Al-Bayyinah — البيّنة",
+              name: "Al-Furqan — الفرقان",
               url: "/",
               logo: "/favicon.png",
             },

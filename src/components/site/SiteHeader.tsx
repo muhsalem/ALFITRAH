@@ -156,7 +156,7 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
         <Link to={isAr ? "/" : "/en"} className="flex items-center gap-2 shrink-0 group">
           <Logomark className="w-9 h-9 transition-transform duration-500 ease-out group-hover:rotate-45" />
-          <span className={`font-display text-lg font-semibold text-primary tracking-widest ${isAr ? "font-arabic" : ""}`}>{isAr ? "البيّنة" : "AL-BAYYINAH"}</span>
+          <span className={`font-display text-lg font-semibold text-primary tracking-widest ${isAr ? "font-arabic" : ""}`}>{isAr ? "الفرقان" : "AL-FURQAN"}</span>
         </Link>
 
         <nav
@@ -203,7 +203,7 @@ export function SiteHeader({ lang = "ar" }: { lang?: Lang }) {
               className="w-[320px] bg-background overflow-y-auto"
             >
               <SheetTitle className="font-display text-primary tracking-widest text-base">
-                {isAr ? "البيّنة" : "AL-BAYYINAH — البيّنة"}
+                {isAr ? "الفرقان" : "AL-FURQAN — الفرقان"}
               </SheetTitle>
               <nav
                 className={`mt-6 flex flex-col gap-6 ${isAr ? "font-arabic text-right" : ""}`}

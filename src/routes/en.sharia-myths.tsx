@@ -37,9 +37,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/en/sharia-myths")({
   head: () => ({
     meta: [
-      { title: "Sharia — Myths and Reality | Al-Bayyinah" },
+      { title: "Sharia — Myths and Reality | Al-Furqan" },
       { name: "description", content: "What sharia actually is, what it covers, and why the media picture is wrong." },
-      { property: "og:title", content: "Sharia Myths | Al-Bayyinah" },
+      { property: "og:title", content: "Sharia Myths | Al-Furqan" },
       { property: "og:description", content: "Beyond the headlines." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/en/sharia-myths" },

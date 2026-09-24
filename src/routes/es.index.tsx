@@ -8,9 +8,9 @@ export const Route = createFileRoute("/es/")({
     const c = LANGS["es"];
     return {
       meta: [
-        { title: `Al-Bayyinah — ${c.allahH}` },
+        { title: `Al-Furqan — ${c.allahH}` },
         { name: "description", content: c.subtitle },
-        { property: "og:title", content: `Al-Bayyinah — ${c.allahH}` },
+        { property: "og:title", content: `Al-Furqan — ${c.allahH}` },
         { property: "og:description", content: c.subtitle },
         { property: "og:type", content: "website" },
         { property: "og:url", content: "/es" },

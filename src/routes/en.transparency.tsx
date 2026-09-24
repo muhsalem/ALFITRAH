@@ -6,9 +6,9 @@ import { Link } from "@tanstack/react-router";
 export const Route = createFileRoute("/en/transparency")({
   head: () => ({
     meta: [
-      { title: "Financial Transparency — Where Your Donations Go | Al-Bayyinah" },
-      { name: "description", content: "A detailed breakdown of how Al-Bayyinah spends donations: new-Muslim gifts, translation, and supporting callers — with full transparency." },
-      { property: "og:title", content: "Financial Transparency | Al-Bayyinah" },
+      { title: "Financial Transparency — Where Your Donations Go | Al-Furqan" },
+      { name: "description", content: "A detailed breakdown of how Al-Furqan spends donations: new-Muslim gifts, translation, and supporting callers — with full transparency." },
+      { property: "og:title", content: "Financial Transparency | Al-Furqan" },
       { property: "og:description", content: "Where do your donations go? We show everything." },
       { property: "og:url", content: "/en/transparency" },
       { property: "og:type", content: "website" },

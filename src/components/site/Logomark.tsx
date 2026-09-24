@@ -1,11 +1,11 @@
 /**
- * Al-Bayyinah signature logomark.
+ * Al-Furqan signature logomark.
  * Eight-point Islamic star (Rub el Hizb ٨) enclosing the Arabic letter ب —
  * echoing the domes of Samarkand while remaining unmistakably ours.
  */
 export function Logomark({
   className = "w-8 h-8",
-  title = "Al-Bayyinah",
+  title = "Al-Furqan",
 }: {
   className?: string;
   title?: string;
@@ -46,7 +46,7 @@ export function Logomark({
         stroke="url(#bay-gold)"
         strokeWidth="1.2"
       />
-      {/* Arabic ب (Ba) — the first letter of البيّنة */}
+      {/* Arabic ب (Ba) — the first letter of الفرقان */}
       <text
         x="32"
         y="40"

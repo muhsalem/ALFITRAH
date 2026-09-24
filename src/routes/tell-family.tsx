@@ -4,9 +4,9 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 export const Route = createFileRoute("/tell-family")({
   head: () => ({
     meta: [
-      { title: "كيف أخبر أهلي أنّي أسلمت؟ — دليل عمليّ · البيّنة" },
+      { title: "كيف أخبر أهلي أنّي أسلمت؟ — دليل عمليّ · الفرقان" },
       { name: "description", content: "دليل خطوة بخطوة لإخبار العائلة باعتناقك الإسلام: التوقيت، الكلمات، الردّ على ردود الفعل الصعبة، متى تؤجّل، وخطّة السلامة إن كان الإفصاح خطِرًا." },
-      { property: "og:title", content: "كيف أخبر أهلي؟ — البيّنة" },
+      { property: "og:title", content: "كيف أخبر أهلي؟ — الفرقان" },
       { property: "og:description", content: "برّ الوالدين لا يسقط بالإسلام — بل يتأكّد." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

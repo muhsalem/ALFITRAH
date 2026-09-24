@@ -7,14 +7,14 @@ import { ShieldCheck, Check, XCircle } from "lucide-react";
 export const Route = createFileRoute("/privacy-tracking")({
   head: () => ({
     meta: [
-      { title: "التتبّع والخصوصية — البيّنة | Tracking & Consent" },
+      { title: "التتبّع والخصوصية — الفرقان | Tracking & Consent" },
       {
         name: "description",
         content:
-          "شرح موجز لأنواع التتبّع في منصة البيّنة، ما نجمعه ولماذا، وتبديل موافقة يمكنك تغييره في أي وقت.",
+          "شرح موجز لأنواع التتبّع في منصة الفرقان، ما نجمعه ولماذا، وتبديل موافقة يمكنك تغييره في أي وقت.",
       },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "التتبّع والخصوصية — البيّنة" },
+      { property: "og:title", content: "التتبّع والخصوصية — الفرقان" },
       {
         property: "og:description",
         content: "تحكّم كامل بموافقتك على التتبّع الاختباري.",

@@ -21,8 +21,8 @@ export const Route = createFileRoute("/t/$locale/$slug")({
   },
   head: ({ params }) => {
     const page = TRANSLATABLE_PAGES.find((p) => p.slug === params.slug);
-    const title = `${page?.titleEn ?? "Page"} — Al-Bayyinah (${params.locale})`;
-    const description = `Human translation of “${page?.titleEn ?? ""}” into ${params.locale}, reviewed and published by the Al-Bayyinah editorial team.`;
+    const title = `${page?.titleEn ?? "Page"} — Al-Furqan (${params.locale})`;
+    const description = `Human translation of “${page?.titleEn ?? ""}” into ${params.locale}, reviewed and published by the Al-Furqan editorial team.`;
     return {
       meta: [
         { title },

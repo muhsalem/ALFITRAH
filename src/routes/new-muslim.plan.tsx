@@ -10,13 +10,13 @@ import { Sparkles, Calendar, Mail, Check } from "lucide-react";
 export const Route = createFileRoute("/new-muslim/plan")({
   head: () => ({
     meta: [
-      { title: "خطة متابعة المسلم الجديد — 40 يومًا | البيّنة" },
+      { title: "خطة متابعة المسلم الجديد — 40 يومًا | الفرقان" },
       {
         name: "description",
         content:
           "برنامج مجانيّ لمتابعة المسلم الجديد لمدة 40 يومًا: درس يوميّ قصير، عمل عمليّ، وآية أو حديث — بالعربية والإنجليزية.",
       },
-      { property: "og:title", content: "خطة 40 يومًا للمسلم الجديد | البيّنة" },
+      { property: "og:title", content: "خطة 40 يومًا للمسلم الجديد | الفرقان" },
       {
         property: "og:description",
         content: "احتضان يوميّ للمسلم الجديد — درس، عمل، وذكر لله كلّ يوم لأربعين يومًا.",
@@ -27,9 +27,9 @@ export const Route = createFileRoute("/new-muslim/plan")({
       { property: "og:image", content: "/og-image-ar.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "البيّنة — خطة 40 يومًا للمسلم الجديد" },
+      { property: "og:image:alt", content: "الفرقان — خطة 40 يومًا للمسلم الجديد" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "خطة 40 يومًا للمسلم الجديد | البيّنة" },
+      { name: "twitter:title", content: "خطة 40 يومًا للمسلم الجديد | الفرقان" },
       { name: "twitter:description", content: "درس يوميّ قصير، عمل عمليّ، وآية أو حديث — لأربعين يومًا." },
       { name: "twitter:image", content: "/og-image-ar.jpg" },
     ],
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/new-muslim/plan")({
           name: "خطة 40 يومًا للمسلم الجديد",
           description: "برنامج متابعة يومي لمدة 40 يومًا.",
           inLanguage: ["ar", "en"],
-          provider: { "@type": "Organization", name: "Al-Bayyinah — البيّنة" },
+          provider: { "@type": "Organization", name: "Al-Furqan — الفرقان" },
           hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: "PT10M" },
         }),
       },

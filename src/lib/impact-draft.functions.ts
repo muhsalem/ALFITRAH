@@ -26,7 +26,7 @@ function estimateUsd(amount: number, currency: string): number {
   return Math.round(amount * (rates[currency?.toUpperCase()] ?? 1));
 }
 
-const SYSTEM_AR = `أنت مساعد إداري في منصة «البيّنة» الدعوية. مهمتك: كتابة مسودّة موجزة ومحترمة لتقرير أثر مبدئي يُرسل للمتبرّع بعد تخصيص تبرّعه لمشروع.
+const SYSTEM_AR = `أنت مساعد إداري في منصة «الفرقان» الدعوية. مهمتك: كتابة مسودّة موجزة ومحترمة لتقرير أثر مبدئي يُرسل للمتبرّع بعد تخصيص تبرّعه لمشروع.
 - افتح بحمد الله ثم دعاء قصير للمتبرّع.
 - اذكر رقم الإيصال والمبلغ ونوع التبرّع.
 - اذكر الأرقام التقديرية للأثر كما وردت في المدخلات، مع التنبيه بلطف على أنها مبدئية وأن التقرير النهائي سيتبع بالصور والمصادر.
@@ -34,7 +34,7 @@ const SYSTEM_AR = `أنت مساعد إداري في منصة «البيّنة»
 - لا تخترع مشاريع أو أسماء أو أرقامًا غير موجودة في المدخلات.
 - الطول: 120–180 كلمة تقريبًا.`;
 
-const SYSTEM_EN = `You are an admin assistant for Al-Bayyinah da'wah platform. Task: write a short, respectful preliminary impact report to email the donor after their gift is allocated.
+const SYSTEM_EN = `You are an admin assistant for Al-Furqan da'wah platform. Task: write a short, respectful preliminary impact report to email the donor after their gift is allocated.
 - Open with thanks and a brief prayer for the donor.
 - Mention the receipt number, amount, and donation type.
 - State the estimated impact figures from the input, gently noting these are initial and a full report with photos and sources will follow.
@@ -98,9 +98,9 @@ export const generateImpactDraft = createServerFn({ method: "POST" })
     const fallback = () => {
       const donor = (row.donor_name as string) || "المتبرّع الكريم";
       const donorEn = (row.donor_name as string) || "Dear donor";
-      const arabic = `السلام عليكم ورحمة الله وبركاته، ${donor}\n\nالحمد لله والصلاة والسلام على رسول الله. نُبشّرك بأن تبرّعك رقم ${row.receipt_number} بمبلغ ${amount} ${currency} (${row.donation_type}) قد خُصِّص ضمن مشاريع منصة «البيّنة» للوقف والصدقة الجارية.\n\nالأثر الأوّلي التقديري:\n• ${metrics.mushafs} مصحف مطبوع ومُوصَل بإذن الله\n${metrics.translations ? `• ${metrics.translations} دفعة ترجمة/كتيّب دعوي\n` : ""}${metrics.newMuslimKits ? `• ${metrics.newMuslimKits} هدية مسلم جديد\n` : ""}• الوصول التقديري للدعوة: ${metrics.peopleReached.toLocaleString("ar")} شخص\n\nهذه أرقام مبدئية مبنية على متوسّط تكلفة الوحدة، وسيصلك التقرير الكامل بالصور والمصادر قريبًا بإذن الله.\n\nجزاك الله خيرًا، وجعل هذا العمل في ميزان حسناتك صدقةً جارية.\n\nفريق البيّنة — al-bayyinah.org`;
+      const arabic = `السلام عليكم ورحمة الله وبركاته، ${donor}\n\nالحمد لله والصلاة والسلام على رسول الله. نُبشّرك بأن تبرّعك رقم ${row.receipt_number} بمبلغ ${amount} ${currency} (${row.donation_type}) قد خُصِّص ضمن مشاريع منصة «الفرقان» للوقف والصدقة الجارية.\n\nالأثر الأوّلي التقديري:\n• ${metrics.mushafs} مصحف مطبوع ومُوصَل بإذن الله\n${metrics.translations ? `• ${metrics.translations} دفعة ترجمة/كتيّب دعوي\n` : ""}${metrics.newMuslimKits ? `• ${metrics.newMuslimKits} هدية مسلم جديد\n` : ""}• الوصول التقديري للدعوة: ${metrics.peopleReached.toLocaleString("ar")} شخص\n\nهذه أرقام مبدئية مبنية على متوسّط تكلفة الوحدة، وسيصلك التقرير الكامل بالصور والمصادر قريبًا بإذن الله.\n\nجزاك الله خيرًا، وجعل هذا العمل في ميزان حسناتك صدقةً جارية.\n\nفريق الفرقان — al-bayyinah.org`;
 
-      const english = `Assalamu 'alaikum wa rahmatullah, ${donorEn},\n\nAll praise is due to Allah. We're glad to share that your donation ${row.receipt_number} of ${amount} ${currency} (${row.donation_type}) has been allocated within Al-Bayyinah's Waqf and Sadaqah Jariyah projects.\n\nInitial estimated impact:\n• ${metrics.mushafs} Qur'ans printed & delivered\n${metrics.translations ? `• ${metrics.translations} translation / da'wah booklet batches\n` : ""}${metrics.newMuslimKits ? `• ${metrics.newMuslimKits} new-Muslim welcome kits\n` : ""}• Estimated reach: ~${metrics.peopleReached.toLocaleString("en-US")} people\n\nThese are preliminary figures based on average unit costs. A full report with photos and sources will follow, insha'Allah.\n\nMay Allah reward you abundantly and make this a continuous charity for you.\n\nThe Al-Bayyinah team — al-bayyinah.org`;
+      const english = `Assalamu 'alaikum wa rahmatullah, ${donorEn},\n\nAll praise is due to Allah. We're glad to share that your donation ${row.receipt_number} of ${amount} ${currency} (${row.donation_type}) has been allocated within Al-Furqan's Waqf and Sadaqah Jariyah projects.\n\nInitial estimated impact:\n• ${metrics.mushafs} Qur'ans printed & delivered\n${metrics.translations ? `• ${metrics.translations} translation / da'wah booklet batches\n` : ""}${metrics.newMuslimKits ? `• ${metrics.newMuslimKits} new-Muslim welcome kits\n` : ""}• Estimated reach: ~${metrics.peopleReached.toLocaleString("en-US")} people\n\nThese are preliminary figures based on average unit costs. A full report with photos and sources will follow, insha'Allah.\n\nMay Allah reward you abundantly and make this a continuous charity for you.\n\nThe Al-Furqan team — al-bayyinah.org`;
 
       return {
         ok: true as const,

@@ -6,13 +6,13 @@ import { GLOSSARY_TERMS } from "@/lib/glossary-terms";
 export const Route = createFileRoute("/glossary")({
   head: () => ({
     meta: [
-      { title: "معجم البيّنة — مصطلحات الإسلام مشروحة · البيّنة" },
+      { title: "معجم الفرقان — مصطلحات الإسلام مشروحة · الفرقان" },
       {
         name: "description",
         content:
           "معجم مصطلحات الإسلام: التوحيد، التقوى، التوبة، الإحسان، الصلاة وغيرها — بالعربيّة والنطق والترجمة وشرحٍ مبسّط ومتقدّم مع الأدلّة.",
       },
-      { property: "og:title", content: "معجم البيّنة — مصطلحات الإسلام" },
+      { property: "og:title", content: "معجم الفرقان — مصطلحات الإسلام" },
       {
         property: "og:description",
         content: "كلّ مصطلح: النطق، الترجمة، شرحٌ مبسّط، شرحٌ متقدّم، والأدلّة.",
@@ -49,7 +49,7 @@ function GlossaryIndex() {
 
       <section className="pt-32 pb-10 px-6 text-center border-b border-border/50">
         <div className="text-xs tracking-[0.4em] font-display text-gold mb-4 uppercase">GLOSSARY</div>
-        <h1 className="font-arabic text-4xl md:text-6xl font-bold text-primary mb-4">معجم البيّنة</h1>
+        <h1 className="font-arabic text-4xl md:text-6xl font-bold text-primary mb-4">معجم الفرقان</h1>
         <p className="font-arabic text-muted-foreground max-w-2xl mx-auto leading-loose">
           المصطلح الواحد يُساء فهمه أكثر ممّا يُفهم. هنا نشرحه كما هو — بلا تهويل ولا تلطيف.
         </p>

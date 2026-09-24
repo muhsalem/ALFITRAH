@@ -12,8 +12,8 @@ import {
 export const Route = createFileRoute("/admin/kpis")({
   head: () => ({
     meta: [
-      { title: "لوحة مؤشّرات الأثر الدعوي | البيّنة" },
-      { name: "description", content: "مؤشّرات أداء دعوية شاملة لمنصّة البيّنة." },
+      { title: "لوحة مؤشّرات الأثر الدعوي | الفرقان" },
+      { name: "description", content: "مؤشّرات أداء دعوية شاملة لمنصّة الفرقان." },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

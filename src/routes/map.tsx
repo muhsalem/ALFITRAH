@@ -3,9 +3,9 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { NAV_GROUPS } from "@/lib/site-nav";
 
-const TITLE = "خريطة الموقع — كلّ صفحات البيّنة مرتّبة | البيّنة";
+const TITLE = "خريطة الموقع — كلّ صفحات الفرقان مرتّبة | الفرقان";
 const DESC =
-  "فهرس منظّم لكلّ أقسام منصّة البيّنة: البداية، أركان الإيمان، الشبهات، مقارنة الأديان، ما بعد الشهادة، الدعم، الموارد، والتبرّع.";
+  "فهرس منظّم لكلّ أقسام منصّة الفرقان: البداية، أركان الإيمان، الشبهات، مقارنة الأديان، ما بعد الشهادة، الدعم، الموارد، والتبرّع.";
 const URL = "https://open-hearts-bridge.lovable.app/map";
 
 export const Route = createFileRoute("/map")({

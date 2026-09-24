@@ -4,9 +4,9 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 export const Route = createFileRoute("/objections")({
   head: () => ({
     meta: [
-      { title: "فهرس الشبهات — إجابات موثّقة في مكان واحد · البيّنة" },
+      { title: "فهرس الشبهات — إجابات موثّقة في مكان واحد · الفرقان" },
       { name: "description", content: "فهرس موحّد لأشهر الشبهات حول الإسلام: المرأة، الجهاد، الرقّ، الردّة، العلم، الحديث، القدر، والعنف في الكتب — مع إجابة مختصرة ورابط تفصيليّ." },
-      { property: "og:title", content: "فهرس الشبهات — البيّنة" },
+      { property: "og:title", content: "فهرس الشبهات — الفرقان" },
       { property: "og:description", content: "كل شبهة في سطر، وكل إجابة على بُعد نقرة." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -9,13 +9,13 @@ import { getImpactReport, listReportPeriods } from "@/lib/finance.functions";
 export const Route = createFileRoute("/reports")({
   head: () => ({
     meta: [
-      { title: "التقارير الشهريّة والسنويّة لأثر التبرّعات | البيّنة" },
+      { title: "التقارير الشهريّة والسنويّة لأثر التبرّعات | الفرقان" },
       {
         name: "description",
         content:
           "تقارير دوريّة تلخّص أثر التبرّعات لكلّ وجهة (وقف دائم وصدقة جارية) مع مصادر البيانات وروابط المستندات، وإمكانيّة تنزيل التقرير PDF.",
       },
-      { property: "og:title", content: "تقارير أثر التبرّعات | البيّنة" },
+      { property: "og:title", content: "تقارير أثر التبرّعات | الفرقان" },
       {
         property: "og:description",
         content: "تقارير شهريّة وسنويّة لأثر التبرّعات مع مصادر البيانات وروابط المستندات.",
@@ -115,7 +115,7 @@ function ReportsPage() {
         remaining -= pageH - margin * 2;
       }
       pdf.save(
-        `Al-Bayyinah-Impact-${periodType === "annual" ? "Annual" : "Monthly"}-${report.periodKey}.pdf`,
+        `Al-Furqan-Impact-${periodType === "annual" ? "Annual" : "Monthly"}-${report.periodKey}.pdf`,
       );
       toast.success("تمّ تنزيل التقرير");
     } catch (e) {
@@ -316,7 +316,7 @@ function buildReportNode(r: Report, periodLabel: string, periodType: "monthly" |
     `<tr><td style="padding:6px 10px;border:1px solid #e5e5e5">${a}</td><td style="padding:6px 10px;border:1px solid #e5e5e5">${b}</td></tr>`;
   el.innerHTML = `
     <div style="border-bottom:3px solid #c9a227;padding-bottom:12px;margin-bottom:20px">
-      <div style="font-size:22px;font-weight:700">البيّنة — تقرير أثر التبرّعات</div>
+      <div style="font-size:22px;font-weight:700">الفرقان — تقرير أثر التبرّعات</div>
       <div style="color:#666;font-size:13px">${periodType === "annual" ? "تقرير سنويّ" : "تقرير شهريّ"} · ${periodLabel}</div>
     </div>
     <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:20px">
@@ -354,7 +354,7 @@ function buildReportNode(r: Report, periodLabel: string, periodType: "monthly" |
     <div style="font-size:15px;font-weight:700;margin:18px 0 6px">مصادر البيانات</div>
     <div style="font-size:12px;color:#333">${r.sources.map((s) => `• ${s.ar}`).join("<br/>")}</div>
     <div style="margin-top:24px;font-size:11px;color:#777;border-top:1px solid #eee;padding-top:10px">
-      أُنشئ تلقائيًّا في ${new Date(r.generatedAt).toLocaleString("ar-EG")} · منصّة البيّنة
+      أُنشئ تلقائيًّا في ${new Date(r.generatedAt).toLocaleString("ar-EG")} · منصّة الفرقان
     </div>`;
   return el;
 }

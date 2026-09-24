@@ -13,13 +13,13 @@ import { CalendarClock, Repeat, Coins, Infinity as InfinityIcon, CheckCircle2, L
 export const Route = createFileRoute("/waqf-plans")({
   head: () => ({
     meta: [
-      { title: "مخطّط دفع الوقف — تبرّع شهريّ أو بالتقسيط | البيّنة" },
+      { title: "مخطّط دفع الوقف — تبرّع شهريّ أو بالتقسيط | الفرقان" },
       {
         name: "description",
         content:
           "اختر خطّة دفع لوقفك أو صدقتك الجارية: دفعة واحدة، اشتراك شهريّ متجدّد، أو تقسيط على عدّة أشهر — مع جدول دفعات واضح وإيصال فوريّ.",
       },
-      { property: "og:title", content: "مخطّط دفع الوقف — شهريّ أو بالتقسيط | البيّنة" },
+      { property: "og:title", content: "مخطّط دفع الوقف — شهريّ أو بالتقسيط | الفرقان" },
       {
         property: "og:description",
         content: "خطط دفع مرنة للوقف والصدقة الجارية: دفعة واحدة، شهريّ متجدّد، أو تقسيط بجدول واضح.",
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/waqf-plans")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/waqf-plans" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "مخطّط دفع الوقف | البيّنة" },
+      { name: "twitter:title", content: "مخطّط دفع الوقف | الفرقان" },
       { name: "twitter:description", content: "دفعة واحدة، شهريّ متجدّد، أو تقسيط — اختر ما يناسبك." },
     ],
     links: [{ rel: "canonical", href: "/waqf-plans" }],

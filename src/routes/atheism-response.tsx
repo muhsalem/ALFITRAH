@@ -65,9 +65,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/atheism-response")({
   head: () => ({
     meta: [
-      { title: "الردّ على الإلحاد — الله والعقل | البيّنة" },
+      { title: "الردّ على الإلحاد — الله والعقل | الفرقان" },
       { name: "description", content: "ردودٌ عقليّةٌ هادئة على أشهر شبهات الإلحاد الجديد: العلم، التطوّر، الشرور، والأخلاق." },
-      { property: "og:title", content: "الردّ على الإلحاد | البيّنة" },
+      { property: "og:title", content: "الردّ على الإلحاد | الفرقان" },
       { property: "og:description", content: "العقل يقود إلى الله." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/atheism-response" },

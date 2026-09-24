@@ -55,9 +55,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/en/hereafter")({
   head: () => ({
     meta: [
-      { title: "The Hereafter — Life After Death | Al-Bayyinah" },
+      { title: "The Hereafter — Life After Death | Al-Furqan" },
       { name: "description", content: "Heaven, Hell, and the Day of Judgment — what Islam actually teaches about life after death." },
-      { property: "og:title", content: "The Hereafter | Al-Bayyinah" },
+      { property: "og:title", content: "The Hereafter | Al-Furqan" },
       { property: "og:description", content: "Justice guaranteed." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/en/hereafter" },

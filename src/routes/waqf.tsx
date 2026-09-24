@@ -6,8 +6,8 @@ import { Landmark, Infinity as InfinityIcon, ShieldCheck, Sprout, HandHeart, Fil
 export const Route = createFileRoute("/waqf")({
   head: () => ({
     meta: [
-      { title: "الوقف الرقميّ — صدقة جارية تعيش بعدك | البيّنة" },
-      { name: "description", content: "شارك في وقف «البيّنة» الرقميّ: أهداف واضحة، آليّة صرف معلنة، وتحديثات دوريّة — مع نموذج تبرّع متكرّر شهريّ أو سنويّ." },
+      { title: "الوقف الرقميّ — صدقة جارية تعيش بعدك | الفرقان" },
+      { name: "description", content: "شارك في وقف «الفرقان» الرقميّ: أهداف واضحة، آليّة صرف معلنة، وتحديثات دوريّة — مع نموذج تبرّع متكرّر شهريّ أو سنويّ." },
       { property: "og:title", content: "الوقف الرقميّ للبيّنة — الأهداف وآليّة الصرف" },
       { property: "og:description", content: "صدقة جارية شفّافة: أهداف التمويل، كيف يُصرف كلّ دولار، وتحديثات دوريّة معلنة." },
       { property: "og:type", content: "website" },
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/waqf")({
           mainEntity: [
             {
               "@type": "Question",
-              name: "ما الفرق بين الوقف والصدقة الجارية في البيّنة؟",
+              name: "ما الفرق بين الوقف والصدقة الجارية في الفرقان؟",
               acceptedAnswer: {
                 "@type": "Answer",
                 text: "الوقف يُحبس أصله ويُنفَق من ريعه على تشغيل المنصّة، أمّا الصدقة الجارية فتُصرف مباشرةً على بندٍ مستمرّ الأثر كالترجمة أو هدايا المسلمين الجدد.",
@@ -109,7 +109,7 @@ function WaqfPage() {
             وقفٌ رقميٌّ… يعيشُ بعدَك
           </h1>
           <p className="text-lg md:text-xl text-foreground/80 leading-loose">
-            المنصات تُغلق حين ينتهي التمويل. وقف «البيّنة» يجعل هذا المشروع
+            المنصات تُغلق حين ينتهي التمويل. وقف «الفرقان» يجعل هذا المشروع
             <strong className="text-gold"> صدقةً جاريةً </strong>
             تعمل بينما أنت في قبرك، وتضخّ حسنات ما بقيت الأرض.
           </p>

@@ -35,18 +35,18 @@ import { Link } from "@tanstack/react-router";
 export const Route = createFileRoute("/en/")({
   head: () => ({
     meta: [
-      { title: "Al-Bayyinah — Discover Islam | A peaceful invitation" },
+      { title: "Al-Furqan — Discover Islam | A peaceful invitation" },
       {
         name: "description",
         content:
           "Who is Allah? Who is Muhammad ﷺ? Why Islam? A calm, honest invitation to discover Islam — no pressure, just truth.",
       },
-      { property: "og:title", content: "Al-Bayyinah — Discover Islam" },
+      { property: "og:title", content: "Al-Furqan — Discover Islam" },
       { property: "og:description", content: "Who is Allah? Who is Muhammad ﷺ? Why Islam?" },
       { property: "og:image", content: heroBg },
       { property: "og:locale", content: "en_US" },
       { property: "og:url", content: "/en" },
-      { name: "twitter:title", content: "Al-Bayyinah — Discover Islam" },
+      { name: "twitter:title", content: "Al-Furqan — Discover Islam" },
       { name: "twitter:description", content: "A peaceful invitation to discover Islam." },
       { name: "twitter:image", content: heroBg },
     ],
@@ -298,7 +298,7 @@ function EnglishPage() {
         <div className="max-w-6xl mx-auto text-center">
           <div className="flex items-center justify-center gap-2 mb-6">
             <span className="w-8 h-8 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display font-bold">ب</span>
-            <span className="font-display text-lg font-semibold text-primary tracking-widest">AL-BAYYINAH</span>
+            <span className="font-display text-lg font-semibold text-primary tracking-widest">AL-FURQAN</span>
           </div>
           <p className="text-foreground/85 max-w-2xl mx-auto leading-relaxed mb-4 text-balance">
             This site was made with love, care, and tenderness — in the hope it becomes a reason

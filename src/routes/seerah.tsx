@@ -4,9 +4,9 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 export const Route = createFileRoute("/seerah")({
   head: () => ({
     meta: [
-      { title: "السيرة النبويّة — حياة محمد ﷺ في خطٍّ زمنيّ · البيّنة" },
+      { title: "السيرة النبويّة — حياة محمد ﷺ في خطٍّ زمنيّ · الفرقان" },
       { name: "description", content: "خطّ زمنيّ موجز لحياة النبيّ محمد ﷺ: المولد، البعثة، الهجرة، بناء الدولة، فتح مكّة، وحجّة الوداع — بأحداثٍ مؤرَّخة ودروسٍ عمليّة." },
-      { property: "og:title", content: "السيرة النبويّة — البيّنة" },
+      { property: "og:title", content: "السيرة النبويّة — الفرقان" },
       { property: "og:description", content: "من مكّة إلى المدينة: 23 سنة غيّرت التاريخ." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

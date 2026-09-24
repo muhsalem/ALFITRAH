@@ -4,9 +4,9 @@ import { DocPage } from "@/components/site/DocPage";
 export const Route = createFileRoute("/playbook")({
   head: () => ({
     meta: [
-      { title: "دليل الداعية — البيّنة | Da'wah Playbook" },
+      { title: "دليل الداعية — الفرقان | Da'wah Playbook" },
       { name: "description", content: "دليل عمليّ لمن يدعو غير المسلمين: كيف تبدأ، كيف تُنصت، كيف تسأل، كيف تتعامل مع الاعتراض، متى تصمت، ومتى تُحيل." },
-      { property: "og:title", content: "دليل الداعية — البيّنة" },
+      { property: "og:title", content: "دليل الداعية — الفرقان" },
       { property: "og:description", content: "ميثاق ومهارات: لا إكراه، لا ضغط، لا تضليل، لا استغلال ضعف." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

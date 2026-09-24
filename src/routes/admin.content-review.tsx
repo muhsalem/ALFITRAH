@@ -9,13 +9,13 @@ import { RefreshCw, ShieldCheck, Flag, History, BookOpen } from "lucide-react";
 export const Route = createFileRoute("/admin/content-review")({
   head: () => ({
     meta: [
-      { title: "مراجعة المحتوى | البيّنة" },
+      { title: "مراجعة المحتوى | الفرقان" },
       { name: "description", content: "لوحة مراجعة المحتوى: الإسناد والمراجع وتاريخ المراجعة وحالات التصحيح." },
-      { property: "og:title", content: "لوحة مراجعة المحتوى | البيّنة" },
+      { property: "og:title", content: "لوحة مراجعة المحتوى | الفرقان" },
       { property: "og:description", content: "الإسناد والمراجع وسجلّ التدقيق الكامل." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "لوحة مراجعة المحتوى | البيّنة" },
+      { name: "twitter:title", content: "لوحة مراجعة المحتوى | الفرقان" },
       { name: "twitter:description", content: "الإسناد والمراجع وسجلّ التدقيق الكامل." },
       { name: "robots", content: "noindex, nofollow" },
     ],

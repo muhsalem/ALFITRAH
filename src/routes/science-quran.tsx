@@ -5,13 +5,13 @@ import { MythPage, type MythBlock } from "@/components/site/MythPage";
 export const Route = createFileRoute("/science-quran")({
   head: () => ({
     meta: [
-      { title: "العلم والقرآن — منهج متوازن | البيّنة" },
+      { title: "العلم والقرآن — منهج متوازن | الفرقان" },
       {
         name: "description",
         content:
           "علاقة القرآن بالعلم الحديث — بلا مبالغة ولا تسطيح. آياتٌ سبقت ما اكتشفه العلم بقرون، مع منهجٍ نقديّ متوازن.",
       },
-      { property: "og:title", content: "العلم والقرآن | البيّنة" },
+      { property: "og:title", content: "العلم والقرآن | الفرقان" },
       { property: "og:description", content: "منهج متوازن في قراءة الإشارات الكونيّة في القرآن." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/science-quran" },

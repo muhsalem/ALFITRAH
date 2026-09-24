@@ -8,20 +8,20 @@ import { Shield, Download, Trash2, Database, Clock, Check } from "lucide-react";
 export const Route = createFileRoute("/privacy-settings")({
   head: () => ({
     meta: [
-      { title: "إعدادات الخصوصيّة — تحكّم ببياناتك | البيّنة" },
+      { title: "إعدادات الخصوصيّة — تحكّم ببياناتك | الفرقان" },
       {
         name: "description",
         content:
           "اطّلع على ما نجمعه ومدّة الاحتفاظ به، وامسح أثرك على هذا الجهاز، وصدّر بياناتك بصيغة JSON في أيّ وقت.",
       },
-      { property: "og:title", content: "إعدادات الخصوصيّة | البيّنة" },
+      { property: "og:title", content: "إعدادات الخصوصيّة | الفرقان" },
       {
         property: "og:description",
         content: "شفافيّة كاملة في جمع البيانات، مع مسح الأثر وتصدير البيانات عند الطلب.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "إعدادات الخصوصيّة | البيّنة" },
+      { name: "twitter:title", content: "إعدادات الخصوصيّة | الفرقان" },
       { name: "twitter:description", content: "امسح أثرك أو صدّر بياناتك في أيّ لحظة." },
     ],
     links: [{ rel: "canonical", href: "/privacy-settings" }],

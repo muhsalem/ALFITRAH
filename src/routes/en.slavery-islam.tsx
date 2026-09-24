@@ -38,9 +38,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/en/slavery-islam")({
   head: () => ({
     meta: [
-      { title: "Slavery and Islam — An Honest Look | Al-Bayyinah" },
+      { title: "Slavery and Islam — An Honest Look | Al-Furqan" },
       { name: "description", content: "Did Islam approve of slavery? A calm historical answer with sources and comparison." },
-      { property: "og:title", content: "Slavery and Islam | Al-Bayyinah" },
+      { property: "og:title", content: "Slavery and Islam | Al-Furqan" },
       { property: "og:description", content: "Gradual abolition, 1400 years ago." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/en/slavery-islam" },

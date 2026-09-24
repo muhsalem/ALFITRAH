@@ -10,10 +10,10 @@ export const Route = createFileRoute("/glossary/$term")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "مصطلح غير موجود · البيّنة" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "مصطلح غير موجود · الفرقان" }, { name: "robots", content: "noindex" }] };
     }
     const t = loaderData.term;
-    const title = `${t.ar} (${t.translit}) — معنى المصطلح · البيّنة`;
+    const title = `${t.ar} (${t.translit}) — معنى المصطلح · الفرقان`;
     return {
       meta: [
         { title },
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/glossary/$term")({
             name: t.ar,
             alternateName: t.translit,
             description: t.short,
-            inDefinedTermSet: { "@type": "DefinedTermSet", name: "معجم البيّنة" },
+            inDefinedTermSet: { "@type": "DefinedTermSet", name: "معجم الفرقان" },
           }),
         },
       ],
@@ -69,7 +69,7 @@ function TermPage() {
 
       <article className="max-w-3xl mx-auto px-6 pt-32 pb-20">
         <Link to="/glossary" className="font-arabic text-sm text-gold hover:underline">
-          ← معجم البيّنة
+          ← معجم الفرقان
         </Link>
 
         <header className="mt-5 mb-8 border-b border-border/50 pb-8">
