@@ -4,7 +4,7 @@ import { TRANSLATABLE_PAGES, TRANSLATION_LOCALES } from "@/lib/page-translations
 
 /** Map a live route to its translation slug, e.g. /en/about -> about. */
 export function slugForPath(path: string): string | null {
-  const clean = path.replace(/^\/(en|fr|es|pt|de|ru|tr|id|hi|ur|zh)\//, "/");
+  const clean = path.replace(/^\/(en|fr|az|es|pt|de|ru|tr|id|hi|ur|zh)\//, "/");
   return TRANSLATABLE_PAGES.find((p) => p.path === clean)?.slug ?? null;
 }
 
@@ -16,7 +16,8 @@ export function PageLanguageBar({ path, lang = "ar" }: { path: string; lang?: "a
   const slug = slugForPath(path);
   if (!slug) return null;
   const isAr = lang === "ar";
-  const page = TRANSLATABLE_PAGES.find((p) => p.slug === slug)!;
+  const page = TRANSLATABLE_PAGES.find((p) => p.slug === slug);
+  if (!page) return null;
 
   return (
     <nav

@@ -19,6 +19,9 @@ export const TRANSLATABLE_PAGES: TranslatablePage[] = [
   { slug: "about", path: "/about", titleAr: "من نحن", titleEn: "About us" },
   { slug: "faq-non-muslims", path: "/faq-non-muslims", titleAr: "أسئلة غير المسلمين", titleEn: "FAQ for non-Muslims" },
   { slug: "prayer", path: "/prayer", titleAr: "الصلاة", titleEn: "Prayer" },
+  { slug: "return-to-allah", path: "/return-to-allah", titleAr: "العودة إلى الله", titleEn: "Return to Allah" },
+  { slug: "paths", path: "/paths", titleAr: "المسارات", titleEn: "Journey paths" },
+  { slug: "companions", path: "/companions", titleAr: "المرافقون", titleEn: "Companions" },
   { slug: "quran-first-time", path: "/quran-first-time", titleAr: "القرآن لأوّل مرّة", titleEn: "Quran for the first time" },
   { slug: "tell-family", path: "/tell-family", titleAr: "كيف أخبر أهلي", titleEn: "Telling your family" },
   { slug: "objections", path: "/objections", titleAr: "الشبهات والردود", titleEn: "Objections & answers" },
@@ -29,6 +32,7 @@ export const TRANSLATION_LOCALES: { id: string; label: string; dir: "rtl" | "ltr
   { id: "ar", label: "العربية", dir: "rtl" },
   { id: "en", label: "English", dir: "ltr" },
   { id: "fr", label: "Français", dir: "ltr" },
+  { id: "az", label: "3araby", dir: "ltr" },
   { id: "es", label: "Español", dir: "ltr" },
   { id: "pt", label: "Português", dir: "ltr" },
   { id: "de", label: "Deutsch", dir: "ltr" },
@@ -68,7 +72,9 @@ export function decodeTrust(body: string): { trust: TranslationTrust | null; tex
   const m = body.match(MARKER);
   if (!m) return { trust: null, text: body };
   try {
-    const parsed = JSON.parse(m[1]!) as TranslationTrust;
+    const raw = m[1];
+    if (!raw) return { trust: null, text: body.slice(m[0].length) };
+    const parsed = JSON.parse(raw) as TranslationTrust;
     return { trust: { ...EMPTY_TRUST, ...parsed }, text: body.slice(m[0].length) };
   } catch {
     return { trust: null, text: body.slice(m[0].length) };
