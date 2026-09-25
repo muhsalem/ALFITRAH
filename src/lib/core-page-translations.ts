@@ -109,7 +109,7 @@ For a practising Muslim, the path focuses on consistency, character, beneficial 
 Si vous êtes nouveau musulman, donnez la priorité à la prière, aux bases et à une compagnie sûre, plutôt qu’à une accumulation de détails. Si vous hésitez ou portez des doutes, formulez précisément votre question, consultez ses sources et parlez à une personne qualifiée respectant votre vie privée.
 
 Pour le musulman pratiquant, le parcours vise la constance, le bon comportement, la connaissance utile et le service. Cette carte ne mesure pas votre foi : passez d’une étape à l’autre et choisissez l’action la plus utile aujourd’hui.`, 0),
-  entry("paths", "az", "Masarat re7letak", "Khareeta men khams mara7el 3ashan tekhtar el-khatwa el-monaseba men gheir ma neftarid enta mo2men be eh.", `Law enta mesh Muslim w بتستكشف el-Islam, ebda2 bel-taw7eed wel-Qur'an w seeret el-Nabi, w es2al 3an ay e3terad be7orreya. Law e2tana3t w betfakkar fe el-shahada, e3raf ma3naha w eh elli ba3daha men gheir daght.
+  entry("paths", "az", "Masarat re7letak", "Khareeta men khams mara7el 3ashan tekhtar el-khatwa el-monaseba men gheir ma neftarid enta mo2men be eh.", `Law enta mesh Muslim w betestakshef el-Islam, ebda2 bel-taw7eed wel-Qur'an w seeret el-Nabi, w es2al 3an ay e3terad be7orreya. Law e2tana3t w betfakkar fe el-shahada, e3raf ma3naha w eh elli ba3daha men gheir daght.
 
 Law Muslim gedid, khalli awlaweytak el-salah wel-asaseyyat wel-so7ba el-amna, mesh ketret el-tafaseel. Law motaradded aw 3andak shokook, 7added so2alak, rag3 masadero, wetkallem ma3 7ad mo2ahhal ye7tarem khosooseytak.
 
