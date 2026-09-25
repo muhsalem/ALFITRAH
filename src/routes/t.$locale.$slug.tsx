@@ -12,6 +12,7 @@ import {
   decodeTrust,
 } from "@/lib/page-translations";
 import { CERTAINTY_LABEL } from "@/lib/content-trust";
+import { getCorePageTranslation } from "@/lib/core-page-translations";
 
 export const Route = createFileRoute("/t/$locale/$slug")({
   beforeLoad: ({ params }) => {
@@ -49,8 +50,8 @@ export const Route = createFileRoute("/t/$locale/$slug")({
 
 function TranslatedPage() {
   const { locale, slug } = Route.useParams();
-  const page = TRANSLATABLE_PAGES.find((p) => p.slug === slug)!;
-  const meta = TRANSLATION_LOCALES.find((l) => l.id === locale)!;
+  const page = TRANSLATABLE_PAGES.find((p) => p.slug === slug);
+  const meta = TRANSLATION_LOCALES.find((l) => l.id === locale);
   const fetchCms = useServerFn(getPublishedCms);
 
   const { data, isLoading } = useQuery({
@@ -64,10 +65,15 @@ function TranslatedPage() {
     retry: false,
   });
 
+  if (!page || !meta) return null;
   const entry = (data ?? []).find((e) => e.slug === slug);
+  const fallback = getCorePageTranslation(slug, locale);
   const decoded = entry ? decodeTrust(entry.body ?? "") : null;
-  const trust = decoded?.trust ?? null;
-  const paragraphs = (decoded?.text ?? "").split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+  const trust = decoded?.trust ?? fallback?.trust ?? null;
+  const title = entry?.title ?? fallback?.title ?? page.titleEn;
+  const summary = entry?.summary ?? fallback?.summary ?? null;
+  const text = decoded?.text ?? fallback?.body ?? "";
+  const paragraphs = text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
 
   return (
     <div dir={meta.dir} className="min-h-screen bg-background">
@@ -76,16 +82,16 @@ function TranslatedPage() {
         <header className="max-w-3xl mx-auto text-center mb-10">
           <p className="text-[10px] tracking-[0.4em] text-gold font-display uppercase mb-4">{meta.label}</p>
           <h1 className="text-3xl md:text-5xl font-bold text-primary leading-tight">
-            {entry?.title ?? page.titleEn}
+            {title}
           </h1>
-          {entry?.summary && (
-            <p className="mt-4 text-base text-foreground/75 leading-loose">{entry.summary}</p>
+          {summary && (
+            <p className="mt-4 text-base text-foreground/75 leading-loose">{summary}</p>
           )}
         </header>
 
         <div className="max-w-3xl mx-auto space-y-4">
-          {isLoading && <p className="text-center text-muted-foreground text-sm">…</p>}
-          {!isLoading && !entry && (
+          {isLoading && !fallback && <p className="text-center text-muted-foreground text-sm">…</p>}
+          {!isLoading && !entry && !fallback && (
             <div className="rounded-xl border border-border/70 bg-muted/30 p-5 text-sm text-muted-foreground text-center">
               <p>
                 This page has not been translated into {meta.label} yet. Read the original instead:
@@ -141,6 +147,12 @@ function TranslatedPage() {
             </p>
           </section>
         )}
+
+        <div className="max-w-3xl mx-auto mt-5 text-center text-xs text-muted-foreground">
+          <Link to={page.path} className="text-gold hover:underline">
+            {locale === "ar" ? "فتح الصفحة الأصلية" : locale === "fr" ? "Ouvrir la page d’origine" : locale === "az" ? "Efta7 el-saf7a el-asleyya" : "Open the original page"}
+          </Link>
+        </div>
 
         <PageLanguageBar path={page.path} lang={locale === "ar" ? "ar" : "en"} />
       </main>

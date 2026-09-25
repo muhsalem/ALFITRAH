@@ -59,6 +59,7 @@ function rec(p: Partial<TrustRecord> & { sources: number; certainty: Certainty }
 }
 
 export const TRUST_REGISTRY: Record<string, TrustRecord> = {
+  "/about": rec({ sources: 0, certainty: "informational", note: "صفحة تعريفيّة بالمنصّة ومنهجها وليست فتوى.", noteEn: "An overview of the platform and its method, not a fatwa." }),
   "/prayer": rec({ sources: 6, certainty: "agreed" }),
   "/taharah": rec({ sources: 5, certainty: "agreed" }),
   "/zakat": rec({ sources: 5, certainty: "disputed", note: "تفاصيل النِّصاب والأصناف تختلف بين المذاهب.", noteEn: "Nisab details and categories differ between schools." }),
