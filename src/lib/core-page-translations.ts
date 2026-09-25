@@ -71,7 +71,7 @@ Ceci est un résumé éducatif pour débutants. Certaines modalités diffèrent 
 
 Etwaggah lel-qibla law te2dar, estor elli lazem yetestar, w salli 3ala adretak. Et3allem el-Fati7a wel-7arakat el-asaseyya wa7da wa7da. Matseebsh el-salah 3ashan lesa mat2antsh kol el-tafaseel.
 
-Da molakhas ta3leemi lel-mobtede2. Fe tafaseel fiqheyya mo3tabara betekhtalef ben el-mathaheb, w fe a7kam lel-marad wel-safar wel-3جز. Es2al 3alem mo2ahhal 3an 7altak el-shakhseyya.`, 6, "agreed"),
+Da molakhas ta3leemi lel-mobtede2. Fe tafaseel fiqheyya mo3tabara betekhtalef ben el-mathaheb, w fe a7kam lel-marad wel-safar wel-3agz. Es2al 3alem mo2ahhal 3an 7altak el-shakhseyya.`, 6, "agreed"),
 
   entry("return-to-allah", "ar", "العودة إلى الله", "باب التوبة مفتوح مهما طال البعد، والبداية الصادقة يمكن أن تكون خطوة واحدة اليوم.", `لا تجعل الذنب يقنعك بأنك غير جدير بالعودة. ينهى القرآن عن القنوط من رحمة الله، والتوبة الصادقة تبدأ بترك الذنب، والندم عليه، والعزم على ألا تعود إليه، ورد حقوق الناس إن تعلقت بهم.
 
@@ -88,11 +88,11 @@ You do not need to confess your sins to another person. If addiction, harm, or d
 Commencez maintenant par ce qui est possible : faites les ablutions, accomplissez la prière présente et dites sincèrement à Dieu que vous voulez revenir. Éloignez ce qui vous ramène à la faute, cherchez une compagnie sûre et ne laissez pas une rechute interrompre tout le chemin.
 
 Vous n’avez pas à confesser vos péchés à une personne. En cas de dépendance, de préjudice ou de danger, associez le repentir à l’aide d’un professionnel fiable. Pour une question religieuse personnelle, consultez confidentiellement un savant qualifié.`, 5, "agreed"),
-  entry("return-to-allah", "az", "El-3awda le Allah", "Bab el-tawba maftoo7 مهما طال el-bo3d, w khatwa sad2a el-naharda momken tebda2 el-regoo3.", `Matkhalish el-zanb ye2na3ak ennak matestahelsh terga3. El-Qur'an byemna3 el-ya2s men ra7met Allah. El-tawba el-sad2a ya3ni teseeb el-zanb, tendam 3aleh, te3zem matarga3loosh, w teragga3 7o2oo2 el-nas law et2azet.
+  entry("return-to-allah", "az", "El-3awda le Allah", "Bab el-tawba maftoo7 mahma tal el-bo3d, w khatwa sad2a el-naharda momken tebda2 el-regoo3.", `Matkhalish el-zanb ye2na3ak ennak matestahelsh terga3. El-Qur'an byemna3 el-ya2s men ra7met Allah. El-tawba el-sad2a ya3ni teseeb el-zanb, tendam 3aleh, te3zem matarga3loosh, w teragga3 7o2oo2 el-nas law et2azet.
 
-Ebda2 belli te2dar 3aleh delwa2ti: etwadda, salli el-salah el-7adrah, w kollam Allah besed2 ennak 3ayez terga3. Eb3ed 3an el-sabab elli بيرجعك, w ekhtar so7ba amna. Law اتعثرت, mateبطلش el-taree2 كله.
+Ebda2 belli te2dar 3aleh delwa2ti: etwadda, salli el-salah el-7adrah, w kallim Allah besed2 ennak 3ayez terga3. Eb3ed 3an el-sabab elli بيرجعك, w ekhtar so7ba amna. Law et3athart, matebatalsh el-taree2 كله.
 
-Mesh lazem te3ترف bezoonobak le ay 7ad. Law fe edman aw aza aw khatar, egma3 ben el-tawba w mosa3adet mokhtas moوثوق. Wel-so2al el-fiqhi el-khas es2al feeh 3alem mo2ahhal.`, 5, "agreed"),
+Mesh lazem te3ترف bezoonobak le ay 7ad. Law fe edman aw aza aw khatar, egma3 ben el-tawba w mosa3adet mokhtas mowthoo2. Wel-so2al el-fiqhi el-khas es2al feeh 3alem mo2ahhal.`, 5, "agreed"),
 
   entry("paths", "ar", "مسارات رحلتك", "خريطة من خمس مراحل تساعدك على اختيار الخطوة المناسبة دون افتراض ما تؤمن به الآن.", `إن كنت غير مسلم وتستكشف، فابدأ بالتوحيد والقرآن وسيرة النبي ﷺ، واسأل بحرية عن الاعتراضات. إن اقتنعت وتفكر في الشهادة، تعرّف على معناها وما يلزمك بعدها من غير استعجال أو ضغط.
 
@@ -113,7 +113,7 @@ Pour le musulman pratiquant, le parcours vise la constance, le bon comportement,
 
 Law Muslim gedid, khalli awlaweytak el-salah wel-asaseyyat wel-so7ba el-amna, mesh ketret el-tafaseel. Law motaradded aw 3andak shokook, 7added so2alak, rag3 masadero, wetkallem ma3 7ad mo2ahhal ye7tarem khosooseytak.
 
-Law betmares el-deen, masarak howa el-thabat wel-akhla2 wel-3elm el-nafe3 w khedmet el-nas. El-khareeta دي mesh me2yas le imanak; ekhtar a2rab khatwa me7tagha el-naharda.`, 0),
+Law betmares el-deen, masarak howa el-thabat wel-akhla2 wel-3elm el-nafe3 w khedmet el-nas. El-khareeta di mesh me2yas le imanak; ekhtar a2rab khatwa me7tagha el-naharda.`, 0),
 
   entry("faq-non-muslims", "ar", "أسئلة شائعة لغير المسلمين", "إجابات موجزة عن الله والقرآن والنبي والشريعة والمرأة والآخرة، مع احترام حقك في السؤال.", `الله في الإسلام هو الإله الواحد خالق الكون، إله إبراهيم وموسى وعيسى ومحمد عليهم السلام. الإسلام لا يطلب منك إلغاء عقلك، بل يدعوك إلى النظر والسؤال وقراءة القرآن في سياقه.
 
@@ -130,9 +130,9 @@ Questions about women, warfare, and criminal law need textual, historical, and l
 Les musulmans n’adorent pas la Kaaba. Ils s’orientent vers elle pour unifier la direction de la prière, tandis que l’adoration revient à Dieu seul. L’islam n’est pas une appartenance ethnique : on y entre par une foi et une attestation librement choisies. Le Coran rejette explicitement la contrainte religieuse.
 
 Les questions sur les femmes, la guerre ou le droit pénal exigent un contexte textuel, historique et juridique. Consultez l’analyse détaillée et ses sources, distinguez le texte des comportements humains et posez-nous toute objection précise qui subsiste.`, 8),
-  entry("faq-non-muslims", "az", "As2ela mashhoora 3an el-Islam", "Egabat mokhtasara 3an Allah wel-Qur'an wel-Nabi wel-sharee3a wel-mar2a wel-akhra, ma3 e7teram 7a2ak fe el-so2al.", `Allah fe el-Islam howa el-Elah el-wa7ed khali2 el-kawn, Elah Ibrahim w Mousa w 3eisa w Muhammad. El-Islam mesh بيطلب منك تلغي 3a2lak; بالعكس بيدعوك تتأمل وتسأل وتقرا el-Qur'an fe siya2o.
+  entry("faq-non-muslims", "az", "As2ela mashhoora 3an el-Islam", "Egabat mokhtasara 3an Allah wel-Qur'an wel-Nabi wel-sharee3a wel-mar2a wel-akhra, ma3 e7teram 7a2ak fe el-so2al.", `Allah fe el-Islam howa el-Elah el-wa7ed khali2 el-kawn, Elah Ibrahim w Mousa w 3eisa w Muhammad. El-Islam mesh beyotlob mennak telghi 3a2lak; bel-3aks, beyada3ook tet2ammel w tes2al w te2ra el-Qur'an fe siya2o.
 
-El-moslimeen mesh bey3bodo el-Ka3ba. Beyetwagaho leha 3ashan yeet7edo fe اتجاه el-salah, bas el-3ebada le Allah lwa7do. El-Islam mesh 3er2; el-insan بيدخل فيه bel-iman wel-shahada bekhtiyaro. El-Qur'an بيرفض el-ekrah fe el-deen.
+El-moslimeen mesh bey3bodo el-Ka3ba. Beyetwagaho leha 3ashan yetta7edo fe ettigah el-salah, bas el-3ebada le Allah lwa7do. El-Islam mesh 3er2; el-insan beydkhol feeh bel-iman wel-shahada bekhtiyaro. El-Qur'an بيرفض el-ekrah fe el-deen.
 
 As2elet el-mar2a wel-7arb wel-7odood me7taga siya2 nassi w tareekhi w qanoni. Matet7akamsh men clip wa7ed; e2ra el-shar7 wel-masader, w farra2 ben el-nass w tasarrofat el-bashar.`, 8),
 
@@ -151,7 +151,7 @@ Companions are not muftis. A personal legal ruling is referred to a qualified sc
 Nous protégeons la vie privée et interdisons toute pression religieuse, financière ou émotionnelle. Un accompagnant ne doit pas rechercher des confidences inutiles, s’isoler avec un mineur ni remplacer un médecin, un thérapeute ou un service d’urgence.
 
 Les accompagnants ne sont pas des muftis. Une question juridique personnelle est transmise à un savant qualifié. En cas de danger ou de maltraitance, votre sécurité immédiate et les services compétents de votre pays sont prioritaires.`, 0),
-  entry("companions", "az", "El-morafe2een", "Nas tesma3ak w tedallak بلغتك, men gheir daght wala a7kam wala fatawa.", `El-morafe2 beyساعدك ترتب as2eltak, توصل lel-mo7tawa el-monaseb, w te3raf el-khatwa el-gaya. Te2dar tekhtar 7ad monaseb le loghtak w mawdoo3ak w wa2tak, w tewa2af el-tawasol ay wa2t.
+  entry("companions", "az", "El-morafe2een", "Nas tesma3ak w tedallak be loghtak, men gheir daght wala a7kam wala fatawa.", `El-morafe2 beysa3dak teratteb as2eltak, tewsal lel-mo7tawa el-monaseb, w te3raf el-khatwa el-gaya. Te2dar tekhtar 7ad monaseb le loghtak w mawdoo3ak w wa2tak, w tewa2af el-tawasol ay wa2t.
 
 Ben7afez 3ala el-khosooseyya w benmna3 ay daght deeni aw mali aw 3atefi. El-morafe2 mayetlobsh asrar mesh me7tagha, w mayenfa3sh ye2abel qaser lwa7do, wala ya5od makan el-tabib aw el-mo3aleg aw el-taware2.
 
