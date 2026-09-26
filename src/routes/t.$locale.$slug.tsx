@@ -150,7 +150,7 @@ function TranslatedPage() {
               <span className="inline-block rounded-full border border-emerald/40 bg-emerald/10 px-2 py-0.5 text-emerald">
                 {labels.certainty} {locale === "ar" ? CERTAINTY_LABEL[trust.certainty].ar : CERTAINTY_LABEL[trust.certainty].en}
               </span>{" "}
-              <span className="text-muted-foreground">{locale === "ar" ? CERTAINTY_LABEL[trust.certainty].hintAr : CERTAINTY_LABEL[trust.certainty].hintEn}</span>
+              <span className="text-muted-foreground">{locale === "ar" ? CERTAINTY_LABEL[trust.certainty].hint : CERTAINTY_LABEL[trust.certainty].hintEn}</span>
             </p>
           </section>
         )}
