@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { PageLanguageBar } from "@/components/site/PageLanguageBar";
 import { Heart, BookOpen, Globe, ShieldCheck, Users, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
@@ -83,6 +84,7 @@ function AboutPage() {
     <div dir="rtl" className="min-h-screen bg-background">
       <SiteHeader lang="ar" />
       <main className="pt-28 pb-24 px-6">
+        <PageLanguageBar path="/about" />
         <section className="max-w-3xl mx-auto text-center mb-20">
           <div className="text-[10px] tracking-[0.4em] text-gold font-display uppercase mb-4">
             AL-FURQAN · الفرقان

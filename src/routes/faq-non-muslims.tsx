@@ -7,6 +7,7 @@ import { Copy, Check, ChevronDown, HelpCircle, ExternalLink } from "lucide-react
 import { toast } from "sonner";
 import { TrustBar } from "@/components/site/TrustBar";
 import { CompanionPanel } from "@/components/site/CompanionPanel";
+import { PageLanguageBar } from "@/components/site/PageLanguageBar";
 
 export const Route = createFileRoute("/faq-non-muslims")({
   head: () => ({
@@ -122,6 +123,7 @@ function FAQNonMuslims() {
   return (
     <main dir="rtl" className="min-h-screen bg-background text-foreground">
       <SiteHeader lang="ar" />
+      <PageLanguageBar path="/faq-non-muslims" />
 
       <section className="max-w-3xl mx-auto px-6 pt-28 pb-16">
         <div className="text-center mb-10">

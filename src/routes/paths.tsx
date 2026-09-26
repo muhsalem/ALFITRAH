@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { TrustBar } from "@/components/site/TrustBar";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { StageProgress } from "@/components/site/StageProgress";
+import { PageLanguageBar } from "@/components/site/PageLanguageBar";
 
 /**
  * لوحة مسارات الدعوة: خمس مراحل من «غير مسلم» إلى «ممارس»،
@@ -252,6 +253,7 @@ function PathsPage() {
   return (
     <main className="min-h-screen bg-background text-foreground" dir={dir}>
       <SiteHeader lang={lang === "ar" ? "ar" : "en"} />
+      <PageLanguageBar path="/paths" lang={lang === "ar" ? "ar" : "en"} />
 
       <section className="pt-32 pb-12 px-6 text-center border-b border-border/50">
         <div className="text-xs tracking-[0.4em] font-display text-gold mb-4 uppercase">DAWAH PATHS</div>
