@@ -74,6 +74,13 @@ function TranslatedPage() {
   const summary = entry?.summary ?? fallback?.summary ?? null;
   const text = decoded?.text ?? fallback?.body ?? "";
   const paragraphs = text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+  const labels = locale === "ar"
+    ? { translated: "الترجمة:", reviewed: "المراجعة:", date: "آخر مراجعة:", sources: "المصادر الأساسية:", certainty: "درجة التوثيق:", original: "فتح الصفحة الأصلية" }
+    : locale === "fr"
+      ? { translated: "Traduction :", reviewed: "Révision :", date: "Dernière révision :", sources: "Sources principales :", certainty: "Niveau de certitude :", original: "Ouvrir la page d’origine" }
+      : locale === "az"
+        ? { translated: "El-targama:", reviewed: "El-moraga3a:", date: "Akher moraga3a:", sources: "El-masader el-asaseyya:", certainty: "Daraget el-tawthee2:", original: "Efta7 el-saf7a el-asleyya" }
+        : { translated: "Translated by:", reviewed: "Reviewed by:", date: "Last reviewed:", sources: "Primary sources:", certainty: "Certainty:", original: "Open the original page" };
 
   return (
     <div dir={meta.dir} className="min-h-screen bg-background">
@@ -117,40 +124,40 @@ function TranslatedPage() {
               {trust.translator && (
                 <li className="inline-flex items-center gap-1.5">
                   <BadgeCheck className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
-                  <span>Translated by: {trust.translator}</span>
+                  <span>{labels.translated} {trust.translator}</span>
                 </li>
               )}
               {trust.reviewer && (
                 <li className="inline-flex items-center gap-1.5">
                   <BadgeCheck className="w-3.5 h-3.5 text-emerald" aria-hidden="true" />
-                  <span>Reviewed by: {trust.reviewer}</span>
+                  <span>{labels.reviewed} {trust.reviewer}</span>
                 </li>
               )}
               {trust.reviewedAt && (
                 <li className="inline-flex items-center gap-1.5">
                   <CalendarDays className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
-                  <span dir="ltr">Last reviewed: {trust.reviewedAt}</span>
+                  <span>{labels.date} <span dir="ltr">{trust.reviewedAt}</span></span>
                 </li>
               )}
               {trust.sources > 0 && (
                 <li className="inline-flex items-center gap-1.5">
                   <BookOpen className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
-                  <span>Primary sources: {trust.sources}</span>
+                  <span>{labels.sources} {trust.sources}</span>
                 </li>
               )}
             </ul>
             <p className="mt-3">
               <span className="inline-block rounded-full border border-emerald/40 bg-emerald/10 px-2 py-0.5 text-emerald">
-                Certainty: {CERTAINTY_LABEL[trust.certainty].en}
+                {labels.certainty} {locale === "ar" ? CERTAINTY_LABEL[trust.certainty].ar : CERTAINTY_LABEL[trust.certainty].en}
               </span>{" "}
-              <span className="text-muted-foreground">{CERTAINTY_LABEL[trust.certainty].hintEn}</span>
+              <span className="text-muted-foreground">{locale === "ar" ? CERTAINTY_LABEL[trust.certainty].hintAr : CERTAINTY_LABEL[trust.certainty].hintEn}</span>
             </p>
           </section>
         )}
 
         <div className="max-w-3xl mx-auto mt-5 text-center text-xs text-muted-foreground">
           <Link to={page.path} className="text-gold hover:underline">
-            {locale === "ar" ? "فتح الصفحة الأصلية" : locale === "fr" ? "Ouvrir la page d’origine" : locale === "az" ? "Efta7 el-saf7a el-asleyya" : "Open the original page"}
+            {labels.original}
           </Link>
         </div>
 
