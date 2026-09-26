@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { TrustBar } from "@/components/site/TrustBar";
 import { CompanionPanel } from "@/components/site/CompanionPanel";
 import { StageProgress } from "@/components/site/StageProgress";
+import { PageLanguageBar } from "@/components/site/PageLanguageBar";
 
 export const Route = createFileRoute("/return-to-allah")({
   head: () => ({
@@ -81,6 +82,7 @@ function ReturnPage() {
   return (
     <main id="main-content" tabIndex={-1} dir="rtl" className="min-h-dvh bg-background text-foreground">
       <SiteHeader lang="ar" />
+      <PageLanguageBar path="/return-to-allah" />
 
       <section className="pt-32 pb-12 px-6 text-center border-b border-border/50">
         <div className="text-xs tracking-[0.4em] font-display text-gold mb-4 uppercase">

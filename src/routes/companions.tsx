@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { CompanionPanel } from "@/components/site/CompanionPanel";
 import { TrustBar } from "@/components/site/TrustBar";
+import { PageLanguageBar } from "@/components/site/PageLanguageBar";
 import { COMPANION_LOCALES, tc, type CompanionLocale } from "@/lib/companions-i18n";
 
 export const Route = createFileRoute("/companions")({
@@ -33,6 +34,7 @@ function CompanionsPage() {
   return (
     <main className="min-h-screen bg-background text-foreground" dir={meta.dir}>
       <SiteHeader lang={isAr ? "ar" : "en"} />
+      <PageLanguageBar path="/companions" lang={isAr ? "ar" : "en"} />
       <section className="pt-32 pb-12 px-6 text-center border-b border-border/50">
         <div className="text-xs tracking-[0.4em] font-display text-gold mb-4 uppercase">COMPANIONS</div>
         <h1 className={`text-4xl md:text-6xl font-bold text-primary mb-4 ${isAr ? "font-arabic" : ""}`}>

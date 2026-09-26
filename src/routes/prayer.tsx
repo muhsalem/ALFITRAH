@@ -7,6 +7,7 @@ import { ConvertNow } from "@/components/site/ConvertNow";
 import { TrustBar } from "@/components/site/TrustBar";
 import { CompanionPanel } from "@/components/site/CompanionPanel";
 import { StageProgress } from "@/components/site/StageProgress";
+import { PageLanguageBar } from "@/components/site/PageLanguageBar";
 
 export const Route = createFileRoute("/prayer")({
   head: () => ({
@@ -39,6 +40,7 @@ function PrayerPage() {
   return (
     <main className="min-h-screen bg-background text-foreground" dir="rtl">
       <SiteHeader lang="ar" />
+      <PageLanguageBar path="/prayer" />
       <section className="pt-32 pb-14 px-6 text-center border-b border-border/50">
         <div className="text-xs tracking-[0.4em] font-display text-gold mb-4 uppercase">SALAH</div>
         <h1 className="font-arabic text-4xl md:text-6xl font-bold text-primary mb-4">دليل الصلاة والوضوء</h1>
