@@ -90,7 +90,7 @@ Commencez maintenant par ce qui est possible : faites les ablutions, accomplisse
 Vous n’avez pas à confesser vos péchés à une personne. En cas de dépendance, de préjudice ou de danger, associez le repentir à l’aide d’un professionnel fiable. Pour une question religieuse personnelle, consultez confidentiellement un savant qualifié.`, 5, "agreed"),
   entry("return-to-allah", "az", "El-3awda le Allah", "Bab el-tawba maftoo7 mahma tal el-bo3d, w khatwa sad2a el-naharda momken tebda2 el-regoo3.", `Matkhalish el-zanb ye2na3ak ennak matestahelsh terga3. El-Qur'an byemna3 el-ya2s men ra7met Allah. El-tawba el-sad2a ya3ni teseeb el-zanb, tendam 3aleh, te3zem matarga3loosh, w teragga3 7o2oo2 el-nas law et2azet.
 
-Ebda2 belli te2dar 3aleh delwa2ti: etwadda, salli el-salah el-7adrah, w kallim Allah besed2 ennak 3ayez terga3. Eb3ed 3an el-sabab elli بيرجعك, w ekhtar so7ba amna. Law et3athart, matebatalsh el-taree2 كله.
+Ebda2 belli te2dar 3aleh delwa2ti: etwadda, salli el-salah el-7adrah, w kallim Allah besed2 ennak 3ayez terga3. Eb3ed 3an el-sabab elli بيرaga3ak, w ekhtar so7ba amna. Law et3athart, matebatalsh el-taree2 kollo.
 
 Mesh lazem te3ترف bezoonobak le ay 7ad. Law fe edman aw aza aw khatar, egma3 ben el-tawba w mosa3adet mokhtas mowthoo2. Wel-so2al el-fiqhi el-khas es2al feeh 3alem mo2ahhal.`, 5, "agreed"),
 
