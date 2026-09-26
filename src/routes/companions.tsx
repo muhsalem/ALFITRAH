@@ -28,7 +28,8 @@ export const Route = createFileRoute("/companions")({
 
 function CompanionsPage() {
   const [locale, setLocale] = useState<CompanionLocale>("ar");
-  const meta = COMPANION_LOCALES.find((l) => l.id === locale)!;
+  const meta = COMPANION_LOCALES.find((l) => l.id === locale) ?? COMPANION_LOCALES[0];
+  if (!meta) return null;
   const isAr = locale === "ar";
 
   return (
