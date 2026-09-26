@@ -92,7 +92,7 @@ Vous n’avez pas à confesser vos péchés à une personne. En cas de dépendan
 
 Ebda2 belli te2dar 3aleh delwa2ti: etwadda, salli el-salah el-7adrah, w kallim Allah besed2 ennak 3ayez terga3. Eb3ed 3an el-sabab elli بيرaga3ak, w ekhtar so7ba amna. Law et3athart, matebatalsh el-taree2 kollo.
 
-Mesh lazem te3ترف bezoonobak le ay 7ad. Law fe edman aw aza aw khatar, egma3 ben el-tawba w mosa3adet mokhtas mowthoo2. Wel-so2al el-fiqhi el-khas es2al feeh 3alem mo2ahhal.`, 5, "agreed"),
+Mesh lazem te3taref bezoonobak le ay 7ad. Law fe edman aw aza aw khatar, egma3 ben el-tawba w mosa3adet mokhtas mowthoo2. Wel-so2al el-fiqhi el-khas es2al feeh 3alem mo2ahhal.`, 5, "agreed"),
 
   entry("paths", "ar", "مسارات رحلتك", "خريطة من خمس مراحل تساعدك على اختيار الخطوة المناسبة دون افتراض ما تؤمن به الآن.", `إن كنت غير مسلم وتستكشف، فابدأ بالتوحيد والقرآن وسيرة النبي ﷺ، واسأل بحرية عن الاعتراضات. إن اقتنعت وتفكر في الشهادة، تعرّف على معناها وما يلزمك بعدها من غير استعجال أو ضغط.
 
@@ -132,7 +132,7 @@ Les musulmans n’adorent pas la Kaaba. Ils s’orientent vers elle pour unifier
 Les questions sur les femmes, la guerre ou le droit pénal exigent un contexte textuel, historique et juridique. Consultez l’analyse détaillée et ses sources, distinguez le texte des comportements humains et posez-nous toute objection précise qui subsiste.`, 8),
   entry("faq-non-muslims", "az", "As2ela mashhoora 3an el-Islam", "Egabat mokhtasara 3an Allah wel-Qur'an wel-Nabi wel-sharee3a wel-mar2a wel-akhra, ma3 e7teram 7a2ak fe el-so2al.", `Allah fe el-Islam howa el-Elah el-wa7ed khali2 el-kawn, Elah Ibrahim w Mousa w 3eisa w Muhammad. El-Islam mesh beyotlob mennak telghi 3a2lak; bel-3aks, beyada3ook tet2ammel w tes2al w te2ra el-Qur'an fe siya2o.
 
-El-moslimeen mesh bey3bodo el-Ka3ba. Beyetwagaho leha 3ashan yetta7edo fe ettigah el-salah, bas el-3ebada le Allah lwa7do. El-Islam mesh 3er2; el-insan beydkhol feeh bel-iman wel-shahada bekhtiyaro. El-Qur'an بيرفض el-ekrah fe el-deen.
+El-moslimeen mesh bey3bodo el-Ka3ba. Beyetwagaho leha 3ashan yetta7edo fe ettigah el-salah, bas el-3ebada le Allah lwa7do. El-Islam mesh 3er2; el-insan beydkhol feeh bel-iman wel-shahada bekhtiyaro. El-Qur'an beyerfod el-ekrah fe el-deen.
 
 As2elet el-mar2a wel-7arb wel-7odood me7taga siya2 nassi w tareekhi w qanoni. Matet7akamsh men clip wa7ed; e2ra el-shar7 wel-masader, w farra2 ben el-nass w tasarrofat el-bashar.`, 8),
 
