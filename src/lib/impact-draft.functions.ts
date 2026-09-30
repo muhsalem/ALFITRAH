@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { generateText, Output, NoObjectGeneratedError } from "ai";
 import { z } from "zod";
 import { createLovableAiGatewayProvider } from "./ai-gateway.server";
+import { checkDonorEmail } from "./donor-verify";
 
 const InputSchema = z.object({
   receipt_number: z.string().trim().min(4).max(120),
@@ -45,6 +46,8 @@ const SYSTEM_EN = `You are an admin assistant for Al-Furqan da'wah platform. Tas
 export const generateImpactDraft = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => InputSchema.parse(d))
   .handler(async ({ data }) => {
+    const { enforceRateLimit } = await import("./rate-limit.server");
+    await enforceRateLimit("impact-draft", 5, 10 * 60_000);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const { data: row, error } = await supabaseAdmin
@@ -55,14 +58,9 @@ export const generateImpactDraft = createServerFn({ method: "POST" })
 
     if (error || !row) return { ok: false as const, reason: "not_found" as const };
 
-    // Email verification when donation has an email on file
-    const emailOnFile = (row.donor_email as string | null) ?? null;
-    if (emailOnFile) {
-      const provided = (data.email ?? "").trim().toLowerCase();
-      if (!provided || provided !== emailOnFile.toLowerCase()) {
-        return { ok: false as const, reason: "email_mismatch" as const };
-      }
-    }
+    // Donor PII goes to the model, so the receipt alone is never enough.
+    const verified = checkDonorEmail((row.donor_email as string | null) ?? null, data.email, false);
+    if (verified !== "ok") return { ok: false as const, reason: verified };
 
     const status = row.status as string;
     if (status !== "allocated" && status !== "impact_reported") {

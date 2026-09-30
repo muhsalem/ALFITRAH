@@ -16,6 +16,8 @@ export type DonationStatus =
 export const lookupDonation = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => schema.parse(data))
   .handler(async ({ data }) => {
+    const { enforceRateLimit } = await import("./rate-limit.server");
+    await enforceRateLimit("donation-lookup", 120, 10 * 60_000); // status page polls every 15s
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const { data: row, error } = await supabaseAdmin
@@ -34,6 +36,7 @@ export const lookupDonation = createServerFn({ method: "POST" })
     if (data.email && row.donor_email && row.donor_email.toLowerCase() !== data.email.trim().toLowerCase()) {
       return { found: false as const };
     }
+    const emailVerified = !!(data.email && row.donor_email);
 
     const phone = (row.donor_phone as string | null) ?? null;
     const maskedPhone = phone
@@ -55,7 +58,10 @@ export const lookupDonation = createServerFn({ method: "POST" })
       found: true as const,
       donation: {
         receipt_number: row.receipt_number as string,
-        donor_name: row.donor_name as string,
+        // Full name only once the caller proved they own the donation's email.
+        donor_name: emailVerified
+          ? (row.donor_name as string)
+          : `${String(row.donor_name ?? "").trim().charAt(0)}•••`,
         donor_email_on_file: !!row.donor_email,
         amount: Number(row.amount),
         currency: row.currency as string,

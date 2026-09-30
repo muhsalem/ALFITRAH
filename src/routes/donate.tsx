@@ -733,7 +733,9 @@ function DonatePage() {
         <span style="color:${gold};font-weight:600;">bayyinah.org</span>
       </div>
     `;
-    function row(kAr: string, kEn: string, v: string, mono = false) {
+    function row(kAr: string, kEn: string, raw: string, mono = false) {
+      // Values include donor-typed text (name) — escape before innerHTML.
+      const v = raw.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
       return `<div style="${rowStyle}">
         <div style="${labelAr}" dir="rtl">${kAr}</div>
         <div style="${valStyle}${mono ? "font-family:'Courier New',monospace;" : ""}" dir="ltr">${v}</div>

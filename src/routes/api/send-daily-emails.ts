@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { timingSafeEqual } from "crypto";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { FOLLOW_UP_PLAN } from "@/lib/follow-up-plan";
 import { sendEmail } from "@/lib/email.server";
@@ -7,13 +8,19 @@ export const Route = createFileRoute("/api/send-daily-emails")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        // 1. Authorization check using secret token
+        // 1. Authorization check using secret token — fail closed if not configured,
+        // otherwise anyone could trigger bulk sends to every subscriber.
         const cronSecret = process.env.CRON_SECRET;
-        if (cronSecret) {
-          const authHeader = request.headers.get("authorization");
-          if (!authHeader || authHeader !== `Bearer ${cronSecret}`) {
-            return new Response("Unauthorized", { status: 401 });
-          }
+        if (!cronSecret) {
+          console.error("[cron] CRON_SECRET is not set; refusing to run");
+          return new Response("Not configured", { status: 503 });
+        }
+        const authHeader = request.headers.get("authorization") ?? "";
+        const expected = `Bearer ${cronSecret}`;
+        const a = Buffer.from(authHeader);
+        const b = Buffer.from(expected);
+        if (a.length !== b.length || !timingSafeEqual(a, b)) {
+          return new Response("Unauthorized", { status: 401 });
         }
 
         const now = new Date();

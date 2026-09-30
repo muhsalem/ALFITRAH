@@ -747,6 +747,13 @@ function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
 }
 
+/** Shown when a donation has no email on file, so changes can't be verified online. */
+function verificationUnavailableMsg(isAr: boolean) {
+  return isAr
+    ? "لا يوجد بريد مسجّل مع هذا التبرّع، لذا لا يمكن التحقق من هويتك إلكترونيًا. يمكنك إيقاف الإشعارات، ولأي تعديل آخر تواصل معنا عبر صفحة الاتصال."
+    : "This donation has no email on file, so we can't verify you online. You can turn notifications off; for any other change, please reach us via the contact page.";
+}
+
 function ImpactPreview({
   donation,
   isAr,
@@ -906,6 +913,7 @@ function ImpactDraftButton({
         setOpen(true);
       } else if (r.reason === "email_mismatch") setErr(t.emailErr);
       else if (r.reason === "stage_not_ready") setErr(t.stageErr);
+      else if (r.reason === "verification_unavailable") setErr(verificationUnavailableMsg(isAr));
       else setErr(t.genericErr);
     } catch {
       setErr(t.genericErr);
@@ -1262,7 +1270,9 @@ function ChannelToggles({
                 ? t.errNoEmail
                 : reason === "whatsapp_opt_in_required"
                   ? t.needWaOptIn
-                  : t.errGeneric;
+                  : reason === "verification_unavailable"
+                    ? verificationUnavailableMsg(isAr)
+                    : t.errGeneric;
         setMsg({ kind: "err", text: txt });
       } else {
         setMsg({ kind: "ok", text: dlg.enable ? t.okEnabled : t.okDisabled });
@@ -1639,6 +1649,8 @@ function NotificationPrefs({
                   : "WhatsApp requires an explicit opt-in.")
               : reason === "invalid_input"
               ? t.errInput
+              : reason === "verification_unavailable"
+              ? verificationUnavailableMsg(isAr)
               : t.errGeneric;
         setMsg({ kind: "err", text: txt });
       } else {

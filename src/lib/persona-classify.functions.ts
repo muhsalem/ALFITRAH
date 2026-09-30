@@ -45,6 +45,8 @@ function fallback(text: string): { persona: Persona; reason: string; confidence:
 export const classifyVisitor = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => InputSchema.parse(d))
   .handler(async ({ data }) => {
+    const { enforceRateLimit } = await import("./rate-limit.server");
+    await enforceRateLimit("persona", 20, 10 * 60_000);
     const key = process.env.LOVABLE_API_KEY;
     if (!key) return fallback(data.text);
 

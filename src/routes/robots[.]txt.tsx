@@ -8,6 +8,10 @@ export const Route = createFileRoute("/robots.txt")({
         const origin = `${url.protocol}//${url.host}`;
         const body = `User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /auth
+Disallow: /order-status
+Disallow: /api/
 
 Sitemap: ${origin}/sitemap.xml
 `;
