@@ -13,6 +13,8 @@ import {
 } from "@/lib/page-translations";
 import { CERTAINTY_LABEL } from "@/lib/content-trust";
 import { getCorePageTranslation } from "@/lib/core-page-translations";
+import { TRUST_UI } from "@/lib/core-page-translations-extra";
+import { referencesForPath } from "@/lib/references";
 
 export const Route = createFileRoute("/t/$locale/$slug")({
   beforeLoad: ({ params }) => {
@@ -74,13 +76,8 @@ function TranslatedPage() {
   const summary = entry?.summary ?? fallback?.summary ?? null;
   const text = decoded?.text ?? fallback?.body ?? "";
   const paragraphs = text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
-  const labels = locale === "ar"
-    ? { translated: "الترجمة:", reviewed: "المراجعة:", date: "آخر مراجعة:", sources: "المصادر الأساسية:", certainty: "درجة التوثيق:", original: "فتح الصفحة الأصلية" }
-    : locale === "fr"
-      ? { translated: "Traduction :", reviewed: "Révision :", date: "Dernière révision :", sources: "Sources principales :", certainty: "Niveau de certitude :", original: "Ouvrir la page d’origine" }
-      : locale === "az"
-        ? { translated: "El-targama:", reviewed: "El-moraga3a:", date: "Akher moraga3a:", sources: "El-masader el-asaseyya:", certainty: "Daraget el-tawthee2:", original: "Efta7 el-saf7a el-asleyya" }
-        : { translated: "Translated by:", reviewed: "Reviewed by:", date: "Last reviewed:", sources: "Primary sources:", certainty: "Certainty:", original: "Open the original page" };
+  const labels = TRUST_UI[locale] ?? TRUST_UI.en!;
+  const refs = referencesForPath(page.path);
 
   return (
     <div dir={meta.dir} className="min-h-screen bg-background">
@@ -148,10 +145,24 @@ function TranslatedPage() {
             </ul>
             <p className="mt-3">
               <span className="inline-block rounded-full border border-emerald/40 bg-emerald/10 px-2 py-0.5 text-emerald">
-                {labels.certainty} {locale === "ar" ? CERTAINTY_LABEL[trust.certainty].ar : CERTAINTY_LABEL[trust.certainty].en}
+                {labels.certainty} {labels.cert[trust.certainty]}
               </span>{" "}
-              <span className="text-muted-foreground">{locale === "ar" ? CERTAINTY_LABEL[trust.certainty].hint : CERTAINTY_LABEL[trust.certainty].hintEn}</span>
+              {(locale === "ar" || locale === "en") && (
+                <span className="text-muted-foreground">{locale === "ar" ? CERTAINTY_LABEL[trust.certainty].hint : CERTAINTY_LABEL[trust.certainty].hintEn}</span>
+              )}
             </p>
+            {refs.length > 0 && (
+              <div className="mt-4 pt-3 border-t border-gold/20">
+                <p className="font-bold mb-2">{labels.refs}</p>
+                <ul className="space-y-1 list-none p-0 m-0">
+                  {refs.map((r) => (
+                    <li key={r.id}>
+                      <span className="text-gold">{labels.kind[r.kind]}</span> — {locale === "ar" ? r.title.ar : r.title.en} · {locale === "ar" ? r.author.ar : r.author.en}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </section>
         )}
 
