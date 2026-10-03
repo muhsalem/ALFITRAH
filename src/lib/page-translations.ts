@@ -27,7 +27,7 @@ export const TRANSLATABLE_PAGES: TranslatablePage[] = [
   { slug: "objections", path: "/objections", titleAr: "الشبهات والردود", titleEn: "Objections & answers" },
 ];
 
-/** The twelve target languages of the translation programme. */
+/** Supported editorial locales, including Arabic written in Latin characters. */
 export const TRANSLATION_LOCALES: { id: string; label: string; dir: "rtl" | "ltr" }[] = [
   { id: "ar", label: "العربية", dir: "rtl" },
   { id: "en", label: "English", dir: "ltr" },
