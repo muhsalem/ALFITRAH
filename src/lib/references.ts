@@ -19,6 +19,30 @@ export type ScholarlyReference = {
   paths: string[];
 };
 
+type LocalisedReferenceText = { title: string; author: string };
+
+const REFERENCE_TRANSLATIONS: Record<string, Partial<Record<string, LocalisedReferenceText>>> = {
+  "tafsir-tabari": {
+    fr: { title: "Jāmiʿ al-Bayān (Tafsīr d’al-Ṭabarī)", author: "Ibn Jarīr al-Ṭabarī" }, az: { title: "Game3 el-Bayan (Tafseer el-Tabari)", author: "Ibn Gareer el-Tabari" }, es: { title: "Jāmiʿ al-Bayān (Tafsir de al-Tabari)", author: "Ibn Jarir al-Tabari" }, pt: { title: "Jāmiʿ al-Bayān (Tafsir de al-Tabari)", author: "Ibn Jarir al-Tabari" }, de: { title: "Jāmiʿ al-Bayān (Tafsir at-Tabari)", author: "Ibn Jarir at-Tabari" }, ru: { title: "Джами аль-Баян (тафсир ат-Табари)", author: "Ибн Джарир ат-Табари" }, tr: { title: "Câmiu'l-Beyân (Taberî Tefsiri)", author: "İbn Cerîr et-Taberî" }, id: { title: "Jāmiʿ al-Bayān (Tafsir ath-Tabari)", author: "Ibnu Jarir ath-Tabari" }, hi: { title: "जामिउल-बयान (तफ़सीर अत-तबरी)", author: "इब्न जरीर अत-तबरी" }, ur: { title: "جامع البیان (تفسیر طبری)", author: "ابن جریر طبری" }, zh: { title: "《经义汇解》（塔巴里经注）", author: "伊本·哲里尔·塔巴里" },
+  },
+  "sahih-bukhari": {
+    fr: { title: "Sahih al-Bukhari", author: "Muhammad ibn Ismaïl al-Bukhari" }, az: { title: "Sa7ee7 el-Bukhari", author: "Muhammad ibn Isma3eel el-Bukhari" }, es: { title: "Sahih al-Bujari", author: "Muhammad ibn Ismaíl al-Bujari" }, pt: { title: "Sahih al-Bukhari", author: "Muhammad ibn Ismail al-Bukhari" }, de: { title: "Sahih al-Bukhari", author: "Muhammad ibn Ismail al-Bukhari" }, ru: { title: "Сахих аль-Бухари", author: "Мухаммад ибн Исмаил аль-Бухари" }, tr: { title: "Sahih-i Buhari", author: "Muhammed bin İsmail el-Buhari" }, id: { title: "Sahih al-Bukhari", author: "Muhammad bin Ismail al-Bukhari" }, hi: { title: "सहीह अल-बुख़ारी", author: "मुहम्मद बिन इस्माईल अल-बुख़ारी" }, ur: { title: "صحیح البخاری", author: "محمد بن اسماعیل بخاری" }, zh: { title: "《布哈里圣训实录》", author: "穆罕默德·本·伊斯玛仪·布哈里" },
+  },
+  "sahih-muslim": {
+    fr: { title: "Sahih Muslim", author: "Muslim ibn al-Hajjaj" }, az: { title: "Sa7ee7 Muslim", author: "Muslim ibn el-7aggag" }, es: { title: "Sahih Muslim", author: "Muslim ibn al-Hajjaj" }, pt: { title: "Sahih Muslim", author: "Muslim ibn al-Hajjaj" }, de: { title: "Sahih Muslim", author: "Muslim ibn al-Haddschadsch" }, ru: { title: "Сахих Муслим", author: "Муслим ибн аль-Хаджжадж" }, tr: { title: "Sahih-i Müslim", author: "Müslim bin Haccac" }, id: { title: "Sahih Muslim", author: "Muslim bin al-Hajjaj" }, hi: { title: "सहीह मुस्लिम", author: "मुस्लिम बिन अल-हज्जाज" }, ur: { title: "صحیح مسلم", author: "مسلم بن حجاج" }, zh: { title: "《穆斯林圣训实录》", author: "穆斯林·本·哈贾吉" },
+  },
+  "fiqh-sunnah": {
+    fr: { title: "Fiqh as-Sunnah", author: "Sayyid Sabiq" }, az: { title: "Fiqh el-Sunna", author: "Sayyed Sabe2" }, es: { title: "Fiqh as-Sunnah", author: "Sayyid Sabiq" }, pt: { title: "Fiqh as-Sunnah", author: "Sayyid Sabiq" }, de: { title: "Fiqh as-Sunnah", author: "Sayyid Sabiq" }, ru: { title: "Фикх ас-Сунна", author: "Сайид Сабик" }, tr: { title: "Fıkhu's-Sünne", author: "Seyyid Sabık" }, id: { title: "Fiqih Sunnah", author: "Sayyid Sabiq" }, hi: { title: "फ़िक़्ह अस-सुन्नह", author: "सैय्यद साबिक़" }, ur: { title: "فقہ السنہ", author: "سید سابق" }, zh: { title: "《圣行教法学》", author: "赛义德·萨比格" },
+  },
+};
+
+export function referenceTextForLocale(reference: ScholarlyReference, locale: string): LocalisedReferenceText {
+  const translated = REFERENCE_TRANSLATIONS[reference.id]?.[locale];
+  if (translated) return translated;
+  if (locale === "ar") return { title: reference.title.ar, author: reference.author.ar };
+  return { title: reference.title.en, author: reference.author.en };
+}
+
 export const REFERENCE_KIND_LABEL: Record<ReferenceKind, { ar: string; en: string }> = {
   quran: { ar: "القرآن وتفسيره", en: "Qur'an & tafsir" },
   hadith: { ar: "السنّة وكتب الحديث", en: "Hadith collections" },

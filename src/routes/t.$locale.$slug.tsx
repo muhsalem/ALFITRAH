@@ -14,7 +14,7 @@ import {
 import { CERTAINTY_LABEL } from "@/lib/content-trust";
 import { getCorePageTranslation } from "@/lib/core-page-translations";
 import { TRUST_UI } from "@/lib/core-page-translations-extra";
-import { referencesForPath } from "@/lib/references";
+import { referenceTextForLocale, referencesForPath } from "@/lib/references";
 
 export const Route = createFileRoute("/t/$locale/$slug")({
   beforeLoad: ({ params }) => {
@@ -85,6 +85,9 @@ function TranslatedPage() {
       <main id="main-content" className="pt-28 pb-24 px-6">
         <header className="max-w-3xl mx-auto text-center mb-10">
           <p className="text-[10px] tracking-[0.4em] text-gold font-display uppercase mb-4">{meta.label}</p>
+          <p className="mb-3 text-xs text-muted-foreground">
+            {labels.contentType} <span className="text-foreground/80">{labels.dawahGuidance}</span>
+          </p>
           <h1 className="text-3xl md:text-5xl font-bold text-primary leading-tight">
             {title}
           </h1>
@@ -155,11 +158,14 @@ function TranslatedPage() {
               <div className="mt-4 pt-3 border-t border-gold/20">
                 <p className="font-bold mb-2">{labels.refs}</p>
                 <ul className="space-y-1 list-none p-0 m-0">
-                  {refs.map((r) => (
-                    <li key={r.id}>
-                      <span className="text-gold">{labels.kind[r.kind]}</span> — {locale === "ar" ? r.title.ar : r.title.en} · {locale === "ar" ? r.author.ar : r.author.en}
-                    </li>
-                  ))}
+                  {refs.map((r) => {
+                    const referenceText = referenceTextForLocale(r, locale);
+                    return (
+                      <li key={r.id}>
+                        <span className="text-gold">{labels.kind[r.kind]}</span> — {referenceText.title} · {referenceText.author}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             )}
