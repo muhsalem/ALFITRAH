@@ -131,7 +131,7 @@ export function MythPage({
         </section>
 
         <section className="max-w-3xl mx-auto mt-12">
-          <TrustBar path={pathname} lang={lang === "ar" ? "ar" : "en"} />
+          <TrustBar path={pathname} lang={lang} />
         </section>
       </main>
       <SiteFooter lang={lang === "ar" ? "ar" : "en"} />
