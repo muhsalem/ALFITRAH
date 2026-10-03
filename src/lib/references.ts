@@ -34,6 +34,9 @@ const REFERENCE_TRANSLATIONS: Record<string, Partial<Record<string, LocalisedRef
   "fiqh-sunnah": {
     fr: { title: "Fiqh as-Sunnah", author: "Sayyid Sabiq" }, az: { title: "Fiqh el-Sunna", author: "Sayyed Sabe2" }, es: { title: "Fiqh as-Sunnah", author: "Sayyid Sabiq" }, pt: { title: "Fiqh as-Sunnah", author: "Sayyid Sabiq" }, de: { title: "Fiqh as-Sunnah", author: "Sayyid Sabiq" }, ru: { title: "Фикх ас-Сунна", author: "Сайид Сабик" }, tr: { title: "Fıkhu's-Sünne", author: "Seyyid Sabık" }, id: { title: "Fiqih Sunnah", author: "Sayyid Sabiq" }, hi: { title: "फ़िक़्ह अस-सुन्नह", author: "सैय्यद साबिक़" }, ur: { title: "فقہ السنہ", author: "سید سابق" }, zh: { title: "《圣行教法学》", author: "赛义德·萨比格" },
   },
+  "sealed-nectar": {
+    fr: { title: "Le Nectar cacheté", author: "Safi-ur-Rahman al-Mubarakpuri" }, az: { title: "El-Ra7ee2 el-Makhtoum", author: "Safi el-Ra7man el-Mubarakfouri" }, es: { title: "El néctar sellado", author: "Safi-ur-Rahman al-Mubarakpuri" }, pt: { title: "O Néctar Selado", author: "Safi-ur-Rahman al-Mubarakpuri" }, de: { title: "Der versiegelte Nektar", author: "Safi-ur-Rahman al-Mubarakpuri" }, ru: { title: "Запечатанный нектар", author: "Сафи ар-Рахман аль-Мубаракфури" }, tr: { title: "Mühürlü Nektar", author: "Safiyyurrahman el-Mübarekfurî" }, id: { title: "Sirah Nabawiyah: Ar-Rahiq al-Makhtum", author: "Shafiyurrahman al-Mubarakfuri" }, hi: { title: "अर-रहीक़ अल-मख़तूम", author: "सफ़ीउर्रहमान अल-मुबारकपुरी" }, ur: { title: "الرحیق المختوم", author: "صفی الرحمن مبارکپوری" }, zh: { title: "《封印的甘露》", author: "萨菲·拉赫曼·穆巴拉克普里" },
+  },
 };
 
 export function referenceTextForLocale(reference: ScholarlyReference, locale: string): LocalisedReferenceText {
