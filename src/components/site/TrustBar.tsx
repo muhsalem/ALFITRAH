@@ -66,8 +66,9 @@ export function TrustBar({ path, lang = "ar" }: { path: string; lang?: string })
   const isAr = lang === "ar";
   const labels = TRUST_UI[lang] ?? TRUST_UI.en;
   const actions = TRUST_ACTION_UI[lang] ?? TRUST_ACTION_UI.en;
-  const t = getTrust(path);
-  const refs = [...referencesForPath(path), ...useCmsReferences(path)];
+  const canonicalPath = path.replace(/^\/(?:en|es|fr|de|pt|ru|hi|zh|ja)(?=\/)/, "");
+  const t = getTrust(canonicalPath);
+  const refs = [...referencesForPath(canonicalPath), ...useCmsReferences(canonicalPath)];
   const font = isAr ? "font-arabic" : "font-display";
 
   if (!t) {
