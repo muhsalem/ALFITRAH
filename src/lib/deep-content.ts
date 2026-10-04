@@ -1,9 +1,11 @@
 import type { MythBlock } from "@/components/site/MythPage";
 
-export type DeepLang = "es" | "fr" | "de" | "pt" | "ru" | "hi" | "zh" | "ja";
+import { ADDITIONAL_DEEP_CONTENT } from "./deep-content-additional";
+
+export type DeepLang = "es" | "fr" | "de" | "pt" | "ru" | "hi" | "zh" | "ja" | "az" | "tr" | "id" | "ur";
 export type DeepTopic = "women-in-islam" | "jihad" | "science-quran" | "atheism-response";
 
-type TopicContent = {
+export type TopicContent = {
   eyebrow: string;
   title: string;
   intro: string;
@@ -74,7 +76,7 @@ export const TOPIC_META: Record<DeepTopic, { slug: string }> = {
 };
 
 // Per-language content. Ordered myths/realities/body follow the English source pages.
-const CONTENT: Record<DeepLang, {
+const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
   women: TopicContent; jihad: TopicContent; science: TopicContent; atheism: TopicContent;
 }> = {
   es: {
@@ -576,6 +578,7 @@ const CONTENT: Record<DeepLang, {
 };
 
 export function getDeepContent(lang: DeepLang, topic: DeepTopic): TopicContent {
+  if (lang === "az" || lang === "tr" || lang === "id" || lang === "ur") return ADDITIONAL_DEEP_CONTENT[lang][topic];
   const map = CONTENT[lang];
   if (topic === "women-in-islam") return map.women;
   if (topic === "jihad") return map.jihad;
