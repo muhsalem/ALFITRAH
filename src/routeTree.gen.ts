@@ -9,725 +9,225 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ZhRouteImport } from './routes/zh'
-import { Route as ZakatRouteImport } from './routes/zakat'
-import { Route as WomenInIslamRouteImport } from './routes/women-in-islam'
-import { Route as WomenRouteImport } from './routes/women'
-import { Route as WhyBayyinahRouteImport } from './routes/why-bayyinah'
-import { Route as WhereAreYouRouteImport } from './routes/where-are-you'
-import { Route as WaqfPlansRouteImport } from './routes/waqf-plans'
-import { Route as WaqfRouteImport } from './routes/waqf'
-import { Route as ViRouteImport } from './routes/vi'
-import { Route as UrRouteImport } from './routes/ur'
-import { Route as TrustedSourcesRouteImport } from './routes/trusted-sources'
-import { Route as TransparencyBoardRouteImport } from './routes/transparency-board'
-import { Route as TransparencyRouteImport } from './routes/transparency'
-import { Route as TrRouteImport } from './routes/tr'
-import { Route as TlRouteImport } from './routes/tl'
-import { Route as ThRouteImport } from './routes/th'
-import { Route as TerrorismIslamRouteImport } from './routes/terrorism-islam'
-import { Route as TermsRouteImport } from './routes/terms'
-import { Route as TellFamilyRouteImport } from './routes/tell-family'
-import { Route as TaharahRouteImport } from './routes/taharah'
-import { Route as SwRouteImport } from './routes/sw'
-import { Route as StoriesRouteImport } from './routes/stories'
-import { Route as SteadfastRouteImport } from './routes/steadfast'
-import { Route as StartRouteImport } from './routes/start'
-import { Route as SlaveryIslamRouteImport } from './routes/slavery-islam'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as ShariaMythsRouteImport } from './routes/sharia-myths'
-import { Route as SeerahRouteImport } from './routes/seerah'
-import { Route as SeekingMeaningRouteImport } from './routes/seeking-meaning'
-import { Route as SearchRouteImport } from './routes/search'
-import { Route as ScienceQuranRouteImport } from './routes/science-quran'
-import { Route as SahabahRouteImport } from './routes/sahabah'
-import { Route as SafeguardingRouteImport } from './routes/safeguarding'
-import { Route as RuRouteImport } from './routes/ru'
-import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
-import { Route as ReturnToAllahRouteImport } from './routes/return-to-allah'
-import { Route as ResourcesRouteImport } from './routes/resources'
-import { Route as ReportsRouteImport } from './routes/reports'
-import { Route as ReflectRouteImport } from './routes/reflect'
-import { Route as QuranFirstTimeRouteImport } from './routes/quran-first-time'
-import { Route as QuestionsRouteImport } from './routes/questions'
-import { Route as QadarRouteImport } from './routes/qadar'
-import { Route as PtRouteImport } from './routes/pt'
-import { Route as PrivacyTrackingRouteImport } from './routes/privacy-tracking'
-import { Route as PrivacySettingsRouteImport } from './routes/privacy-settings'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as PrayerRouteImport } from './routes/prayer'
-import { Route as PlaybookRouteImport } from './routes/playbook'
-import { Route as PathsRouteImport } from './routes/paths'
-import { Route as OsoulBooksRouteImport } from './routes/osoul-books'
-import { Route as OrderStatusRouteImport } from './routes/order-status'
-import { Route as OldTestamentViolenceRouteImport } from './routes/old-testament-violence'
-import { Route as ObjectionsRouteImport } from './routes/objections'
-import { Route as NewMuslimHubRouteImport } from './routes/new-muslim-hub'
-import { Route as MapRouteImport } from './routes/map'
-import { Route as LearningPathRouteImport } from './routes/learning-path'
-import { Route as KoRouteImport } from './routes/ko'
-import { Route as JudaismIslamRouteImport } from './routes/judaism-islam'
-import { Route as JourneyRouteImport } from './routes/journey'
-import { Route as JihadRouteImport } from './routes/jihad'
-import { Route as JaRouteImport } from './routes/ja'
-import { Route as ItRouteImport } from './routes/it'
-import { Route as Islam10RouteImport } from './routes/islam-10'
-import { Route as ImpactRouteImport } from './routes/impact'
-import { Route as IdRouteImport } from './routes/id'
-import { Route as HinduismIslamRouteImport } from './routes/hinduism-islam'
-import { Route as HiRouteImport } from './routes/hi'
-import { Route as HereafterRouteImport } from './routes/hereafter'
-import { Route as HadithAuthorityRouteImport } from './routes/hadith-authority'
-import { Route as GuidanceSessionRouteImport } from './routes/guidance-session'
-import { Route as GlossaryRouteImport } from './routes/glossary'
-import { Route as GiftSendRouteImport } from './routes/gift-send'
-import { Route as FrRouteImport } from './routes/fr'
-import { Route as ForChristiansRouteImport } from './routes/for-christians'
-import { Route as ForAtheistsRouteImport } from './routes/for-atheists'
-import { Route as FavoritesRouteImport } from './routes/favorites'
-import { Route as FastingRouteImport } from './routes/fasting'
-import { Route as FaqNonMuslimsRouteImport } from './routes/faq-non-muslims'
-import { Route as FaRouteImport } from './routes/fa'
-import { Route as ExploreRouteImport } from './routes/explore'
-import { Route as EsRouteImport } from './routes/es'
-import { Route as EnRouteImport } from './routes/en'
-import { Route as ElRouteImport } from './routes/el'
-import { Route as DonationStatusRouteImport } from './routes/donation-status'
-import { Route as DonateRouteImport } from './routes/donate'
-import { Route as DeRouteImport } from './routes/de'
-import { Route as CorrectionsRouteImport } from './routes/corrections'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CompanionsRouteImport } from './routes/companions'
-import { Route as BuddyMatchRouteImport } from './routes/buddy-match'
-import { Route as BuddhismIslamRouteImport } from './routes/buddhism-islam'
-import { Route as BnRouteImport } from './routes/bn'
-import { Route as AzRouteImport } from './routes/az'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AtheismResponseRouteImport } from './routes/atheism-response'
-import { Route as AskRouteImport } from './routes/ask'
-import { Route as ApostasyFreedomRouteImport } from './routes/apostasy-freedom'
-import { Route as AkhlaqRouteImport } from './routes/akhlaq'
-import { Route as AiPolicyRouteImport } from './routes/ai-policy'
-import { Route as AgnosticRouteImport } from './routes/agnostic'
-import { Route as AdvisoryBoardRouteImport } from './routes/advisory-board'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ZhIndexRouteImport } from './routes/zh.index'
-import { Route as UrIndexRouteImport } from './routes/ur.index'
-import { Route as TrIndexRouteImport } from './routes/tr.index'
-import { Route as RuIndexRouteImport } from './routes/ru.index'
-import { Route as PtIndexRouteImport } from './routes/pt.index'
-import { Route as JaIndexRouteImport } from './routes/ja.index'
-import { Route as IdIndexRouteImport } from './routes/id.index'
-import { Route as HiIndexRouteImport } from './routes/hi.index'
-import { Route as FrIndexRouteImport } from './routes/fr.index'
-import { Route as EsIndexRouteImport } from './routes/es.index'
-import { Route as EnIndexRouteImport } from './routes/en.index'
-import { Route as DeIndexRouteImport } from './routes/de.index'
-import { Route as ZhWomenInIslamRouteImport } from './routes/zh.women-in-islam'
-import { Route as ZhScienceQuranRouteImport } from './routes/zh.science-quran'
-import { Route as ZhJihadRouteImport } from './routes/zh.jihad'
-import { Route as ZhAtheismResponseRouteImport } from './routes/zh.atheism-response'
-import { Route as UrWomenInIslamRouteImport } from './routes/ur.women-in-islam'
-import { Route as UrScienceQuranRouteImport } from './routes/ur.science-quran'
-import { Route as UrJihadRouteImport } from './routes/ur.jihad'
-import { Route as UrAtheismResponseRouteImport } from './routes/ur.atheism-response'
-import { Route as TrWomenInIslamRouteImport } from './routes/tr.women-in-islam'
-import { Route as TrScienceQuranRouteImport } from './routes/tr.science-quran'
-import { Route as TrJihadRouteImport } from './routes/tr.jihad'
-import { Route as TrAtheismResponseRouteImport } from './routes/tr.atheism-response'
-import { Route as RuWomenInIslamRouteImport } from './routes/ru.women-in-islam'
-import { Route as RuScienceQuranRouteImport } from './routes/ru.science-quran'
-import { Route as RuJihadRouteImport } from './routes/ru.jihad'
-import { Route as RuAtheismResponseRouteImport } from './routes/ru.atheism-response'
-import { Route as ReflectIdRouteImport } from './routes/reflect.$id'
-import { Route as PtWomenInIslamRouteImport } from './routes/pt.women-in-islam'
-import { Route as PtScienceQuranRouteImport } from './routes/pt.science-quran'
-import { Route as PtJihadRouteImport } from './routes/pt.jihad'
-import { Route as PtAtheismResponseRouteImport } from './routes/pt.atheism-response'
-import { Route as NewMuslimPlanRouteImport } from './routes/new-muslim.plan'
-import { Route as NewMuslimManageRouteImport } from './routes/new-muslim.manage'
-import { Route as JaWomenInIslamRouteImport } from './routes/ja.women-in-islam'
-import { Route as JaScienceQuranRouteImport } from './routes/ja.science-quran'
-import { Route as JaJihadRouteImport } from './routes/ja.jihad'
-import { Route as JaAtheismResponseRouteImport } from './routes/ja.atheism-response'
-import { Route as IdWomenInIslamRouteImport } from './routes/id.women-in-islam'
-import { Route as IdScienceQuranRouteImport } from './routes/id.science-quran'
-import { Route as IdJihadRouteImport } from './routes/id.jihad'
-import { Route as IdAtheismResponseRouteImport } from './routes/id.atheism-response'
-import { Route as HiWomenInIslamRouteImport } from './routes/hi.women-in-islam'
-import { Route as HiScienceQuranRouteImport } from './routes/hi.science-quran'
-import { Route as HiJihadRouteImport } from './routes/hi.jihad'
-import { Route as HiAtheismResponseRouteImport } from './routes/hi.atheism-response'
-import { Route as GlossaryTermRouteImport } from './routes/glossary.$term'
-import { Route as GiftTokenRouteImport } from './routes/gift.$token'
-import { Route as FrWomenInIslamRouteImport } from './routes/fr.women-in-islam'
-import { Route as FrWhereAreYouRouteImport } from './routes/fr.where-are-you'
-import { Route as FrSteadfastRouteImport } from './routes/fr.steadfast'
-import { Route as FrScienceQuranRouteImport } from './routes/fr.science-quran'
-import { Route as FrReturnToAllahRouteImport } from './routes/fr.return-to-allah'
-import { Route as FrJihadRouteImport } from './routes/fr.jihad'
-import { Route as FrIslam10RouteImport } from './routes/fr.islam-10'
-import { Route as FrAtheismResponseRouteImport } from './routes/fr.atheism-response'
-import { Route as EsWomenInIslamRouteImport } from './routes/es.women-in-islam'
-import { Route as EsScienceQuranRouteImport } from './routes/es.science-quran'
-import { Route as EsJihadRouteImport } from './routes/es.jihad'
-import { Route as EsAtheismResponseRouteImport } from './routes/es.atheism-response'
-import { Route as EnWomenInIslamRouteImport } from './routes/en.women-in-islam'
-import { Route as EnWhyBayyinahRouteImport } from './routes/en.why-bayyinah'
-import { Route as EnWhereAreYouRouteImport } from './routes/en.where-are-you'
-import { Route as EnTransparencyRouteImport } from './routes/en.transparency'
-import { Route as EnTerrorismIslamRouteImport } from './routes/en.terrorism-islam'
-import { Route as EnTellFamilyRouteImport } from './routes/en.tell-family'
-import { Route as EnSteadfastRouteImport } from './routes/en.steadfast'
-import { Route as EnSlaveryIslamRouteImport } from './routes/en.slavery-islam'
-import { Route as EnShariaMythsRouteImport } from './routes/en.sharia-myths'
-import { Route as EnScienceQuranRouteImport } from './routes/en.science-quran'
-import { Route as EnReturnToAllahRouteImport } from './routes/en.return-to-allah'
-import { Route as EnQuranFirstTimeRouteImport } from './routes/en.quran-first-time'
-import { Route as EnQadarRouteImport } from './routes/en.qadar'
-import { Route as EnPrayerRouteImport } from './routes/en.prayer'
-import { Route as EnOldTestamentViolenceRouteImport } from './routes/en.old-testament-violence'
-import { Route as EnObjectionsRouteImport } from './routes/en.objections'
-import { Route as EnJudaismIslamRouteImport } from './routes/en.judaism-islam'
-import { Route as EnJihadRouteImport } from './routes/en.jihad'
-import { Route as EnIslam10RouteImport } from './routes/en.islam-10'
-import { Route as EnHinduismIslamRouteImport } from './routes/en.hinduism-islam'
-import { Route as EnHereafterRouteImport } from './routes/en.hereafter'
-import { Route as EnHadithAuthorityRouteImport } from './routes/en.hadith-authority'
-import { Route as EnFaqNonMuslimsRouteImport } from './routes/en.faq-non-muslims'
-import { Route as EnBuddyMatchRouteImport } from './routes/en.buddy-match'
-import { Route as EnBuddhismIslamRouteImport } from './routes/en.buddhism-islam'
-import { Route as EnAtheismResponseRouteImport } from './routes/en.atheism-response'
-import { Route as EnApostasyFreedomRouteImport } from './routes/en.apostasy-freedom'
-import { Route as EnAdvisoryBoardRouteImport } from './routes/en.advisory-board'
-import { Route as EnAboutRouteImport } from './routes/en.about'
-import { Route as DeWomenInIslamRouteImport } from './routes/de.women-in-islam'
-import { Route as DeScienceQuranRouteImport } from './routes/de.science-quran'
-import { Route as DeJihadRouteImport } from './routes/de.jihad'
-import { Route as DeAtheismResponseRouteImport } from './routes/de.atheism-response'
-import { Route as AzWomenInIslamRouteImport } from './routes/az.women-in-islam'
-import { Route as AzScienceQuranRouteImport } from './routes/az.science-quran'
-import { Route as AzJihadRouteImport } from './routes/az.jihad'
-import { Route as AzAtheismResponseRouteImport } from './routes/az.atheism-response'
-import { Route as ApiSendDailyEmailsRouteImport } from './routes/api/send-daily-emails'
-import { Route as ApiChatRouteImport } from './routes/api/chat'
-import { Route as AdminTranslationsRouteImport } from './routes/admin.translations'
-import { Route as AdminReferencesRouteImport } from './routes/admin.references'
-import { Route as AdminNotifyTemplatesRouteImport } from './routes/admin.notify-templates'
-import { Route as AdminKpisRouteImport } from './routes/admin.kpis'
-import { Route as AdminExperimentsRouteImport } from './routes/admin.experiments'
-import { Route as AdminContentReviewRouteImport } from './routes/admin.content-review'
-import { Route as AdminCmsRouteImport } from './routes/admin.cms'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdvisoryBoardRouteImport } from './routes/advisory-board'
+import { Route as AgnosticRouteImport } from './routes/agnostic'
+import { Route as AiPolicyRouteImport } from './routes/ai-policy'
+import { Route as AkhlaqRouteImport } from './routes/akhlaq'
+import { Route as ApostasyFreedomRouteImport } from './routes/apostasy-freedom'
+import { Route as AskRouteImport } from './routes/ask'
+import { Route as AtheismResponseRouteImport } from './routes/atheism-response'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AzRouteImport } from './routes/az'
+import { Route as BnRouteImport } from './routes/bn'
+import { Route as BuddhismIslamRouteImport } from './routes/buddhism-islam'
+import { Route as BuddyMatchRouteImport } from './routes/buddy-match'
+import { Route as CompanionsRouteImport } from './routes/companions'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CorrectionsRouteImport } from './routes/corrections'
+import { Route as DeRouteImport } from './routes/de'
+import { Route as DonateRouteImport } from './routes/donate'
+import { Route as DonationStatusRouteImport } from './routes/donation-status'
+import { Route as ElRouteImport } from './routes/el'
+import { Route as EnRouteImport } from './routes/en'
+import { Route as EsRouteImport } from './routes/es'
+import { Route as ExploreRouteImport } from './routes/explore'
+import { Route as FaRouteImport } from './routes/fa'
+import { Route as FaqNonMuslimsRouteImport } from './routes/faq-non-muslims'
+import { Route as FastingRouteImport } from './routes/fasting'
+import { Route as FavoritesRouteImport } from './routes/favorites'
+import { Route as ForAtheistsRouteImport } from './routes/for-atheists'
+import { Route as ForChristiansRouteImport } from './routes/for-christians'
+import { Route as FrRouteImport } from './routes/fr'
+import { Route as GiftSendRouteImport } from './routes/gift-send'
+import { Route as GlossaryRouteImport } from './routes/glossary'
+import { Route as GuidanceSessionRouteImport } from './routes/guidance-session'
+import { Route as HadithAuthorityRouteImport } from './routes/hadith-authority'
+import { Route as HereafterRouteImport } from './routes/hereafter'
+import { Route as HiRouteImport } from './routes/hi'
+import { Route as HinduismIslamRouteImport } from './routes/hinduism-islam'
+import { Route as IdRouteImport } from './routes/id'
+import { Route as ImpactRouteImport } from './routes/impact'
+import { Route as Islam10RouteImport } from './routes/islam-10'
+import { Route as ItRouteImport } from './routes/it'
+import { Route as JaRouteImport } from './routes/ja'
+import { Route as JihadRouteImport } from './routes/jihad'
+import { Route as JourneyRouteImport } from './routes/journey'
+import { Route as JudaismIslamRouteImport } from './routes/judaism-islam'
+import { Route as KoRouteImport } from './routes/ko'
+import { Route as LearningPathRouteImport } from './routes/learning-path'
+import { Route as MapRouteImport } from './routes/map'
+import { Route as NewMuslimHubRouteImport } from './routes/new-muslim-hub'
+import { Route as ObjectionsRouteImport } from './routes/objections'
+import { Route as OldTestamentViolenceRouteImport } from './routes/old-testament-violence'
+import { Route as OrderStatusRouteImport } from './routes/order-status'
+import { Route as OsoulBooksRouteImport } from './routes/osoul-books'
+import { Route as PathsRouteImport } from './routes/paths'
+import { Route as PlaybookRouteImport } from './routes/playbook'
+import { Route as PrayerRouteImport } from './routes/prayer'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PrivacySettingsRouteImport } from './routes/privacy-settings'
+import { Route as PrivacyTrackingRouteImport } from './routes/privacy-tracking'
+import { Route as PtRouteImport } from './routes/pt'
+import { Route as QadarRouteImport } from './routes/qadar'
+import { Route as QuestionsRouteImport } from './routes/questions'
+import { Route as QuranFirstTimeRouteImport } from './routes/quran-first-time'
+import { Route as ReflectRouteImport } from './routes/reflect'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as ReturnToAllahRouteImport } from './routes/return-to-allah'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as RuRouteImport } from './routes/ru'
+import { Route as SafeguardingRouteImport } from './routes/safeguarding'
+import { Route as SahabahRouteImport } from './routes/sahabah'
+import { Route as ScienceQuranRouteImport } from './routes/science-quran'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as SeekingMeaningRouteImport } from './routes/seeking-meaning'
+import { Route as SeerahRouteImport } from './routes/seerah'
+import { Route as ShariaMythsRouteImport } from './routes/sharia-myths'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SlaveryIslamRouteImport } from './routes/slavery-islam'
+import { Route as StartRouteImport } from './routes/start'
+import { Route as SteadfastRouteImport } from './routes/steadfast'
+import { Route as StoriesRouteImport } from './routes/stories'
+import { Route as SwRouteImport } from './routes/sw'
+import { Route as TaharahRouteImport } from './routes/taharah'
+import { Route as TellFamilyRouteImport } from './routes/tell-family'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TerrorismIslamRouteImport } from './routes/terrorism-islam'
+import { Route as ThRouteImport } from './routes/th'
+import { Route as TlRouteImport } from './routes/tl'
+import { Route as TrRouteImport } from './routes/tr'
+import { Route as TransparencyRouteImport } from './routes/transparency'
+import { Route as TransparencyBoardRouteImport } from './routes/transparency-board'
+import { Route as TrustedSourcesRouteImport } from './routes/trusted-sources'
+import { Route as UrRouteImport } from './routes/ur'
+import { Route as ViRouteImport } from './routes/vi'
+import { Route as WaqfRouteImport } from './routes/waqf'
+import { Route as WaqfPlansRouteImport } from './routes/waqf-plans'
+import { Route as WhereAreYouRouteImport } from './routes/where-are-you'
+import { Route as WhyBayyinahRouteImport } from './routes/why-bayyinah'
+import { Route as WomenRouteImport } from './routes/women'
+import { Route as WomenInIslamRouteImport } from './routes/women-in-islam'
+import { Route as ZakatRouteImport } from './routes/zakat'
+import { Route as ZhRouteImport } from './routes/zh'
 import { Route as AdminAbStatsRouteImport } from './routes/admin.ab-stats'
-import { Route as TLocaleSlugRouteImport } from './routes/t.$locale.$slug'
-import { Route as NewMuslimDayDayRouteImport } from './routes/new-muslim.day.$day'
-import { Route as GiftManageTokenRouteImport } from './routes/gift.manage.$token'
+import { Route as AdminCmsRouteImport } from './routes/admin.cms'
+import { Route as AdminContentReviewRouteImport } from './routes/admin.content-review'
+import { Route as AdminExperimentsRouteImport } from './routes/admin.experiments'
+import { Route as AdminKpisRouteImport } from './routes/admin.kpis'
+import { Route as AdminNotifyTemplatesRouteImport } from './routes/admin.notify-templates'
+import { Route as AdminReferencesRouteImport } from './routes/admin.references'
+import { Route as AdminTranslationsRouteImport } from './routes/admin.translations'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as ApiSendDailyEmailsRouteImport } from './routes/api/send-daily-emails'
+import { Route as AzAtheismResponseRouteImport } from './routes/az.atheism-response'
+import { Route as AzJihadRouteImport } from './routes/az.jihad'
+import { Route as AzScienceQuranRouteImport } from './routes/az.science-quran'
+import { Route as AzWomenInIslamRouteImport } from './routes/az.women-in-islam'
+import { Route as DeIndexRouteImport } from './routes/de.index'
+import { Route as DeAtheismResponseRouteImport } from './routes/de.atheism-response'
+import { Route as DeJihadRouteImport } from './routes/de.jihad'
+import { Route as DeScienceQuranRouteImport } from './routes/de.science-quran'
+import { Route as DeWomenInIslamRouteImport } from './routes/de.women-in-islam'
+import { Route as EnIndexRouteImport } from './routes/en.index'
+import { Route as EnAboutRouteImport } from './routes/en.about'
+import { Route as EnAdvisoryBoardRouteImport } from './routes/en.advisory-board'
+import { Route as EnApostasyFreedomRouteImport } from './routes/en.apostasy-freedom'
+import { Route as EnAtheismResponseRouteImport } from './routes/en.atheism-response'
+import { Route as EnBuddhismIslamRouteImport } from './routes/en.buddhism-islam'
+import { Route as EnBuddyMatchRouteImport } from './routes/en.buddy-match'
+import { Route as EnFaqNonMuslimsRouteImport } from './routes/en.faq-non-muslims'
+import { Route as EnHadithAuthorityRouteImport } from './routes/en.hadith-authority'
+import { Route as EnHereafterRouteImport } from './routes/en.hereafter'
+import { Route as EnHinduismIslamRouteImport } from './routes/en.hinduism-islam'
+import { Route as EnIslam10RouteImport } from './routes/en.islam-10'
+import { Route as EnJihadRouteImport } from './routes/en.jihad'
+import { Route as EnJudaismIslamRouteImport } from './routes/en.judaism-islam'
+import { Route as EnObjectionsRouteImport } from './routes/en.objections'
+import { Route as EnOldTestamentViolenceRouteImport } from './routes/en.old-testament-violence'
+import { Route as EnPrayerRouteImport } from './routes/en.prayer'
+import { Route as EnQadarRouteImport } from './routes/en.qadar'
+import { Route as EnQuranFirstTimeRouteImport } from './routes/en.quran-first-time'
+import { Route as EnReturnToAllahRouteImport } from './routes/en.return-to-allah'
+import { Route as EnScienceQuranRouteImport } from './routes/en.science-quran'
+import { Route as EnShariaMythsRouteImport } from './routes/en.sharia-myths'
+import { Route as EnSlaveryIslamRouteImport } from './routes/en.slavery-islam'
+import { Route as EnSteadfastRouteImport } from './routes/en.steadfast'
+import { Route as EnTellFamilyRouteImport } from './routes/en.tell-family'
+import { Route as EnTerrorismIslamRouteImport } from './routes/en.terrorism-islam'
+import { Route as EnTransparencyRouteImport } from './routes/en.transparency'
+import { Route as EnWhereAreYouRouteImport } from './routes/en.where-are-you'
+import { Route as EnWhyBayyinahRouteImport } from './routes/en.why-bayyinah'
+import { Route as EnWomenInIslamRouteImport } from './routes/en.women-in-islam'
+import { Route as EsIndexRouteImport } from './routes/es.index'
+import { Route as EsAtheismResponseRouteImport } from './routes/es.atheism-response'
+import { Route as EsJihadRouteImport } from './routes/es.jihad'
+import { Route as EsScienceQuranRouteImport } from './routes/es.science-quran'
+import { Route as EsWomenInIslamRouteImport } from './routes/es.women-in-islam'
+import { Route as FrIndexRouteImport } from './routes/fr.index'
+import { Route as FrAtheismResponseRouteImport } from './routes/fr.atheism-response'
+import { Route as FrIslam10RouteImport } from './routes/fr.islam-10'
+import { Route as FrJihadRouteImport } from './routes/fr.jihad'
+import { Route as FrReturnToAllahRouteImport } from './routes/fr.return-to-allah'
+import { Route as FrScienceQuranRouteImport } from './routes/fr.science-quran'
+import { Route as FrSteadfastRouteImport } from './routes/fr.steadfast'
+import { Route as FrWhereAreYouRouteImport } from './routes/fr.where-are-you'
+import { Route as FrWomenInIslamRouteImport } from './routes/fr.women-in-islam'
+import { Route as GiftTokenRouteImport } from './routes/gift.$token'
+import { Route as GlossaryTermRouteImport } from './routes/glossary.$term'
+import { Route as HiIndexRouteImport } from './routes/hi.index'
+import { Route as HiAtheismResponseRouteImport } from './routes/hi.atheism-response'
+import { Route as HiJihadRouteImport } from './routes/hi.jihad'
+import { Route as HiScienceQuranRouteImport } from './routes/hi.science-quran'
+import { Route as HiWomenInIslamRouteImport } from './routes/hi.women-in-islam'
+import { Route as IdIndexRouteImport } from './routes/id.index'
+import { Route as IdAtheismResponseRouteImport } from './routes/id.atheism-response'
+import { Route as IdJihadRouteImport } from './routes/id.jihad'
+import { Route as IdScienceQuranRouteImport } from './routes/id.science-quran'
+import { Route as IdWomenInIslamRouteImport } from './routes/id.women-in-islam'
+import { Route as JaIndexRouteImport } from './routes/ja.index'
+import { Route as JaAtheismResponseRouteImport } from './routes/ja.atheism-response'
+import { Route as JaJihadRouteImport } from './routes/ja.jihad'
+import { Route as JaScienceQuranRouteImport } from './routes/ja.science-quran'
+import { Route as JaWomenInIslamRouteImport } from './routes/ja.women-in-islam'
+import { Route as NewMuslimManageRouteImport } from './routes/new-muslim.manage'
+import { Route as NewMuslimPlanRouteImport } from './routes/new-muslim.plan'
+import { Route as PtIndexRouteImport } from './routes/pt.index'
+import { Route as PtAtheismResponseRouteImport } from './routes/pt.atheism-response'
+import { Route as PtJihadRouteImport } from './routes/pt.jihad'
+import { Route as PtScienceQuranRouteImport } from './routes/pt.science-quran'
+import { Route as PtWomenInIslamRouteImport } from './routes/pt.women-in-islam'
+import { Route as ReflectIdRouteImport } from './routes/reflect.$id'
+import { Route as RuIndexRouteImport } from './routes/ru.index'
+import { Route as RuAtheismResponseRouteImport } from './routes/ru.atheism-response'
+import { Route as RuJihadRouteImport } from './routes/ru.jihad'
+import { Route as RuScienceQuranRouteImport } from './routes/ru.science-quran'
+import { Route as RuWomenInIslamRouteImport } from './routes/ru.women-in-islam'
+import { Route as TrIndexRouteImport } from './routes/tr.index'
+import { Route as TrAtheismResponseRouteImport } from './routes/tr.atheism-response'
+import { Route as TrJihadRouteImport } from './routes/tr.jihad'
+import { Route as TrScienceQuranRouteImport } from './routes/tr.science-quran'
+import { Route as TrWomenInIslamRouteImport } from './routes/tr.women-in-islam'
+import { Route as UrIndexRouteImport } from './routes/ur.index'
+import { Route as UrAtheismResponseRouteImport } from './routes/ur.atheism-response'
+import { Route as UrJihadRouteImport } from './routes/ur.jihad'
+import { Route as UrScienceQuranRouteImport } from './routes/ur.science-quran'
+import { Route as UrWomenInIslamRouteImport } from './routes/ur.women-in-islam'
+import { Route as ZhIndexRouteImport } from './routes/zh.index'
+import { Route as ZhAtheismResponseRouteImport } from './routes/zh.atheism-response'
+import { Route as ZhJihadRouteImport } from './routes/zh.jihad'
+import { Route as ZhScienceQuranRouteImport } from './routes/zh.science-quran'
+import { Route as ZhWomenInIslamRouteImport } from './routes/zh.women-in-islam'
 import { Route as ApiPublicPaymentWebhookRouteImport } from './routes/api/public/payment-webhook'
+import { Route as GiftManageTokenRouteImport } from './routes/gift.manage.$token'
+import { Route as NewMuslimDayDayRouteImport } from './routes/new-muslim.day.$day'
+import { Route as TLocaleSlugRouteImport } from './routes/t.$locale.$slug'
 
-const ZhRoute = ZhRouteImport.update({
-  id: '/zh',
-  path: '/zh',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ZakatRoute = ZakatRouteImport.update({
-  id: '/zakat',
-  path: '/zakat',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WomenInIslamRoute = WomenInIslamRouteImport.update({
-  id: '/women-in-islam',
-  path: '/women-in-islam',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WomenRoute = WomenRouteImport.update({
-  id: '/women',
-  path: '/women',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WhyBayyinahRoute = WhyBayyinahRouteImport.update({
-  id: '/why-bayyinah',
-  path: '/why-bayyinah',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WhereAreYouRoute = WhereAreYouRouteImport.update({
-  id: '/where-are-you',
-  path: '/where-are-you',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WaqfPlansRoute = WaqfPlansRouteImport.update({
-  id: '/waqf-plans',
-  path: '/waqf-plans',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WaqfRoute = WaqfRouteImport.update({
-  id: '/waqf',
-  path: '/waqf',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ViRoute = ViRouteImport.update({
-  id: '/vi',
-  path: '/vi',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UrRoute = UrRouteImport.update({
-  id: '/ur',
-  path: '/ur',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TrustedSourcesRoute = TrustedSourcesRouteImport.update({
-  id: '/trusted-sources',
-  path: '/trusted-sources',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TransparencyBoardRoute = TransparencyBoardRouteImport.update({
-  id: '/transparency-board',
-  path: '/transparency-board',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TransparencyRoute = TransparencyRouteImport.update({
-  id: '/transparency',
-  path: '/transparency',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TrRoute = TrRouteImport.update({
-  id: '/tr',
-  path: '/tr',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TlRoute = TlRouteImport.update({
-  id: '/tl',
-  path: '/tl',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ThRoute = ThRouteImport.update({
-  id: '/th',
-  path: '/th',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TerrorismIslamRoute = TerrorismIslamRouteImport.update({
-  id: '/terrorism-islam',
-  path: '/terrorism-islam',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TellFamilyRoute = TellFamilyRouteImport.update({
-  id: '/tell-family',
-  path: '/tell-family',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TaharahRoute = TaharahRouteImport.update({
-  id: '/taharah',
-  path: '/taharah',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SwRoute = SwRouteImport.update({
-  id: '/sw',
-  path: '/sw',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StoriesRoute = StoriesRouteImport.update({
-  id: '/stories',
-  path: '/stories',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SteadfastRoute = SteadfastRouteImport.update({
-  id: '/steadfast',
-  path: '/steadfast',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StartRoute = StartRouteImport.update({
-  id: '/start',
-  path: '/start',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SlaveryIslamRoute = SlaveryIslamRouteImport.update({
-  id: '/slavery-islam',
-  path: '/slavery-islam',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ShariaMythsRoute = ShariaMythsRouteImport.update({
-  id: '/sharia-myths',
-  path: '/sharia-myths',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SeerahRoute = SeerahRouteImport.update({
-  id: '/seerah',
-  path: '/seerah',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SeekingMeaningRoute = SeekingMeaningRouteImport.update({
-  id: '/seeking-meaning',
-  path: '/seeking-meaning',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SearchRoute = SearchRouteImport.update({
-  id: '/search',
-  path: '/search',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ScienceQuranRoute = ScienceQuranRouteImport.update({
-  id: '/science-quran',
-  path: '/science-quran',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SahabahRoute = SahabahRouteImport.update({
-  id: '/sahabah',
-  path: '/sahabah',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SafeguardingRoute = SafeguardingRouteImport.update({
-  id: '/safeguarding',
-  path: '/safeguarding',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RuRoute = RuRouteImport.update({
-  id: '/ru',
-  path: '/ru',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
-  id: '/robots.txt',
-  path: '/robots.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReturnToAllahRoute = ReturnToAllahRouteImport.update({
-  id: '/return-to-allah',
-  path: '/return-to-allah',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResourcesRoute = ResourcesRouteImport.update({
-  id: '/resources',
-  path: '/resources',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReportsRoute = ReportsRouteImport.update({
-  id: '/reports',
-  path: '/reports',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReflectRoute = ReflectRouteImport.update({
-  id: '/reflect',
-  path: '/reflect',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const QuranFirstTimeRoute = QuranFirstTimeRouteImport.update({
-  id: '/quran-first-time',
-  path: '/quran-first-time',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const QuestionsRoute = QuestionsRouteImport.update({
-  id: '/questions',
-  path: '/questions',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const QadarRoute = QadarRouteImport.update({
-  id: '/qadar',
-  path: '/qadar',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PtRoute = PtRouteImport.update({
-  id: '/pt',
-  path: '/pt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyTrackingRoute = PrivacyTrackingRouteImport.update({
-  id: '/privacy-tracking',
-  path: '/privacy-tracking',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacySettingsRoute = PrivacySettingsRouteImport.update({
-  id: '/privacy-settings',
-  path: '/privacy-settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrayerRoute = PrayerRouteImport.update({
-  id: '/prayer',
-  path: '/prayer',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlaybookRoute = PlaybookRouteImport.update({
-  id: '/playbook',
-  path: '/playbook',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PathsRoute = PathsRouteImport.update({
-  id: '/paths',
-  path: '/paths',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OsoulBooksRoute = OsoulBooksRouteImport.update({
-  id: '/osoul-books',
-  path: '/osoul-books',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OrderStatusRoute = OrderStatusRouteImport.update({
-  id: '/order-status',
-  path: '/order-status',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OldTestamentViolenceRoute = OldTestamentViolenceRouteImport.update({
-  id: '/old-testament-violence',
-  path: '/old-testament-violence',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ObjectionsRoute = ObjectionsRouteImport.update({
-  id: '/objections',
-  path: '/objections',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NewMuslimHubRoute = NewMuslimHubRouteImport.update({
-  id: '/new-muslim-hub',
-  path: '/new-muslim-hub',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MapRoute = MapRouteImport.update({
-  id: '/map',
-  path: '/map',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LearningPathRoute = LearningPathRouteImport.update({
-  id: '/learning-path',
-  path: '/learning-path',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const KoRoute = KoRouteImport.update({
-  id: '/ko',
-  path: '/ko',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const JudaismIslamRoute = JudaismIslamRouteImport.update({
-  id: '/judaism-islam',
-  path: '/judaism-islam',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const JourneyRoute = JourneyRouteImport.update({
-  id: '/journey',
-  path: '/journey',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const JihadRoute = JihadRouteImport.update({
-  id: '/jihad',
-  path: '/jihad',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const JaRoute = JaRouteImport.update({
-  id: '/ja',
-  path: '/ja',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ItRoute = ItRouteImport.update({
-  id: '/it',
-  path: '/it',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Islam10Route = Islam10RouteImport.update({
-  id: '/islam-10',
-  path: '/islam-10',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ImpactRoute = ImpactRouteImport.update({
-  id: '/impact',
-  path: '/impact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const IdRoute = IdRouteImport.update({
-  id: '/id',
-  path: '/id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HinduismIslamRoute = HinduismIslamRouteImport.update({
-  id: '/hinduism-islam',
-  path: '/hinduism-islam',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HiRoute = HiRouteImport.update({
-  id: '/hi',
-  path: '/hi',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HereafterRoute = HereafterRouteImport.update({
-  id: '/hereafter',
-  path: '/hereafter',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HadithAuthorityRoute = HadithAuthorityRouteImport.update({
-  id: '/hadith-authority',
-  path: '/hadith-authority',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GuidanceSessionRoute = GuidanceSessionRouteImport.update({
-  id: '/guidance-session',
-  path: '/guidance-session',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GlossaryRoute = GlossaryRouteImport.update({
-  id: '/glossary',
-  path: '/glossary',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GiftSendRoute = GiftSendRouteImport.update({
-  id: '/gift-send',
-  path: '/gift-send',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FrRoute = FrRouteImport.update({
-  id: '/fr',
-  path: '/fr',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ForChristiansRoute = ForChristiansRouteImport.update({
-  id: '/for-christians',
-  path: '/for-christians',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ForAtheistsRoute = ForAtheistsRouteImport.update({
-  id: '/for-atheists',
-  path: '/for-atheists',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FavoritesRoute = FavoritesRouteImport.update({
-  id: '/favorites',
-  path: '/favorites',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FastingRoute = FastingRouteImport.update({
-  id: '/fasting',
-  path: '/fasting',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FaqNonMuslimsRoute = FaqNonMuslimsRouteImport.update({
-  id: '/faq-non-muslims',
-  path: '/faq-non-muslims',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FaRoute = FaRouteImport.update({
-  id: '/fa',
-  path: '/fa',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExploreRoute = ExploreRouteImport.update({
-  id: '/explore',
-  path: '/explore',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EsRoute = EsRouteImport.update({
-  id: '/es',
-  path: '/es',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EnRoute = EnRouteImport.update({
-  id: '/en',
-  path: '/en',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ElRoute = ElRouteImport.update({
-  id: '/el',
-  path: '/el',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DonationStatusRoute = DonationStatusRouteImport.update({
-  id: '/donation-status',
-  path: '/donation-status',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DonateRoute = DonateRouteImport.update({
-  id: '/donate',
-  path: '/donate',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DeRoute = DeRouteImport.update({
-  id: '/de',
-  path: '/de',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CorrectionsRoute = CorrectionsRouteImport.update({
-  id: '/corrections',
-  path: '/corrections',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CompanionsRoute = CompanionsRouteImport.update({
-  id: '/companions',
-  path: '/companions',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BuddyMatchRoute = BuddyMatchRouteImport.update({
-  id: '/buddy-match',
-  path: '/buddy-match',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BuddhismIslamRoute = BuddhismIslamRouteImport.update({
-  id: '/buddhism-islam',
-  path: '/buddhism-islam',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BnRoute = BnRouteImport.update({
-  id: '/bn',
-  path: '/bn',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AzRoute = AzRouteImport.update({
-  id: '/az',
-  path: '/az',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AtheismResponseRoute = AtheismResponseRouteImport.update({
-  id: '/atheism-response',
-  path: '/atheism-response',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AskRoute = AskRouteImport.update({
-  id: '/ask',
-  path: '/ask',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApostasyFreedomRoute = ApostasyFreedomRouteImport.update({
-  id: '/apostasy-freedom',
-  path: '/apostasy-freedom',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AkhlaqRoute = AkhlaqRouteImport.update({
-  id: '/akhlaq',
-  path: '/akhlaq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AiPolicyRoute = AiPolicyRouteImport.update({
-  id: '/ai-policy',
-  path: '/ai-policy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AgnosticRoute = AgnosticRouteImport.update({
-  id: '/agnostic',
-  path: '/agnostic',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdvisoryBoardRoute = AdvisoryBoardRouteImport.update({
-  id: '/advisory-board',
-  path: '/advisory-board',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -735,544 +235,509 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ZhIndexRoute = ZhIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ZhRoute,
-} as any)
-const UrIndexRoute = UrIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => UrRoute,
-} as any)
-const TrIndexRoute = TrIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => TrRoute,
-} as any)
-const RuIndexRoute = RuIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => RuRoute,
-} as any)
-const PtIndexRoute = PtIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => PtRoute,
-} as any)
-const JaIndexRoute = JaIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => JaRoute,
-} as any)
-const IdIndexRoute = IdIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => IdRoute,
-} as any)
-const HiIndexRoute = HiIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => HiRoute,
-} as any)
-const FrIndexRoute = FrIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => FrRoute,
-} as any)
-const EsIndexRoute = EsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => EsRoute,
-} as any)
-const EnIndexRoute = EnIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => EnRoute,
-} as any)
-const DeIndexRoute = DeIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => DeRoute,
-} as any)
-const ZhWomenInIslamRoute = ZhWomenInIslamRouteImport.update({
-  id: '/women-in-islam',
-  path: '/women-in-islam',
-  getParentRoute: () => ZhRoute,
-} as any)
-const ZhScienceQuranRoute = ZhScienceQuranRouteImport.update({
-  id: '/science-quran',
-  path: '/science-quran',
-  getParentRoute: () => ZhRoute,
-} as any)
-const ZhJihadRoute = ZhJihadRouteImport.update({
-  id: '/jihad',
-  path: '/jihad',
-  getParentRoute: () => ZhRoute,
-} as any)
-const ZhAtheismResponseRoute = ZhAtheismResponseRouteImport.update({
-  id: '/atheism-response',
-  path: '/atheism-response',
-  getParentRoute: () => ZhRoute,
-} as any)
-const UrWomenInIslamRoute = UrWomenInIslamRouteImport.update({
-  id: '/women-in-islam',
-  path: '/women-in-islam',
-  getParentRoute: () => UrRoute,
-} as any)
-const UrScienceQuranRoute = UrScienceQuranRouteImport.update({
-  id: '/science-quran',
-  path: '/science-quran',
-  getParentRoute: () => UrRoute,
-} as any)
-const UrJihadRoute = UrJihadRouteImport.update({
-  id: '/jihad',
-  path: '/jihad',
-  getParentRoute: () => UrRoute,
-} as any)
-const UrAtheismResponseRoute = UrAtheismResponseRouteImport.update({
-  id: '/atheism-response',
-  path: '/atheism-response',
-  getParentRoute: () => UrRoute,
-} as any)
-const TrWomenInIslamRoute = TrWomenInIslamRouteImport.update({
-  id: '/women-in-islam',
-  path: '/women-in-islam',
-  getParentRoute: () => TrRoute,
-} as any)
-const TrScienceQuranRoute = TrScienceQuranRouteImport.update({
-  id: '/science-quran',
-  path: '/science-quran',
-  getParentRoute: () => TrRoute,
-} as any)
-const TrJihadRoute = TrJihadRouteImport.update({
-  id: '/jihad',
-  path: '/jihad',
-  getParentRoute: () => TrRoute,
-} as any)
-const TrAtheismResponseRoute = TrAtheismResponseRouteImport.update({
-  id: '/atheism-response',
-  path: '/atheism-response',
-  getParentRoute: () => TrRoute,
-} as any)
-const RuWomenInIslamRoute = RuWomenInIslamRouteImport.update({
-  id: '/women-in-islam',
-  path: '/women-in-islam',
-  getParentRoute: () => RuRoute,
-} as any)
-const RuScienceQuranRoute = RuScienceQuranRouteImport.update({
-  id: '/science-quran',
-  path: '/science-quran',
-  getParentRoute: () => RuRoute,
-} as any)
-const RuJihadRoute = RuJihadRouteImport.update({
-  id: '/jihad',
-  path: '/jihad',
-  getParentRoute: () => RuRoute,
-} as any)
-const RuAtheismResponseRoute = RuAtheismResponseRouteImport.update({
-  id: '/atheism-response',
-  path: '/atheism-response',
-  getParentRoute: () => RuRoute,
-} as any)
-const ReflectIdRoute = ReflectIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => ReflectRoute,
-} as any)
-const PtWomenInIslamRoute = PtWomenInIslamRouteImport.update({
-  id: '/women-in-islam',
-  path: '/women-in-islam',
-  getParentRoute: () => PtRoute,
-} as any)
-const PtScienceQuranRoute = PtScienceQuranRouteImport.update({
-  id: '/science-quran',
-  path: '/science-quran',
-  getParentRoute: () => PtRoute,
-} as any)
-const PtJihadRoute = PtJihadRouteImport.update({
-  id: '/jihad',
-  path: '/jihad',
-  getParentRoute: () => PtRoute,
-} as any)
-const PtAtheismResponseRoute = PtAtheismResponseRouteImport.update({
-  id: '/atheism-response',
-  path: '/atheism-response',
-  getParentRoute: () => PtRoute,
-} as any)
-const NewMuslimPlanRoute = NewMuslimPlanRouteImport.update({
-  id: '/new-muslim/plan',
-  path: '/new-muslim/plan',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NewMuslimManageRoute = NewMuslimManageRouteImport.update({
-  id: '/new-muslim/manage',
-  path: '/new-muslim/manage',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const JaWomenInIslamRoute = JaWomenInIslamRouteImport.update({
-  id: '/women-in-islam',
-  path: '/women-in-islam',
-  getParentRoute: () => JaRoute,
-} as any)
-const JaScienceQuranRoute = JaScienceQuranRouteImport.update({
-  id: '/science-quran',
-  path: '/science-quran',
-  getParentRoute: () => JaRoute,
-} as any)
-const JaJihadRoute = JaJihadRouteImport.update({
-  id: '/jihad',
-  path: '/jihad',
-  getParentRoute: () => JaRoute,
-} as any)
-const JaAtheismResponseRoute = JaAtheismResponseRouteImport.update({
-  id: '/atheism-response',
-  path: '/atheism-response',
-  getParentRoute: () => JaRoute,
-} as any)
-const IdWomenInIslamRoute = IdWomenInIslamRouteImport.update({
-  id: '/women-in-islam',
-  path: '/women-in-islam',
-  getParentRoute: () => IdRoute,
-} as any)
-const IdScienceQuranRoute = IdScienceQuranRouteImport.update({
-  id: '/science-quran',
-  path: '/science-quran',
-  getParentRoute: () => IdRoute,
-} as any)
-const IdJihadRoute = IdJihadRouteImport.update({
-  id: '/jihad',
-  path: '/jihad',
-  getParentRoute: () => IdRoute,
-} as any)
-const IdAtheismResponseRoute = IdAtheismResponseRouteImport.update({
-  id: '/atheism-response',
-  path: '/atheism-response',
-  getParentRoute: () => IdRoute,
-} as any)
-const HiWomenInIslamRoute = HiWomenInIslamRouteImport.update({
-  id: '/women-in-islam',
-  path: '/women-in-islam',
-  getParentRoute: () => HiRoute,
-} as any)
-const HiScienceQuranRoute = HiScienceQuranRouteImport.update({
-  id: '/science-quran',
-  path: '/science-quran',
-  getParentRoute: () => HiRoute,
-} as any)
-const HiJihadRoute = HiJihadRouteImport.update({
-  id: '/jihad',
-  path: '/jihad',
-  getParentRoute: () => HiRoute,
-} as any)
-const HiAtheismResponseRoute = HiAtheismResponseRouteImport.update({
-  id: '/atheism-response',
-  path: '/atheism-response',
-  getParentRoute: () => HiRoute,
-} as any)
-const GlossaryTermRoute = GlossaryTermRouteImport.update({
-  id: '/$term',
-  path: '/$term',
-  getParentRoute: () => GlossaryRoute,
-} as any)
-const GiftTokenRoute = GiftTokenRouteImport.update({
-  id: '/gift/$token',
-  path: '/gift/$token',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FrWomenInIslamRoute = FrWomenInIslamRouteImport.update({
-  id: '/women-in-islam',
-  path: '/women-in-islam',
-  getParentRoute: () => FrRoute,
-} as any)
-const FrWhereAreYouRoute = FrWhereAreYouRouteImport.update({
-  id: '/where-are-you',
-  path: '/where-are-you',
-  getParentRoute: () => FrRoute,
-} as any)
-const FrSteadfastRoute = FrSteadfastRouteImport.update({
-  id: '/steadfast',
-  path: '/steadfast',
-  getParentRoute: () => FrRoute,
-} as any)
-const FrScienceQuranRoute = FrScienceQuranRouteImport.update({
-  id: '/science-quran',
-  path: '/science-quran',
-  getParentRoute: () => FrRoute,
-} as any)
-const FrReturnToAllahRoute = FrReturnToAllahRouteImport.update({
-  id: '/return-to-allah',
-  path: '/return-to-allah',
-  getParentRoute: () => FrRoute,
-} as any)
-const FrJihadRoute = FrJihadRouteImport.update({
-  id: '/jihad',
-  path: '/jihad',
-  getParentRoute: () => FrRoute,
-} as any)
-const FrIslam10Route = FrIslam10RouteImport.update({
-  id: '/islam-10',
-  path: '/islam-10',
-  getParentRoute: () => FrRoute,
-} as any)
-const FrAtheismResponseRoute = FrAtheismResponseRouteImport.update({
-  id: '/atheism-response',
-  path: '/atheism-response',
-  getParentRoute: () => FrRoute,
-} as any)
-const EsWomenInIslamRoute = EsWomenInIslamRouteImport.update({
-  id: '/women-in-islam',
-  path: '/women-in-islam',
-  getParentRoute: () => EsRoute,
-} as any)
-const EsScienceQuranRoute = EsScienceQuranRouteImport.update({
-  id: '/science-quran',
-  path: '/science-quran',
-  getParentRoute: () => EsRoute,
-} as any)
-const EsJihadRoute = EsJihadRouteImport.update({
-  id: '/jihad',
-  path: '/jihad',
-  getParentRoute: () => EsRoute,
-} as any)
-const EsAtheismResponseRoute = EsAtheismResponseRouteImport.update({
-  id: '/atheism-response',
-  path: '/atheism-response',
-  getParentRoute: () => EsRoute,
-} as any)
-const EnWomenInIslamRoute = EnWomenInIslamRouteImport.update({
-  id: '/women-in-islam',
-  path: '/women-in-islam',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnWhyBayyinahRoute = EnWhyBayyinahRouteImport.update({
-  id: '/why-bayyinah',
-  path: '/why-bayyinah',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnWhereAreYouRoute = EnWhereAreYouRouteImport.update({
-  id: '/where-are-you',
-  path: '/where-are-you',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnTransparencyRoute = EnTransparencyRouteImport.update({
-  id: '/transparency',
-  path: '/transparency',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnTerrorismIslamRoute = EnTerrorismIslamRouteImport.update({
-  id: '/terrorism-islam',
-  path: '/terrorism-islam',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnTellFamilyRoute = EnTellFamilyRouteImport.update({
-  id: '/tell-family',
-  path: '/tell-family',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnSteadfastRoute = EnSteadfastRouteImport.update({
-  id: '/steadfast',
-  path: '/steadfast',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnSlaveryIslamRoute = EnSlaveryIslamRouteImport.update({
-  id: '/slavery-islam',
-  path: '/slavery-islam',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnShariaMythsRoute = EnShariaMythsRouteImport.update({
-  id: '/sharia-myths',
-  path: '/sharia-myths',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnScienceQuranRoute = EnScienceQuranRouteImport.update({
-  id: '/science-quran',
-  path: '/science-quran',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnReturnToAllahRoute = EnReturnToAllahRouteImport.update({
-  id: '/return-to-allah',
-  path: '/return-to-allah',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnQuranFirstTimeRoute = EnQuranFirstTimeRouteImport.update({
-  id: '/quran-first-time',
-  path: '/quran-first-time',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnQadarRoute = EnQadarRouteImport.update({
-  id: '/qadar',
-  path: '/qadar',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnPrayerRoute = EnPrayerRouteImport.update({
-  id: '/prayer',
-  path: '/prayer',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnOldTestamentViolenceRoute = EnOldTestamentViolenceRouteImport.update({
-  id: '/old-testament-violence',
-  path: '/old-testament-violence',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnObjectionsRoute = EnObjectionsRouteImport.update({
-  id: '/objections',
-  path: '/objections',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnJudaismIslamRoute = EnJudaismIslamRouteImport.update({
-  id: '/judaism-islam',
-  path: '/judaism-islam',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnJihadRoute = EnJihadRouteImport.update({
-  id: '/jihad',
-  path: '/jihad',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnIslam10Route = EnIslam10RouteImport.update({
-  id: '/islam-10',
-  path: '/islam-10',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnHinduismIslamRoute = EnHinduismIslamRouteImport.update({
-  id: '/hinduism-islam',
-  path: '/hinduism-islam',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnHereafterRoute = EnHereafterRouteImport.update({
-  id: '/hereafter',
-  path: '/hereafter',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnHadithAuthorityRoute = EnHadithAuthorityRouteImport.update({
-  id: '/hadith-authority',
-  path: '/hadith-authority',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnFaqNonMuslimsRoute = EnFaqNonMuslimsRouteImport.update({
-  id: '/faq-non-muslims',
-  path: '/faq-non-muslims',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnBuddyMatchRoute = EnBuddyMatchRouteImport.update({
-  id: '/buddy-match',
-  path: '/buddy-match',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnBuddhismIslamRoute = EnBuddhismIslamRouteImport.update({
-  id: '/buddhism-islam',
-  path: '/buddhism-islam',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnAtheismResponseRoute = EnAtheismResponseRouteImport.update({
-  id: '/atheism-response',
-  path: '/atheism-response',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnApostasyFreedomRoute = EnApostasyFreedomRouteImport.update({
-  id: '/apostasy-freedom',
-  path: '/apostasy-freedom',
-  getParentRoute: () => EnRoute,
-} as any)
-const EnAdvisoryBoardRoute = EnAdvisoryBoardRouteImport.update({
+const AdvisoryBoardRoute = AdvisoryBoardRouteImport.update({
   id: '/advisory-board',
   path: '/advisory-board',
-  getParentRoute: () => EnRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const EnAboutRoute = EnAboutRouteImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => EnRoute,
+const AgnosticRoute = AgnosticRouteImport.update({
+  id: '/agnostic',
+  path: '/agnostic',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const DeWomenInIslamRoute = DeWomenInIslamRouteImport.update({
-  id: '/women-in-islam',
-  path: '/women-in-islam',
-  getParentRoute: () => DeRoute,
+const AiPolicyRoute = AiPolicyRouteImport.update({
+  id: '/ai-policy',
+  path: '/ai-policy',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const DeScienceQuranRoute = DeScienceQuranRouteImport.update({
-  id: '/science-quran',
-  path: '/science-quran',
-  getParentRoute: () => DeRoute,
+const AkhlaqRoute = AkhlaqRouteImport.update({
+  id: '/akhlaq',
+  path: '/akhlaq',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const DeJihadRoute = DeJihadRouteImport.update({
-  id: '/jihad',
-  path: '/jihad',
-  getParentRoute: () => DeRoute,
+const ApostasyFreedomRoute = ApostasyFreedomRouteImport.update({
+  id: '/apostasy-freedom',
+  path: '/apostasy-freedom',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const DeAtheismResponseRoute = DeAtheismResponseRouteImport.update({
+const AskRoute = AskRouteImport.update({
+  id: '/ask',
+  path: '/ask',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AtheismResponseRoute = AtheismResponseRouteImport.update({
   id: '/atheism-response',
   path: '/atheism-response',
-  getParentRoute: () => DeRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AzWomenInIslamRoute = AzWomenInIslamRouteImport.update({
-  id: '/women-in-islam',
-  path: '/women-in-islam',
-  getParentRoute: () => AzRoute,
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AzScienceQuranRoute = AzScienceQuranRouteImport.update({
-  id: '/science-quran',
-  path: '/science-quran',
-  getParentRoute: () => AzRoute,
+const AzRoute = AzRouteImport.update({
+  id: '/az',
+  path: '/az',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AzJihadRoute = AzJihadRouteImport.update({
+const BnRoute = BnRouteImport.update({
+  id: '/bn',
+  path: '/bn',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuddhismIslamRoute = BuddhismIslamRouteImport.update({
+  id: '/buddhism-islam',
+  path: '/buddhism-islam',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuddyMatchRoute = BuddyMatchRouteImport.update({
+  id: '/buddy-match',
+  path: '/buddy-match',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompanionsRoute = CompanionsRouteImport.update({
+  id: '/companions',
+  path: '/companions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CorrectionsRoute = CorrectionsRouteImport.update({
+  id: '/corrections',
+  path: '/corrections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeRoute = DeRouteImport.update({
+  id: '/de',
+  path: '/de',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DonateRoute = DonateRouteImport.update({
+  id: '/donate',
+  path: '/donate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DonationStatusRoute = DonationStatusRouteImport.update({
+  id: '/donation-status',
+  path: '/donation-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ElRoute = ElRouteImport.update({
+  id: '/el',
+  path: '/el',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnRoute = EnRouteImport.update({
+  id: '/en',
+  path: '/en',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsRoute = EsRouteImport.update({
+  id: '/es',
+  path: '/es',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreRoute = ExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaRoute = FaRouteImport.update({
+  id: '/fa',
+  path: '/fa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqNonMuslimsRoute = FaqNonMuslimsRouteImport.update({
+  id: '/faq-non-muslims',
+  path: '/faq-non-muslims',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FastingRoute = FastingRouteImport.update({
+  id: '/fasting',
+  path: '/fasting',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavoritesRoute = FavoritesRouteImport.update({
+  id: '/favorites',
+  path: '/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForAtheistsRoute = ForAtheistsRouteImport.update({
+  id: '/for-atheists',
+  path: '/for-atheists',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForChristiansRoute = ForChristiansRouteImport.update({
+  id: '/for-christians',
+  path: '/for-christians',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrRoute = FrRouteImport.update({
+  id: '/fr',
+  path: '/fr',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GiftSendRoute = GiftSendRouteImport.update({
+  id: '/gift-send',
+  path: '/gift-send',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GlossaryRoute = GlossaryRouteImport.update({
+  id: '/glossary',
+  path: '/glossary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidanceSessionRoute = GuidanceSessionRouteImport.update({
+  id: '/guidance-session',
+  path: '/guidance-session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HadithAuthorityRoute = HadithAuthorityRouteImport.update({
+  id: '/hadith-authority',
+  path: '/hadith-authority',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HereafterRoute = HereafterRouteImport.update({
+  id: '/hereafter',
+  path: '/hereafter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HiRoute = HiRouteImport.update({
+  id: '/hi',
+  path: '/hi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HinduismIslamRoute = HinduismIslamRouteImport.update({
+  id: '/hinduism-islam',
+  path: '/hinduism-islam',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IdRoute = IdRouteImport.update({
+  id: '/id',
+  path: '/id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImpactRoute = ImpactRouteImport.update({
+  id: '/impact',
+  path: '/impact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Islam10Route = Islam10RouteImport.update({
+  id: '/islam-10',
+  path: '/islam-10',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ItRoute = ItRouteImport.update({
+  id: '/it',
+  path: '/it',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JaRoute = JaRouteImport.update({
+  id: '/ja',
+  path: '/ja',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JihadRoute = JihadRouteImport.update({
   id: '/jihad',
   path: '/jihad',
-  getParentRoute: () => AzRoute,
-} as any)
-const AzAtheismResponseRoute = AzAtheismResponseRouteImport.update({
-  id: '/atheism-response',
-  path: '/atheism-response',
-  getParentRoute: () => AzRoute,
-} as any)
-const ApiSendDailyEmailsRoute = ApiSendDailyEmailsRouteImport.update({
-  id: '/api/send-daily-emails',
-  path: '/api/send-daily-emails',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiChatRoute = ApiChatRouteImport.update({
-  id: '/api/chat',
-  path: '/api/chat',
+const JourneyRoute = JourneyRouteImport.update({
+  id: '/journey',
+  path: '/journey',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminTranslationsRoute = AdminTranslationsRouteImport.update({
-  id: '/admin/translations',
-  path: '/admin/translations',
+const JudaismIslamRoute = JudaismIslamRouteImport.update({
+  id: '/judaism-islam',
+  path: '/judaism-islam',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminReferencesRoute = AdminReferencesRouteImport.update({
-  id: '/admin/references',
-  path: '/admin/references',
+const KoRoute = KoRouteImport.update({
+  id: '/ko',
+  path: '/ko',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminNotifyTemplatesRoute = AdminNotifyTemplatesRouteImport.update({
-  id: '/admin/notify-templates',
-  path: '/admin/notify-templates',
+const LearningPathRoute = LearningPathRouteImport.update({
+  id: '/learning-path',
+  path: '/learning-path',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminKpisRoute = AdminKpisRouteImport.update({
-  id: '/admin/kpis',
-  path: '/admin/kpis',
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminExperimentsRoute = AdminExperimentsRouteImport.update({
-  id: '/admin/experiments',
-  path: '/admin/experiments',
+const NewMuslimHubRoute = NewMuslimHubRouteImport.update({
+  id: '/new-muslim-hub',
+  path: '/new-muslim-hub',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminContentReviewRoute = AdminContentReviewRouteImport.update({
-  id: '/admin/content-review',
-  path: '/admin/content-review',
+const ObjectionsRoute = ObjectionsRouteImport.update({
+  id: '/objections',
+  path: '/objections',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminCmsRoute = AdminCmsRouteImport.update({
-  id: '/admin/cms',
-  path: '/admin/cms',
+const OldTestamentViolenceRoute = OldTestamentViolenceRouteImport.update({
+  id: '/old-testament-violence',
+  path: '/old-testament-violence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderStatusRoute = OrderStatusRouteImport.update({
+  id: '/order-status',
+  path: '/order-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OsoulBooksRoute = OsoulBooksRouteImport.update({
+  id: '/osoul-books',
+  path: '/osoul-books',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PathsRoute = PathsRouteImport.update({
+  id: '/paths',
+  path: '/paths',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlaybookRoute = PlaybookRouteImport.update({
+  id: '/playbook',
+  path: '/playbook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrayerRoute = PrayerRouteImport.update({
+  id: '/prayer',
+  path: '/prayer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacySettingsRoute = PrivacySettingsRouteImport.update({
+  id: '/privacy-settings',
+  path: '/privacy-settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyTrackingRoute = PrivacyTrackingRouteImport.update({
+  id: '/privacy-tracking',
+  path: '/privacy-tracking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PtRoute = PtRouteImport.update({
+  id: '/pt',
+  path: '/pt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QadarRoute = QadarRouteImport.update({
+  id: '/qadar',
+  path: '/qadar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuestionsRoute = QuestionsRouteImport.update({
+  id: '/questions',
+  path: '/questions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuranFirstTimeRoute = QuranFirstTimeRouteImport.update({
+  id: '/quran-first-time',
+  path: '/quran-first-time',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReflectRoute = ReflectRouteImport.update({
+  id: '/reflect',
+  path: '/reflect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReturnToAllahRoute = ReturnToAllahRouteImport.update({
+  id: '/return-to-allah',
+  path: '/return-to-allah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RuRoute = RuRouteImport.update({
+  id: '/ru',
+  path: '/ru',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SafeguardingRoute = SafeguardingRouteImport.update({
+  id: '/safeguarding',
+  path: '/safeguarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SahabahRoute = SahabahRouteImport.update({
+  id: '/sahabah',
+  path: '/sahabah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScienceQuranRoute = ScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeekingMeaningRoute = SeekingMeaningRouteImport.update({
+  id: '/seeking-meaning',
+  path: '/seeking-meaning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeerahRoute = SeerahRouteImport.update({
+  id: '/seerah',
+  path: '/seerah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShariaMythsRoute = ShariaMythsRouteImport.update({
+  id: '/sharia-myths',
+  path: '/sharia-myths',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SlaveryIslamRoute = SlaveryIslamRouteImport.update({
+  id: '/slavery-islam',
+  path: '/slavery-islam',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StartRoute = StartRouteImport.update({
+  id: '/start',
+  path: '/start',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SteadfastRoute = SteadfastRouteImport.update({
+  id: '/steadfast',
+  path: '/steadfast',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoriesRoute = StoriesRouteImport.update({
+  id: '/stories',
+  path: '/stories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SwRoute = SwRouteImport.update({
+  id: '/sw',
+  path: '/sw',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TaharahRoute = TaharahRouteImport.update({
+  id: '/taharah',
+  path: '/taharah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TellFamilyRoute = TellFamilyRouteImport.update({
+  id: '/tell-family',
+  path: '/tell-family',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TerrorismIslamRoute = TerrorismIslamRouteImport.update({
+  id: '/terrorism-islam',
+  path: '/terrorism-islam',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThRoute = ThRouteImport.update({
+  id: '/th',
+  path: '/th',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TlRoute = TlRouteImport.update({
+  id: '/tl',
+  path: '/tl',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrRoute = TrRouteImport.update({
+  id: '/tr',
+  path: '/tr',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransparencyRoute = TransparencyRouteImport.update({
+  id: '/transparency',
+  path: '/transparency',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransparencyBoardRoute = TransparencyBoardRouteImport.update({
+  id: '/transparency-board',
+  path: '/transparency-board',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrustedSourcesRoute = TrustedSourcesRouteImport.update({
+  id: '/trusted-sources',
+  path: '/trusted-sources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UrRoute = UrRouteImport.update({
+  id: '/ur',
+  path: '/ur',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ViRoute = ViRouteImport.update({
+  id: '/vi',
+  path: '/vi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WaqfRoute = WaqfRouteImport.update({
+  id: '/waqf',
+  path: '/waqf',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WaqfPlansRoute = WaqfPlansRouteImport.update({
+  id: '/waqf-plans',
+  path: '/waqf-plans',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhereAreYouRoute = WhereAreYouRouteImport.update({
+  id: '/where-are-you',
+  path: '/where-are-you',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhyBayyinahRoute = WhyBayyinahRouteImport.update({
+  id: '/why-bayyinah',
+  path: '/why-bayyinah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WomenRoute = WomenRouteImport.update({
+  id: '/women',
+  path: '/women',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WomenInIslamRoute = WomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ZakatRoute = ZakatRouteImport.update({
+  id: '/zakat',
+  path: '/zakat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ZhRoute = ZhRouteImport.update({
+  id: '/zh',
+  path: '/zh',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminAbStatsRoute = AdminAbStatsRouteImport.update({
@@ -1280,14 +745,544 @@ const AdminAbStatsRoute = AdminAbStatsRouteImport.update({
   path: '/admin/ab-stats',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TLocaleSlugRoute = TLocaleSlugRouteImport.update({
-  id: '/t/$locale/$slug',
-  path: '/t/$locale/$slug',
+const AdminCmsRoute = AdminCmsRouteImport.update({
+  id: '/admin/cms',
+  path: '/admin/cms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const NewMuslimDayDayRoute = NewMuslimDayDayRouteImport.update({
-  id: '/new-muslim/day/$day',
-  path: '/new-muslim/day/$day',
+const AdminContentReviewRoute = AdminContentReviewRouteImport.update({
+  id: '/admin/content-review',
+  path: '/admin/content-review',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminExperimentsRoute = AdminExperimentsRouteImport.update({
+  id: '/admin/experiments',
+  path: '/admin/experiments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminKpisRoute = AdminKpisRouteImport.update({
+  id: '/admin/kpis',
+  path: '/admin/kpis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminNotifyTemplatesRoute = AdminNotifyTemplatesRouteImport.update({
+  id: '/admin/notify-templates',
+  path: '/admin/notify-templates',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminReferencesRoute = AdminReferencesRouteImport.update({
+  id: '/admin/references',
+  path: '/admin/references',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminTranslationsRoute = AdminTranslationsRouteImport.update({
+  id: '/admin/translations',
+  path: '/admin/translations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSendDailyEmailsRoute = ApiSendDailyEmailsRouteImport.update({
+  id: '/api/send-daily-emails',
+  path: '/api/send-daily-emails',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AzAtheismResponseRoute = AzAtheismResponseRouteImport.update({
+  id: '/atheism-response',
+  path: '/atheism-response',
+  getParentRoute: () => AzRoute,
+} as any)
+const AzJihadRoute = AzJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => AzRoute,
+} as any)
+const AzScienceQuranRoute = AzScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => AzRoute,
+} as any)
+const AzWomenInIslamRoute = AzWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => AzRoute,
+} as any)
+const DeIndexRoute = DeIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DeRoute,
+} as any)
+const DeAtheismResponseRoute = DeAtheismResponseRouteImport.update({
+  id: '/atheism-response',
+  path: '/atheism-response',
+  getParentRoute: () => DeRoute,
+} as any)
+const DeJihadRoute = DeJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => DeRoute,
+} as any)
+const DeScienceQuranRoute = DeScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => DeRoute,
+} as any)
+const DeWomenInIslamRoute = DeWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => DeRoute,
+} as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnAboutRoute = EnAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnAdvisoryBoardRoute = EnAdvisoryBoardRouteImport.update({
+  id: '/advisory-board',
+  path: '/advisory-board',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnApostasyFreedomRoute = EnApostasyFreedomRouteImport.update({
+  id: '/apostasy-freedom',
+  path: '/apostasy-freedom',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnAtheismResponseRoute = EnAtheismResponseRouteImport.update({
+  id: '/atheism-response',
+  path: '/atheism-response',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnBuddhismIslamRoute = EnBuddhismIslamRouteImport.update({
+  id: '/buddhism-islam',
+  path: '/buddhism-islam',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnBuddyMatchRoute = EnBuddyMatchRouteImport.update({
+  id: '/buddy-match',
+  path: '/buddy-match',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnFaqNonMuslimsRoute = EnFaqNonMuslimsRouteImport.update({
+  id: '/faq-non-muslims',
+  path: '/faq-non-muslims',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnHadithAuthorityRoute = EnHadithAuthorityRouteImport.update({
+  id: '/hadith-authority',
+  path: '/hadith-authority',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnHereafterRoute = EnHereafterRouteImport.update({
+  id: '/hereafter',
+  path: '/hereafter',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnHinduismIslamRoute = EnHinduismIslamRouteImport.update({
+  id: '/hinduism-islam',
+  path: '/hinduism-islam',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnIslam10Route = EnIslam10RouteImport.update({
+  id: '/islam-10',
+  path: '/islam-10',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnJihadRoute = EnJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnJudaismIslamRoute = EnJudaismIslamRouteImport.update({
+  id: '/judaism-islam',
+  path: '/judaism-islam',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnObjectionsRoute = EnObjectionsRouteImport.update({
+  id: '/objections',
+  path: '/objections',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnOldTestamentViolenceRoute = EnOldTestamentViolenceRouteImport.update({
+  id: '/old-testament-violence',
+  path: '/old-testament-violence',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnPrayerRoute = EnPrayerRouteImport.update({
+  id: '/prayer',
+  path: '/prayer',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnQadarRoute = EnQadarRouteImport.update({
+  id: '/qadar',
+  path: '/qadar',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnQuranFirstTimeRoute = EnQuranFirstTimeRouteImport.update({
+  id: '/quran-first-time',
+  path: '/quran-first-time',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnReturnToAllahRoute = EnReturnToAllahRouteImport.update({
+  id: '/return-to-allah',
+  path: '/return-to-allah',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnScienceQuranRoute = EnScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnShariaMythsRoute = EnShariaMythsRouteImport.update({
+  id: '/sharia-myths',
+  path: '/sharia-myths',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnSlaveryIslamRoute = EnSlaveryIslamRouteImport.update({
+  id: '/slavery-islam',
+  path: '/slavery-islam',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnSteadfastRoute = EnSteadfastRouteImport.update({
+  id: '/steadfast',
+  path: '/steadfast',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnTellFamilyRoute = EnTellFamilyRouteImport.update({
+  id: '/tell-family',
+  path: '/tell-family',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnTerrorismIslamRoute = EnTerrorismIslamRouteImport.update({
+  id: '/terrorism-islam',
+  path: '/terrorism-islam',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnTransparencyRoute = EnTransparencyRouteImport.update({
+  id: '/transparency',
+  path: '/transparency',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnWhereAreYouRoute = EnWhereAreYouRouteImport.update({
+  id: '/where-are-you',
+  path: '/where-are-you',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnWhyBayyinahRoute = EnWhyBayyinahRouteImport.update({
+  id: '/why-bayyinah',
+  path: '/why-bayyinah',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnWomenInIslamRoute = EnWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => EnRoute,
+} as any)
+const EsIndexRoute = EsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => EsRoute,
+} as any)
+const EsAtheismResponseRoute = EsAtheismResponseRouteImport.update({
+  id: '/atheism-response',
+  path: '/atheism-response',
+  getParentRoute: () => EsRoute,
+} as any)
+const EsJihadRoute = EsJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => EsRoute,
+} as any)
+const EsScienceQuranRoute = EsScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => EsRoute,
+} as any)
+const EsWomenInIslamRoute = EsWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => EsRoute,
+} as any)
+const FrIndexRoute = FrIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => FrRoute,
+} as any)
+const FrAtheismResponseRoute = FrAtheismResponseRouteImport.update({
+  id: '/atheism-response',
+  path: '/atheism-response',
+  getParentRoute: () => FrRoute,
+} as any)
+const FrIslam10Route = FrIslam10RouteImport.update({
+  id: '/islam-10',
+  path: '/islam-10',
+  getParentRoute: () => FrRoute,
+} as any)
+const FrJihadRoute = FrJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => FrRoute,
+} as any)
+const FrReturnToAllahRoute = FrReturnToAllahRouteImport.update({
+  id: '/return-to-allah',
+  path: '/return-to-allah',
+  getParentRoute: () => FrRoute,
+} as any)
+const FrScienceQuranRoute = FrScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => FrRoute,
+} as any)
+const FrSteadfastRoute = FrSteadfastRouteImport.update({
+  id: '/steadfast',
+  path: '/steadfast',
+  getParentRoute: () => FrRoute,
+} as any)
+const FrWhereAreYouRoute = FrWhereAreYouRouteImport.update({
+  id: '/where-are-you',
+  path: '/where-are-you',
+  getParentRoute: () => FrRoute,
+} as any)
+const FrWomenInIslamRoute = FrWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => FrRoute,
+} as any)
+const GiftTokenRoute = GiftTokenRouteImport.update({
+  id: '/gift/$token',
+  path: '/gift/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GlossaryTermRoute = GlossaryTermRouteImport.update({
+  id: '/$term',
+  path: '/$term',
+  getParentRoute: () => GlossaryRoute,
+} as any)
+const HiIndexRoute = HiIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => HiRoute,
+} as any)
+const HiAtheismResponseRoute = HiAtheismResponseRouteImport.update({
+  id: '/atheism-response',
+  path: '/atheism-response',
+  getParentRoute: () => HiRoute,
+} as any)
+const HiJihadRoute = HiJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => HiRoute,
+} as any)
+const HiScienceQuranRoute = HiScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => HiRoute,
+} as any)
+const HiWomenInIslamRoute = HiWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => HiRoute,
+} as any)
+const IdIndexRoute = IdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => IdRoute,
+} as any)
+const IdAtheismResponseRoute = IdAtheismResponseRouteImport.update({
+  id: '/atheism-response',
+  path: '/atheism-response',
+  getParentRoute: () => IdRoute,
+} as any)
+const IdJihadRoute = IdJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => IdRoute,
+} as any)
+const IdScienceQuranRoute = IdScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => IdRoute,
+} as any)
+const IdWomenInIslamRoute = IdWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => IdRoute,
+} as any)
+const JaIndexRoute = JaIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => JaRoute,
+} as any)
+const JaAtheismResponseRoute = JaAtheismResponseRouteImport.update({
+  id: '/atheism-response',
+  path: '/atheism-response',
+  getParentRoute: () => JaRoute,
+} as any)
+const JaJihadRoute = JaJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => JaRoute,
+} as any)
+const JaScienceQuranRoute = JaScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => JaRoute,
+} as any)
+const JaWomenInIslamRoute = JaWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => JaRoute,
+} as any)
+const NewMuslimManageRoute = NewMuslimManageRouteImport.update({
+  id: '/new-muslim/manage',
+  path: '/new-muslim/manage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewMuslimPlanRoute = NewMuslimPlanRouteImport.update({
+  id: '/new-muslim/plan',
+  path: '/new-muslim/plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PtIndexRoute = PtIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PtRoute,
+} as any)
+const PtAtheismResponseRoute = PtAtheismResponseRouteImport.update({
+  id: '/atheism-response',
+  path: '/atheism-response',
+  getParentRoute: () => PtRoute,
+} as any)
+const PtJihadRoute = PtJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => PtRoute,
+} as any)
+const PtScienceQuranRoute = PtScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => PtRoute,
+} as any)
+const PtWomenInIslamRoute = PtWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => PtRoute,
+} as any)
+const ReflectIdRoute = ReflectIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ReflectRoute,
+} as any)
+const RuIndexRoute = RuIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => RuRoute,
+} as any)
+const RuAtheismResponseRoute = RuAtheismResponseRouteImport.update({
+  id: '/atheism-response',
+  path: '/atheism-response',
+  getParentRoute: () => RuRoute,
+} as any)
+const RuJihadRoute = RuJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => RuRoute,
+} as any)
+const RuScienceQuranRoute = RuScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => RuRoute,
+} as any)
+const RuWomenInIslamRoute = RuWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => RuRoute,
+} as any)
+const TrIndexRoute = TrIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TrRoute,
+} as any)
+const TrAtheismResponseRoute = TrAtheismResponseRouteImport.update({
+  id: '/atheism-response',
+  path: '/atheism-response',
+  getParentRoute: () => TrRoute,
+} as any)
+const TrJihadRoute = TrJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => TrRoute,
+} as any)
+const TrScienceQuranRoute = TrScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => TrRoute,
+} as any)
+const TrWomenInIslamRoute = TrWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => TrRoute,
+} as any)
+const UrIndexRoute = UrIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => UrRoute,
+} as any)
+const UrAtheismResponseRoute = UrAtheismResponseRouteImport.update({
+  id: '/atheism-response',
+  path: '/atheism-response',
+  getParentRoute: () => UrRoute,
+} as any)
+const UrJihadRoute = UrJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => UrRoute,
+} as any)
+const UrScienceQuranRoute = UrScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => UrRoute,
+} as any)
+const UrWomenInIslamRoute = UrWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => UrRoute,
+} as any)
+const ZhIndexRoute = ZhIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ZhRoute,
+} as any)
+const ZhAtheismResponseRoute = ZhAtheismResponseRouteImport.update({
+  id: '/atheism-response',
+  path: '/atheism-response',
+  getParentRoute: () => ZhRoute,
+} as any)
+const ZhJihadRoute = ZhJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => ZhRoute,
+} as any)
+const ZhScienceQuranRoute = ZhScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => ZhRoute,
+} as any)
+const ZhWomenInIslamRoute = ZhWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => ZhRoute,
+} as any)
+const ApiPublicPaymentWebhookRoute = ApiPublicPaymentWebhookRouteImport.update({
+  id: '/api/public/payment-webhook',
+  path: '/api/public/payment-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GiftManageTokenRoute = GiftManageTokenRouteImport.update({
@@ -1295,9 +1290,14 @@ const GiftManageTokenRoute = GiftManageTokenRouteImport.update({
   path: '/gift/manage/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicPaymentWebhookRoute = ApiPublicPaymentWebhookRouteImport.update({
-  id: '/api/public/payment-webhook',
-  path: '/api/public/payment-webhook',
+const NewMuslimDayDayRoute = NewMuslimDayDayRouteImport.update({
+  id: '/new-muslim/day/$day',
+  path: '/new-muslim/day/$day',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TLocaleSlugRoute = TLocaleSlugRouteImport.update({
+  id: '/t/$locale/$slug',
+  path: '/t/$locale/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -2708,711 +2708,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/zh': {
-      id: '/zh'
-      path: '/zh'
-      fullPath: '/zh'
-      preLoaderRoute: typeof ZhRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/zakat': {
-      id: '/zakat'
-      path: '/zakat'
-      fullPath: '/zakat'
-      preLoaderRoute: typeof ZakatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/women-in-islam': {
-      id: '/women-in-islam'
-      path: '/women-in-islam'
-      fullPath: '/women-in-islam'
-      preLoaderRoute: typeof WomenInIslamRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/women': {
-      id: '/women'
-      path: '/women'
-      fullPath: '/women'
-      preLoaderRoute: typeof WomenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/why-bayyinah': {
-      id: '/why-bayyinah'
-      path: '/why-bayyinah'
-      fullPath: '/why-bayyinah'
-      preLoaderRoute: typeof WhyBayyinahRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/where-are-you': {
-      id: '/where-are-you'
-      path: '/where-are-you'
-      fullPath: '/where-are-you'
-      preLoaderRoute: typeof WhereAreYouRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/waqf-plans': {
-      id: '/waqf-plans'
-      path: '/waqf-plans'
-      fullPath: '/waqf-plans'
-      preLoaderRoute: typeof WaqfPlansRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/waqf': {
-      id: '/waqf'
-      path: '/waqf'
-      fullPath: '/waqf'
-      preLoaderRoute: typeof WaqfRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/vi': {
-      id: '/vi'
-      path: '/vi'
-      fullPath: '/vi'
-      preLoaderRoute: typeof ViRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ur': {
-      id: '/ur'
-      path: '/ur'
-      fullPath: '/ur'
-      preLoaderRoute: typeof UrRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/trusted-sources': {
-      id: '/trusted-sources'
-      path: '/trusted-sources'
-      fullPath: '/trusted-sources'
-      preLoaderRoute: typeof TrustedSourcesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/transparency-board': {
-      id: '/transparency-board'
-      path: '/transparency-board'
-      fullPath: '/transparency-board'
-      preLoaderRoute: typeof TransparencyBoardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/transparency': {
-      id: '/transparency'
-      path: '/transparency'
-      fullPath: '/transparency'
-      preLoaderRoute: typeof TransparencyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tr': {
-      id: '/tr'
-      path: '/tr'
-      fullPath: '/tr'
-      preLoaderRoute: typeof TrRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tl': {
-      id: '/tl'
-      path: '/tl'
-      fullPath: '/tl'
-      preLoaderRoute: typeof TlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/th': {
-      id: '/th'
-      path: '/th'
-      fullPath: '/th'
-      preLoaderRoute: typeof ThRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terrorism-islam': {
-      id: '/terrorism-islam'
-      path: '/terrorism-islam'
-      fullPath: '/terrorism-islam'
-      preLoaderRoute: typeof TerrorismIslamRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tell-family': {
-      id: '/tell-family'
-      path: '/tell-family'
-      fullPath: '/tell-family'
-      preLoaderRoute: typeof TellFamilyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/taharah': {
-      id: '/taharah'
-      path: '/taharah'
-      fullPath: '/taharah'
-      preLoaderRoute: typeof TaharahRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sw': {
-      id: '/sw'
-      path: '/sw'
-      fullPath: '/sw'
-      preLoaderRoute: typeof SwRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/stories': {
-      id: '/stories'
-      path: '/stories'
-      fullPath: '/stories'
-      preLoaderRoute: typeof StoriesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/steadfast': {
-      id: '/steadfast'
-      path: '/steadfast'
-      fullPath: '/steadfast'
-      preLoaderRoute: typeof SteadfastRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/start': {
-      id: '/start'
-      path: '/start'
-      fullPath: '/start'
-      preLoaderRoute: typeof StartRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/slavery-islam': {
-      id: '/slavery-islam'
-      path: '/slavery-islam'
-      fullPath: '/slavery-islam'
-      preLoaderRoute: typeof SlaveryIslamRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sharia-myths': {
-      id: '/sharia-myths'
-      path: '/sharia-myths'
-      fullPath: '/sharia-myths'
-      preLoaderRoute: typeof ShariaMythsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/seerah': {
-      id: '/seerah'
-      path: '/seerah'
-      fullPath: '/seerah'
-      preLoaderRoute: typeof SeerahRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/seeking-meaning': {
-      id: '/seeking-meaning'
-      path: '/seeking-meaning'
-      fullPath: '/seeking-meaning'
-      preLoaderRoute: typeof SeekingMeaningRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/search': {
-      id: '/search'
-      path: '/search'
-      fullPath: '/search'
-      preLoaderRoute: typeof SearchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/science-quran': {
-      id: '/science-quran'
-      path: '/science-quran'
-      fullPath: '/science-quran'
-      preLoaderRoute: typeof ScienceQuranRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sahabah': {
-      id: '/sahabah'
-      path: '/sahabah'
-      fullPath: '/sahabah'
-      preLoaderRoute: typeof SahabahRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/safeguarding': {
-      id: '/safeguarding'
-      path: '/safeguarding'
-      fullPath: '/safeguarding'
-      preLoaderRoute: typeof SafeguardingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ru': {
-      id: '/ru'
-      path: '/ru'
-      fullPath: '/ru'
-      preLoaderRoute: typeof RuRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/robots.txt': {
-      id: '/robots.txt'
-      path: '/robots.txt'
-      fullPath: '/robots.txt'
-      preLoaderRoute: typeof RobotsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/return-to-allah': {
-      id: '/return-to-allah'
-      path: '/return-to-allah'
-      fullPath: '/return-to-allah'
-      preLoaderRoute: typeof ReturnToAllahRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/resources': {
-      id: '/resources'
-      path: '/resources'
-      fullPath: '/resources'
-      preLoaderRoute: typeof ResourcesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reports': {
-      id: '/reports'
-      path: '/reports'
-      fullPath: '/reports'
-      preLoaderRoute: typeof ReportsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reflect': {
-      id: '/reflect'
-      path: '/reflect'
-      fullPath: '/reflect'
-      preLoaderRoute: typeof ReflectRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/quran-first-time': {
-      id: '/quran-first-time'
-      path: '/quran-first-time'
-      fullPath: '/quran-first-time'
-      preLoaderRoute: typeof QuranFirstTimeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/questions': {
-      id: '/questions'
-      path: '/questions'
-      fullPath: '/questions'
-      preLoaderRoute: typeof QuestionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/qadar': {
-      id: '/qadar'
-      path: '/qadar'
-      fullPath: '/qadar'
-      preLoaderRoute: typeof QadarRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pt': {
-      id: '/pt'
-      path: '/pt'
-      fullPath: '/pt'
-      preLoaderRoute: typeof PtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy-tracking': {
-      id: '/privacy-tracking'
-      path: '/privacy-tracking'
-      fullPath: '/privacy-tracking'
-      preLoaderRoute: typeof PrivacyTrackingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy-settings': {
-      id: '/privacy-settings'
-      path: '/privacy-settings'
-      fullPath: '/privacy-settings'
-      preLoaderRoute: typeof PrivacySettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/prayer': {
-      id: '/prayer'
-      path: '/prayer'
-      fullPath: '/prayer'
-      preLoaderRoute: typeof PrayerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/playbook': {
-      id: '/playbook'
-      path: '/playbook'
-      fullPath: '/playbook'
-      preLoaderRoute: typeof PlaybookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/paths': {
-      id: '/paths'
-      path: '/paths'
-      fullPath: '/paths'
-      preLoaderRoute: typeof PathsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/osoul-books': {
-      id: '/osoul-books'
-      path: '/osoul-books'
-      fullPath: '/osoul-books'
-      preLoaderRoute: typeof OsoulBooksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/order-status': {
-      id: '/order-status'
-      path: '/order-status'
-      fullPath: '/order-status'
-      preLoaderRoute: typeof OrderStatusRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/old-testament-violence': {
-      id: '/old-testament-violence'
-      path: '/old-testament-violence'
-      fullPath: '/old-testament-violence'
-      preLoaderRoute: typeof OldTestamentViolenceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/objections': {
-      id: '/objections'
-      path: '/objections'
-      fullPath: '/objections'
-      preLoaderRoute: typeof ObjectionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/new-muslim-hub': {
-      id: '/new-muslim-hub'
-      path: '/new-muslim-hub'
-      fullPath: '/new-muslim-hub'
-      preLoaderRoute: typeof NewMuslimHubRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/map': {
-      id: '/map'
-      path: '/map'
-      fullPath: '/map'
-      preLoaderRoute: typeof MapRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/learning-path': {
-      id: '/learning-path'
-      path: '/learning-path'
-      fullPath: '/learning-path'
-      preLoaderRoute: typeof LearningPathRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ko': {
-      id: '/ko'
-      path: '/ko'
-      fullPath: '/ko'
-      preLoaderRoute: typeof KoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/judaism-islam': {
-      id: '/judaism-islam'
-      path: '/judaism-islam'
-      fullPath: '/judaism-islam'
-      preLoaderRoute: typeof JudaismIslamRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/journey': {
-      id: '/journey'
-      path: '/journey'
-      fullPath: '/journey'
-      preLoaderRoute: typeof JourneyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/jihad': {
-      id: '/jihad'
-      path: '/jihad'
-      fullPath: '/jihad'
-      preLoaderRoute: typeof JihadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ja': {
-      id: '/ja'
-      path: '/ja'
-      fullPath: '/ja'
-      preLoaderRoute: typeof JaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/it': {
-      id: '/it'
-      path: '/it'
-      fullPath: '/it'
-      preLoaderRoute: typeof ItRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/islam-10': {
-      id: '/islam-10'
-      path: '/islam-10'
-      fullPath: '/islam-10'
-      preLoaderRoute: typeof Islam10RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/impact': {
-      id: '/impact'
-      path: '/impact'
-      fullPath: '/impact'
-      preLoaderRoute: typeof ImpactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/id': {
-      id: '/id'
-      path: '/id'
-      fullPath: '/id'
-      preLoaderRoute: typeof IdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hinduism-islam': {
-      id: '/hinduism-islam'
-      path: '/hinduism-islam'
-      fullPath: '/hinduism-islam'
-      preLoaderRoute: typeof HinduismIslamRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hi': {
-      id: '/hi'
-      path: '/hi'
-      fullPath: '/hi'
-      preLoaderRoute: typeof HiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hereafter': {
-      id: '/hereafter'
-      path: '/hereafter'
-      fullPath: '/hereafter'
-      preLoaderRoute: typeof HereafterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hadith-authority': {
-      id: '/hadith-authority'
-      path: '/hadith-authority'
-      fullPath: '/hadith-authority'
-      preLoaderRoute: typeof HadithAuthorityRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/guidance-session': {
-      id: '/guidance-session'
-      path: '/guidance-session'
-      fullPath: '/guidance-session'
-      preLoaderRoute: typeof GuidanceSessionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/glossary': {
-      id: '/glossary'
-      path: '/glossary'
-      fullPath: '/glossary'
-      preLoaderRoute: typeof GlossaryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/gift-send': {
-      id: '/gift-send'
-      path: '/gift-send'
-      fullPath: '/gift-send'
-      preLoaderRoute: typeof GiftSendRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fr': {
-      id: '/fr'
-      path: '/fr'
-      fullPath: '/fr'
-      preLoaderRoute: typeof FrRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/for-christians': {
-      id: '/for-christians'
-      path: '/for-christians'
-      fullPath: '/for-christians'
-      preLoaderRoute: typeof ForChristiansRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/for-atheists': {
-      id: '/for-atheists'
-      path: '/for-atheists'
-      fullPath: '/for-atheists'
-      preLoaderRoute: typeof ForAtheistsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/favorites': {
-      id: '/favorites'
-      path: '/favorites'
-      fullPath: '/favorites'
-      preLoaderRoute: typeof FavoritesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fasting': {
-      id: '/fasting'
-      path: '/fasting'
-      fullPath: '/fasting'
-      preLoaderRoute: typeof FastingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/faq-non-muslims': {
-      id: '/faq-non-muslims'
-      path: '/faq-non-muslims'
-      fullPath: '/faq-non-muslims'
-      preLoaderRoute: typeof FaqNonMuslimsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fa': {
-      id: '/fa'
-      path: '/fa'
-      fullPath: '/fa'
-      preLoaderRoute: typeof FaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/explore': {
-      id: '/explore'
-      path: '/explore'
-      fullPath: '/explore'
-      preLoaderRoute: typeof ExploreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/es': {
-      id: '/es'
-      path: '/es'
-      fullPath: '/es'
-      preLoaderRoute: typeof EsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/en': {
-      id: '/en'
-      path: '/en'
-      fullPath: '/en'
-      preLoaderRoute: typeof EnRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/el': {
-      id: '/el'
-      path: '/el'
-      fullPath: '/el'
-      preLoaderRoute: typeof ElRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/donation-status': {
-      id: '/donation-status'
-      path: '/donation-status'
-      fullPath: '/donation-status'
-      preLoaderRoute: typeof DonationStatusRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/donate': {
-      id: '/donate'
-      path: '/donate'
-      fullPath: '/donate'
-      preLoaderRoute: typeof DonateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/de': {
-      id: '/de'
-      path: '/de'
-      fullPath: '/de'
-      preLoaderRoute: typeof DeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/corrections': {
-      id: '/corrections'
-      path: '/corrections'
-      fullPath: '/corrections'
-      preLoaderRoute: typeof CorrectionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/companions': {
-      id: '/companions'
-      path: '/companions'
-      fullPath: '/companions'
-      preLoaderRoute: typeof CompanionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/buddy-match': {
-      id: '/buddy-match'
-      path: '/buddy-match'
-      fullPath: '/buddy-match'
-      preLoaderRoute: typeof BuddyMatchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/buddhism-islam': {
-      id: '/buddhism-islam'
-      path: '/buddhism-islam'
-      fullPath: '/buddhism-islam'
-      preLoaderRoute: typeof BuddhismIslamRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/bn': {
-      id: '/bn'
-      path: '/bn'
-      fullPath: '/bn'
-      preLoaderRoute: typeof BnRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/az': {
-      id: '/az'
-      path: '/az'
-      fullPath: '/az'
-      preLoaderRoute: typeof AzRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/atheism-response': {
-      id: '/atheism-response'
-      path: '/atheism-response'
-      fullPath: '/atheism-response'
-      preLoaderRoute: typeof AtheismResponseRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ask': {
-      id: '/ask'
-      path: '/ask'
-      fullPath: '/ask'
-      preLoaderRoute: typeof AskRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/apostasy-freedom': {
-      id: '/apostasy-freedom'
-      path: '/apostasy-freedom'
-      fullPath: '/apostasy-freedom'
-      preLoaderRoute: typeof ApostasyFreedomRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/akhlaq': {
-      id: '/akhlaq'
-      path: '/akhlaq'
-      fullPath: '/akhlaq'
-      preLoaderRoute: typeof AkhlaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ai-policy': {
-      id: '/ai-policy'
-      path: '/ai-policy'
-      fullPath: '/ai-policy'
-      preLoaderRoute: typeof AiPolicyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/agnostic': {
-      id: '/agnostic'
-      path: '/agnostic'
-      fullPath: '/agnostic'
-      preLoaderRoute: typeof AgnosticRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/advisory-board': {
-      id: '/advisory-board'
-      path: '/advisory-board'
-      fullPath: '/advisory-board'
-      preLoaderRoute: typeof AdvisoryBoardRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -3422,760 +2722,711 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/zh/': {
-      id: '/zh/'
-      path: '/'
-      fullPath: '/zh/'
-      preLoaderRoute: typeof ZhIndexRouteImport
-      parentRoute: typeof ZhRoute
-    }
-    '/ur/': {
-      id: '/ur/'
-      path: '/'
-      fullPath: '/ur/'
-      preLoaderRoute: typeof UrIndexRouteImport
-      parentRoute: typeof UrRoute
-    }
-    '/tr/': {
-      id: '/tr/'
-      path: '/'
-      fullPath: '/tr/'
-      preLoaderRoute: typeof TrIndexRouteImport
-      parentRoute: typeof TrRoute
-    }
-    '/ru/': {
-      id: '/ru/'
-      path: '/'
-      fullPath: '/ru/'
-      preLoaderRoute: typeof RuIndexRouteImport
-      parentRoute: typeof RuRoute
-    }
-    '/pt/': {
-      id: '/pt/'
-      path: '/'
-      fullPath: '/pt/'
-      preLoaderRoute: typeof PtIndexRouteImport
-      parentRoute: typeof PtRoute
-    }
-    '/ja/': {
-      id: '/ja/'
-      path: '/'
-      fullPath: '/ja/'
-      preLoaderRoute: typeof JaIndexRouteImport
-      parentRoute: typeof JaRoute
-    }
-    '/id/': {
-      id: '/id/'
-      path: '/'
-      fullPath: '/id/'
-      preLoaderRoute: typeof IdIndexRouteImport
-      parentRoute: typeof IdRoute
-    }
-    '/hi/': {
-      id: '/hi/'
-      path: '/'
-      fullPath: '/hi/'
-      preLoaderRoute: typeof HiIndexRouteImport
-      parentRoute: typeof HiRoute
-    }
-    '/fr/': {
-      id: '/fr/'
-      path: '/'
-      fullPath: '/fr/'
-      preLoaderRoute: typeof FrIndexRouteImport
-      parentRoute: typeof FrRoute
-    }
-    '/es/': {
-      id: '/es/'
-      path: '/'
-      fullPath: '/es/'
-      preLoaderRoute: typeof EsIndexRouteImport
-      parentRoute: typeof EsRoute
-    }
-    '/en/': {
-      id: '/en/'
-      path: '/'
-      fullPath: '/en/'
-      preLoaderRoute: typeof EnIndexRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/de/': {
-      id: '/de/'
-      path: '/'
-      fullPath: '/de/'
-      preLoaderRoute: typeof DeIndexRouteImport
-      parentRoute: typeof DeRoute
-    }
-    '/zh/women-in-islam': {
-      id: '/zh/women-in-islam'
-      path: '/women-in-islam'
-      fullPath: '/zh/women-in-islam'
-      preLoaderRoute: typeof ZhWomenInIslamRouteImport
-      parentRoute: typeof ZhRoute
-    }
-    '/zh/science-quran': {
-      id: '/zh/science-quran'
-      path: '/science-quran'
-      fullPath: '/zh/science-quran'
-      preLoaderRoute: typeof ZhScienceQuranRouteImport
-      parentRoute: typeof ZhRoute
-    }
-    '/zh/jihad': {
-      id: '/zh/jihad'
-      path: '/jihad'
-      fullPath: '/zh/jihad'
-      preLoaderRoute: typeof ZhJihadRouteImport
-      parentRoute: typeof ZhRoute
-    }
-    '/zh/atheism-response': {
-      id: '/zh/atheism-response'
-      path: '/atheism-response'
-      fullPath: '/zh/atheism-response'
-      preLoaderRoute: typeof ZhAtheismResponseRouteImport
-      parentRoute: typeof ZhRoute
-    }
-    '/ur/women-in-islam': {
-      id: '/ur/women-in-islam'
-      path: '/women-in-islam'
-      fullPath: '/ur/women-in-islam'
-      preLoaderRoute: typeof UrWomenInIslamRouteImport
-      parentRoute: typeof UrRoute
-    }
-    '/ur/science-quran': {
-      id: '/ur/science-quran'
-      path: '/science-quran'
-      fullPath: '/ur/science-quran'
-      preLoaderRoute: typeof UrScienceQuranRouteImport
-      parentRoute: typeof UrRoute
-    }
-    '/ur/jihad': {
-      id: '/ur/jihad'
-      path: '/jihad'
-      fullPath: '/ur/jihad'
-      preLoaderRoute: typeof UrJihadRouteImport
-      parentRoute: typeof UrRoute
-    }
-    '/ur/atheism-response': {
-      id: '/ur/atheism-response'
-      path: '/atheism-response'
-      fullPath: '/ur/atheism-response'
-      preLoaderRoute: typeof UrAtheismResponseRouteImport
-      parentRoute: typeof UrRoute
-    }
-    '/tr/women-in-islam': {
-      id: '/tr/women-in-islam'
-      path: '/women-in-islam'
-      fullPath: '/tr/women-in-islam'
-      preLoaderRoute: typeof TrWomenInIslamRouteImport
-      parentRoute: typeof TrRoute
-    }
-    '/tr/science-quran': {
-      id: '/tr/science-quran'
-      path: '/science-quran'
-      fullPath: '/tr/science-quran'
-      preLoaderRoute: typeof TrScienceQuranRouteImport
-      parentRoute: typeof TrRoute
-    }
-    '/tr/jihad': {
-      id: '/tr/jihad'
-      path: '/jihad'
-      fullPath: '/tr/jihad'
-      preLoaderRoute: typeof TrJihadRouteImport
-      parentRoute: typeof TrRoute
-    }
-    '/tr/atheism-response': {
-      id: '/tr/atheism-response'
-      path: '/atheism-response'
-      fullPath: '/tr/atheism-response'
-      preLoaderRoute: typeof TrAtheismResponseRouteImport
-      parentRoute: typeof TrRoute
-    }
-    '/ru/women-in-islam': {
-      id: '/ru/women-in-islam'
-      path: '/women-in-islam'
-      fullPath: '/ru/women-in-islam'
-      preLoaderRoute: typeof RuWomenInIslamRouteImport
-      parentRoute: typeof RuRoute
-    }
-    '/ru/science-quran': {
-      id: '/ru/science-quran'
-      path: '/science-quran'
-      fullPath: '/ru/science-quran'
-      preLoaderRoute: typeof RuScienceQuranRouteImport
-      parentRoute: typeof RuRoute
-    }
-    '/ru/jihad': {
-      id: '/ru/jihad'
-      path: '/jihad'
-      fullPath: '/ru/jihad'
-      preLoaderRoute: typeof RuJihadRouteImport
-      parentRoute: typeof RuRoute
-    }
-    '/ru/atheism-response': {
-      id: '/ru/atheism-response'
-      path: '/atheism-response'
-      fullPath: '/ru/atheism-response'
-      preLoaderRoute: typeof RuAtheismResponseRouteImport
-      parentRoute: typeof RuRoute
-    }
-    '/reflect/$id': {
-      id: '/reflect/$id'
-      path: '/$id'
-      fullPath: '/reflect/$id'
-      preLoaderRoute: typeof ReflectIdRouteImport
-      parentRoute: typeof ReflectRoute
-    }
-    '/pt/women-in-islam': {
-      id: '/pt/women-in-islam'
-      path: '/women-in-islam'
-      fullPath: '/pt/women-in-islam'
-      preLoaderRoute: typeof PtWomenInIslamRouteImport
-      parentRoute: typeof PtRoute
-    }
-    '/pt/science-quran': {
-      id: '/pt/science-quran'
-      path: '/science-quran'
-      fullPath: '/pt/science-quran'
-      preLoaderRoute: typeof PtScienceQuranRouteImport
-      parentRoute: typeof PtRoute
-    }
-    '/pt/jihad': {
-      id: '/pt/jihad'
-      path: '/jihad'
-      fullPath: '/pt/jihad'
-      preLoaderRoute: typeof PtJihadRouteImport
-      parentRoute: typeof PtRoute
-    }
-    '/pt/atheism-response': {
-      id: '/pt/atheism-response'
-      path: '/atheism-response'
-      fullPath: '/pt/atheism-response'
-      preLoaderRoute: typeof PtAtheismResponseRouteImport
-      parentRoute: typeof PtRoute
-    }
-    '/new-muslim/plan': {
-      id: '/new-muslim/plan'
-      path: '/new-muslim/plan'
-      fullPath: '/new-muslim/plan'
-      preLoaderRoute: typeof NewMuslimPlanRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/new-muslim/manage': {
-      id: '/new-muslim/manage'
-      path: '/new-muslim/manage'
-      fullPath: '/new-muslim/manage'
-      preLoaderRoute: typeof NewMuslimManageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ja/women-in-islam': {
-      id: '/ja/women-in-islam'
-      path: '/women-in-islam'
-      fullPath: '/ja/women-in-islam'
-      preLoaderRoute: typeof JaWomenInIslamRouteImport
-      parentRoute: typeof JaRoute
-    }
-    '/ja/science-quran': {
-      id: '/ja/science-quran'
-      path: '/science-quran'
-      fullPath: '/ja/science-quran'
-      preLoaderRoute: typeof JaScienceQuranRouteImport
-      parentRoute: typeof JaRoute
-    }
-    '/ja/jihad': {
-      id: '/ja/jihad'
-      path: '/jihad'
-      fullPath: '/ja/jihad'
-      preLoaderRoute: typeof JaJihadRouteImport
-      parentRoute: typeof JaRoute
-    }
-    '/ja/atheism-response': {
-      id: '/ja/atheism-response'
-      path: '/atheism-response'
-      fullPath: '/ja/atheism-response'
-      preLoaderRoute: typeof JaAtheismResponseRouteImport
-      parentRoute: typeof JaRoute
-    }
-    '/id/women-in-islam': {
-      id: '/id/women-in-islam'
-      path: '/women-in-islam'
-      fullPath: '/id/women-in-islam'
-      preLoaderRoute: typeof IdWomenInIslamRouteImport
-      parentRoute: typeof IdRoute
-    }
-    '/id/science-quran': {
-      id: '/id/science-quran'
-      path: '/science-quran'
-      fullPath: '/id/science-quran'
-      preLoaderRoute: typeof IdScienceQuranRouteImport
-      parentRoute: typeof IdRoute
-    }
-    '/id/jihad': {
-      id: '/id/jihad'
-      path: '/jihad'
-      fullPath: '/id/jihad'
-      preLoaderRoute: typeof IdJihadRouteImport
-      parentRoute: typeof IdRoute
-    }
-    '/id/atheism-response': {
-      id: '/id/atheism-response'
-      path: '/atheism-response'
-      fullPath: '/id/atheism-response'
-      preLoaderRoute: typeof IdAtheismResponseRouteImport
-      parentRoute: typeof IdRoute
-    }
-    '/hi/women-in-islam': {
-      id: '/hi/women-in-islam'
-      path: '/women-in-islam'
-      fullPath: '/hi/women-in-islam'
-      preLoaderRoute: typeof HiWomenInIslamRouteImport
-      parentRoute: typeof HiRoute
-    }
-    '/hi/science-quran': {
-      id: '/hi/science-quran'
-      path: '/science-quran'
-      fullPath: '/hi/science-quran'
-      preLoaderRoute: typeof HiScienceQuranRouteImport
-      parentRoute: typeof HiRoute
-    }
-    '/hi/jihad': {
-      id: '/hi/jihad'
-      path: '/jihad'
-      fullPath: '/hi/jihad'
-      preLoaderRoute: typeof HiJihadRouteImport
-      parentRoute: typeof HiRoute
-    }
-    '/hi/atheism-response': {
-      id: '/hi/atheism-response'
-      path: '/atheism-response'
-      fullPath: '/hi/atheism-response'
-      preLoaderRoute: typeof HiAtheismResponseRouteImport
-      parentRoute: typeof HiRoute
-    }
-    '/glossary/$term': {
-      id: '/glossary/$term'
-      path: '/$term'
-      fullPath: '/glossary/$term'
-      preLoaderRoute: typeof GlossaryTermRouteImport
-      parentRoute: typeof GlossaryRoute
-    }
-    '/gift/$token': {
-      id: '/gift/$token'
-      path: '/gift/$token'
-      fullPath: '/gift/$token'
-      preLoaderRoute: typeof GiftTokenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fr/women-in-islam': {
-      id: '/fr/women-in-islam'
-      path: '/women-in-islam'
-      fullPath: '/fr/women-in-islam'
-      preLoaderRoute: typeof FrWomenInIslamRouteImport
-      parentRoute: typeof FrRoute
-    }
-    '/fr/where-are-you': {
-      id: '/fr/where-are-you'
-      path: '/where-are-you'
-      fullPath: '/fr/where-are-you'
-      preLoaderRoute: typeof FrWhereAreYouRouteImport
-      parentRoute: typeof FrRoute
-    }
-    '/fr/steadfast': {
-      id: '/fr/steadfast'
-      path: '/steadfast'
-      fullPath: '/fr/steadfast'
-      preLoaderRoute: typeof FrSteadfastRouteImport
-      parentRoute: typeof FrRoute
-    }
-    '/fr/science-quran': {
-      id: '/fr/science-quran'
-      path: '/science-quran'
-      fullPath: '/fr/science-quran'
-      preLoaderRoute: typeof FrScienceQuranRouteImport
-      parentRoute: typeof FrRoute
-    }
-    '/fr/return-to-allah': {
-      id: '/fr/return-to-allah'
-      path: '/return-to-allah'
-      fullPath: '/fr/return-to-allah'
-      preLoaderRoute: typeof FrReturnToAllahRouteImport
-      parentRoute: typeof FrRoute
-    }
-    '/fr/jihad': {
-      id: '/fr/jihad'
-      path: '/jihad'
-      fullPath: '/fr/jihad'
-      preLoaderRoute: typeof FrJihadRouteImport
-      parentRoute: typeof FrRoute
-    }
-    '/fr/islam-10': {
-      id: '/fr/islam-10'
-      path: '/islam-10'
-      fullPath: '/fr/islam-10'
-      preLoaderRoute: typeof FrIslam10RouteImport
-      parentRoute: typeof FrRoute
-    }
-    '/fr/atheism-response': {
-      id: '/fr/atheism-response'
-      path: '/atheism-response'
-      fullPath: '/fr/atheism-response'
-      preLoaderRoute: typeof FrAtheismResponseRouteImport
-      parentRoute: typeof FrRoute
-    }
-    '/es/women-in-islam': {
-      id: '/es/women-in-islam'
-      path: '/women-in-islam'
-      fullPath: '/es/women-in-islam'
-      preLoaderRoute: typeof EsWomenInIslamRouteImport
-      parentRoute: typeof EsRoute
-    }
-    '/es/science-quran': {
-      id: '/es/science-quran'
-      path: '/science-quran'
-      fullPath: '/es/science-quran'
-      preLoaderRoute: typeof EsScienceQuranRouteImport
-      parentRoute: typeof EsRoute
-    }
-    '/es/jihad': {
-      id: '/es/jihad'
-      path: '/jihad'
-      fullPath: '/es/jihad'
-      preLoaderRoute: typeof EsJihadRouteImport
-      parentRoute: typeof EsRoute
-    }
-    '/es/atheism-response': {
-      id: '/es/atheism-response'
-      path: '/atheism-response'
-      fullPath: '/es/atheism-response'
-      preLoaderRoute: typeof EsAtheismResponseRouteImport
-      parentRoute: typeof EsRoute
-    }
-    '/en/women-in-islam': {
-      id: '/en/women-in-islam'
-      path: '/women-in-islam'
-      fullPath: '/en/women-in-islam'
-      preLoaderRoute: typeof EnWomenInIslamRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/why-bayyinah': {
-      id: '/en/why-bayyinah'
-      path: '/why-bayyinah'
-      fullPath: '/en/why-bayyinah'
-      preLoaderRoute: typeof EnWhyBayyinahRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/where-are-you': {
-      id: '/en/where-are-you'
-      path: '/where-are-you'
-      fullPath: '/en/where-are-you'
-      preLoaderRoute: typeof EnWhereAreYouRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/transparency': {
-      id: '/en/transparency'
-      path: '/transparency'
-      fullPath: '/en/transparency'
-      preLoaderRoute: typeof EnTransparencyRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/terrorism-islam': {
-      id: '/en/terrorism-islam'
-      path: '/terrorism-islam'
-      fullPath: '/en/terrorism-islam'
-      preLoaderRoute: typeof EnTerrorismIslamRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/tell-family': {
-      id: '/en/tell-family'
-      path: '/tell-family'
-      fullPath: '/en/tell-family'
-      preLoaderRoute: typeof EnTellFamilyRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/steadfast': {
-      id: '/en/steadfast'
-      path: '/steadfast'
-      fullPath: '/en/steadfast'
-      preLoaderRoute: typeof EnSteadfastRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/slavery-islam': {
-      id: '/en/slavery-islam'
-      path: '/slavery-islam'
-      fullPath: '/en/slavery-islam'
-      preLoaderRoute: typeof EnSlaveryIslamRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/sharia-myths': {
-      id: '/en/sharia-myths'
-      path: '/sharia-myths'
-      fullPath: '/en/sharia-myths'
-      preLoaderRoute: typeof EnShariaMythsRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/science-quran': {
-      id: '/en/science-quran'
-      path: '/science-quran'
-      fullPath: '/en/science-quran'
-      preLoaderRoute: typeof EnScienceQuranRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/return-to-allah': {
-      id: '/en/return-to-allah'
-      path: '/return-to-allah'
-      fullPath: '/en/return-to-allah'
-      preLoaderRoute: typeof EnReturnToAllahRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/quran-first-time': {
-      id: '/en/quran-first-time'
-      path: '/quran-first-time'
-      fullPath: '/en/quran-first-time'
-      preLoaderRoute: typeof EnQuranFirstTimeRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/qadar': {
-      id: '/en/qadar'
-      path: '/qadar'
-      fullPath: '/en/qadar'
-      preLoaderRoute: typeof EnQadarRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/prayer': {
-      id: '/en/prayer'
-      path: '/prayer'
-      fullPath: '/en/prayer'
-      preLoaderRoute: typeof EnPrayerRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/old-testament-violence': {
-      id: '/en/old-testament-violence'
-      path: '/old-testament-violence'
-      fullPath: '/en/old-testament-violence'
-      preLoaderRoute: typeof EnOldTestamentViolenceRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/objections': {
-      id: '/en/objections'
-      path: '/objections'
-      fullPath: '/en/objections'
-      preLoaderRoute: typeof EnObjectionsRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/judaism-islam': {
-      id: '/en/judaism-islam'
-      path: '/judaism-islam'
-      fullPath: '/en/judaism-islam'
-      preLoaderRoute: typeof EnJudaismIslamRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/jihad': {
-      id: '/en/jihad'
-      path: '/jihad'
-      fullPath: '/en/jihad'
-      preLoaderRoute: typeof EnJihadRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/islam-10': {
-      id: '/en/islam-10'
-      path: '/islam-10'
-      fullPath: '/en/islam-10'
-      preLoaderRoute: typeof EnIslam10RouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/hinduism-islam': {
-      id: '/en/hinduism-islam'
-      path: '/hinduism-islam'
-      fullPath: '/en/hinduism-islam'
-      preLoaderRoute: typeof EnHinduismIslamRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/hereafter': {
-      id: '/en/hereafter'
-      path: '/hereafter'
-      fullPath: '/en/hereafter'
-      preLoaderRoute: typeof EnHereafterRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/hadith-authority': {
-      id: '/en/hadith-authority'
-      path: '/hadith-authority'
-      fullPath: '/en/hadith-authority'
-      preLoaderRoute: typeof EnHadithAuthorityRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/faq-non-muslims': {
-      id: '/en/faq-non-muslims'
-      path: '/faq-non-muslims'
-      fullPath: '/en/faq-non-muslims'
-      preLoaderRoute: typeof EnFaqNonMuslimsRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/buddy-match': {
-      id: '/en/buddy-match'
-      path: '/buddy-match'
-      fullPath: '/en/buddy-match'
-      preLoaderRoute: typeof EnBuddyMatchRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/buddhism-islam': {
-      id: '/en/buddhism-islam'
-      path: '/buddhism-islam'
-      fullPath: '/en/buddhism-islam'
-      preLoaderRoute: typeof EnBuddhismIslamRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/atheism-response': {
-      id: '/en/atheism-response'
-      path: '/atheism-response'
-      fullPath: '/en/atheism-response'
-      preLoaderRoute: typeof EnAtheismResponseRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/apostasy-freedom': {
-      id: '/en/apostasy-freedom'
-      path: '/apostasy-freedom'
-      fullPath: '/en/apostasy-freedom'
-      preLoaderRoute: typeof EnApostasyFreedomRouteImport
-      parentRoute: typeof EnRoute
-    }
-    '/en/advisory-board': {
-      id: '/en/advisory-board'
+    '/advisory-board': {
+      id: '/advisory-board'
       path: '/advisory-board'
-      fullPath: '/en/advisory-board'
-      preLoaderRoute: typeof EnAdvisoryBoardRouteImport
-      parentRoute: typeof EnRoute
+      fullPath: '/advisory-board'
+      preLoaderRoute: typeof AdvisoryBoardRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/en/about': {
-      id: '/en/about'
-      path: '/about'
-      fullPath: '/en/about'
-      preLoaderRoute: typeof EnAboutRouteImport
-      parentRoute: typeof EnRoute
+    '/agnostic': {
+      id: '/agnostic'
+      path: '/agnostic'
+      fullPath: '/agnostic'
+      preLoaderRoute: typeof AgnosticRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/de/women-in-islam': {
-      id: '/de/women-in-islam'
-      path: '/women-in-islam'
-      fullPath: '/de/women-in-islam'
-      preLoaderRoute: typeof DeWomenInIslamRouteImport
-      parentRoute: typeof DeRoute
+    '/ai-policy': {
+      id: '/ai-policy'
+      path: '/ai-policy'
+      fullPath: '/ai-policy'
+      preLoaderRoute: typeof AiPolicyRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/de/science-quran': {
-      id: '/de/science-quran'
-      path: '/science-quran'
-      fullPath: '/de/science-quran'
-      preLoaderRoute: typeof DeScienceQuranRouteImport
-      parentRoute: typeof DeRoute
+    '/akhlaq': {
+      id: '/akhlaq'
+      path: '/akhlaq'
+      fullPath: '/akhlaq'
+      preLoaderRoute: typeof AkhlaqRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/de/jihad': {
-      id: '/de/jihad'
-      path: '/jihad'
-      fullPath: '/de/jihad'
-      preLoaderRoute: typeof DeJihadRouteImport
-      parentRoute: typeof DeRoute
+    '/apostasy-freedom': {
+      id: '/apostasy-freedom'
+      path: '/apostasy-freedom'
+      fullPath: '/apostasy-freedom'
+      preLoaderRoute: typeof ApostasyFreedomRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/de/atheism-response': {
-      id: '/de/atheism-response'
+    '/ask': {
+      id: '/ask'
+      path: '/ask'
+      fullPath: '/ask'
+      preLoaderRoute: typeof AskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/atheism-response': {
+      id: '/atheism-response'
       path: '/atheism-response'
-      fullPath: '/de/atheism-response'
-      preLoaderRoute: typeof DeAtheismResponseRouteImport
-      parentRoute: typeof DeRoute
+      fullPath: '/atheism-response'
+      preLoaderRoute: typeof AtheismResponseRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/az/women-in-islam': {
-      id: '/az/women-in-islam'
-      path: '/women-in-islam'
-      fullPath: '/az/women-in-islam'
-      preLoaderRoute: typeof AzWomenInIslamRouteImport
-      parentRoute: typeof AzRoute
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/az/science-quran': {
-      id: '/az/science-quran'
-      path: '/science-quran'
-      fullPath: '/az/science-quran'
-      preLoaderRoute: typeof AzScienceQuranRouteImport
-      parentRoute: typeof AzRoute
+    '/az': {
+      id: '/az'
+      path: '/az'
+      fullPath: '/az'
+      preLoaderRoute: typeof AzRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/az/jihad': {
-      id: '/az/jihad'
+    '/bn': {
+      id: '/bn'
+      path: '/bn'
+      fullPath: '/bn'
+      preLoaderRoute: typeof BnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/buddhism-islam': {
+      id: '/buddhism-islam'
+      path: '/buddhism-islam'
+      fullPath: '/buddhism-islam'
+      preLoaderRoute: typeof BuddhismIslamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/buddy-match': {
+      id: '/buddy-match'
+      path: '/buddy-match'
+      fullPath: '/buddy-match'
+      preLoaderRoute: typeof BuddyMatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/companions': {
+      id: '/companions'
+      path: '/companions'
+      fullPath: '/companions'
+      preLoaderRoute: typeof CompanionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/corrections': {
+      id: '/corrections'
+      path: '/corrections'
+      fullPath: '/corrections'
+      preLoaderRoute: typeof CorrectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/de': {
+      id: '/de'
+      path: '/de'
+      fullPath: '/de'
+      preLoaderRoute: typeof DeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/donate': {
+      id: '/donate'
+      path: '/donate'
+      fullPath: '/donate'
+      preLoaderRoute: typeof DonateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/donation-status': {
+      id: '/donation-status'
+      path: '/donation-status'
+      fullPath: '/donation-status'
+      preLoaderRoute: typeof DonationStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/el': {
+      id: '/el'
+      path: '/el'
+      fullPath: '/el'
+      preLoaderRoute: typeof ElRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en': {
+      id: '/en'
+      path: '/en'
+      fullPath: '/en'
+      preLoaderRoute: typeof EnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es': {
+      id: '/es'
+      path: '/es'
+      fullPath: '/es'
+      preLoaderRoute: typeof EsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explore': {
+      id: '/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof ExploreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fa': {
+      id: '/fa'
+      path: '/fa'
+      fullPath: '/fa'
+      preLoaderRoute: typeof FaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq-non-muslims': {
+      id: '/faq-non-muslims'
+      path: '/faq-non-muslims'
+      fullPath: '/faq-non-muslims'
+      preLoaderRoute: typeof FaqNonMuslimsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fasting': {
+      id: '/fasting'
+      path: '/fasting'
+      fullPath: '/fasting'
+      preLoaderRoute: typeof FastingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favorites': {
+      id: '/favorites'
+      path: '/favorites'
+      fullPath: '/favorites'
+      preLoaderRoute: typeof FavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for-atheists': {
+      id: '/for-atheists'
+      path: '/for-atheists'
+      fullPath: '/for-atheists'
+      preLoaderRoute: typeof ForAtheistsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for-christians': {
+      id: '/for-christians'
+      path: '/for-christians'
+      fullPath: '/for-christians'
+      preLoaderRoute: typeof ForChristiansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fr': {
+      id: '/fr'
+      path: '/fr'
+      fullPath: '/fr'
+      preLoaderRoute: typeof FrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gift-send': {
+      id: '/gift-send'
+      path: '/gift-send'
+      fullPath: '/gift-send'
+      preLoaderRoute: typeof GiftSendRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/glossary': {
+      id: '/glossary'
+      path: '/glossary'
+      fullPath: '/glossary'
+      preLoaderRoute: typeof GlossaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guidance-session': {
+      id: '/guidance-session'
+      path: '/guidance-session'
+      fullPath: '/guidance-session'
+      preLoaderRoute: typeof GuidanceSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hadith-authority': {
+      id: '/hadith-authority'
+      path: '/hadith-authority'
+      fullPath: '/hadith-authority'
+      preLoaderRoute: typeof HadithAuthorityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hereafter': {
+      id: '/hereafter'
+      path: '/hereafter'
+      fullPath: '/hereafter'
+      preLoaderRoute: typeof HereafterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hi': {
+      id: '/hi'
+      path: '/hi'
+      fullPath: '/hi'
+      preLoaderRoute: typeof HiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hinduism-islam': {
+      id: '/hinduism-islam'
+      path: '/hinduism-islam'
+      fullPath: '/hinduism-islam'
+      preLoaderRoute: typeof HinduismIslamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/id': {
+      id: '/id'
+      path: '/id'
+      fullPath: '/id'
+      preLoaderRoute: typeof IdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/impact': {
+      id: '/impact'
+      path: '/impact'
+      fullPath: '/impact'
+      preLoaderRoute: typeof ImpactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/islam-10': {
+      id: '/islam-10'
+      path: '/islam-10'
+      fullPath: '/islam-10'
+      preLoaderRoute: typeof Islam10RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/it': {
+      id: '/it'
+      path: '/it'
+      fullPath: '/it'
+      preLoaderRoute: typeof ItRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ja': {
+      id: '/ja'
+      path: '/ja'
+      fullPath: '/ja'
+      preLoaderRoute: typeof JaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jihad': {
+      id: '/jihad'
       path: '/jihad'
-      fullPath: '/az/jihad'
-      preLoaderRoute: typeof AzJihadRouteImport
-      parentRoute: typeof AzRoute
-    }
-    '/az/atheism-response': {
-      id: '/az/atheism-response'
-      path: '/atheism-response'
-      fullPath: '/az/atheism-response'
-      preLoaderRoute: typeof AzAtheismResponseRouteImport
-      parentRoute: typeof AzRoute
-    }
-    '/api/send-daily-emails': {
-      id: '/api/send-daily-emails'
-      path: '/api/send-daily-emails'
-      fullPath: '/api/send-daily-emails'
-      preLoaderRoute: typeof ApiSendDailyEmailsRouteImport
+      fullPath: '/jihad'
+      preLoaderRoute: typeof JihadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/chat': {
-      id: '/api/chat'
-      path: '/api/chat'
-      fullPath: '/api/chat'
-      preLoaderRoute: typeof ApiChatRouteImport
+    '/journey': {
+      id: '/journey'
+      path: '/journey'
+      fullPath: '/journey'
+      preLoaderRoute: typeof JourneyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/translations': {
-      id: '/admin/translations'
-      path: '/admin/translations'
-      fullPath: '/admin/translations'
-      preLoaderRoute: typeof AdminTranslationsRouteImport
+    '/judaism-islam': {
+      id: '/judaism-islam'
+      path: '/judaism-islam'
+      fullPath: '/judaism-islam'
+      preLoaderRoute: typeof JudaismIslamRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/references': {
-      id: '/admin/references'
-      path: '/admin/references'
-      fullPath: '/admin/references'
-      preLoaderRoute: typeof AdminReferencesRouteImport
+    '/ko': {
+      id: '/ko'
+      path: '/ko'
+      fullPath: '/ko'
+      preLoaderRoute: typeof KoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/notify-templates': {
-      id: '/admin/notify-templates'
-      path: '/admin/notify-templates'
-      fullPath: '/admin/notify-templates'
-      preLoaderRoute: typeof AdminNotifyTemplatesRouteImport
+    '/learning-path': {
+      id: '/learning-path'
+      path: '/learning-path'
+      fullPath: '/learning-path'
+      preLoaderRoute: typeof LearningPathRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/kpis': {
-      id: '/admin/kpis'
-      path: '/admin/kpis'
-      fullPath: '/admin/kpis'
-      preLoaderRoute: typeof AdminKpisRouteImport
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/experiments': {
-      id: '/admin/experiments'
-      path: '/admin/experiments'
-      fullPath: '/admin/experiments'
-      preLoaderRoute: typeof AdminExperimentsRouteImport
+    '/new-muslim-hub': {
+      id: '/new-muslim-hub'
+      path: '/new-muslim-hub'
+      fullPath: '/new-muslim-hub'
+      preLoaderRoute: typeof NewMuslimHubRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/content-review': {
-      id: '/admin/content-review'
-      path: '/admin/content-review'
-      fullPath: '/admin/content-review'
-      preLoaderRoute: typeof AdminContentReviewRouteImport
+    '/objections': {
+      id: '/objections'
+      path: '/objections'
+      fullPath: '/objections'
+      preLoaderRoute: typeof ObjectionsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/cms': {
-      id: '/admin/cms'
-      path: '/admin/cms'
-      fullPath: '/admin/cms'
-      preLoaderRoute: typeof AdminCmsRouteImport
+    '/old-testament-violence': {
+      id: '/old-testament-violence'
+      path: '/old-testament-violence'
+      fullPath: '/old-testament-violence'
+      preLoaderRoute: typeof OldTestamentViolenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-status': {
+      id: '/order-status'
+      path: '/order-status'
+      fullPath: '/order-status'
+      preLoaderRoute: typeof OrderStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/osoul-books': {
+      id: '/osoul-books'
+      path: '/osoul-books'
+      fullPath: '/osoul-books'
+      preLoaderRoute: typeof OsoulBooksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/paths': {
+      id: '/paths'
+      path: '/paths'
+      fullPath: '/paths'
+      preLoaderRoute: typeof PathsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/playbook': {
+      id: '/playbook'
+      path: '/playbook'
+      fullPath: '/playbook'
+      preLoaderRoute: typeof PlaybookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prayer': {
+      id: '/prayer'
+      path: '/prayer'
+      fullPath: '/prayer'
+      preLoaderRoute: typeof PrayerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-settings': {
+      id: '/privacy-settings'
+      path: '/privacy-settings'
+      fullPath: '/privacy-settings'
+      preLoaderRoute: typeof PrivacySettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-tracking': {
+      id: '/privacy-tracking'
+      path: '/privacy-tracking'
+      fullPath: '/privacy-tracking'
+      preLoaderRoute: typeof PrivacyTrackingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pt': {
+      id: '/pt'
+      path: '/pt'
+      fullPath: '/pt'
+      preLoaderRoute: typeof PtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/qadar': {
+      id: '/qadar'
+      path: '/qadar'
+      fullPath: '/qadar'
+      preLoaderRoute: typeof QadarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/questions': {
+      id: '/questions'
+      path: '/questions'
+      fullPath: '/questions'
+      preLoaderRoute: typeof QuestionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quran-first-time': {
+      id: '/quran-first-time'
+      path: '/quran-first-time'
+      fullPath: '/quran-first-time'
+      preLoaderRoute: typeof QuranFirstTimeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reflect': {
+      id: '/reflect'
+      path: '/reflect'
+      fullPath: '/reflect'
+      preLoaderRoute: typeof ReflectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/return-to-allah': {
+      id: '/return-to-allah'
+      path: '/return-to-allah'
+      fullPath: '/return-to-allah'
+      preLoaderRoute: typeof ReturnToAllahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ru': {
+      id: '/ru'
+      path: '/ru'
+      fullPath: '/ru'
+      preLoaderRoute: typeof RuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/safeguarding': {
+      id: '/safeguarding'
+      path: '/safeguarding'
+      fullPath: '/safeguarding'
+      preLoaderRoute: typeof SafeguardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sahabah': {
+      id: '/sahabah'
+      path: '/sahabah'
+      fullPath: '/sahabah'
+      preLoaderRoute: typeof SahabahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/science-quran': {
+      id: '/science-quran'
+      path: '/science-quran'
+      fullPath: '/science-quran'
+      preLoaderRoute: typeof ScienceQuranRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seeking-meaning': {
+      id: '/seeking-meaning'
+      path: '/seeking-meaning'
+      fullPath: '/seeking-meaning'
+      preLoaderRoute: typeof SeekingMeaningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seerah': {
+      id: '/seerah'
+      path: '/seerah'
+      fullPath: '/seerah'
+      preLoaderRoute: typeof SeerahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sharia-myths': {
+      id: '/sharia-myths'
+      path: '/sharia-myths'
+      fullPath: '/sharia-myths'
+      preLoaderRoute: typeof ShariaMythsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/slavery-islam': {
+      id: '/slavery-islam'
+      path: '/slavery-islam'
+      fullPath: '/slavery-islam'
+      preLoaderRoute: typeof SlaveryIslamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/start': {
+      id: '/start'
+      path: '/start'
+      fullPath: '/start'
+      preLoaderRoute: typeof StartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/steadfast': {
+      id: '/steadfast'
+      path: '/steadfast'
+      fullPath: '/steadfast'
+      preLoaderRoute: typeof SteadfastRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stories': {
+      id: '/stories'
+      path: '/stories'
+      fullPath: '/stories'
+      preLoaderRoute: typeof StoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sw': {
+      id: '/sw'
+      path: '/sw'
+      fullPath: '/sw'
+      preLoaderRoute: typeof SwRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/taharah': {
+      id: '/taharah'
+      path: '/taharah'
+      fullPath: '/taharah'
+      preLoaderRoute: typeof TaharahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tell-family': {
+      id: '/tell-family'
+      path: '/tell-family'
+      fullPath: '/tell-family'
+      preLoaderRoute: typeof TellFamilyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terrorism-islam': {
+      id: '/terrorism-islam'
+      path: '/terrorism-islam'
+      fullPath: '/terrorism-islam'
+      preLoaderRoute: typeof TerrorismIslamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/th': {
+      id: '/th'
+      path: '/th'
+      fullPath: '/th'
+      preLoaderRoute: typeof ThRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tl': {
+      id: '/tl'
+      path: '/tl'
+      fullPath: '/tl'
+      preLoaderRoute: typeof TlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tr': {
+      id: '/tr'
+      path: '/tr'
+      fullPath: '/tr'
+      preLoaderRoute: typeof TrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transparency': {
+      id: '/transparency'
+      path: '/transparency'
+      fullPath: '/transparency'
+      preLoaderRoute: typeof TransparencyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transparency-board': {
+      id: '/transparency-board'
+      path: '/transparency-board'
+      fullPath: '/transparency-board'
+      preLoaderRoute: typeof TransparencyBoardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trusted-sources': {
+      id: '/trusted-sources'
+      path: '/trusted-sources'
+      fullPath: '/trusted-sources'
+      preLoaderRoute: typeof TrustedSourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ur': {
+      id: '/ur'
+      path: '/ur'
+      fullPath: '/ur'
+      preLoaderRoute: typeof UrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vi': {
+      id: '/vi'
+      path: '/vi'
+      fullPath: '/vi'
+      preLoaderRoute: typeof ViRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/waqf': {
+      id: '/waqf'
+      path: '/waqf'
+      fullPath: '/waqf'
+      preLoaderRoute: typeof WaqfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/waqf-plans': {
+      id: '/waqf-plans'
+      path: '/waqf-plans'
+      fullPath: '/waqf-plans'
+      preLoaderRoute: typeof WaqfPlansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/where-are-you': {
+      id: '/where-are-you'
+      path: '/where-are-you'
+      fullPath: '/where-are-you'
+      preLoaderRoute: typeof WhereAreYouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/why-bayyinah': {
+      id: '/why-bayyinah'
+      path: '/why-bayyinah'
+      fullPath: '/why-bayyinah'
+      preLoaderRoute: typeof WhyBayyinahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/women': {
+      id: '/women'
+      path: '/women'
+      fullPath: '/women'
+      preLoaderRoute: typeof WomenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/women-in-islam': {
+      id: '/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/women-in-islam'
+      preLoaderRoute: typeof WomenInIslamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/zakat': {
+      id: '/zakat'
+      path: '/zakat'
+      fullPath: '/zakat'
+      preLoaderRoute: typeof ZakatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/zh': {
+      id: '/zh'
+      path: '/zh'
+      fullPath: '/zh'
+      preLoaderRoute: typeof ZhRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/ab-stats': {
@@ -4185,18 +3436,760 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAbStatsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/t/$locale/$slug': {
-      id: '/t/$locale/$slug'
-      path: '/t/$locale/$slug'
-      fullPath: '/t/$locale/$slug'
-      preLoaderRoute: typeof TLocaleSlugRouteImport
+    '/admin/cms': {
+      id: '/admin/cms'
+      path: '/admin/cms'
+      fullPath: '/admin/cms'
+      preLoaderRoute: typeof AdminCmsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/new-muslim/day/$day': {
-      id: '/new-muslim/day/$day'
-      path: '/new-muslim/day/$day'
-      fullPath: '/new-muslim/day/$day'
-      preLoaderRoute: typeof NewMuslimDayDayRouteImport
+    '/admin/content-review': {
+      id: '/admin/content-review'
+      path: '/admin/content-review'
+      fullPath: '/admin/content-review'
+      preLoaderRoute: typeof AdminContentReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/experiments': {
+      id: '/admin/experiments'
+      path: '/admin/experiments'
+      fullPath: '/admin/experiments'
+      preLoaderRoute: typeof AdminExperimentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/kpis': {
+      id: '/admin/kpis'
+      path: '/admin/kpis'
+      fullPath: '/admin/kpis'
+      preLoaderRoute: typeof AdminKpisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/notify-templates': {
+      id: '/admin/notify-templates'
+      path: '/admin/notify-templates'
+      fullPath: '/admin/notify-templates'
+      preLoaderRoute: typeof AdminNotifyTemplatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/references': {
+      id: '/admin/references'
+      path: '/admin/references'
+      fullPath: '/admin/references'
+      preLoaderRoute: typeof AdminReferencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/translations': {
+      id: '/admin/translations'
+      path: '/admin/translations'
+      fullPath: '/admin/translations'
+      preLoaderRoute: typeof AdminTranslationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/send-daily-emails': {
+      id: '/api/send-daily-emails'
+      path: '/api/send-daily-emails'
+      fullPath: '/api/send-daily-emails'
+      preLoaderRoute: typeof ApiSendDailyEmailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/az/atheism-response': {
+      id: '/az/atheism-response'
+      path: '/atheism-response'
+      fullPath: '/az/atheism-response'
+      preLoaderRoute: typeof AzAtheismResponseRouteImport
+      parentRoute: typeof AzRoute
+    }
+    '/az/jihad': {
+      id: '/az/jihad'
+      path: '/jihad'
+      fullPath: '/az/jihad'
+      preLoaderRoute: typeof AzJihadRouteImport
+      parentRoute: typeof AzRoute
+    }
+    '/az/science-quran': {
+      id: '/az/science-quran'
+      path: '/science-quran'
+      fullPath: '/az/science-quran'
+      preLoaderRoute: typeof AzScienceQuranRouteImport
+      parentRoute: typeof AzRoute
+    }
+    '/az/women-in-islam': {
+      id: '/az/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/az/women-in-islam'
+      preLoaderRoute: typeof AzWomenInIslamRouteImport
+      parentRoute: typeof AzRoute
+    }
+    '/de/': {
+      id: '/de/'
+      path: '/'
+      fullPath: '/de/'
+      preLoaderRoute: typeof DeIndexRouteImport
+      parentRoute: typeof DeRoute
+    }
+    '/de/atheism-response': {
+      id: '/de/atheism-response'
+      path: '/atheism-response'
+      fullPath: '/de/atheism-response'
+      preLoaderRoute: typeof DeAtheismResponseRouteImport
+      parentRoute: typeof DeRoute
+    }
+    '/de/jihad': {
+      id: '/de/jihad'
+      path: '/jihad'
+      fullPath: '/de/jihad'
+      preLoaderRoute: typeof DeJihadRouteImport
+      parentRoute: typeof DeRoute
+    }
+    '/de/science-quran': {
+      id: '/de/science-quran'
+      path: '/science-quran'
+      fullPath: '/de/science-quran'
+      preLoaderRoute: typeof DeScienceQuranRouteImport
+      parentRoute: typeof DeRoute
+    }
+    '/de/women-in-islam': {
+      id: '/de/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/de/women-in-islam'
+      preLoaderRoute: typeof DeWomenInIslamRouteImport
+      parentRoute: typeof DeRoute
+    }
+    '/en/': {
+      id: '/en/'
+      path: '/'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/about': {
+      id: '/en/about'
+      path: '/about'
+      fullPath: '/en/about'
+      preLoaderRoute: typeof EnAboutRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/advisory-board': {
+      id: '/en/advisory-board'
+      path: '/advisory-board'
+      fullPath: '/en/advisory-board'
+      preLoaderRoute: typeof EnAdvisoryBoardRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/apostasy-freedom': {
+      id: '/en/apostasy-freedom'
+      path: '/apostasy-freedom'
+      fullPath: '/en/apostasy-freedom'
+      preLoaderRoute: typeof EnApostasyFreedomRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/atheism-response': {
+      id: '/en/atheism-response'
+      path: '/atheism-response'
+      fullPath: '/en/atheism-response'
+      preLoaderRoute: typeof EnAtheismResponseRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/buddhism-islam': {
+      id: '/en/buddhism-islam'
+      path: '/buddhism-islam'
+      fullPath: '/en/buddhism-islam'
+      preLoaderRoute: typeof EnBuddhismIslamRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/buddy-match': {
+      id: '/en/buddy-match'
+      path: '/buddy-match'
+      fullPath: '/en/buddy-match'
+      preLoaderRoute: typeof EnBuddyMatchRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/faq-non-muslims': {
+      id: '/en/faq-non-muslims'
+      path: '/faq-non-muslims'
+      fullPath: '/en/faq-non-muslims'
+      preLoaderRoute: typeof EnFaqNonMuslimsRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/hadith-authority': {
+      id: '/en/hadith-authority'
+      path: '/hadith-authority'
+      fullPath: '/en/hadith-authority'
+      preLoaderRoute: typeof EnHadithAuthorityRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/hereafter': {
+      id: '/en/hereafter'
+      path: '/hereafter'
+      fullPath: '/en/hereafter'
+      preLoaderRoute: typeof EnHereafterRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/hinduism-islam': {
+      id: '/en/hinduism-islam'
+      path: '/hinduism-islam'
+      fullPath: '/en/hinduism-islam'
+      preLoaderRoute: typeof EnHinduismIslamRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/islam-10': {
+      id: '/en/islam-10'
+      path: '/islam-10'
+      fullPath: '/en/islam-10'
+      preLoaderRoute: typeof EnIslam10RouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/jihad': {
+      id: '/en/jihad'
+      path: '/jihad'
+      fullPath: '/en/jihad'
+      preLoaderRoute: typeof EnJihadRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/judaism-islam': {
+      id: '/en/judaism-islam'
+      path: '/judaism-islam'
+      fullPath: '/en/judaism-islam'
+      preLoaderRoute: typeof EnJudaismIslamRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/objections': {
+      id: '/en/objections'
+      path: '/objections'
+      fullPath: '/en/objections'
+      preLoaderRoute: typeof EnObjectionsRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/old-testament-violence': {
+      id: '/en/old-testament-violence'
+      path: '/old-testament-violence'
+      fullPath: '/en/old-testament-violence'
+      preLoaderRoute: typeof EnOldTestamentViolenceRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/prayer': {
+      id: '/en/prayer'
+      path: '/prayer'
+      fullPath: '/en/prayer'
+      preLoaderRoute: typeof EnPrayerRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/qadar': {
+      id: '/en/qadar'
+      path: '/qadar'
+      fullPath: '/en/qadar'
+      preLoaderRoute: typeof EnQadarRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/quran-first-time': {
+      id: '/en/quran-first-time'
+      path: '/quran-first-time'
+      fullPath: '/en/quran-first-time'
+      preLoaderRoute: typeof EnQuranFirstTimeRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/return-to-allah': {
+      id: '/en/return-to-allah'
+      path: '/return-to-allah'
+      fullPath: '/en/return-to-allah'
+      preLoaderRoute: typeof EnReturnToAllahRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/science-quran': {
+      id: '/en/science-quran'
+      path: '/science-quran'
+      fullPath: '/en/science-quran'
+      preLoaderRoute: typeof EnScienceQuranRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/sharia-myths': {
+      id: '/en/sharia-myths'
+      path: '/sharia-myths'
+      fullPath: '/en/sharia-myths'
+      preLoaderRoute: typeof EnShariaMythsRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/slavery-islam': {
+      id: '/en/slavery-islam'
+      path: '/slavery-islam'
+      fullPath: '/en/slavery-islam'
+      preLoaderRoute: typeof EnSlaveryIslamRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/steadfast': {
+      id: '/en/steadfast'
+      path: '/steadfast'
+      fullPath: '/en/steadfast'
+      preLoaderRoute: typeof EnSteadfastRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/tell-family': {
+      id: '/en/tell-family'
+      path: '/tell-family'
+      fullPath: '/en/tell-family'
+      preLoaderRoute: typeof EnTellFamilyRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/terrorism-islam': {
+      id: '/en/terrorism-islam'
+      path: '/terrorism-islam'
+      fullPath: '/en/terrorism-islam'
+      preLoaderRoute: typeof EnTerrorismIslamRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/transparency': {
+      id: '/en/transparency'
+      path: '/transparency'
+      fullPath: '/en/transparency'
+      preLoaderRoute: typeof EnTransparencyRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/where-are-you': {
+      id: '/en/where-are-you'
+      path: '/where-are-you'
+      fullPath: '/en/where-are-you'
+      preLoaderRoute: typeof EnWhereAreYouRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/why-bayyinah': {
+      id: '/en/why-bayyinah'
+      path: '/why-bayyinah'
+      fullPath: '/en/why-bayyinah'
+      preLoaderRoute: typeof EnWhyBayyinahRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/women-in-islam': {
+      id: '/en/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/en/women-in-islam'
+      preLoaderRoute: typeof EnWomenInIslamRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/es/': {
+      id: '/es/'
+      path: '/'
+      fullPath: '/es/'
+      preLoaderRoute: typeof EsIndexRouteImport
+      parentRoute: typeof EsRoute
+    }
+    '/es/atheism-response': {
+      id: '/es/atheism-response'
+      path: '/atheism-response'
+      fullPath: '/es/atheism-response'
+      preLoaderRoute: typeof EsAtheismResponseRouteImport
+      parentRoute: typeof EsRoute
+    }
+    '/es/jihad': {
+      id: '/es/jihad'
+      path: '/jihad'
+      fullPath: '/es/jihad'
+      preLoaderRoute: typeof EsJihadRouteImport
+      parentRoute: typeof EsRoute
+    }
+    '/es/science-quran': {
+      id: '/es/science-quran'
+      path: '/science-quran'
+      fullPath: '/es/science-quran'
+      preLoaderRoute: typeof EsScienceQuranRouteImport
+      parentRoute: typeof EsRoute
+    }
+    '/es/women-in-islam': {
+      id: '/es/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/es/women-in-islam'
+      preLoaderRoute: typeof EsWomenInIslamRouteImport
+      parentRoute: typeof EsRoute
+    }
+    '/fr/': {
+      id: '/fr/'
+      path: '/'
+      fullPath: '/fr/'
+      preLoaderRoute: typeof FrIndexRouteImport
+      parentRoute: typeof FrRoute
+    }
+    '/fr/atheism-response': {
+      id: '/fr/atheism-response'
+      path: '/atheism-response'
+      fullPath: '/fr/atheism-response'
+      preLoaderRoute: typeof FrAtheismResponseRouteImport
+      parentRoute: typeof FrRoute
+    }
+    '/fr/islam-10': {
+      id: '/fr/islam-10'
+      path: '/islam-10'
+      fullPath: '/fr/islam-10'
+      preLoaderRoute: typeof FrIslam10RouteImport
+      parentRoute: typeof FrRoute
+    }
+    '/fr/jihad': {
+      id: '/fr/jihad'
+      path: '/jihad'
+      fullPath: '/fr/jihad'
+      preLoaderRoute: typeof FrJihadRouteImport
+      parentRoute: typeof FrRoute
+    }
+    '/fr/return-to-allah': {
+      id: '/fr/return-to-allah'
+      path: '/return-to-allah'
+      fullPath: '/fr/return-to-allah'
+      preLoaderRoute: typeof FrReturnToAllahRouteImport
+      parentRoute: typeof FrRoute
+    }
+    '/fr/science-quran': {
+      id: '/fr/science-quran'
+      path: '/science-quran'
+      fullPath: '/fr/science-quran'
+      preLoaderRoute: typeof FrScienceQuranRouteImport
+      parentRoute: typeof FrRoute
+    }
+    '/fr/steadfast': {
+      id: '/fr/steadfast'
+      path: '/steadfast'
+      fullPath: '/fr/steadfast'
+      preLoaderRoute: typeof FrSteadfastRouteImport
+      parentRoute: typeof FrRoute
+    }
+    '/fr/where-are-you': {
+      id: '/fr/where-are-you'
+      path: '/where-are-you'
+      fullPath: '/fr/where-are-you'
+      preLoaderRoute: typeof FrWhereAreYouRouteImport
+      parentRoute: typeof FrRoute
+    }
+    '/fr/women-in-islam': {
+      id: '/fr/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/fr/women-in-islam'
+      preLoaderRoute: typeof FrWomenInIslamRouteImport
+      parentRoute: typeof FrRoute
+    }
+    '/gift/$token': {
+      id: '/gift/$token'
+      path: '/gift/$token'
+      fullPath: '/gift/$token'
+      preLoaderRoute: typeof GiftTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/glossary/$term': {
+      id: '/glossary/$term'
+      path: '/$term'
+      fullPath: '/glossary/$term'
+      preLoaderRoute: typeof GlossaryTermRouteImport
+      parentRoute: typeof GlossaryRoute
+    }
+    '/hi/': {
+      id: '/hi/'
+      path: '/'
+      fullPath: '/hi/'
+      preLoaderRoute: typeof HiIndexRouteImport
+      parentRoute: typeof HiRoute
+    }
+    '/hi/atheism-response': {
+      id: '/hi/atheism-response'
+      path: '/atheism-response'
+      fullPath: '/hi/atheism-response'
+      preLoaderRoute: typeof HiAtheismResponseRouteImport
+      parentRoute: typeof HiRoute
+    }
+    '/hi/jihad': {
+      id: '/hi/jihad'
+      path: '/jihad'
+      fullPath: '/hi/jihad'
+      preLoaderRoute: typeof HiJihadRouteImport
+      parentRoute: typeof HiRoute
+    }
+    '/hi/science-quran': {
+      id: '/hi/science-quran'
+      path: '/science-quran'
+      fullPath: '/hi/science-quran'
+      preLoaderRoute: typeof HiScienceQuranRouteImport
+      parentRoute: typeof HiRoute
+    }
+    '/hi/women-in-islam': {
+      id: '/hi/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/hi/women-in-islam'
+      preLoaderRoute: typeof HiWomenInIslamRouteImport
+      parentRoute: typeof HiRoute
+    }
+    '/id/': {
+      id: '/id/'
+      path: '/'
+      fullPath: '/id/'
+      preLoaderRoute: typeof IdIndexRouteImport
+      parentRoute: typeof IdRoute
+    }
+    '/id/atheism-response': {
+      id: '/id/atheism-response'
+      path: '/atheism-response'
+      fullPath: '/id/atheism-response'
+      preLoaderRoute: typeof IdAtheismResponseRouteImport
+      parentRoute: typeof IdRoute
+    }
+    '/id/jihad': {
+      id: '/id/jihad'
+      path: '/jihad'
+      fullPath: '/id/jihad'
+      preLoaderRoute: typeof IdJihadRouteImport
+      parentRoute: typeof IdRoute
+    }
+    '/id/science-quran': {
+      id: '/id/science-quran'
+      path: '/science-quran'
+      fullPath: '/id/science-quran'
+      preLoaderRoute: typeof IdScienceQuranRouteImport
+      parentRoute: typeof IdRoute
+    }
+    '/id/women-in-islam': {
+      id: '/id/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/id/women-in-islam'
+      preLoaderRoute: typeof IdWomenInIslamRouteImport
+      parentRoute: typeof IdRoute
+    }
+    '/ja/': {
+      id: '/ja/'
+      path: '/'
+      fullPath: '/ja/'
+      preLoaderRoute: typeof JaIndexRouteImport
+      parentRoute: typeof JaRoute
+    }
+    '/ja/atheism-response': {
+      id: '/ja/atheism-response'
+      path: '/atheism-response'
+      fullPath: '/ja/atheism-response'
+      preLoaderRoute: typeof JaAtheismResponseRouteImport
+      parentRoute: typeof JaRoute
+    }
+    '/ja/jihad': {
+      id: '/ja/jihad'
+      path: '/jihad'
+      fullPath: '/ja/jihad'
+      preLoaderRoute: typeof JaJihadRouteImport
+      parentRoute: typeof JaRoute
+    }
+    '/ja/science-quran': {
+      id: '/ja/science-quran'
+      path: '/science-quran'
+      fullPath: '/ja/science-quran'
+      preLoaderRoute: typeof JaScienceQuranRouteImport
+      parentRoute: typeof JaRoute
+    }
+    '/ja/women-in-islam': {
+      id: '/ja/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/ja/women-in-islam'
+      preLoaderRoute: typeof JaWomenInIslamRouteImport
+      parentRoute: typeof JaRoute
+    }
+    '/new-muslim/manage': {
+      id: '/new-muslim/manage'
+      path: '/new-muslim/manage'
+      fullPath: '/new-muslim/manage'
+      preLoaderRoute: typeof NewMuslimManageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/new-muslim/plan': {
+      id: '/new-muslim/plan'
+      path: '/new-muslim/plan'
+      fullPath: '/new-muslim/plan'
+      preLoaderRoute: typeof NewMuslimPlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pt/': {
+      id: '/pt/'
+      path: '/'
+      fullPath: '/pt/'
+      preLoaderRoute: typeof PtIndexRouteImport
+      parentRoute: typeof PtRoute
+    }
+    '/pt/atheism-response': {
+      id: '/pt/atheism-response'
+      path: '/atheism-response'
+      fullPath: '/pt/atheism-response'
+      preLoaderRoute: typeof PtAtheismResponseRouteImport
+      parentRoute: typeof PtRoute
+    }
+    '/pt/jihad': {
+      id: '/pt/jihad'
+      path: '/jihad'
+      fullPath: '/pt/jihad'
+      preLoaderRoute: typeof PtJihadRouteImport
+      parentRoute: typeof PtRoute
+    }
+    '/pt/science-quran': {
+      id: '/pt/science-quran'
+      path: '/science-quran'
+      fullPath: '/pt/science-quran'
+      preLoaderRoute: typeof PtScienceQuranRouteImport
+      parentRoute: typeof PtRoute
+    }
+    '/pt/women-in-islam': {
+      id: '/pt/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/pt/women-in-islam'
+      preLoaderRoute: typeof PtWomenInIslamRouteImport
+      parentRoute: typeof PtRoute
+    }
+    '/reflect/$id': {
+      id: '/reflect/$id'
+      path: '/$id'
+      fullPath: '/reflect/$id'
+      preLoaderRoute: typeof ReflectIdRouteImport
+      parentRoute: typeof ReflectRoute
+    }
+    '/ru/': {
+      id: '/ru/'
+      path: '/'
+      fullPath: '/ru/'
+      preLoaderRoute: typeof RuIndexRouteImport
+      parentRoute: typeof RuRoute
+    }
+    '/ru/atheism-response': {
+      id: '/ru/atheism-response'
+      path: '/atheism-response'
+      fullPath: '/ru/atheism-response'
+      preLoaderRoute: typeof RuAtheismResponseRouteImport
+      parentRoute: typeof RuRoute
+    }
+    '/ru/jihad': {
+      id: '/ru/jihad'
+      path: '/jihad'
+      fullPath: '/ru/jihad'
+      preLoaderRoute: typeof RuJihadRouteImport
+      parentRoute: typeof RuRoute
+    }
+    '/ru/science-quran': {
+      id: '/ru/science-quran'
+      path: '/science-quran'
+      fullPath: '/ru/science-quran'
+      preLoaderRoute: typeof RuScienceQuranRouteImport
+      parentRoute: typeof RuRoute
+    }
+    '/ru/women-in-islam': {
+      id: '/ru/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/ru/women-in-islam'
+      preLoaderRoute: typeof RuWomenInIslamRouteImport
+      parentRoute: typeof RuRoute
+    }
+    '/tr/': {
+      id: '/tr/'
+      path: '/'
+      fullPath: '/tr/'
+      preLoaderRoute: typeof TrIndexRouteImport
+      parentRoute: typeof TrRoute
+    }
+    '/tr/atheism-response': {
+      id: '/tr/atheism-response'
+      path: '/atheism-response'
+      fullPath: '/tr/atheism-response'
+      preLoaderRoute: typeof TrAtheismResponseRouteImport
+      parentRoute: typeof TrRoute
+    }
+    '/tr/jihad': {
+      id: '/tr/jihad'
+      path: '/jihad'
+      fullPath: '/tr/jihad'
+      preLoaderRoute: typeof TrJihadRouteImport
+      parentRoute: typeof TrRoute
+    }
+    '/tr/science-quran': {
+      id: '/tr/science-quran'
+      path: '/science-quran'
+      fullPath: '/tr/science-quran'
+      preLoaderRoute: typeof TrScienceQuranRouteImport
+      parentRoute: typeof TrRoute
+    }
+    '/tr/women-in-islam': {
+      id: '/tr/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/tr/women-in-islam'
+      preLoaderRoute: typeof TrWomenInIslamRouteImport
+      parentRoute: typeof TrRoute
+    }
+    '/ur/': {
+      id: '/ur/'
+      path: '/'
+      fullPath: '/ur/'
+      preLoaderRoute: typeof UrIndexRouteImport
+      parentRoute: typeof UrRoute
+    }
+    '/ur/atheism-response': {
+      id: '/ur/atheism-response'
+      path: '/atheism-response'
+      fullPath: '/ur/atheism-response'
+      preLoaderRoute: typeof UrAtheismResponseRouteImport
+      parentRoute: typeof UrRoute
+    }
+    '/ur/jihad': {
+      id: '/ur/jihad'
+      path: '/jihad'
+      fullPath: '/ur/jihad'
+      preLoaderRoute: typeof UrJihadRouteImport
+      parentRoute: typeof UrRoute
+    }
+    '/ur/science-quran': {
+      id: '/ur/science-quran'
+      path: '/science-quran'
+      fullPath: '/ur/science-quran'
+      preLoaderRoute: typeof UrScienceQuranRouteImport
+      parentRoute: typeof UrRoute
+    }
+    '/ur/women-in-islam': {
+      id: '/ur/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/ur/women-in-islam'
+      preLoaderRoute: typeof UrWomenInIslamRouteImport
+      parentRoute: typeof UrRoute
+    }
+    '/zh/': {
+      id: '/zh/'
+      path: '/'
+      fullPath: '/zh/'
+      preLoaderRoute: typeof ZhIndexRouteImport
+      parentRoute: typeof ZhRoute
+    }
+    '/zh/atheism-response': {
+      id: '/zh/atheism-response'
+      path: '/atheism-response'
+      fullPath: '/zh/atheism-response'
+      preLoaderRoute: typeof ZhAtheismResponseRouteImport
+      parentRoute: typeof ZhRoute
+    }
+    '/zh/jihad': {
+      id: '/zh/jihad'
+      path: '/jihad'
+      fullPath: '/zh/jihad'
+      preLoaderRoute: typeof ZhJihadRouteImport
+      parentRoute: typeof ZhRoute
+    }
+    '/zh/science-quran': {
+      id: '/zh/science-quran'
+      path: '/science-quran'
+      fullPath: '/zh/science-quran'
+      preLoaderRoute: typeof ZhScienceQuranRouteImport
+      parentRoute: typeof ZhRoute
+    }
+    '/zh/women-in-islam': {
+      id: '/zh/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/zh/women-in-islam'
+      preLoaderRoute: typeof ZhWomenInIslamRouteImport
+      parentRoute: typeof ZhRoute
+    }
+    '/api/public/payment-webhook': {
+      id: '/api/public/payment-webhook'
+      path: '/api/public/payment-webhook'
+      fullPath: '/api/public/payment-webhook'
+      preLoaderRoute: typeof ApiPublicPaymentWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gift/manage/$token': {
@@ -4206,11 +4199,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GiftManageTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/payment-webhook': {
-      id: '/api/public/payment-webhook'
-      path: '/api/public/payment-webhook'
-      fullPath: '/api/public/payment-webhook'
-      preLoaderRoute: typeof ApiPublicPaymentWebhookRouteImport
+    '/new-muslim/day/$day': {
+      id: '/new-muslim/day/$day'
+      path: '/new-muslim/day/$day'
+      fullPath: '/new-muslim/day/$day'
+      preLoaderRoute: typeof NewMuslimDayDayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/t/$locale/$slug': {
+      id: '/t/$locale/$slug'
+      path: '/t/$locale/$slug'
+      fullPath: '/t/$locale/$slug'
+      preLoaderRoute: typeof TLocaleSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
