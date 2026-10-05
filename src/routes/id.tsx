@@ -1,24 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { LanguageLanding } from "@/components/site/LanguageLanding";
-import { LANGS } from "@/lib/translations";
-import { landingHeadLinks } from "@/lib/hreflang";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/id")({
-  head: () => {
-    const c = LANGS["id"];
-    return {
-      meta: [
-        { title: `Al-Furqan — ${c.allahH}` },
-        { name: "description", content: c.subtitle },
-        { property: "og:title", content: `Al-Furqan — ${c.allahH}` },
-        { property: "og:description", content: c.subtitle },
-        { property: "og:type", content: "website" },
-        { property: "og:url", content: "/id" },
-        { property: "og:locale", content: "id" },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-      links: landingHeadLinks("id"),
-    };
-  },
-  component: () => <LanguageLanding code="id" />,
-});
+export const Route = createFileRoute("/id")({ component: () => <Outlet /> });
