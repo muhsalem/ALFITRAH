@@ -6,6 +6,7 @@ import { TrustBar } from "./TrustBar";
 import { CitationRow, type CitationProps } from "@/components/site/Citation";
 import { AlertTriangle, Check, Link as LinkIcon } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { DEEP_HREFLANGS } from "@/lib/hreflang";
 
 export type MythBlock = {
   myth: string;
@@ -52,6 +53,9 @@ export function MythPage({
   const t = LABELS[lang];
   const font = isAr ? "font-arabic" : "font-display";
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const topic = pathname.split("/").filter(Boolean).at(-1);
+  const deepTopics = ["women-in-islam", "jihad", "science-quran", "atheism-response"];
+  const languageNames: Record<string, string> = { ar: "العربية", en: "English", es: "Español", fr: "Français", de: "Deutsch", pt: "Português", ru: "Русский", hi: "हिन्दी", zh: "中文", ja: "日本語", az: "3araby", tr: "Türkçe", id: "Bahasa Indonesia", ur: "اردو" };
 
   return (
     <div dir={isAr ? "rtl" : "ltr"} className="min-h-screen bg-background">
@@ -67,6 +71,9 @@ export function MythPage({
           <p className={`${font} text-lg text-foreground/75 leading-loose`}>
             {intro}
           </p>
+          {topic && deepTopics.includes(topic) && <nav aria-label="Languages" className="mt-6 flex flex-wrap justify-center gap-x-3 gap-y-2 text-xs text-gold">
+            {DEEP_HREFLANGS.map((code) => <a key={code} href={code === "ar" ? `/${topic}` : `/${code}/${topic}`} lang={code === "az" ? "ar-Latn" : code} aria-current={lang === code ? "page" : undefined} className="hover:underline aria-[current=page]:font-bold aria-[current=page]:underline">{languageNames[code]}</a>)}
+          </nav>}
           <div className="mx-auto mt-8 h-px w-24 bg-gold-gradient" />
         </section>
 

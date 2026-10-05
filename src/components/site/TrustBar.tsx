@@ -120,7 +120,7 @@ export function TrustBar({ path, lang = "ar", translationPending = false }: { pa
              <span>{labels.date} <span dir="ltr">{t.lastReview}</span></span>
           </li>
         )}
-        {t.sources > 0 && (
+        {t.sources > 0 && !translationPending && (
           <li className="inline-flex items-center gap-1.5">
             <BookOpen className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
              <span>{labels.sources} {t.sources}</span>
