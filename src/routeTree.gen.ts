@@ -101,6 +101,7 @@ import { Route as CompanionsRouteImport } from './routes/companions'
 import { Route as BuddyMatchRouteImport } from './routes/buddy-match'
 import { Route as BuddhismIslamRouteImport } from './routes/buddhism-islam'
 import { Route as BnRouteImport } from './routes/bn'
+import { Route as AzRouteImport } from './routes/az'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AtheismResponseRouteImport } from './routes/atheism-response'
 import { Route as AskRouteImport } from './routes/ask'
@@ -112,9 +113,12 @@ import { Route as AdvisoryBoardRouteImport } from './routes/advisory-board'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ZhIndexRouteImport } from './routes/zh.index'
+import { Route as UrIndexRouteImport } from './routes/ur.index'
+import { Route as TrIndexRouteImport } from './routes/tr.index'
 import { Route as RuIndexRouteImport } from './routes/ru.index'
 import { Route as PtIndexRouteImport } from './routes/pt.index'
 import { Route as JaIndexRouteImport } from './routes/ja.index'
+import { Route as IdIndexRouteImport } from './routes/id.index'
 import { Route as HiIndexRouteImport } from './routes/hi.index'
 import { Route as FrIndexRouteImport } from './routes/fr.index'
 import { Route as EsIndexRouteImport } from './routes/es.index'
@@ -124,6 +128,14 @@ import { Route as ZhWomenInIslamRouteImport } from './routes/zh.women-in-islam'
 import { Route as ZhScienceQuranRouteImport } from './routes/zh.science-quran'
 import { Route as ZhJihadRouteImport } from './routes/zh.jihad'
 import { Route as ZhAtheismResponseRouteImport } from './routes/zh.atheism-response'
+import { Route as UrWomenInIslamRouteImport } from './routes/ur.women-in-islam'
+import { Route as UrScienceQuranRouteImport } from './routes/ur.science-quran'
+import { Route as UrJihadRouteImport } from './routes/ur.jihad'
+import { Route as UrAtheismResponseRouteImport } from './routes/ur.atheism-response'
+import { Route as TrWomenInIslamRouteImport } from './routes/tr.women-in-islam'
+import { Route as TrScienceQuranRouteImport } from './routes/tr.science-quran'
+import { Route as TrJihadRouteImport } from './routes/tr.jihad'
+import { Route as TrAtheismResponseRouteImport } from './routes/tr.atheism-response'
 import { Route as RuWomenInIslamRouteImport } from './routes/ru.women-in-islam'
 import { Route as RuScienceQuranRouteImport } from './routes/ru.science-quran'
 import { Route as RuJihadRouteImport } from './routes/ru.jihad'
@@ -139,6 +151,10 @@ import { Route as JaWomenInIslamRouteImport } from './routes/ja.women-in-islam'
 import { Route as JaScienceQuranRouteImport } from './routes/ja.science-quran'
 import { Route as JaJihadRouteImport } from './routes/ja.jihad'
 import { Route as JaAtheismResponseRouteImport } from './routes/ja.atheism-response'
+import { Route as IdWomenInIslamRouteImport } from './routes/id.women-in-islam'
+import { Route as IdScienceQuranRouteImport } from './routes/id.science-quran'
+import { Route as IdJihadRouteImport } from './routes/id.jihad'
+import { Route as IdAtheismResponseRouteImport } from './routes/id.atheism-response'
 import { Route as HiWomenInIslamRouteImport } from './routes/hi.women-in-islam'
 import { Route as HiScienceQuranRouteImport } from './routes/hi.science-quran'
 import { Route as HiJihadRouteImport } from './routes/hi.jihad'
@@ -190,6 +206,10 @@ import { Route as DeWomenInIslamRouteImport } from './routes/de.women-in-islam'
 import { Route as DeScienceQuranRouteImport } from './routes/de.science-quran'
 import { Route as DeJihadRouteImport } from './routes/de.jihad'
 import { Route as DeAtheismResponseRouteImport } from './routes/de.atheism-response'
+import { Route as AzWomenInIslamRouteImport } from './routes/az.women-in-islam'
+import { Route as AzScienceQuranRouteImport } from './routes/az.science-quran'
+import { Route as AzJihadRouteImport } from './routes/az.jihad'
+import { Route as AzAtheismResponseRouteImport } from './routes/az.atheism-response'
 import { Route as ApiSendDailyEmailsRouteImport } from './routes/api/send-daily-emails'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AdminTranslationsRouteImport } from './routes/admin.translations'
@@ -665,6 +685,11 @@ const BnRoute = BnRouteImport.update({
   path: '/bn',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AzRoute = AzRouteImport.update({
+  id: '/az',
+  path: '/az',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
@@ -720,6 +745,16 @@ const ZhIndexRoute = ZhIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ZhRoute,
 } as any)
+const UrIndexRoute = UrIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => UrRoute,
+} as any)
+const TrIndexRoute = TrIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TrRoute,
+} as any)
 const RuIndexRoute = RuIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -734,6 +769,11 @@ const JaIndexRoute = JaIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => JaRoute,
+} as any)
+const IdIndexRoute = IdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => IdRoute,
 } as any)
 const HiIndexRoute = HiIndexRouteImport.update({
   id: '/',
@@ -779,6 +819,46 @@ const ZhAtheismResponseRoute = ZhAtheismResponseRouteImport.update({
   id: '/atheism-response',
   path: '/atheism-response',
   getParentRoute: () => ZhRoute,
+} as any)
+const UrWomenInIslamRoute = UrWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => UrRoute,
+} as any)
+const UrScienceQuranRoute = UrScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => UrRoute,
+} as any)
+const UrJihadRoute = UrJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => UrRoute,
+} as any)
+const UrAtheismResponseRoute = UrAtheismResponseRouteImport.update({
+  id: '/atheism-response',
+  path: '/atheism-response',
+  getParentRoute: () => UrRoute,
+} as any)
+const TrWomenInIslamRoute = TrWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => TrRoute,
+} as any)
+const TrScienceQuranRoute = TrScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => TrRoute,
+} as any)
+const TrJihadRoute = TrJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => TrRoute,
+} as any)
+const TrAtheismResponseRoute = TrAtheismResponseRouteImport.update({
+  id: '/atheism-response',
+  path: '/atheism-response',
+  getParentRoute: () => TrRoute,
 } as any)
 const RuWomenInIslamRoute = RuWomenInIslamRouteImport.update({
   id: '/women-in-islam',
@@ -854,6 +934,26 @@ const JaAtheismResponseRoute = JaAtheismResponseRouteImport.update({
   id: '/atheism-response',
   path: '/atheism-response',
   getParentRoute: () => JaRoute,
+} as any)
+const IdWomenInIslamRoute = IdWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => IdRoute,
+} as any)
+const IdScienceQuranRoute = IdScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => IdRoute,
+} as any)
+const IdJihadRoute = IdJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => IdRoute,
+} as any)
+const IdAtheismResponseRoute = IdAtheismResponseRouteImport.update({
+  id: '/atheism-response',
+  path: '/atheism-response',
+  getParentRoute: () => IdRoute,
 } as any)
 const HiWomenInIslamRoute = HiWomenInIslamRouteImport.update({
   id: '/women-in-islam',
@@ -1110,6 +1210,26 @@ const DeAtheismResponseRoute = DeAtheismResponseRouteImport.update({
   path: '/atheism-response',
   getParentRoute: () => DeRoute,
 } as any)
+const AzWomenInIslamRoute = AzWomenInIslamRouteImport.update({
+  id: '/women-in-islam',
+  path: '/women-in-islam',
+  getParentRoute: () => AzRoute,
+} as any)
+const AzScienceQuranRoute = AzScienceQuranRouteImport.update({
+  id: '/science-quran',
+  path: '/science-quran',
+  getParentRoute: () => AzRoute,
+} as any)
+const AzJihadRoute = AzJihadRouteImport.update({
+  id: '/jihad',
+  path: '/jihad',
+  getParentRoute: () => AzRoute,
+} as any)
+const AzAtheismResponseRoute = AzAtheismResponseRouteImport.update({
+  id: '/atheism-response',
+  path: '/atheism-response',
+  getParentRoute: () => AzRoute,
+} as any)
 const ApiSendDailyEmailsRoute = ApiSendDailyEmailsRouteImport.update({
   id: '/api/send-daily-emails',
   path: '/api/send-daily-emails',
@@ -1192,6 +1312,7 @@ export interface FileRoutesByFullPath {
   '/ask': typeof AskRoute
   '/atheism-response': typeof AtheismResponseRoute
   '/auth': typeof AuthRoute
+  '/az': typeof AzRouteWithChildren
   '/bn': typeof BnRoute
   '/buddhism-islam': typeof BuddhismIslamRoute
   '/buddy-match': typeof BuddyMatchRoute
@@ -1219,7 +1340,7 @@ export interface FileRoutesByFullPath {
   '/hereafter': typeof HereafterRoute
   '/hi': typeof HiRouteWithChildren
   '/hinduism-islam': typeof HinduismIslamRoute
-  '/id': typeof IdRoute
+  '/id': typeof IdRouteWithChildren
   '/impact': typeof ImpactRoute
   '/islam-10': typeof Islam10Route
   '/it': typeof ItRoute
@@ -1270,11 +1391,11 @@ export interface FileRoutesByFullPath {
   '/terrorism-islam': typeof TerrorismIslamRoute
   '/th': typeof ThRoute
   '/tl': typeof TlRoute
-  '/tr': typeof TrRoute
+  '/tr': typeof TrRouteWithChildren
   '/transparency': typeof TransparencyRoute
   '/transparency-board': typeof TransparencyBoardRoute
   '/trusted-sources': typeof TrustedSourcesRoute
-  '/ur': typeof UrRoute
+  '/ur': typeof UrRouteWithChildren
   '/vi': typeof ViRoute
   '/waqf': typeof WaqfRoute
   '/waqf-plans': typeof WaqfPlansRoute
@@ -1294,6 +1415,10 @@ export interface FileRoutesByFullPath {
   '/admin/translations': typeof AdminTranslationsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/send-daily-emails': typeof ApiSendDailyEmailsRoute
+  '/az/atheism-response': typeof AzAtheismResponseRoute
+  '/az/jihad': typeof AzJihadRoute
+  '/az/science-quran': typeof AzScienceQuranRoute
+  '/az/women-in-islam': typeof AzWomenInIslamRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
   '/de/jihad': typeof DeJihadRoute
   '/de/science-quran': typeof DeScienceQuranRoute
@@ -1345,6 +1470,10 @@ export interface FileRoutesByFullPath {
   '/hi/jihad': typeof HiJihadRoute
   '/hi/science-quran': typeof HiScienceQuranRoute
   '/hi/women-in-islam': typeof HiWomenInIslamRoute
+  '/id/atheism-response': typeof IdAtheismResponseRoute
+  '/id/jihad': typeof IdJihadRoute
+  '/id/science-quran': typeof IdScienceQuranRoute
+  '/id/women-in-islam': typeof IdWomenInIslamRoute
   '/ja/atheism-response': typeof JaAtheismResponseRoute
   '/ja/jihad': typeof JaJihadRoute
   '/ja/science-quran': typeof JaScienceQuranRoute
@@ -1360,6 +1489,14 @@ export interface FileRoutesByFullPath {
   '/ru/jihad': typeof RuJihadRoute
   '/ru/science-quran': typeof RuScienceQuranRoute
   '/ru/women-in-islam': typeof RuWomenInIslamRoute
+  '/tr/atheism-response': typeof TrAtheismResponseRoute
+  '/tr/jihad': typeof TrJihadRoute
+  '/tr/science-quran': typeof TrScienceQuranRoute
+  '/tr/women-in-islam': typeof TrWomenInIslamRoute
+  '/ur/atheism-response': typeof UrAtheismResponseRoute
+  '/ur/jihad': typeof UrJihadRoute
+  '/ur/science-quran': typeof UrScienceQuranRoute
+  '/ur/women-in-islam': typeof UrWomenInIslamRoute
   '/zh/atheism-response': typeof ZhAtheismResponseRoute
   '/zh/jihad': typeof ZhJihadRoute
   '/zh/science-quran': typeof ZhScienceQuranRoute
@@ -1369,9 +1506,12 @@ export interface FileRoutesByFullPath {
   '/es/': typeof EsIndexRoute
   '/fr/': typeof FrIndexRoute
   '/hi/': typeof HiIndexRoute
+  '/id/': typeof IdIndexRoute
   '/ja/': typeof JaIndexRoute
   '/pt/': typeof PtIndexRoute
   '/ru/': typeof RuIndexRoute
+  '/tr/': typeof TrIndexRoute
+  '/ur/': typeof UrIndexRoute
   '/zh/': typeof ZhIndexRoute
   '/api/public/payment-webhook': typeof ApiPublicPaymentWebhookRoute
   '/gift/manage/$token': typeof GiftManageTokenRoute
@@ -1389,6 +1529,7 @@ export interface FileRoutesByTo {
   '/ask': typeof AskRoute
   '/atheism-response': typeof AtheismResponseRoute
   '/auth': typeof AuthRoute
+  '/az': typeof AzRouteWithChildren
   '/bn': typeof BnRoute
   '/buddhism-islam': typeof BuddhismIslamRoute
   '/buddy-match': typeof BuddyMatchRoute
@@ -1411,7 +1552,6 @@ export interface FileRoutesByTo {
   '/hadith-authority': typeof HadithAuthorityRoute
   '/hereafter': typeof HereafterRoute
   '/hinduism-islam': typeof HinduismIslamRoute
-  '/id': typeof IdRoute
   '/impact': typeof ImpactRoute
   '/islam-10': typeof Islam10Route
   '/it': typeof ItRoute
@@ -1459,11 +1599,9 @@ export interface FileRoutesByTo {
   '/terrorism-islam': typeof TerrorismIslamRoute
   '/th': typeof ThRoute
   '/tl': typeof TlRoute
-  '/tr': typeof TrRoute
   '/transparency': typeof TransparencyRoute
   '/transparency-board': typeof TransparencyBoardRoute
   '/trusted-sources': typeof TrustedSourcesRoute
-  '/ur': typeof UrRoute
   '/vi': typeof ViRoute
   '/waqf': typeof WaqfRoute
   '/waqf-plans': typeof WaqfPlansRoute
@@ -1482,6 +1620,10 @@ export interface FileRoutesByTo {
   '/admin/translations': typeof AdminTranslationsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/send-daily-emails': typeof ApiSendDailyEmailsRoute
+  '/az/atheism-response': typeof AzAtheismResponseRoute
+  '/az/jihad': typeof AzJihadRoute
+  '/az/science-quran': typeof AzScienceQuranRoute
+  '/az/women-in-islam': typeof AzWomenInIslamRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
   '/de/jihad': typeof DeJihadRoute
   '/de/science-quran': typeof DeScienceQuranRoute
@@ -1533,6 +1675,10 @@ export interface FileRoutesByTo {
   '/hi/jihad': typeof HiJihadRoute
   '/hi/science-quran': typeof HiScienceQuranRoute
   '/hi/women-in-islam': typeof HiWomenInIslamRoute
+  '/id/atheism-response': typeof IdAtheismResponseRoute
+  '/id/jihad': typeof IdJihadRoute
+  '/id/science-quran': typeof IdScienceQuranRoute
+  '/id/women-in-islam': typeof IdWomenInIslamRoute
   '/ja/atheism-response': typeof JaAtheismResponseRoute
   '/ja/jihad': typeof JaJihadRoute
   '/ja/science-quran': typeof JaScienceQuranRoute
@@ -1548,6 +1694,14 @@ export interface FileRoutesByTo {
   '/ru/jihad': typeof RuJihadRoute
   '/ru/science-quran': typeof RuScienceQuranRoute
   '/ru/women-in-islam': typeof RuWomenInIslamRoute
+  '/tr/atheism-response': typeof TrAtheismResponseRoute
+  '/tr/jihad': typeof TrJihadRoute
+  '/tr/science-quran': typeof TrScienceQuranRoute
+  '/tr/women-in-islam': typeof TrWomenInIslamRoute
+  '/ur/atheism-response': typeof UrAtheismResponseRoute
+  '/ur/jihad': typeof UrJihadRoute
+  '/ur/science-quran': typeof UrScienceQuranRoute
+  '/ur/women-in-islam': typeof UrWomenInIslamRoute
   '/zh/atheism-response': typeof ZhAtheismResponseRoute
   '/zh/jihad': typeof ZhJihadRoute
   '/zh/science-quran': typeof ZhScienceQuranRoute
@@ -1557,9 +1711,12 @@ export interface FileRoutesByTo {
   '/es': typeof EsIndexRoute
   '/fr': typeof FrIndexRoute
   '/hi': typeof HiIndexRoute
+  '/id': typeof IdIndexRoute
   '/ja': typeof JaIndexRoute
   '/pt': typeof PtIndexRoute
   '/ru': typeof RuIndexRoute
+  '/tr': typeof TrIndexRoute
+  '/ur': typeof UrIndexRoute
   '/zh': typeof ZhIndexRoute
   '/api/public/payment-webhook': typeof ApiPublicPaymentWebhookRoute
   '/gift/manage/$token': typeof GiftManageTokenRoute
@@ -1578,6 +1735,7 @@ export interface FileRoutesById {
   '/ask': typeof AskRoute
   '/atheism-response': typeof AtheismResponseRoute
   '/auth': typeof AuthRoute
+  '/az': typeof AzRouteWithChildren
   '/bn': typeof BnRoute
   '/buddhism-islam': typeof BuddhismIslamRoute
   '/buddy-match': typeof BuddyMatchRoute
@@ -1605,7 +1763,7 @@ export interface FileRoutesById {
   '/hereafter': typeof HereafterRoute
   '/hi': typeof HiRouteWithChildren
   '/hinduism-islam': typeof HinduismIslamRoute
-  '/id': typeof IdRoute
+  '/id': typeof IdRouteWithChildren
   '/impact': typeof ImpactRoute
   '/islam-10': typeof Islam10Route
   '/it': typeof ItRoute
@@ -1656,11 +1814,11 @@ export interface FileRoutesById {
   '/terrorism-islam': typeof TerrorismIslamRoute
   '/th': typeof ThRoute
   '/tl': typeof TlRoute
-  '/tr': typeof TrRoute
+  '/tr': typeof TrRouteWithChildren
   '/transparency': typeof TransparencyRoute
   '/transparency-board': typeof TransparencyBoardRoute
   '/trusted-sources': typeof TrustedSourcesRoute
-  '/ur': typeof UrRoute
+  '/ur': typeof UrRouteWithChildren
   '/vi': typeof ViRoute
   '/waqf': typeof WaqfRoute
   '/waqf-plans': typeof WaqfPlansRoute
@@ -1680,6 +1838,10 @@ export interface FileRoutesById {
   '/admin/translations': typeof AdminTranslationsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/send-daily-emails': typeof ApiSendDailyEmailsRoute
+  '/az/atheism-response': typeof AzAtheismResponseRoute
+  '/az/jihad': typeof AzJihadRoute
+  '/az/science-quran': typeof AzScienceQuranRoute
+  '/az/women-in-islam': typeof AzWomenInIslamRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
   '/de/jihad': typeof DeJihadRoute
   '/de/science-quran': typeof DeScienceQuranRoute
@@ -1731,6 +1893,10 @@ export interface FileRoutesById {
   '/hi/jihad': typeof HiJihadRoute
   '/hi/science-quran': typeof HiScienceQuranRoute
   '/hi/women-in-islam': typeof HiWomenInIslamRoute
+  '/id/atheism-response': typeof IdAtheismResponseRoute
+  '/id/jihad': typeof IdJihadRoute
+  '/id/science-quran': typeof IdScienceQuranRoute
+  '/id/women-in-islam': typeof IdWomenInIslamRoute
   '/ja/atheism-response': typeof JaAtheismResponseRoute
   '/ja/jihad': typeof JaJihadRoute
   '/ja/science-quran': typeof JaScienceQuranRoute
@@ -1746,6 +1912,14 @@ export interface FileRoutesById {
   '/ru/jihad': typeof RuJihadRoute
   '/ru/science-quran': typeof RuScienceQuranRoute
   '/ru/women-in-islam': typeof RuWomenInIslamRoute
+  '/tr/atheism-response': typeof TrAtheismResponseRoute
+  '/tr/jihad': typeof TrJihadRoute
+  '/tr/science-quran': typeof TrScienceQuranRoute
+  '/tr/women-in-islam': typeof TrWomenInIslamRoute
+  '/ur/atheism-response': typeof UrAtheismResponseRoute
+  '/ur/jihad': typeof UrJihadRoute
+  '/ur/science-quran': typeof UrScienceQuranRoute
+  '/ur/women-in-islam': typeof UrWomenInIslamRoute
   '/zh/atheism-response': typeof ZhAtheismResponseRoute
   '/zh/jihad': typeof ZhJihadRoute
   '/zh/science-quran': typeof ZhScienceQuranRoute
@@ -1755,9 +1929,12 @@ export interface FileRoutesById {
   '/es/': typeof EsIndexRoute
   '/fr/': typeof FrIndexRoute
   '/hi/': typeof HiIndexRoute
+  '/id/': typeof IdIndexRoute
   '/ja/': typeof JaIndexRoute
   '/pt/': typeof PtIndexRoute
   '/ru/': typeof RuIndexRoute
+  '/tr/': typeof TrIndexRoute
+  '/ur/': typeof UrIndexRoute
   '/zh/': typeof ZhIndexRoute
   '/api/public/payment-webhook': typeof ApiPublicPaymentWebhookRoute
   '/gift/manage/$token': typeof GiftManageTokenRoute
@@ -1777,6 +1954,7 @@ export interface FileRouteTypes {
     | '/ask'
     | '/atheism-response'
     | '/auth'
+    | '/az'
     | '/bn'
     | '/buddhism-islam'
     | '/buddy-match'
@@ -1879,6 +2057,10 @@ export interface FileRouteTypes {
     | '/admin/translations'
     | '/api/chat'
     | '/api/send-daily-emails'
+    | '/az/atheism-response'
+    | '/az/jihad'
+    | '/az/science-quran'
+    | '/az/women-in-islam'
     | '/de/atheism-response'
     | '/de/jihad'
     | '/de/science-quran'
@@ -1930,6 +2112,10 @@ export interface FileRouteTypes {
     | '/hi/jihad'
     | '/hi/science-quran'
     | '/hi/women-in-islam'
+    | '/id/atheism-response'
+    | '/id/jihad'
+    | '/id/science-quran'
+    | '/id/women-in-islam'
     | '/ja/atheism-response'
     | '/ja/jihad'
     | '/ja/science-quran'
@@ -1945,6 +2131,14 @@ export interface FileRouteTypes {
     | '/ru/jihad'
     | '/ru/science-quran'
     | '/ru/women-in-islam'
+    | '/tr/atheism-response'
+    | '/tr/jihad'
+    | '/tr/science-quran'
+    | '/tr/women-in-islam'
+    | '/ur/atheism-response'
+    | '/ur/jihad'
+    | '/ur/science-quran'
+    | '/ur/women-in-islam'
     | '/zh/atheism-response'
     | '/zh/jihad'
     | '/zh/science-quran'
@@ -1954,9 +2148,12 @@ export interface FileRouteTypes {
     | '/es/'
     | '/fr/'
     | '/hi/'
+    | '/id/'
     | '/ja/'
     | '/pt/'
     | '/ru/'
+    | '/tr/'
+    | '/ur/'
     | '/zh/'
     | '/api/public/payment-webhook'
     | '/gift/manage/$token'
@@ -1974,6 +2171,7 @@ export interface FileRouteTypes {
     | '/ask'
     | '/atheism-response'
     | '/auth'
+    | '/az'
     | '/bn'
     | '/buddhism-islam'
     | '/buddy-match'
@@ -1996,7 +2194,6 @@ export interface FileRouteTypes {
     | '/hadith-authority'
     | '/hereafter'
     | '/hinduism-islam'
-    | '/id'
     | '/impact'
     | '/islam-10'
     | '/it'
@@ -2044,11 +2241,9 @@ export interface FileRouteTypes {
     | '/terrorism-islam'
     | '/th'
     | '/tl'
-    | '/tr'
     | '/transparency'
     | '/transparency-board'
     | '/trusted-sources'
-    | '/ur'
     | '/vi'
     | '/waqf'
     | '/waqf-plans'
@@ -2067,6 +2262,10 @@ export interface FileRouteTypes {
     | '/admin/translations'
     | '/api/chat'
     | '/api/send-daily-emails'
+    | '/az/atheism-response'
+    | '/az/jihad'
+    | '/az/science-quran'
+    | '/az/women-in-islam'
     | '/de/atheism-response'
     | '/de/jihad'
     | '/de/science-quran'
@@ -2118,6 +2317,10 @@ export interface FileRouteTypes {
     | '/hi/jihad'
     | '/hi/science-quran'
     | '/hi/women-in-islam'
+    | '/id/atheism-response'
+    | '/id/jihad'
+    | '/id/science-quran'
+    | '/id/women-in-islam'
     | '/ja/atheism-response'
     | '/ja/jihad'
     | '/ja/science-quran'
@@ -2133,6 +2336,14 @@ export interface FileRouteTypes {
     | '/ru/jihad'
     | '/ru/science-quran'
     | '/ru/women-in-islam'
+    | '/tr/atheism-response'
+    | '/tr/jihad'
+    | '/tr/science-quran'
+    | '/tr/women-in-islam'
+    | '/ur/atheism-response'
+    | '/ur/jihad'
+    | '/ur/science-quran'
+    | '/ur/women-in-islam'
     | '/zh/atheism-response'
     | '/zh/jihad'
     | '/zh/science-quran'
@@ -2142,9 +2353,12 @@ export interface FileRouteTypes {
     | '/es'
     | '/fr'
     | '/hi'
+    | '/id'
     | '/ja'
     | '/pt'
     | '/ru'
+    | '/tr'
+    | '/ur'
     | '/zh'
     | '/api/public/payment-webhook'
     | '/gift/manage/$token'
@@ -2162,6 +2376,7 @@ export interface FileRouteTypes {
     | '/ask'
     | '/atheism-response'
     | '/auth'
+    | '/az'
     | '/bn'
     | '/buddhism-islam'
     | '/buddy-match'
@@ -2264,6 +2479,10 @@ export interface FileRouteTypes {
     | '/admin/translations'
     | '/api/chat'
     | '/api/send-daily-emails'
+    | '/az/atheism-response'
+    | '/az/jihad'
+    | '/az/science-quran'
+    | '/az/women-in-islam'
     | '/de/atheism-response'
     | '/de/jihad'
     | '/de/science-quran'
@@ -2315,6 +2534,10 @@ export interface FileRouteTypes {
     | '/hi/jihad'
     | '/hi/science-quran'
     | '/hi/women-in-islam'
+    | '/id/atheism-response'
+    | '/id/jihad'
+    | '/id/science-quran'
+    | '/id/women-in-islam'
     | '/ja/atheism-response'
     | '/ja/jihad'
     | '/ja/science-quran'
@@ -2330,6 +2553,14 @@ export interface FileRouteTypes {
     | '/ru/jihad'
     | '/ru/science-quran'
     | '/ru/women-in-islam'
+    | '/tr/atheism-response'
+    | '/tr/jihad'
+    | '/tr/science-quran'
+    | '/tr/women-in-islam'
+    | '/ur/atheism-response'
+    | '/ur/jihad'
+    | '/ur/science-quran'
+    | '/ur/women-in-islam'
     | '/zh/atheism-response'
     | '/zh/jihad'
     | '/zh/science-quran'
@@ -2339,9 +2570,12 @@ export interface FileRouteTypes {
     | '/es/'
     | '/fr/'
     | '/hi/'
+    | '/id/'
     | '/ja/'
     | '/pt/'
     | '/ru/'
+    | '/tr/'
+    | '/ur/'
     | '/zh/'
     | '/api/public/payment-webhook'
     | '/gift/manage/$token'
@@ -2360,6 +2594,7 @@ export interface RootRouteChildren {
   AskRoute: typeof AskRoute
   AtheismResponseRoute: typeof AtheismResponseRoute
   AuthRoute: typeof AuthRoute
+  AzRoute: typeof AzRouteWithChildren
   BnRoute: typeof BnRoute
   BuddhismIslamRoute: typeof BuddhismIslamRoute
   BuddyMatchRoute: typeof BuddyMatchRoute
@@ -2387,7 +2622,7 @@ export interface RootRouteChildren {
   HereafterRoute: typeof HereafterRoute
   HiRoute: typeof HiRouteWithChildren
   HinduismIslamRoute: typeof HinduismIslamRoute
-  IdRoute: typeof IdRoute
+  IdRoute: typeof IdRouteWithChildren
   ImpactRoute: typeof ImpactRoute
   Islam10Route: typeof Islam10Route
   ItRoute: typeof ItRoute
@@ -2438,11 +2673,11 @@ export interface RootRouteChildren {
   TerrorismIslamRoute: typeof TerrorismIslamRoute
   ThRoute: typeof ThRoute
   TlRoute: typeof TlRoute
-  TrRoute: typeof TrRoute
+  TrRoute: typeof TrRouteWithChildren
   TransparencyRoute: typeof TransparencyRoute
   TransparencyBoardRoute: typeof TransparencyBoardRoute
   TrustedSourcesRoute: typeof TrustedSourcesRoute
-  UrRoute: typeof UrRoute
+  UrRoute: typeof UrRouteWithChildren
   ViRoute: typeof ViRoute
   WaqfRoute: typeof WaqfRoute
   WaqfPlansRoute: typeof WaqfPlansRoute
@@ -3117,6 +3352,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BnRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/az': {
+      id: '/az'
+      path: '/az'
+      fullPath: '/az'
+      preLoaderRoute: typeof AzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -3194,6 +3436,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ZhIndexRouteImport
       parentRoute: typeof ZhRoute
     }
+    '/ur/': {
+      id: '/ur/'
+      path: '/'
+      fullPath: '/ur/'
+      preLoaderRoute: typeof UrIndexRouteImport
+      parentRoute: typeof UrRoute
+    }
+    '/tr/': {
+      id: '/tr/'
+      path: '/'
+      fullPath: '/tr/'
+      preLoaderRoute: typeof TrIndexRouteImport
+      parentRoute: typeof TrRoute
+    }
     '/ru/': {
       id: '/ru/'
       path: '/'
@@ -3214,6 +3470,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/ja/'
       preLoaderRoute: typeof JaIndexRouteImport
       parentRoute: typeof JaRoute
+    }
+    '/id/': {
+      id: '/id/'
+      path: '/'
+      fullPath: '/id/'
+      preLoaderRoute: typeof IdIndexRouteImport
+      parentRoute: typeof IdRoute
     }
     '/hi/': {
       id: '/hi/'
@@ -3277,6 +3540,62 @@ declare module '@tanstack/react-router' {
       fullPath: '/zh/atheism-response'
       preLoaderRoute: typeof ZhAtheismResponseRouteImport
       parentRoute: typeof ZhRoute
+    }
+    '/ur/women-in-islam': {
+      id: '/ur/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/ur/women-in-islam'
+      preLoaderRoute: typeof UrWomenInIslamRouteImport
+      parentRoute: typeof UrRoute
+    }
+    '/ur/science-quran': {
+      id: '/ur/science-quran'
+      path: '/science-quran'
+      fullPath: '/ur/science-quran'
+      preLoaderRoute: typeof UrScienceQuranRouteImport
+      parentRoute: typeof UrRoute
+    }
+    '/ur/jihad': {
+      id: '/ur/jihad'
+      path: '/jihad'
+      fullPath: '/ur/jihad'
+      preLoaderRoute: typeof UrJihadRouteImport
+      parentRoute: typeof UrRoute
+    }
+    '/ur/atheism-response': {
+      id: '/ur/atheism-response'
+      path: '/atheism-response'
+      fullPath: '/ur/atheism-response'
+      preLoaderRoute: typeof UrAtheismResponseRouteImport
+      parentRoute: typeof UrRoute
+    }
+    '/tr/women-in-islam': {
+      id: '/tr/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/tr/women-in-islam'
+      preLoaderRoute: typeof TrWomenInIslamRouteImport
+      parentRoute: typeof TrRoute
+    }
+    '/tr/science-quran': {
+      id: '/tr/science-quran'
+      path: '/science-quran'
+      fullPath: '/tr/science-quran'
+      preLoaderRoute: typeof TrScienceQuranRouteImport
+      parentRoute: typeof TrRoute
+    }
+    '/tr/jihad': {
+      id: '/tr/jihad'
+      path: '/jihad'
+      fullPath: '/tr/jihad'
+      preLoaderRoute: typeof TrJihadRouteImport
+      parentRoute: typeof TrRoute
+    }
+    '/tr/atheism-response': {
+      id: '/tr/atheism-response'
+      path: '/atheism-response'
+      fullPath: '/tr/atheism-response'
+      preLoaderRoute: typeof TrAtheismResponseRouteImport
+      parentRoute: typeof TrRoute
     }
     '/ru/women-in-islam': {
       id: '/ru/women-in-islam'
@@ -3382,6 +3701,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/ja/atheism-response'
       preLoaderRoute: typeof JaAtheismResponseRouteImport
       parentRoute: typeof JaRoute
+    }
+    '/id/women-in-islam': {
+      id: '/id/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/id/women-in-islam'
+      preLoaderRoute: typeof IdWomenInIslamRouteImport
+      parentRoute: typeof IdRoute
+    }
+    '/id/science-quran': {
+      id: '/id/science-quran'
+      path: '/science-quran'
+      fullPath: '/id/science-quran'
+      preLoaderRoute: typeof IdScienceQuranRouteImport
+      parentRoute: typeof IdRoute
+    }
+    '/id/jihad': {
+      id: '/id/jihad'
+      path: '/jihad'
+      fullPath: '/id/jihad'
+      preLoaderRoute: typeof IdJihadRouteImport
+      parentRoute: typeof IdRoute
+    }
+    '/id/atheism-response': {
+      id: '/id/atheism-response'
+      path: '/atheism-response'
+      fullPath: '/id/atheism-response'
+      preLoaderRoute: typeof IdAtheismResponseRouteImport
+      parentRoute: typeof IdRoute
     }
     '/hi/women-in-islam': {
       id: '/hi/women-in-islam'
@@ -3740,6 +4087,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DeAtheismResponseRouteImport
       parentRoute: typeof DeRoute
     }
+    '/az/women-in-islam': {
+      id: '/az/women-in-islam'
+      path: '/women-in-islam'
+      fullPath: '/az/women-in-islam'
+      preLoaderRoute: typeof AzWomenInIslamRouteImport
+      parentRoute: typeof AzRoute
+    }
+    '/az/science-quran': {
+      id: '/az/science-quran'
+      path: '/science-quran'
+      fullPath: '/az/science-quran'
+      preLoaderRoute: typeof AzScienceQuranRouteImport
+      parentRoute: typeof AzRoute
+    }
+    '/az/jihad': {
+      id: '/az/jihad'
+      path: '/jihad'
+      fullPath: '/az/jihad'
+      preLoaderRoute: typeof AzJihadRouteImport
+      parentRoute: typeof AzRoute
+    }
+    '/az/atheism-response': {
+      id: '/az/atheism-response'
+      path: '/atheism-response'
+      fullPath: '/az/atheism-response'
+      preLoaderRoute: typeof AzAtheismResponseRouteImport
+      parentRoute: typeof AzRoute
+    }
     '/api/send-daily-emails': {
       id: '/api/send-daily-emails'
       path: '/api/send-daily-emails'
@@ -3840,6 +4215,22 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface AzRouteChildren {
+  AzAtheismResponseRoute: typeof AzAtheismResponseRoute
+  AzJihadRoute: typeof AzJihadRoute
+  AzScienceQuranRoute: typeof AzScienceQuranRoute
+  AzWomenInIslamRoute: typeof AzWomenInIslamRoute
+}
+
+const AzRouteChildren: AzRouteChildren = {
+  AzAtheismResponseRoute: AzAtheismResponseRoute,
+  AzJihadRoute: AzJihadRoute,
+  AzScienceQuranRoute: AzScienceQuranRoute,
+  AzWomenInIslamRoute: AzWomenInIslamRoute,
+}
+
+const AzRouteWithChildren = AzRoute._addFileChildren(AzRouteChildren)
 
 interface DeRouteChildren {
   DeAtheismResponseRoute: typeof DeAtheismResponseRoute
@@ -4001,6 +4392,24 @@ const HiRouteChildren: HiRouteChildren = {
 
 const HiRouteWithChildren = HiRoute._addFileChildren(HiRouteChildren)
 
+interface IdRouteChildren {
+  IdAtheismResponseRoute: typeof IdAtheismResponseRoute
+  IdJihadRoute: typeof IdJihadRoute
+  IdScienceQuranRoute: typeof IdScienceQuranRoute
+  IdWomenInIslamRoute: typeof IdWomenInIslamRoute
+  IdIndexRoute: typeof IdIndexRoute
+}
+
+const IdRouteChildren: IdRouteChildren = {
+  IdAtheismResponseRoute: IdAtheismResponseRoute,
+  IdJihadRoute: IdJihadRoute,
+  IdScienceQuranRoute: IdScienceQuranRoute,
+  IdWomenInIslamRoute: IdWomenInIslamRoute,
+  IdIndexRoute: IdIndexRoute,
+}
+
+const IdRouteWithChildren = IdRoute._addFileChildren(IdRouteChildren)
+
 interface JaRouteChildren {
   JaAtheismResponseRoute: typeof JaAtheismResponseRoute
   JaJihadRoute: typeof JaJihadRoute
@@ -4066,6 +4475,42 @@ const RuRouteChildren: RuRouteChildren = {
 
 const RuRouteWithChildren = RuRoute._addFileChildren(RuRouteChildren)
 
+interface TrRouteChildren {
+  TrAtheismResponseRoute: typeof TrAtheismResponseRoute
+  TrJihadRoute: typeof TrJihadRoute
+  TrScienceQuranRoute: typeof TrScienceQuranRoute
+  TrWomenInIslamRoute: typeof TrWomenInIslamRoute
+  TrIndexRoute: typeof TrIndexRoute
+}
+
+const TrRouteChildren: TrRouteChildren = {
+  TrAtheismResponseRoute: TrAtheismResponseRoute,
+  TrJihadRoute: TrJihadRoute,
+  TrScienceQuranRoute: TrScienceQuranRoute,
+  TrWomenInIslamRoute: TrWomenInIslamRoute,
+  TrIndexRoute: TrIndexRoute,
+}
+
+const TrRouteWithChildren = TrRoute._addFileChildren(TrRouteChildren)
+
+interface UrRouteChildren {
+  UrAtheismResponseRoute: typeof UrAtheismResponseRoute
+  UrJihadRoute: typeof UrJihadRoute
+  UrScienceQuranRoute: typeof UrScienceQuranRoute
+  UrWomenInIslamRoute: typeof UrWomenInIslamRoute
+  UrIndexRoute: typeof UrIndexRoute
+}
+
+const UrRouteChildren: UrRouteChildren = {
+  UrAtheismResponseRoute: UrAtheismResponseRoute,
+  UrJihadRoute: UrJihadRoute,
+  UrScienceQuranRoute: UrScienceQuranRoute,
+  UrWomenInIslamRoute: UrWomenInIslamRoute,
+  UrIndexRoute: UrIndexRoute,
+}
+
+const UrRouteWithChildren = UrRoute._addFileChildren(UrRouteChildren)
+
 interface ZhRouteChildren {
   ZhAtheismResponseRoute: typeof ZhAtheismResponseRoute
   ZhJihadRoute: typeof ZhJihadRoute
@@ -4095,6 +4540,7 @@ const rootRouteChildren: RootRouteChildren = {
   AskRoute: AskRoute,
   AtheismResponseRoute: AtheismResponseRoute,
   AuthRoute: AuthRoute,
+  AzRoute: AzRouteWithChildren,
   BnRoute: BnRoute,
   BuddhismIslamRoute: BuddhismIslamRoute,
   BuddyMatchRoute: BuddyMatchRoute,
@@ -4122,7 +4568,7 @@ const rootRouteChildren: RootRouteChildren = {
   HereafterRoute: HereafterRoute,
   HiRoute: HiRouteWithChildren,
   HinduismIslamRoute: HinduismIslamRoute,
-  IdRoute: IdRoute,
+  IdRoute: IdRouteWithChildren,
   ImpactRoute: ImpactRoute,
   Islam10Route: Islam10Route,
   ItRoute: ItRoute,
@@ -4173,11 +4619,11 @@ const rootRouteChildren: RootRouteChildren = {
   TerrorismIslamRoute: TerrorismIslamRoute,
   ThRoute: ThRoute,
   TlRoute: TlRoute,
-  TrRoute: TrRoute,
+  TrRoute: TrRouteWithChildren,
   TransparencyRoute: TransparencyRoute,
   TransparencyBoardRoute: TransparencyBoardRoute,
   TrustedSourcesRoute: TrustedSourcesRoute,
-  UrRoute: UrRoute,
+  UrRoute: UrRouteWithChildren,
   ViRoute: ViRoute,
   WaqfRoute: WaqfRoute,
   WaqfPlansRoute: WaqfPlansRoute,
