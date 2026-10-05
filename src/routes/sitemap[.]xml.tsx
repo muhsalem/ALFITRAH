@@ -170,12 +170,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           entries.push({ loc: `${origin}${p}`, priority: "0.7" });
         }
 
-        // Deep topics — ar + en + 8 languages
+        // Deep topics — ar + en + 12 languages
         for (const topic of DEEP_TOPICS) {
           const alts = [
             { lang: "ar", href: `${origin}/${topic}` },
             { lang: "en", href: `${origin}/en/${topic}` },
-            ...(["es", "fr", "de", "pt", "ru", "hi", "zh", "ja"] as const).map((l) => ({
+            ...(["es", "fr", "de", "pt", "ru", "hi", "zh", "ja", "az", "tr", "id", "ur"] as const).map((l) => ({
               lang: l,
               href: `${origin}/${l}/${topic}`,
             })),
@@ -183,7 +183,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           ];
           entries.push({ loc: `${origin}/${topic}`, priority: "0.8", alternates: alts });
           entries.push({ loc: `${origin}/en/${topic}`, priority: "0.8", alternates: alts });
-          for (const l of ["es", "fr", "de", "pt", "ru", "hi", "zh", "ja"] as const) {
+          for (const l of ["es", "fr", "de", "pt", "ru", "hi", "zh", "ja", "az", "tr", "id", "ur"] as const) {
             entries.push({
               loc: `${origin}/${l}/${topic}`,
               priority: "0.7",

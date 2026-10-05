@@ -135,7 +135,7 @@ export function MythPage({
         </section>
 
         <section className="max-w-3xl mx-auto mt-12">
-          <TrustBar path={pathname} lang={lang} />
+          <TrustBar path={pathname} lang={lang} translationPending={["az", "tr", "id", "ur"].includes(lang)} />
         </section>
       </main>
       <SiteFooter lang={lang === "ar" ? "ar" : "en"} />

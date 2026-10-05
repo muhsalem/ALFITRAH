@@ -66,7 +66,7 @@ function useCmsReferences(path: string): ScholarlyReference[] {
  * when it was last reviewed, how many primary sources it cites, and how
  * certain the ruling is. Rendered at the bottom of every content page.
  */
-export function TrustBar({ path, lang = "ar" }: { path: string; lang?: string }) {
+export function TrustBar({ path, lang = "ar", translationPending = false }: { path: string; lang?: string; translationPending?: boolean }) {
   const isAr = lang === "ar" || lang === "ur";
   const labels = TRUST_UI[lang] ?? TRUST_UI.en;
   const actions = TRUST_ACTION_UI[lang] ?? TRUST_ACTION_UI.en;
@@ -94,7 +94,7 @@ export function TrustBar({ path, lang = "ar" }: { path: string; lang?: string })
 
   const c = CERTAINTY_LABEL[t.certainty];
   const author = isAr ? t.author : t.authorEn;
-  const reviewer = isAr ? t.reviewer : t.reviewerEn;
+  const reviewer = translationPending ? null : isAr ? t.reviewer : t.reviewerEn;
   const note = isAr ? t.note : t.noteEn;
 
   return (
@@ -114,7 +114,7 @@ export function TrustBar({ path, lang = "ar" }: { path: string; lang?: string })
              <span>{actions.reviewed} {reviewer}</span>
           </li>
         )}
-        {t.lastReview && (
+        {t.lastReview && !translationPending && (
           <li className="inline-flex items-center gap-1.5">
             <CalendarDays className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
              <span>{labels.date} <span dir="ltr">{t.lastReview}</span></span>
@@ -135,6 +135,7 @@ export function TrustBar({ path, lang = "ar" }: { path: string; lang?: string })
         <span className="text-muted-foreground">{isAr ? c.hint : c.hintEn}</span>
       </p>
 
+      {translationPending && <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{lang === "az" ? "El-moraga3a el-share3eyya lel-targama lesa ma et3emletsh; el-masader wel-tawthee2 lel-nass el-asli." : lang === "tr" ? "Bu çevirinin ayrıca ilmî incelemesi yapılmadı; kaynaklar ve kayıt asıl metne aittir." : lang === "id" ? "Terjemahan ini belum ditinjau secara keilmuan; sumber dan catatan peninjauan berlaku untuk teks asli." : "اس ترجمے کا الگ علمی جائزہ ابھی نہیں ہوا؛ مآخذ اور توثیق اصل متن سے متعلق ہیں۔"}</p>}
       {note && <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{note}</p>}
 
       {refs.length > 0 && (
