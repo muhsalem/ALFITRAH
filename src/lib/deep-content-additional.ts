@@ -1,4 +1,5 @@
 import type { DeepTopic, TopicContent } from "./deep-content";
+import type { MythBlock } from "@/components/site/MythPage";
 
 const quran = (surahAr: string, surahEn: string, surahNumber: number, ayah: string) => ({ type: "quran" as const, surahAr, surahEn, surahNumber, ayah });
 const hadith = { type: "hadith" as const, collectionAr: "الترمذي", collectionEn: "Jami' at-Tirmidhi", number: "3895", gradeAr: "صحيح", gradeEn: "Sahih", url: "https://sunnah.com/tirmidhi:3895" };
@@ -11,7 +12,7 @@ const sources = {
 
 type Triple = [string, string, string];
 type TopicDraft = { eyebrow: string; title: string; intro: string; description: string; answers: [Triple, Triple, Triple] };
-function page(draft: TopicDraft, citations: typeof sources.women): TopicContent {
+function page(draft: TopicDraft, citations: MythBlock["citations"][]): TopicContent {
   return {
     eyebrow: draft.eyebrow, title: draft.title, intro: draft.intro,
     meta: { title: `${draft.title} | Al-Bayyinah`, description: draft.description },

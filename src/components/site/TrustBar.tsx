@@ -27,6 +27,10 @@ const TRUST_ACTION_UI: Record<string, {
   hi: { written: "लेखक:", reviewed: "समीक्षक:", cited: "उद्धृत संदर्भ", report: "त्रुटि की सूचना दें", reviewers: "सामग्री की समीक्षा कौन करता है?", corrections: "सुधार नीति" },
   zh: { written: "撰写：", reviewed: "审阅：", cited: "引用文献", report: "报告页面错误", reviewers: "谁负责内容审阅？", corrections: "更正政策" },
   ja: { written: "執筆：", reviewed: "監修：", cited: "引用文献", report: "誤りを報告する", reviewers: "誰が内容を監修しますか？", corrections: "訂正方針" },
+  az: { written: "Katab:", reviewed: "Moraga3a:", cited: "El-marage3", report: "Ballagh 3an ghalat", reviewers: "Meen byerage3 el-mo7tawa?", corrections: "Seyaset el-tas7ee7" },
+  tr: { written: "Yazan:", reviewed: "İnceleyen:", cited: "Kaynaklar", report: "Hata bildir", reviewers: "İçeriği kim inceliyor?", corrections: "Düzeltme politikası" },
+  id: { written: "Penulis:", reviewed: "Peninjau:", cited: "Rujukan", report: "Laporkan kesalahan", reviewers: "Siapa yang meninjau?", corrections: "Kebijakan koreksi" },
+  ur: { written: "تحریر:", reviewed: "نظرثانی:", cited: "حوالہ جات", report: "غلطی کی اطلاع دیں", reviewers: "مواد کا جائزہ کون لیتا ہے؟", corrections: "اصلاح کی پالیسی" },
 };
 
 /** المراجع التي أضافها المسؤولون من /admin/references وتخصّ هذه الصفحة. */
@@ -63,10 +67,10 @@ function useCmsReferences(path: string): ScholarlyReference[] {
  * certain the ruling is. Rendered at the bottom of every content page.
  */
 export function TrustBar({ path, lang = "ar" }: { path: string; lang?: string }) {
-  const isAr = lang === "ar";
+  const isAr = lang === "ar" || lang === "ur";
   const labels = TRUST_UI[lang] ?? TRUST_UI.en;
   const actions = TRUST_ACTION_UI[lang] ?? TRUST_ACTION_UI.en;
-  const canonicalPath = path.replace(/^\/(?:en|es|fr|de|pt|ru|hi|zh|ja)(?=\/)/, "");
+  const canonicalPath = path.replace(/^\/(?:en|es|fr|de|pt|ru|hi|zh|ja|az|tr|id|ur)(?=\/)/, "");
   const t = getTrust(canonicalPath);
   const refs = [...referencesForPath(canonicalPath), ...useCmsReferences(canonicalPath)];
   const font = isAr ? "font-arabic" : "font-display";

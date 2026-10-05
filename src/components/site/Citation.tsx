@@ -1,6 +1,6 @@
 import { BookOpen, ShieldCheck, ExternalLink } from "lucide-react";
 
-type Lang = "ar" | "en" | "es" | "fr" | "de" | "pt" | "ru" | "hi" | "zh" | "ja";
+type Lang = "ar" | "en" | "es" | "fr" | "de" | "pt" | "ru" | "hi" | "zh" | "ja" | "az" | "tr" | "id" | "ur";
 
 type QuranCite = {
   type: "quran";
