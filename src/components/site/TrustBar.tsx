@@ -27,6 +27,10 @@ const TRUST_ACTION_UI: Record<string, {
   hi: { written: "लेखक:", reviewed: "समीक्षक:", cited: "उद्धृत संदर्भ", report: "त्रुटि की सूचना दें", reviewers: "सामग्री की समीक्षा कौन करता है?", corrections: "सुधार नीति" },
   zh: { written: "撰写：", reviewed: "审阅：", cited: "引用文献", report: "报告页面错误", reviewers: "谁负责内容审阅？", corrections: "更正政策" },
   ja: { written: "執筆：", reviewed: "監修：", cited: "引用文献", report: "誤りを報告する", reviewers: "誰が内容を監修しますか？", corrections: "訂正方針" },
+  az: { written: "Katab:", reviewed: "Moraga3a:", cited: "El-marage3", report: "Ballagh 3an ghalat", reviewers: "Meen byerage3 el-mo7tawa?", corrections: "Seyaset el-tas7ee7" },
+  tr: { written: "Yazan:", reviewed: "İnceleyen:", cited: "Kaynaklar", report: "Hata bildir", reviewers: "İçeriği kim inceliyor?", corrections: "Düzeltme politikası" },
+  id: { written: "Penulis:", reviewed: "Peninjau:", cited: "Rujukan", report: "Laporkan kesalahan", reviewers: "Siapa yang meninjau?", corrections: "Kebijakan koreksi" },
+  ur: { written: "تحریر:", reviewed: "نظرثانی:", cited: "حوالہ جات", report: "غلطی کی اطلاع دیں", reviewers: "مواد کا جائزہ کون لیتا ہے؟", corrections: "اصلاح کی پالیسی" },
 };
 
 /** المراجع التي أضافها المسؤولون من /admin/references وتخصّ هذه الصفحة. */
@@ -62,11 +66,11 @@ function useCmsReferences(path: string): ScholarlyReference[] {
  * when it was last reviewed, how many primary sources it cites, and how
  * certain the ruling is. Rendered at the bottom of every content page.
  */
-export function TrustBar({ path, lang = "ar" }: { path: string; lang?: string }) {
-  const isAr = lang === "ar";
+export function TrustBar({ path, lang = "ar", translationPending = false }: { path: string; lang?: string; translationPending?: boolean }) {
+  const isAr = lang === "ar" || lang === "ur";
   const labels = TRUST_UI[lang] ?? TRUST_UI.en;
   const actions = TRUST_ACTION_UI[lang] ?? TRUST_ACTION_UI.en;
-  const canonicalPath = path.replace(/^\/(?:en|es|fr|de|pt|ru|hi|zh|ja)(?=\/)/, "");
+  const canonicalPath = path.replace(/^\/(?:en|es|fr|de|pt|ru|hi|zh|ja|az|tr|id|ur)(?=\/)/, "");
   const t = getTrust(canonicalPath);
   const refs = [...referencesForPath(canonicalPath), ...useCmsReferences(canonicalPath)];
   const font = isAr ? "font-arabic" : "font-display";
@@ -90,7 +94,7 @@ export function TrustBar({ path, lang = "ar" }: { path: string; lang?: string })
 
   const c = CERTAINTY_LABEL[t.certainty];
   const author = isAr ? t.author : t.authorEn;
-  const reviewer = isAr ? t.reviewer : t.reviewerEn;
+  const reviewer = translationPending ? null : isAr ? t.reviewer : t.reviewerEn;
   const note = isAr ? t.note : t.noteEn;
 
   return (
@@ -110,13 +114,13 @@ export function TrustBar({ path, lang = "ar" }: { path: string; lang?: string })
              <span>{actions.reviewed} {reviewer}</span>
           </li>
         )}
-        {t.lastReview && (
+        {t.lastReview && !translationPending && (
           <li className="inline-flex items-center gap-1.5">
             <CalendarDays className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
              <span>{labels.date} <span dir="ltr">{t.lastReview}</span></span>
           </li>
         )}
-        {t.sources > 0 && (
+        {t.sources > 0 && !translationPending && (
           <li className="inline-flex items-center gap-1.5">
             <BookOpen className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
              <span>{labels.sources} {t.sources}</span>
@@ -131,6 +135,7 @@ export function TrustBar({ path, lang = "ar" }: { path: string; lang?: string })
         <span className="text-muted-foreground">{isAr ? c.hint : c.hintEn}</span>
       </p>
 
+      {translationPending && <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{lang === "az" ? "El-moraga3a el-share3eyya lel-targama lesa ma et3emletsh; el-masader wel-tawthee2 lel-nass el-asli." : lang === "tr" ? "Bu çevirinin ayrıca ilmî incelemesi yapılmadı; kaynaklar ve kayıt asıl metne aittir." : lang === "id" ? "Terjemahan ini belum ditinjau secara keilmuan; sumber dan catatan peninjauan berlaku untuk teks asli." : "اس ترجمے کا الگ علمی جائزہ ابھی نہیں ہوا؛ مآخذ اور توثیق اصل متن سے متعلق ہیں۔"}</p>}
       {note && <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{note}</p>}
 
       {refs.length > 0 && (

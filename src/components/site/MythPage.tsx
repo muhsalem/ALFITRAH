@@ -6,6 +6,7 @@ import { TrustBar } from "./TrustBar";
 import { CitationRow, type CitationProps } from "@/components/site/Citation";
 import { AlertTriangle, Check, Link as LinkIcon } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { DEEP_HREFLANGS } from "@/lib/hreflang";
 
 export type MythBlock = {
   myth: string;
@@ -14,7 +15,7 @@ export type MythBlock = {
   citations?: CitationProps[];
 };
 
-type Lang = "ar" | "en" | "es" | "fr" | "de" | "pt" | "ru" | "hi" | "zh" | "ja";
+type Lang = "ar" | "en" | "es" | "fr" | "de" | "pt" | "ru" | "hi" | "zh" | "ja" | "az" | "tr" | "id" | "ur";
 
 const LABELS: Record<Lang, { myth: string; reality: string; cta: string }> = {
   ar: { myth: "الشُّبهة", reality: "الحقيقة", cta: "عندك سؤال لم يُجَب؟ تواصل معنا" },
@@ -27,6 +28,10 @@ const LABELS: Record<Lang, { myth: string; reality: string; cta: string }> = {
   hi: { myth: "दावा", reality: "सच्चाई", cta: "कोई अनुत्तरित प्रश्न है? हमसे संपर्क करें" },
   zh: { myth: "常见说法", reality: "事实真相", cta: "还有未解答的问题？联系我们" },
   ja: { myth: "主張", reality: "真実", cta: "未解決の質問がありますか？お問い合わせください" },
+  az: { myth: "El-shobha", reality: "El-7a2ee2a", cta: "3andak so2al lesa mal2etloosh egaba? Ekteblena" },
+  tr: { myth: "İDDİA", reality: "GERÇEK", cta: "Yanıtlanmamış bir sorunuz mu var? Bize ulaşın" },
+  id: { myth: "ANGGAPAN", reality: "KENYATAAN", cta: "Masih ada pertanyaan? Hubungi kami" },
+  ur: { myth: "دعویٰ", reality: "حقیقت", cta: "کوئی سوال باقی ہے؟ ہم سے رابطہ کریں" },
 };
 
 export function MythPage({
@@ -44,10 +49,13 @@ export function MythPage({
   closing?: ReactNode;
   lang?: Lang;
 }) {
-  const isAr = lang === "ar";
+  const isAr = lang === "ar" || lang === "ur";
   const t = LABELS[lang];
   const font = isAr ? "font-arabic" : "font-display";
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const topic = pathname.split("/").filter(Boolean).at(-1);
+  const deepTopics = ["women-in-islam", "jihad", "science-quran", "atheism-response"];
+  const languageNames: Record<string, string> = { ar: "العربية", en: "English", es: "Español", fr: "Français", de: "Deutsch", pt: "Português", ru: "Русский", hi: "हिन्दी", zh: "中文", ja: "日本語", az: "3araby", tr: "Türkçe", id: "Bahasa Indonesia", ur: "اردو" };
 
   return (
     <div dir={isAr ? "rtl" : "ltr"} className="min-h-screen bg-background">
@@ -63,6 +71,9 @@ export function MythPage({
           <p className={`${font} text-lg text-foreground/75 leading-loose`}>
             {intro}
           </p>
+          {topic && deepTopics.includes(topic) && <nav aria-label="Languages" className="mt-6 flex flex-wrap justify-center gap-x-3 gap-y-2 text-xs text-gold">
+            {DEEP_HREFLANGS.map((code) => <a key={code} href={code === "ar" ? `/${topic}` : `/${code}/${topic}`} lang={code === "az" ? "ar-Latn" : code} aria-current={lang === code ? "page" : undefined} className="hover:underline aria-[current=page]:font-bold aria-[current=page]:underline">{languageNames[code]}</a>)}
+          </nav>}
           <div className="mx-auto mt-8 h-px w-24 bg-gold-gradient" />
         </section>
 
@@ -131,7 +142,7 @@ export function MythPage({
         </section>
 
         <section className="max-w-3xl mx-auto mt-12">
-          <TrustBar path={pathname} lang={lang} />
+          <TrustBar path={pathname} lang={lang} translationPending={["az", "tr", "id", "ur"].includes(lang)} />
         </section>
       </main>
       <SiteFooter lang={lang === "ar" ? "ar" : "en"} />

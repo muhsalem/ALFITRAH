@@ -44,5 +44,5 @@ export function topicAlternates(slug: string, langs: readonly string[]) {
 
 /** Languages the deep topic pages are translated into. */
 export const DEEP_HREFLANGS = [
-  "ar", "en", "es", "fr", "de", "pt", "ru", "hi", "zh", "ja",
+  "ar", "en", "es", "fr", "de", "pt", "ru", "hi", "zh", "ja", "az", "tr", "id", "ur",
 ] as const;
