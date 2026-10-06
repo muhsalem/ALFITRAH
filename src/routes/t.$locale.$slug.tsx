@@ -24,8 +24,9 @@ export const Route = createFileRoute("/t/$locale/$slug")({
   },
   head: ({ params }) => {
     const page = TRANSLATABLE_PAGES.find((p) => p.slug === params.slug);
-    const title = `${page?.titleEn ?? "Page"} — Al-Furqan (${params.locale})`;
-    const description = `Human translation of “${page?.titleEn ?? ""}” into ${params.locale}, reviewed and published by the Al-Furqan editorial team.`;
+    const bundled = getCorePageTranslation(params.slug, params.locale);
+    const title = `${bundled?.title ?? page?.titleEn ?? "Page"} — Al-Bayyinah (${params.locale})`;
+    const description = bundled?.summary ?? `Explore ${page?.titleEn ?? "Islam"} in ${params.locale} on Al-Bayyinah, with sources and translation provenance.`;
     return {
       meta: [
         { title },
@@ -76,7 +77,9 @@ function TranslatedPage() {
   const summary = entry?.summary ?? fallback?.summary ?? null;
   const text = decoded?.text ?? fallback?.body ?? "";
   const paragraphs = text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
-  const labels = TRUST_UI[locale] ?? TRUST_UI.en!;
+  const labels = TRUST_UI[locale] ?? TRUST_UI.en;
+  if (!labels) return null;
+  const reviewNote = !entry ? fallback?.reviewNote : null;
   const refs = referencesForPath(page.path);
 
   return (
@@ -154,6 +157,7 @@ function TranslatedPage() {
                 <span className="text-muted-foreground">{locale === "ar" ? CERTAINTY_LABEL[trust.certainty].hint : CERTAINTY_LABEL[trust.certainty].hintEn}</span>
               )}
             </p>
+            {reviewNote && <p className="mt-3 text-muted-foreground leading-relaxed">{reviewNote}</p>}
             {refs.length > 0 && (
               <div className="mt-4 pt-3 border-t border-gold/20">
                 <p className="font-bold mb-2">{labels.refs}</p>
@@ -162,7 +166,7 @@ function TranslatedPage() {
                     const referenceText = referenceTextForLocale(r, locale);
                     return (
                       <li key={r.id}>
-                        <span className="text-gold">{labels.kind[r.kind]}</span> — {referenceText.title} · {referenceText.author}
+                        <span className="text-gold">{labels.kind[r.kind]}</span> — {r.url ? <a href={r.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-gold">{referenceText.title}</a> : referenceText.title} · {referenceText.author}
                       </li>
                     );
                   })}

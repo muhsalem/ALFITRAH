@@ -37,9 +37,20 @@ const REFERENCE_TRANSLATIONS: Record<string, Partial<Record<string, LocalisedRef
   "sealed-nectar": {
     fr: { title: "Le Nectar cacheté", author: "Safi-ur-Rahman al-Mubarakpuri" }, az: { title: "El-Ra7ee2 el-Makhtoum", author: "Safi el-Ra7man el-Mubarakfouri" }, es: { title: "El néctar sellado", author: "Safi-ur-Rahman al-Mubarakpuri" }, pt: { title: "O Néctar Selado", author: "Safi-ur-Rahman al-Mubarakpuri" }, de: { title: "Der versiegelte Nektar", author: "Safi-ur-Rahman al-Mubarakpuri" }, ru: { title: "Запечатанный нектар", author: "Сафи ар-Рахман аль-Мубаракфури" }, tr: { title: "Mühürlü Nektar", author: "Safiyyurrahman el-Mübarekfurî" }, id: { title: "Sirah Nabawiyah: Ar-Rahiq al-Makhtum", author: "Shafiyurrahman al-Mubarakfuri" }, hi: { title: "अर-रहीक़ अल-मख़तूम", author: "सफ़ीउर्रहमान अल-मुबारकपुरी" }, ur: { title: "الرحیق المختوم", author: "صفی الرحمن مبارکپوری" }, zh: { title: "《封印的甘露》", author: "萨菲·拉赫曼·穆巴拉克普里" },
   },
+  "islamweb-fatwa": {
+    az: { title: "Markaz el-fatwa — IslamWeb", author: "Hay2et 3olama IslamWeb" },
+    tr: { title: "Fetva Merkezi — IslamWeb", author: "IslamWeb ilim heyeti" },
+    id: { title: "Pusat Fatwa — IslamWeb", author: "Dewan ulama IslamWeb" },
+    ur: { title: "مرکزِ فتویٰ — اسلام ویب", author: "اسلام ویب کی علمی مجلس" },
+  },
 };
 
 export function referenceTextForLocale(reference: ScholarlyReference, locale: string): LocalisedReferenceText {
+  const verse = QURAN_GUIDANCE.find((item) => item.id === reference.id);
+  if (verse) {
+    const text = verse.text[locale as keyof typeof verse.text];
+    if (text) return text;
+  }
   const translated = REFERENCE_TRANSLATIONS[reference.id]?.[locale];
   if (translated) return translated;
   if (locale === "ar") return { title: reference.title.ar, author: reference.author.ar };
@@ -54,8 +65,36 @@ export const REFERENCE_KIND_LABEL: Record<ReferenceKind, { ar: string; en: strin
   paper: { ar: "بحث محكَّم", en: "Peer-reviewed paper" },
 };
 
-/** المراجع المدمجة (مراجَعة من المجلس الاستشاريّ). */
+const QURAN_GUIDANCE = [
+  { id: "quran-reflection-38-29", url: "https://quran.com/38/29", paths: ["/quran-first-time"], text: {
+    ar: { title: "سورة ص 38:29 — تدبّر القرآن", author: "القرآن الكريم" }, en: { title: "Sad 38:29 — Reflecting on the Qur'an", author: "The Qur'an" },
+    az: { title: "Sourat Sad 38:29 — tadabbor el-Qur'an", author: "El-Qur'an" }, tr: { title: "Sâd 38:29 — Kur'an üzerinde düşünmek", author: "Kur'an" }, id: { title: "Sad 38:29 — Merenungkan Al-Qur'an", author: "Al-Qur'an" }, ur: { title: "سورۃ ص 38:29 — قرآن میں تدبر", author: "قرآن کریم" },
+  } },
+  { id: "quran-ask-16-43", url: "https://quran.com/16/43", paths: ["/quran-first-time"], text: {
+    ar: { title: "سورة النحل 16:43 — سؤال أهل العلم", author: "القرآن الكريم" }, en: { title: "An-Nahl 16:43 — Asking people of knowledge", author: "The Qur'an" },
+    az: { title: "Sourat el-Na7l 16:43 — so2al ahl el-3elm", author: "El-Qur'an" }, tr: { title: "Nahl 16:43 — Bilgi sahiplerine sormak", author: "Kur'an" }, id: { title: "An-Nahl 16:43 — Bertanya kepada orang berilmu", author: "Al-Qur'an" }, ur: { title: "سورۃ النحل 16:43 — اہل علم سے سوال", author: "قرآن کریم" },
+  } },
+  { id: "quran-parents-31-15", url: "https://quran.com/31/15", paths: ["/tell-family"], text: {
+    ar: { title: "سورة لقمان 31:14–15 — برّ الوالدين", author: "القرآن الكريم" }, en: { title: "Luqman 31:14–15 — Kindness to parents", author: "The Qur'an" },
+    az: { title: "Sourat Loqman 31:14–15 — berr el-waldein", author: "El-Qur'an" }, tr: { title: "Lokmân 31:14–15 — Anne babaya iyi davranmak", author: "Kur'an" }, id: { title: "Luqman 31:14–15 — Berbuat baik kepada orang tua", author: "Al-Qur'an" }, ur: { title: "سورۃ لقمان 31:14–15 — والدین سے حسنِ سلوک", author: "قرآن کریم" },
+  } },
+  { id: "quran-dialogue-16-125", url: "https://quran.com/16/125", paths: ["/objections"], text: {
+    ar: { title: "سورة النحل 16:125 — الدعوة بالحكمة", author: "القرآن الكريم" }, en: { title: "An-Nahl 16:125 — Calling with wisdom", author: "The Qur'an" },
+    az: { title: "Sourat el-Na7l 16:125 — el-da3wa bel-7ekma", author: "El-Qur'an" }, tr: { title: "Nahl 16:125 — Hikmetle davet", author: "Kur'an" }, id: { title: "An-Nahl 16:125 — Dakwah dengan hikmah", author: "Al-Qur'an" }, ur: { title: "سورۃ النحل 16:125 — حکمت سے دعوت", author: "قرآن کریم" },
+  } },
+  { id: "quran-no-compulsion-2-256", url: "https://quran.com/2/256", paths: ["/objections"], text: {
+    ar: { title: "سورة البقرة 2:256 — لا إكراه في الدين", author: "القرآن الكريم" }, en: { title: "Al-Baqarah 2:256 — No compulsion in religion", author: "The Qur'an" },
+    az: { title: "Sourat el-Baqara 2:256 — mafish ekrah fe el-deen", author: "El-Qur'an" }, tr: { title: "Bakara 2:256 — Dinde zorlama yoktur", author: "Kur'an" }, id: { title: "Al-Baqarah 2:256 — Tidak ada paksaan dalam agama", author: "Al-Qur'an" }, ur: { title: "سورۃ البقرۃ 2:256 — دین میں جبر نہیں", author: "قرآن کریم" },
+  } },
+  { id: "quran-self-sufficient-35-15", url: "https://quran.com/35/15", paths: ["/objections"], text: {
+    ar: { title: "سورة فاطر 35:15 — الله الغني", author: "القرآن الكريم" }, en: { title: "Fatir 35:15 — God is self-sufficient", author: "The Qur'an" },
+    az: { title: "Sourat Fater 35:15 — Allah el-Ghani", author: "El-Qur'an" }, tr: { title: "Fâtır 35:15 — Allah hiçbir şeye muhtaç değildir", author: "Kur'an" }, id: { title: "Fatir 35:15 — Allah Mahakaya", author: "Al-Qur'an" }, ur: { title: "سورۃ فاطر 35:15 — اللہ بے نیاز ہے", author: "قرآن کریم" },
+  } },
+];
+
+/** Canonical sources; listing a source does not certify a translation review. */
 export const REFERENCES: ScholarlyReference[] = [
+  ...QURAN_GUIDANCE.map((verse): ScholarlyReference => ({ id: verse.id, kind: "quran", title: { ar: verse.text.ar.title, en: verse.text.en.title }, author: { ar: verse.text.ar.author, en: verse.text.en.author }, url: verse.url, paths: verse.paths })),
   {
     id: "tafsir-tabari",
     kind: "quran",
@@ -70,7 +109,7 @@ export const REFERENCES: ScholarlyReference[] = [
     title: { ar: "صحيح البخاري", en: "Sahih al-Bukhari" },
     author: { ar: "محمد بن إسماعيل البخاري", en: "Muhammad b. Isma'il al-Bukhari" },
     year: "256 هـ",
-    paths: ["/prayer", "/hadith-authority", "/seerah", "/akhlaq", "/faq-non-muslims"],
+    paths: ["/prayer", "/hadith-authority", "/seerah", "/akhlaq", "/faq-non-muslims", "/objections"],
   },
   {
     id: "sahih-muslim",
@@ -78,7 +117,7 @@ export const REFERENCES: ScholarlyReference[] = [
     title: { ar: "صحيح مسلم", en: "Sahih Muslim" },
     author: { ar: "مسلم بن الحجّاج", en: "Muslim b. al-Hajjaj" },
     year: "261 هـ",
-    paths: ["/prayer", "/fasting", "/return-to-allah", "/hadith-authority"],
+    paths: ["/prayer", "/fasting", "/return-to-allah", "/hadith-authority", "/objections"],
   },
   {
     id: "fiqh-sunnah",
