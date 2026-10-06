@@ -15,7 +15,6 @@ import { CERTAINTY_LABEL } from "@/lib/content-trust";
 import { getCorePageTranslation } from "@/lib/core-page-translations";
 import { TRUST_UI } from "@/lib/core-page-translations-extra";
 import { referenceTextForLocale, referencesForPath } from "@/lib/references";
-import { getCorePageTranslation as getBundledTranslation } from "@/lib/core-page-translations";
 
 export const Route = createFileRoute("/t/$locale/$slug")({
   beforeLoad: ({ params }) => {
@@ -25,7 +24,7 @@ export const Route = createFileRoute("/t/$locale/$slug")({
   },
   head: ({ params }) => {
     const page = TRANSLATABLE_PAGES.find((p) => p.slug === params.slug);
-    const bundled = getBundledTranslation(params.slug, params.locale);
+    const bundled = getCorePageTranslation(params.slug, params.locale);
     const title = `${bundled?.title ?? page?.titleEn ?? "Page"} — Al-Bayyinah (${params.locale})`;
     const description = bundled?.summary ?? `Explore ${page?.titleEn ?? "Islam"} in ${params.locale} on Al-Bayyinah, with sources and translation provenance.`;
     return {
