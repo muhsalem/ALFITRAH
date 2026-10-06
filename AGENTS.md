@@ -3,3 +3,4 @@
 - Keep bundled editorial translations as a resilient fallback beneath published CMS content, because public pages must remain readable when the content service is unavailable.
 - Keep reference identities canonical in one registry and localize only their display text, because citations must resolve to the same scholarly work in every language.
 - Store specialized rebuttal translations separately from their shared route rendering and canonical source registry, because new languages should reuse the same citation and trust presentation without duplicating page logic.
+- Keep bundled guidance translations and their pending-review notes in a separate data module consumed by the existing translation resolver, because CMS precedence and provenance must stay consistent without duplicating routes.

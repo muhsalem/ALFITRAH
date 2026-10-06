@@ -1,5 +1,6 @@
 import type { TranslationTrust } from "./page-translations";
 import { EXTRA_PAGE_TRANSLATIONS } from "./core-page-translations-extra";
+import { DAWAH_PAGE_TRANSLATIONS } from "./dawah-page-translations";
 
 export type CorePageTranslation = {
   slug: string;
@@ -8,6 +9,7 @@ export type CorePageTranslation = {
   summary: string;
   body: string;
   trust: TranslationTrust;
+  reviewNote?: string;
 };
 
 const reviewedAt = "2026-09-24";
@@ -166,6 +168,7 @@ export function getCorePageTranslation(
   return (
     CORE_PAGE_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
     EXTRA_PAGE_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
+    DAWAH_PAGE_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
     null
   );
 }
