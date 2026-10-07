@@ -32,7 +32,7 @@ const patience: Record<Locale, Row> = {
 El-sabr thabat 3ala ta3et Allah, el-bo3d 3an el-ma3seya, w mowaghet el-ebtela2 men gheir kalam aw fe3l mo7arram. Mesh ma3nah ennak mate7esssh bel-alam aw tektem masha3rak. Allah beyed3o lel-este3ana bel-sabr wel-salah (2:153), w wa3ad el-sabreen be agr 3azeem (39:10).
 
 Hal el-7ozn yedodd el-iman?
-El-7ozn wel-domo3 mesh nafy lel-sabr. Lamma ebno Ibrahim etwafa, el-Nabi beka w bayyen en el-3ein tedma3 wel-alb ye7zan, w mane2oolsh ella elli yerdi Rabbena (Sa7ee7 el-Bukhari 1303). El-shakwa le Allah wel-do3a2 w talab el-da3m mesh zay el-e3terad 3ala Allah. Shiddet el-ebtela2 mesh daleel en Allah beyكرهak, w mane2darsh negzem be sabab kol moseeba.
+El-7ozn wel-domo3 mesh nafy lel-sabr. Lamma ebno Ibrahim etwafa, el-Nabi beka w bayyen en el-3ein tedma3 wel-alb ye7zan, w mane2oolsh ella elli yerdi Rabbena (Sa7ee7 el-Bukhari 1303). El-shakwa le Allah wel-do3a2 w talab el-da3m mesh zay el-e3terad 3ala Allah. Shiddet el-ebtela2 mesh daleel en Allah beyekrahak, w mane2darsh negzem be sabab kol moseeba.
 
 Abda2 ezay?
 7afez 3ala el-salah 7asab esteta3tak, ed3i Allah besed2, w kallim 7ad ameen. Khod bel-asbab: ra7a, 3elag, w mosa3adet mokhtas. 3and faqd 7ad 3azeez momken te2ool: "Enna le Allah w enna eleih rage3oon" (2:155–157). Ketabet ne3ma aw khatwa nafe3a eqtera7 3amali, mesh 3ebada makhsoosa wagba.
@@ -94,13 +94,13 @@ El-so7oor wel-eftar
 El-so7oor abl el-fagr feeh baraka (Sa7ee7 el-Bukhari 1923). Eftar 3and ghoroub el-shams, w men el-Sunna ta3geel el-eftar. Momken teftar 3ala tamr aw mayya. Enwi el-seyam; tafaseel tawqeet w tagdeed el-neyya feeha ekhtelaf fiqhi, es2al mo3allem mowthoo2.
 
 Eh elli yefattar?
-El-akl wel-shorb 3amdan, el-gema3 fe nahar Ramadan, ta3ammod el-qay2, w el-7ayd aw el-nefas. El-gema3 momken yelzamo kaffara moghallaza; es2al 3alem 3an el-7ala. Law akalt aw sherebt nesyanan, kammel seyamak (Sa7ee7 el-Bukhari 1933). El-sewak, tandif el-asnan men gheir bala3, wel-egh tesal mesh moftirat be nafsaha. El-7oqan, el-qatrat wel-bakhakhat leha tafaseel w ekhtelaf; matwa2afsh dawa me7tago, es2al tabib w 3alem.
+El-akl wel-shorb 3amdan, el-gema3 fe nahar Ramadan, ta3ammod el-qay2, w el-7ayd aw el-nefas. El-gema3 momken yelzamo kaffara moghallaza; es2al 3alem 3an el-7ala. Law akalt aw sherebt nesyanan, kammel seyamak (Sa7ee7 el-Bukhari 1933). El-sewak, tandif el-asnan men gheir bala3, wel-eghtesal mesh moftirat be nafsaha. El-7oqan, el-qatrat wel-bakhakhat leha tafaseel w ekhtelaf; matwa2afsh dawa me7tago, es2al tabib w 3alem.
 
 Meen momken yeftar?
 El-mareed wel-mosafer lehom rokhsa w qada2 ba3d keda (2:184–185). El-7a2ed wel-nofasa2 maysoomoosh w yeqdo el-ayyam. El-7amel wel-morde3 law fe khawf 3ala nafshom aw el-tefl yes2alo tabib; tafaseel el-qada2 wel-fedya feeha ekhtelaf. El-kebeer aw el-mareed marad mostamer elli maye2darsh yesoom yot3em meskeen 3an kol yom 7asab ershad mo2ahhal. El-fedya mesh badel ekhtiyari le ay 7ad qader yesoom.
 
 El-seyam el-tatawwo3
-Menno el-etnein wel-khamees, talat ayyam men kol shahr (w menha 13, 14, 15), 3arafa le gheir el-7agg, 3ashoura2 ma3 yom abl aw ba3do, w sett ayyam men Shawwal. Da tatawwo3 mesh fard. Mamnoo3 seyام yom el-3eid, w ayyam el-tashreeq leha a7kam khassa.
+Menno el-etnein wel-khamees, talat ayyam men kol shahr (w menha 13, 14, 15), 3arafa le gheir el-7agg, 3ashoura2 ma3 yom abl aw ba3do, w sett ayyam men Shawwal. Da tatawwo3 mesh fard. Mamnoo3 seyam yom el-3eid, w ayyam el-tashreeq leha a7kam khassa.
 
 El-tarawee7 w Leilet el-Qadr
 El-tarawee7 salah mosta7abba ba3d el-3esha; momken tesalli fe el-masged aw el-beit. Et7arra Leilet el-Qadr fe el-3ashr el-awakher; heya kheir men alf shahr (97:3). Men el-do3a2: "Allahomma ennak 3afoww to7ebb el-3afw fa3fo 3anni." Da daleel 3am, mesh fatwa le 7altak el-shakhseyya.`,
