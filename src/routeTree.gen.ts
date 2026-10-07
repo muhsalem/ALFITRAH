@@ -64,6 +64,7 @@ import { Route as OldTestamentViolenceRouteImport } from './routes/old-testament
 import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as OsoulBooksRouteImport } from './routes/osoul-books'
 import { Route as PathsRouteImport } from './routes/paths'
+import { Route as PatienceRouteImport } from './routes/patience'
 import { Route as PlaybookRouteImport } from './routes/playbook'
 import { Route as PrayerRouteImport } from './routes/prayer'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -498,6 +499,11 @@ const OsoulBooksRoute = OsoulBooksRouteImport.update({
 const PathsRoute = PathsRouteImport.update({
   id: '/paths',
   path: '/paths',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PatienceRoute = PatienceRouteImport.update({
+  id: '/patience',
+  path: '/patience',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlaybookRoute = PlaybookRouteImport.update({
@@ -1357,6 +1363,7 @@ export interface FileRoutesByFullPath {
   '/order-status': typeof OrderStatusRoute
   '/osoul-books': typeof OsoulBooksRoute
   '/paths': typeof PathsRoute
+  '/patience': typeof PatienceRoute
   '/playbook': typeof PlaybookRoute
   '/prayer': typeof PrayerRoute
   '/privacy': typeof PrivacyRoute
@@ -1567,6 +1574,7 @@ export interface FileRoutesByTo {
   '/order-status': typeof OrderStatusRoute
   '/osoul-books': typeof OsoulBooksRoute
   '/paths': typeof PathsRoute
+  '/patience': typeof PatienceRoute
   '/playbook': typeof PlaybookRoute
   '/prayer': typeof PrayerRoute
   '/privacy': typeof PrivacyRoute
@@ -1780,6 +1788,7 @@ export interface FileRoutesById {
   '/order-status': typeof OrderStatusRoute
   '/osoul-books': typeof OsoulBooksRoute
   '/paths': typeof PathsRoute
+  '/patience': typeof PatienceRoute
   '/playbook': typeof PlaybookRoute
   '/prayer': typeof PrayerRoute
   '/privacy': typeof PrivacyRoute
@@ -1999,6 +2008,7 @@ export interface FileRouteTypes {
     | '/order-status'
     | '/osoul-books'
     | '/paths'
+    | '/patience'
     | '/playbook'
     | '/prayer'
     | '/privacy'
@@ -2209,6 +2219,7 @@ export interface FileRouteTypes {
     | '/order-status'
     | '/osoul-books'
     | '/paths'
+    | '/patience'
     | '/playbook'
     | '/prayer'
     | '/privacy'
@@ -2421,6 +2432,7 @@ export interface FileRouteTypes {
     | '/order-status'
     | '/osoul-books'
     | '/paths'
+    | '/patience'
     | '/playbook'
     | '/prayer'
     | '/privacy'
@@ -2639,6 +2651,7 @@ export interface RootRouteChildren {
   OrderStatusRoute: typeof OrderStatusRoute
   OsoulBooksRoute: typeof OsoulBooksRoute
   PathsRoute: typeof PathsRoute
+  PatienceRoute: typeof PatienceRoute
   PlaybookRoute: typeof PlaybookRoute
   PrayerRoute: typeof PrayerRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -3091,6 +3104,13 @@ declare module '@tanstack/react-router' {
       path: '/paths'
       fullPath: '/paths'
       preLoaderRoute: typeof PathsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/patience': {
+      id: '/patience'
+      path: '/patience'
+      fullPath: '/patience'
+      preLoaderRoute: typeof PatienceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/playbook': {
@@ -4585,6 +4605,7 @@ const rootRouteChildren: RootRouteChildren = {
   OrderStatusRoute: OrderStatusRoute,
   OsoulBooksRoute: OsoulBooksRoute,
   PathsRoute: PathsRoute,
+  PatienceRoute: PatienceRoute,
   PlaybookRoute: PlaybookRoute,
   PrayerRoute: PrayerRoute,
   PrivacyRoute: PrivacyRoute,
