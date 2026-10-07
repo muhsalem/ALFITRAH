@@ -4,3 +4,4 @@
 - Keep reference identities canonical in one registry and localize only their display text, because citations must resolve to the same scholarly work in every language.
 - Store specialized rebuttal translations separately from their shared route rendering and canonical source registry, because new languages should reuse the same citation and trust presentation without duplicating page logic.
 - Keep bundled guidance translations and their pending-review notes in a separate data module consumed by the existing translation resolver, because CMS precedence and provenance must stay consistent without duplicating routes.
+- Keep the patience reading page separate from the steadfastness checklist and link between them, because translations of guidance must not replace interactive progress tracking.

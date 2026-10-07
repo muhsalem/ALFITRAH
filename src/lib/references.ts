@@ -66,6 +66,26 @@ export const REFERENCE_KIND_LABEL: Record<ReferenceKind, { ar: string; en: strin
 };
 
 const QURAN_GUIDANCE = [
+  { id: "quran-patience-2-153", url: "https://quran.com/2/153", paths: ["/patience"], text: {
+    ar: { title: "البقرة 2:153 — الصبر والصلاة", author: "القرآن الكريم" }, en: { title: "Al-Baqarah 2:153 — Patience and prayer", author: "The Qur'an" },
+    az: { title: "El-Baqara 2:153 — el-sabr wel-salah", author: "El-Qur'an" }, tr: { title: "Bakara 2:153 — Sabır ve namaz", author: "Kur'an" }, id: { title: "Al-Baqarah 2:153 — Sabar dan salat", author: "Al-Qur'an" }, ur: { title: "البقرۃ 2:153 — صبر اور نماز", author: "قرآن کریم" },
+  } },
+  { id: "quran-trials-2-155", url: "https://quran.com/2/155-157", paths: ["/patience"], text: {
+    ar: { title: "البقرة 2:155–157 — الابتلاء", author: "القرآن الكريم" }, en: { title: "Al-Baqarah 2:155–157 — Trials", author: "The Qur'an" },
+    az: { title: "El-Baqara 2:155–157 — el-ebtela2", author: "El-Qur'an" }, tr: { title: "Bakara 2:155–157 — İmtihan", author: "Kur'an" }, id: { title: "Al-Baqarah 2:155–157 — Ujian", author: "Al-Qur'an" }, ur: { title: "البقرۃ 2:155–157 — آزمائش", author: "قرآن کریم" },
+  } },
+  { id: "quran-patience-39-10", url: "https://quran.com/39/10", paths: ["/patience"], text: {
+    ar: { title: "الزمر 39:10 — أجر الصابرين", author: "القرآن الكريم" }, en: { title: "Az-Zumar 39:10 — Reward for patience", author: "The Qur'an" },
+    az: { title: "El-Zomar 39:10 — agr el-sabreen", author: "El-Qur'an" }, tr: { title: "Zümer 39:10 — Sabrın ecri", author: "Kur'an" }, id: { title: "Az-Zumar 39:10 — Pahala kesabaran", author: "Al-Qur'an" }, ur: { title: "الزمر 39:10 — صبر کا اجر", author: "قرآن کریم" },
+  } },
+  { id: "quran-fasting-2-183", url: "https://quran.com/2/183-187", paths: ["/fasting"], text: {
+    ar: { title: "البقرة 2:183–187 — الصيام وأعذاره", author: "القرآن الكريم" }, en: { title: "Al-Baqarah 2:183–187 — Fasting and exemptions", author: "The Qur'an" },
+    az: { title: "El-Baqara 2:183–187 — el-seyam wel-a3zar", author: "El-Qur'an" }, tr: { title: "Bakara 2:183–187 — Oruç ve mazeretler", author: "Kur'an" }, id: { title: "Al-Baqarah 2:183–187 — Puasa dan keringanan", author: "Al-Qur'an" }, ur: { title: "البقرۃ 2:183–187 — روزہ اور رخصتیں", author: "قرآن کریم" },
+  } },
+  { id: "quran-qadr-97-3", url: "https://quran.com/97/3", paths: ["/fasting"], text: {
+    ar: { title: "القدر 97:3 — ليلة القدر", author: "القرآن الكريم" }, en: { title: "Al-Qadr 97:3 — The Night of Decree", author: "The Qur'an" },
+    az: { title: "El-Qadr 97:3 — Leilet el-Qadr", author: "El-Qur'an" }, tr: { title: "Kadr 97:3 — Kadir Gecesi", author: "Kur'an" }, id: { title: "Al-Qadr 97:3 — Lailatulqadar", author: "Al-Qur'an" }, ur: { title: "القدر 97:3 — شبِ قدر", author: "قرآن کریم" },
+  } },
   { id: "quran-reflection-38-29", url: "https://quran.com/38/29", paths: ["/quran-first-time"], text: {
     ar: { title: "سورة ص 38:29 — تدبّر القرآن", author: "القرآن الكريم" }, en: { title: "Sad 38:29 — Reflecting on the Qur'an", author: "The Qur'an" },
     az: { title: "Sourat Sad 38:29 — tadabbor el-Qur'an", author: "El-Qur'an" }, tr: { title: "Sâd 38:29 — Kur'an üzerinde düşünmek", author: "Kur'an" }, id: { title: "Sad 38:29 — Merenungkan Al-Qur'an", author: "Al-Qur'an" }, ur: { title: "سورۃ ص 38:29 — قرآن میں تدبر", author: "قرآن کریم" },
@@ -109,7 +129,7 @@ export const REFERENCES: ScholarlyReference[] = [
     title: { ar: "صحيح البخاري", en: "Sahih al-Bukhari" },
     author: { ar: "محمد بن إسماعيل البخاري", en: "Muhammad b. Isma'il al-Bukhari" },
     year: "256 هـ",
-    paths: ["/prayer", "/hadith-authority", "/seerah", "/akhlaq", "/faq-non-muslims", "/objections"],
+    paths: ["/prayer", "/hadith-authority", "/seerah", "/akhlaq", "/faq-non-muslims", "/objections", "/patience", "/fasting"],
   },
   {
     id: "sahih-muslim",
@@ -160,6 +180,7 @@ export const LINKABLE_PATHS: { path: string; label: string }[] = [
   { path: "/taharah", label: "الطهارة" },
   { path: "/zakat", label: "الزكاة" },
   { path: "/fasting", label: "الصيام" },
+  { path: "/patience", label: "الصبر عند الابتلاء" },
   { path: "/questions", label: "الأسئلة والشبهات" },
   { path: "/faq-non-muslims", label: "أسئلة غير المسلمين" },
   { path: "/objections", label: "الردود على الاعتراضات" },
