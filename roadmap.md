@@ -1,5 +1,9 @@
 # Remaining dawah translations
 
+- [ ] Add missing battles and ghurba reading texts in Arabizi, Turkish, Indonesian, and Urdu, with Arabic originals.
+- [ ] Preserve existing jihad/women translations and connect the four topics to translation navigation, canonical sources, and pending-review badges.
+- [ ] Verify the requested pages and language switching.
+
 - [x] Add a dedicated patience page and missing patience/fasting texts in Arabizi, Turkish, Indonesian, and Urdu.
 - [x] Link language switching, canonical references, and honest pending-review badges.
 - [x] Verify all eight translations and navigation in the browser.
