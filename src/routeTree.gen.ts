@@ -20,6 +20,7 @@ import { Route as AskRouteImport } from './routes/ask'
 import { Route as AtheismResponseRouteImport } from './routes/atheism-response'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AzRouteImport } from './routes/az'
+import { Route as BattlesRouteImport } from './routes/battles'
 import { Route as BnRouteImport } from './routes/bn'
 import { Route as BuddhismIslamRouteImport } from './routes/buddhism-islam'
 import { Route as BuddyMatchRouteImport } from './routes/buddy-match'
@@ -40,6 +41,7 @@ import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as ForAtheistsRouteImport } from './routes/for-atheists'
 import { Route as ForChristiansRouteImport } from './routes/for-christians'
 import { Route as FrRouteImport } from './routes/fr'
+import { Route as GhurbaRouteImport } from './routes/ghurba'
 import { Route as GiftSendRouteImport } from './routes/gift-send'
 import { Route as GlossaryRouteImport } from './routes/glossary'
 import { Route as GuidanceSessionRouteImport } from './routes/guidance-session'
@@ -281,6 +283,11 @@ const AzRoute = AzRouteImport.update({
   path: '/az',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BattlesRoute = BattlesRouteImport.update({
+  id: '/battles',
+  path: '/battles',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BnRoute = BnRouteImport.update({
   id: '/bn',
   path: '/bn',
@@ -379,6 +386,11 @@ const ForChristiansRoute = ForChristiansRouteImport.update({
 const FrRoute = FrRouteImport.update({
   id: '/fr',
   path: '/fr',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GhurbaRoute = GhurbaRouteImport.update({
+  id: '/ghurba',
+  path: '/ghurba',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GiftSendRoute = GiftSendRouteImport.update({
@@ -1319,6 +1331,7 @@ export interface FileRoutesByFullPath {
   '/atheism-response': typeof AtheismResponseRoute
   '/auth': typeof AuthRoute
   '/az': typeof AzRouteWithChildren
+  '/battles': typeof BattlesRoute
   '/bn': typeof BnRoute
   '/buddhism-islam': typeof BuddhismIslamRoute
   '/buddy-match': typeof BuddyMatchRoute
@@ -1339,6 +1352,7 @@ export interface FileRoutesByFullPath {
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
+  '/ghurba': typeof GhurbaRoute
   '/gift-send': typeof GiftSendRoute
   '/glossary': typeof GlossaryRouteWithChildren
   '/guidance-session': typeof GuidanceSessionRoute
@@ -1537,6 +1551,7 @@ export interface FileRoutesByTo {
   '/atheism-response': typeof AtheismResponseRoute
   '/auth': typeof AuthRoute
   '/az': typeof AzRouteWithChildren
+  '/battles': typeof BattlesRoute
   '/bn': typeof BnRoute
   '/buddhism-islam': typeof BuddhismIslamRoute
   '/buddy-match': typeof BuddyMatchRoute
@@ -1553,6 +1568,7 @@ export interface FileRoutesByTo {
   '/favorites': typeof FavoritesRoute
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
+  '/ghurba': typeof GhurbaRoute
   '/gift-send': typeof GiftSendRoute
   '/glossary': typeof GlossaryRouteWithChildren
   '/guidance-session': typeof GuidanceSessionRoute
@@ -1744,6 +1760,7 @@ export interface FileRoutesById {
   '/atheism-response': typeof AtheismResponseRoute
   '/auth': typeof AuthRoute
   '/az': typeof AzRouteWithChildren
+  '/battles': typeof BattlesRoute
   '/bn': typeof BnRoute
   '/buddhism-islam': typeof BuddhismIslamRoute
   '/buddy-match': typeof BuddyMatchRoute
@@ -1764,6 +1781,7 @@ export interface FileRoutesById {
   '/for-atheists': typeof ForAtheistsRoute
   '/for-christians': typeof ForChristiansRoute
   '/fr': typeof FrRouteWithChildren
+  '/ghurba': typeof GhurbaRoute
   '/gift-send': typeof GiftSendRoute
   '/glossary': typeof GlossaryRouteWithChildren
   '/guidance-session': typeof GuidanceSessionRoute
@@ -1964,6 +1982,7 @@ export interface FileRouteTypes {
     | '/atheism-response'
     | '/auth'
     | '/az'
+    | '/battles'
     | '/bn'
     | '/buddhism-islam'
     | '/buddy-match'
@@ -1984,6 +2003,7 @@ export interface FileRouteTypes {
     | '/for-atheists'
     | '/for-christians'
     | '/fr'
+    | '/ghurba'
     | '/gift-send'
     | '/glossary'
     | '/guidance-session'
@@ -2182,6 +2202,7 @@ export interface FileRouteTypes {
     | '/atheism-response'
     | '/auth'
     | '/az'
+    | '/battles'
     | '/bn'
     | '/buddhism-islam'
     | '/buddy-match'
@@ -2198,6 +2219,7 @@ export interface FileRouteTypes {
     | '/favorites'
     | '/for-atheists'
     | '/for-christians'
+    | '/ghurba'
     | '/gift-send'
     | '/glossary'
     | '/guidance-session'
@@ -2388,6 +2410,7 @@ export interface FileRouteTypes {
     | '/atheism-response'
     | '/auth'
     | '/az'
+    | '/battles'
     | '/bn'
     | '/buddhism-islam'
     | '/buddy-match'
@@ -2408,6 +2431,7 @@ export interface FileRouteTypes {
     | '/for-atheists'
     | '/for-christians'
     | '/fr'
+    | '/ghurba'
     | '/gift-send'
     | '/glossary'
     | '/guidance-session'
@@ -2607,6 +2631,7 @@ export interface RootRouteChildren {
   AtheismResponseRoute: typeof AtheismResponseRoute
   AuthRoute: typeof AuthRoute
   AzRoute: typeof AzRouteWithChildren
+  BattlesRoute: typeof BattlesRoute
   BnRoute: typeof BnRoute
   BuddhismIslamRoute: typeof BuddhismIslamRoute
   BuddyMatchRoute: typeof BuddyMatchRoute
@@ -2627,6 +2652,7 @@ export interface RootRouteChildren {
   ForAtheistsRoute: typeof ForAtheistsRoute
   ForChristiansRoute: typeof ForChristiansRoute
   FrRoute: typeof FrRouteWithChildren
+  GhurbaRoute: typeof GhurbaRoute
   GiftSendRoute: typeof GiftSendRoute
   GlossaryRoute: typeof GlossaryRouteWithChildren
   GuidanceSessionRoute: typeof GuidanceSessionRoute
@@ -2798,6 +2824,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AzRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/battles': {
+      id: '/battles'
+      path: '/battles'
+      fullPath: '/battles'
+      preLoaderRoute: typeof BattlesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/bn': {
       id: '/bn'
       path: '/bn'
@@ -2936,6 +2969,13 @@ declare module '@tanstack/react-router' {
       path: '/fr'
       fullPath: '/fr'
       preLoaderRoute: typeof FrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ghurba': {
+      id: '/ghurba'
+      path: '/ghurba'
+      fullPath: '/ghurba'
+      preLoaderRoute: typeof GhurbaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gift-send': {
@@ -4561,6 +4601,7 @@ const rootRouteChildren: RootRouteChildren = {
   AtheismResponseRoute: AtheismResponseRoute,
   AuthRoute: AuthRoute,
   AzRoute: AzRouteWithChildren,
+  BattlesRoute: BattlesRoute,
   BnRoute: BnRoute,
   BuddhismIslamRoute: BuddhismIslamRoute,
   BuddyMatchRoute: BuddyMatchRoute,
@@ -4581,6 +4622,7 @@ const rootRouteChildren: RootRouteChildren = {
   ForAtheistsRoute: ForAtheistsRoute,
   ForChristiansRoute: ForChristiansRoute,
   FrRoute: FrRouteWithChildren,
+  GhurbaRoute: GhurbaRoute,
   GiftSendRoute: GiftSendRoute,
   GlossaryRoute: GlossaryRouteWithChildren,
   GuidanceSessionRoute: GuidanceSessionRoute,

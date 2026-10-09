@@ -10,4 +10,4 @@
 
 - [x] Add missing Quran introduction, family disclosure, and objections texts in Arabizi, Turkish, Indonesian, and Urdu.
 - [x] Show localized references and honest pending-review trust badges; preserve published CMS priority.
-- [x] Verify all twelve translations and language switching in the browser.
+- [x] Verify all twelve translations and language switching in the browser.- [x] Battles & ghurba pages in ar/az/tr/id/ur linked to language bar, trust badge, sources; references admin auto-links by title (human/scholarly review still pending)

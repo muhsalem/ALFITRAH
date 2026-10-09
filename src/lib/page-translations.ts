@@ -27,6 +27,8 @@ export const TRANSLATABLE_PAGES: TranslatablePage[] = [
   { slug: "objections", path: "/objections", titleAr: "الشبهات والردود", titleEn: "Objections & answers" },
   { slug: "patience", path: "/patience", titleAr: "الصبر عند الابتلاء", titleEn: "Patience through hardship" },
   { slug: "fasting", path: "/fasting", titleAr: "الصيام ورمضان", titleEn: "Fasting and Ramadan" },
+  { slug: "battles", path: "/battles", titleAr: "الغزوات في سياق السيرة", titleEn: "Battles in the Seerah" },
+  { slug: "ghurba", path: "/ghurba", titleAr: "الغُربة والثبات", titleEn: "Feeling a stranger" },
 ];
 
 /** Supported editorial locales, including Arabic written in Latin characters. */

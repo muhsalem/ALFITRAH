@@ -76,6 +76,8 @@ export const NAV_GROUPS: Record<NavLang, NavGroup[]> = {
         { href: "/new-muslim-hub", label: "مركز المسلم الجديد", desc: "كلّ ما تحتاجه أوّل الطريق." },
         { href: "/new-muslim/plan", label: "خطّة ٤٠ يومًا" },
         { href: "/steadfast", label: "برنامج «أثبت»" },
+        { href: "/ghurba", label: "الغُربة والثبات" },
+        { href: "/battles", label: "الغزوات في السيرة" },
         { href: "/prayer", label: "الصلاة والوضوء" },
         { href: "/taharah", label: "الطهارة" },
         { href: "/zakat", label: "الزكاة" },

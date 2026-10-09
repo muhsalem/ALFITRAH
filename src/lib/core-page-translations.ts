@@ -2,6 +2,7 @@ import type { TranslationTrust } from "./page-translations";
 import { EXTRA_PAGE_TRANSLATIONS } from "./core-page-translations-extra";
 import { DAWAH_PAGE_TRANSLATIONS } from "./dawah-page-translations";
 import { PATIENCE_FASTING_TRANSLATIONS } from "./patience-fasting-translations";
+import { BATTLES_GHURBA_TRANSLATIONS } from "./battles-ghurba-translations";
 
 export type CorePageTranslation = {
   slug: string;
@@ -171,6 +172,7 @@ export function getCorePageTranslation(
     EXTRA_PAGE_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
     DAWAH_PAGE_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
     PATIENCE_FASTING_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
+    BATTLES_GHURBA_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
     null
   );
 }

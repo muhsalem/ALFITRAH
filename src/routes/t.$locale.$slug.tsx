@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { BadgeCheck, CalendarDays, BookOpen } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { useCmsReferences } from "@/components/site/TrustBar";
 import { PageLanguageBar } from "@/components/site/PageLanguageBar";
 import { getPublishedCms } from "@/lib/cms.functions";
 import {
@@ -68,6 +69,7 @@ function TranslatedPage() {
     retry: false,
   });
 
+  const cmsRefs = useCmsReferences(page?.path ?? "");
   if (!page || !meta) return null;
   const entry = (data ?? []).find((e) => e.slug === slug);
   const fallback = getCorePageTranslation(slug, locale);
@@ -80,7 +82,7 @@ function TranslatedPage() {
   const labels = TRUST_UI[locale] ?? TRUST_UI.en;
   if (!labels) return null;
   const reviewNote = !entry ? fallback?.reviewNote : null;
-  const refs = referencesForPath(page.path);
+  const refs = [...referencesForPath(page.path), ...cmsRefs];
 
   return (
     <div dir={meta.dir} className="min-h-screen bg-background">

@@ -34,7 +34,7 @@ const TRUST_ACTION_UI: Record<string, {
 };
 
 /** المراجع التي أضافها المسؤولون من /admin/references وتخصّ هذه الصفحة. */
-function useCmsReferences(path: string): ScholarlyReference[] {
+export function useCmsReferences(path: string): ScholarlyReference[] {
   const fetchCms = useServerFn(getPublishedCms);
   const { data } = useQuery({
     queryKey: ["cms-references"],

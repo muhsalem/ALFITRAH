@@ -66,6 +66,34 @@ export const REFERENCE_KIND_LABEL: Record<ReferenceKind, { ar: string; en: strin
 };
 
 const QURAN_GUIDANCE = [
+  { id: "quran-badr-3-123", url: "https://quran.com/3/123", paths: ["/battles"], text: {
+    ar: { title: "آل عمران 3:123 — بدر", author: "القرآن الكريم" }, en: { title: "Al Imran 3:123 — Badr", author: "The Qur'an" },
+    az: { title: "Al 3emran 3:123 — Badr", author: "El-Qur'an" }, tr: { title: "Âl-i İmrân 3:123 — Bedir", author: "Kur'an" }, id: { title: "Ali Imran 3:123 — Badar", author: "Al-Qur'an" }, ur: { title: "آل عمران 3:123 — بدر", author: "قرآن کریم" },
+  } },
+  { id: "quran-ahzab-33-9", url: "https://quran.com/33/9-27", paths: ["/battles"], text: {
+    ar: { title: "الأحزاب 33:9–27 — الخندق", author: "القرآن الكريم" }, en: { title: "Al-Ahzab 33:9–27 — The Trench", author: "The Qur'an" },
+    az: { title: "El-A7zab 33:9–27 — el-Khandaq", author: "El-Qur'an" }, tr: { title: "Ahzâb 33:9–27 — Hendek", author: "Kur'an" }, id: { title: "Al-Ahzab 33:9–27 — Khandaq", author: "Al-Qur'an" }, ur: { title: "الاحزاب 33:9–27 — خندق", author: "قرآن کریم" },
+  } },
+  { id: "quran-fath-48-1", url: "https://quran.com/48/1", paths: ["/battles"], text: {
+    ar: { title: "الفتح 48:1 — الفتح المبين", author: "القرآن الكريم" }, en: { title: "Al-Fath 48:1 — Clear victory", author: "The Qur'an" },
+    az: { title: "El-Fat7 48:1 — fat7 mobeen", author: "El-Qur'an" }, tr: { title: "Fetih 48:1 — Apaçık fetih", author: "Kur'an" }, id: { title: "Al-Fath 48:1 — Kemenangan nyata", author: "Al-Qur'an" }, ur: { title: "الفتح 48:1 — فتح مبین", author: "قرآن کریم" },
+  } },
+  { id: "quran-no-aggression-2-190", url: "https://quran.com/2/190", paths: ["/battles"], text: {
+    ar: { title: "البقرة 2:190 — النهي عن الاعتداء", author: "القرآن الكريم" }, en: { title: "Al-Baqarah 2:190 — No aggression", author: "The Qur'an" },
+    az: { title: "El-Baqara 2:190 — la e3teda2", author: "El-Qur'an" }, tr: { title: "Bakara 2:190 — Saldırı yasağı", author: "Kur'an" }, id: { title: "Al-Baqarah 2:190 — Larangan melampaui batas", author: "Al-Qur'an" }, ur: { title: "البقرۃ 2:190 — زیادتی کی ممانعت", author: "قرآن کریم" },
+  } },
+  { id: "quran-hujurat-49-11", url: "https://quran.com/49/11-12", paths: ["/ghurba"], text: {
+    ar: { title: "الحجرات 49:11–12 — أدب الأخوّة", author: "القرآن الكريم" }, en: { title: "Al-Hujurat 49:11–12 — Brotherly conduct", author: "The Qur'an" },
+    az: { title: "El-7ogorat 49:11–12 — adab el-okhowwa", author: "El-Qur'an" }, tr: { title: "Hucurât 49:11–12 — Kardeşlik edebi", author: "Kur'an" }, id: { title: "Al-Hujurat 49:11–12 — Adab persaudaraan", author: "Al-Qur'an" }, ur: { title: "الحجرات 49:11–12 — اخوت کے آداب", author: "قرآن کریم" },
+  } },
+  { id: "quran-luqman-31-15", url: "https://quran.com/31/15", paths: ["/ghurba"], text: {
+    ar: { title: "لقمان 31:15 — مصاحبة الوالدين بالمعروف", author: "القرآن الكريم" }, en: { title: "Luqman 31:15 — Kindness to parents", author: "The Qur'an" },
+    az: { title: "Lo2man 31:15 — el-ber bel-walidein", author: "El-Qur'an" }, tr: { title: "Lokmân 31:15 — Anne babaya iyilik", author: "Kur'an" }, id: { title: "Luqman 31:15 — Berbuat baik kepada orang tua", author: "Al-Qur'an" }, ur: { title: "لقمان 31:15 — والدین سے حسن سلوک", author: "قرآن کریم" },
+  } },
+  { id: "quran-mumtahanah-60-8", url: "https://quran.com/60/8", paths: ["/ghurba"], text: {
+    ar: { title: "الممتحنة 60:8 — البرّ والقسط", author: "القرآن الكريم" }, en: { title: "Al-Mumtahanah 60:8 — Kindness and justice", author: "The Qur'an" },
+    az: { title: "El-Momta7ana 60:8 — el-ber wel-qest", author: "El-Qur'an" }, tr: { title: "Mümtehine 60:8 — İyilik ve adalet", author: "Kur'an" }, id: { title: "Al-Mumtahanah 60:8 — Kebaikan dan keadilan", author: "Al-Qur'an" }, ur: { title: "الممتحنہ 60:8 — نیکی اور انصاف", author: "قرآن کریم" },
+  } },
   { id: "quran-patience-2-153", url: "https://quran.com/2/153", paths: ["/patience"], text: {
     ar: { title: "البقرة 2:153 — الصبر والصلاة", author: "القرآن الكريم" }, en: { title: "Al-Baqarah 2:153 — Patience and prayer", author: "The Qur'an" },
     az: { title: "El-Baqara 2:153 — el-sabr wel-salah", author: "El-Qur'an" }, tr: { title: "Bakara 2:153 — Sabır ve namaz", author: "Kur'an" }, id: { title: "Al-Baqarah 2:153 — Sabar dan salat", author: "Al-Qur'an" }, ur: { title: "البقرۃ 2:153 — صبر اور نماز", author: "قرآن کریم" },
@@ -188,6 +216,9 @@ export const LINKABLE_PATHS: { path: string; label: string }[] = [
   { path: "/paths", label: "لوحة المسارات" },
   { path: "/islam-10", label: "الإسلام في ١٠ دقائق" },
   { path: "/seerah", label: "السيرة" },
+  { path: "/battles", label: "الغزوات" },
+  { path: "/ghurba", label: "الغُربة" },
+  { path: "/jihad", label: "الجهاد" },
   { path: "/akhlaq", label: "الأخلاق" },
   { path: "/hereafter", label: "الآخرة" },
   { path: "/qadar", label: "القدر" },
@@ -226,3 +257,19 @@ export function decodeReference(body: string): StoredReference | null {
 /** kind + locale المستخدَمان لتخزين المراجع داخل جدول المحتوى. */
 export const REFERENCE_CMS_KIND = "glossary" as const;
 export const REFERENCE_CMS_LOCALE = "ref";
+
+/** Keyword hints used to link a new reference to the matching dawah page automatically. */
+const PATH_KEYWORDS: { path: string; words: string[] }[] = [
+  { path: "/battles", words: ["غزو", "بدر", "أحد", "خندق", "حديبي", "سيرة", "battle", "badr", "uhud"] },
+  { path: "/ghurba", words: ["غرب", "غريب", "عزلة", "stranger", "ghurba", "lonel"] },
+  { path: "/jihad", words: ["جهاد", "قتال", "حرب", "jihad", "war"] },
+  { path: "/women-in-islam", words: ["مرأة", "نساء", "حجاب", "ميراث", "women", "hijab"] },
+  { path: "/patience", words: ["صبر", "ابتلاء", "patience", "trial"] },
+  { path: "/fasting", words: ["صيام", "صوم", "رمضان", "fast", "ramadan"] },
+  { path: "/prayer", words: ["صلاة", "وضوء", "prayer", "salah"] },
+];
+
+export function suggestPaths(text: string): string[] {
+  const t = text.toLowerCase();
+  return PATH_KEYWORDS.filter((k) => k.words.some((w) => t.includes(w))).map((k) => k.path);
+}
