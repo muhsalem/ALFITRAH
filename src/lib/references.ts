@@ -257,3 +257,19 @@ export function decodeReference(body: string): StoredReference | null {
 /** kind + locale المستخدَمان لتخزين المراجع داخل جدول المحتوى. */
 export const REFERENCE_CMS_KIND = "glossary" as const;
 export const REFERENCE_CMS_LOCALE = "ref";
+
+/** Keyword hints used to link a new reference to the matching dawah page automatically. */
+const PATH_KEYWORDS: { path: string; words: string[] }[] = [
+  { path: "/battles", words: ["غزو", "بدر", "أحد", "خندق", "حديبي", "سيرة", "battle", "badr", "uhud"] },
+  { path: "/ghurba", words: ["غرب", "غريب", "عزلة", "stranger", "ghurba", "lonel"] },
+  { path: "/jihad", words: ["جهاد", "قتال", "حرب", "jihad", "war"] },
+  { path: "/women-in-islam", words: ["مرأة", "نساء", "حجاب", "ميراث", "women", "hijab"] },
+  { path: "/patience", words: ["صبر", "ابتلاء", "patience", "trial"] },
+  { path: "/fasting", words: ["صيام", "صوم", "رمضان", "fast", "ramadan"] },
+  { path: "/prayer", words: ["صلاة", "وضوء", "prayer", "salah"] },
+];
+
+export function suggestPaths(text: string): string[] {
+  const t = text.toLowerCase();
+  return PATH_KEYWORDS.filter((k) => k.words.some((w) => t.includes(w))).map((k) => k.path);
+}

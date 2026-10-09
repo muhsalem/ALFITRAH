@@ -11,6 +11,7 @@ import {
   REFERENCE_KIND_LABEL,
   decodeReference,
   encodeReference,
+  suggestPaths,
   type ReferenceKind,
   type StoredReference,
 } from "@/lib/references";
@@ -89,6 +90,12 @@ function ReferencesAdmin() {
     setBusy(true);
     setError(null);
     setMsg(null);
+    const paths = draft.paths.length ? draft.paths : suggestPaths(`${draft.title} ${draft.author} ${draft.publisher ?? ""}`);
+    if (!paths.length) {
+      setError("اختر صفحة واحدة على الأقل؛ لم نجد صفحة مناسبة تلقائيًا.");
+      setBusy(false);
+      return;
+    }
     try {
       await save({
         data: {
@@ -104,13 +111,13 @@ function ReferencesAdmin() {
             publisher: draft.publisher || undefined,
             year: draft.year || undefined,
             url: draft.url || undefined,
-            paths: draft.paths,
+            paths,
           }),
           status: "published",
           sort_order: 0,
         },
       });
-      setMsg("تم حفظ المرجع — يظهر في شارة الثقة بالصفحات المرتبطة.");
+      setMsg(`تم حفظ المرجع وربطه بـ ${paths.join("، ")} — يظهر في شارة الثقة وفي الترجمات.`);
       setDraft(EMPTY);
       await refresh();
     } catch (e) {
@@ -223,7 +230,7 @@ function ReferencesAdmin() {
               />
 
               <div>
-                <p className="font-arabic text-sm text-foreground/70 mb-2">الصفحات المرتبطة</p>
+                <p className="font-arabic text-sm text-foreground/70 mb-2">الصفحات المرتبطة (اتركها فارغة للربط التلقائي حسب العنوان)</p>
                 <div className="flex flex-wrap gap-2 max-h-48 overflow-auto">
                   {LINKABLE_PATHS.map((p) => (
                     <button
