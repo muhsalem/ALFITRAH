@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { FiqhDisclaimer } from "@/components/site/FiqhDisclaimer";
+import { PageLanguageBar } from "@/components/site/PageLanguageBar";
 
 export const Route = createFileRoute("/fasting")({
   head: () => ({
@@ -112,6 +113,7 @@ function FastingPage() {
         <div className="max-w-3xl mx-auto mt-8">
           <FiqhDisclaimer />
         </div>
+        <PageLanguageBar path="/fasting" />
 
         <div className="max-w-3xl mx-auto mt-10 text-center flex flex-wrap justify-center gap-3 font-arabic text-sm">
           <Link to="/taharah" className="text-gold hover:underline">الطهارة ←</Link>

@@ -25,9 +25,13 @@ export const TRANSLATABLE_PAGES: TranslatablePage[] = [
   { slug: "quran-first-time", path: "/quran-first-time", titleAr: "القرآن لأوّل مرّة", titleEn: "Quran for the first time" },
   { slug: "tell-family", path: "/tell-family", titleAr: "كيف أخبر أهلي", titleEn: "Telling your family" },
   { slug: "objections", path: "/objections", titleAr: "الشبهات والردود", titleEn: "Objections & answers" },
+  { slug: "patience", path: "/patience", titleAr: "الصبر عند الابتلاء", titleEn: "Patience through hardship" },
+  { slug: "fasting", path: "/fasting", titleAr: "الصيام ورمضان", titleEn: "Fasting and Ramadan" },
+  { slug: "battles", path: "/battles", titleAr: "الغزوات في سياق السيرة", titleEn: "Battles in the Seerah" },
+  { slug: "ghurba", path: "/ghurba", titleAr: "الغُربة والثبات", titleEn: "Feeling a stranger" },
 ];
 
-/** The twelve target languages of the translation programme. */
+/** Supported editorial locales, including Arabic written in Latin characters. */
 export const TRANSLATION_LOCALES: { id: string; label: string; dir: "rtl" | "ltr" }[] = [
   { id: "ar", label: "العربية", dir: "rtl" },
   { id: "en", label: "English", dir: "ltr" },

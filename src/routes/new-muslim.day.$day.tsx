@@ -61,7 +61,7 @@ export const Route = createFileRoute("/new-muslim/day/$day")({
   errorComponent: ({ error, reset }) => (
     <div className="min-h-screen flex items-center justify-center p-6 text-center">
       <div>
-        <p className="text-destructive mb-4">{error.message}</p>
+        <p className="text-destructive mb-4">{error instanceof Error ? error.message : String(error)}</p>
         <button onClick={reset} className="underline">إعادة المحاولة</button>
       </div>
     </div>

@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { BadgeCheck, CalendarDays, BookOpen } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { useCmsReferences } from "@/components/site/TrustBar";
 import { PageLanguageBar } from "@/components/site/PageLanguageBar";
 import { getPublishedCms } from "@/lib/cms.functions";
 import {
@@ -13,6 +14,8 @@ import {
 } from "@/lib/page-translations";
 import { CERTAINTY_LABEL } from "@/lib/content-trust";
 import { getCorePageTranslation } from "@/lib/core-page-translations";
+import { TRUST_UI } from "@/lib/core-page-translations-extra";
+import { referenceTextForLocale, referencesForPath } from "@/lib/references";
 
 export const Route = createFileRoute("/t/$locale/$slug")({
   beforeLoad: ({ params }) => {
@@ -22,8 +25,9 @@ export const Route = createFileRoute("/t/$locale/$slug")({
   },
   head: ({ params }) => {
     const page = TRANSLATABLE_PAGES.find((p) => p.slug === params.slug);
-    const title = `${page?.titleEn ?? "Page"} — Al-Furqan (${params.locale})`;
-    const description = `Human translation of “${page?.titleEn ?? ""}” into ${params.locale}, reviewed and published by the Al-Furqan editorial team.`;
+    const bundled = getCorePageTranslation(params.slug, params.locale);
+    const title = `${bundled?.title ?? page?.titleEn ?? "Page"} — Al-Bayyinah (${params.locale})`;
+    const description = bundled?.summary ?? `Explore ${page?.titleEn ?? "Islam"} in ${params.locale} on Al-Bayyinah, with sources and translation provenance.`;
     return {
       meta: [
         { title },
@@ -65,6 +69,7 @@ function TranslatedPage() {
     retry: false,
   });
 
+  const cmsRefs = useCmsReferences(page?.path ?? "");
   if (!page || !meta) return null;
   const entry = (data ?? []).find((e) => e.slug === slug);
   const fallback = getCorePageTranslation(slug, locale);
@@ -74,13 +79,10 @@ function TranslatedPage() {
   const summary = entry?.summary ?? fallback?.summary ?? null;
   const text = decoded?.text ?? fallback?.body ?? "";
   const paragraphs = text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
-  const labels = locale === "ar"
-    ? { translated: "الترجمة:", reviewed: "المراجعة:", date: "آخر مراجعة:", sources: "المصادر الأساسية:", certainty: "درجة التوثيق:", original: "فتح الصفحة الأصلية" }
-    : locale === "fr"
-      ? { translated: "Traduction :", reviewed: "Révision :", date: "Dernière révision :", sources: "Sources principales :", certainty: "Niveau de certitude :", original: "Ouvrir la page d’origine" }
-      : locale === "az"
-        ? { translated: "El-targama:", reviewed: "El-moraga3a:", date: "Akher moraga3a:", sources: "El-masader el-asaseyya:", certainty: "Daraget el-tawthee2:", original: "Efta7 el-saf7a el-asleyya" }
-        : { translated: "Translated by:", reviewed: "Reviewed by:", date: "Last reviewed:", sources: "Primary sources:", certainty: "Certainty:", original: "Open the original page" };
+  const labels = TRUST_UI[locale] ?? TRUST_UI.en;
+  if (!labels) return null;
+  const reviewNote = !entry ? fallback?.reviewNote : null;
+  const refs = [...referencesForPath(page.path), ...cmsRefs];
 
   return (
     <div dir={meta.dir} className="min-h-screen bg-background">
@@ -88,6 +90,9 @@ function TranslatedPage() {
       <main id="main-content" className="pt-28 pb-24 px-6">
         <header className="max-w-3xl mx-auto text-center mb-10">
           <p className="text-[10px] tracking-[0.4em] text-gold font-display uppercase mb-4">{meta.label}</p>
+          <p className="mb-3 text-xs text-muted-foreground">
+            {labels.contentType} <span className="text-foreground/80">{labels.dawahGuidance}</span>
+          </p>
           <h1 className="text-3xl md:text-5xl font-bold text-primary leading-tight">
             {title}
           </h1>
@@ -148,10 +153,28 @@ function TranslatedPage() {
             </ul>
             <p className="mt-3">
               <span className="inline-block rounded-full border border-emerald/40 bg-emerald/10 px-2 py-0.5 text-emerald">
-                {labels.certainty} {locale === "ar" ? CERTAINTY_LABEL[trust.certainty].ar : CERTAINTY_LABEL[trust.certainty].en}
+                {labels.certainty} {labels.cert[trust.certainty]}
               </span>{" "}
-              <span className="text-muted-foreground">{locale === "ar" ? CERTAINTY_LABEL[trust.certainty].hint : CERTAINTY_LABEL[trust.certainty].hintEn}</span>
+              {(locale === "ar" || locale === "en") && (
+                <span className="text-muted-foreground">{locale === "ar" ? CERTAINTY_LABEL[trust.certainty].hint : CERTAINTY_LABEL[trust.certainty].hintEn}</span>
+              )}
             </p>
+            {reviewNote && <p className="mt-3 text-muted-foreground leading-relaxed">{reviewNote}</p>}
+            {refs.length > 0 && (
+              <div className="mt-4 pt-3 border-t border-gold/20">
+                <p className="font-bold mb-2">{labels.refs}</p>
+                <ul className="space-y-1 list-none p-0 m-0">
+                  {refs.map((r) => {
+                    const referenceText = referenceTextForLocale(r, locale);
+                    return (
+                      <li key={r.id}>
+                        <span className="text-gold">{labels.kind[r.kind]}</span> — {r.url ? <a href={r.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-gold">{referenceText.title}</a> : referenceText.title} · {referenceText.author}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
           </section>
         )}
 

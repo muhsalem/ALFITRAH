@@ -1,4 +1,8 @@
 import type { TranslationTrust } from "./page-translations";
+import { EXTRA_PAGE_TRANSLATIONS } from "./core-page-translations-extra";
+import { DAWAH_PAGE_TRANSLATIONS } from "./dawah-page-translations";
+import { PATIENCE_FASTING_TRANSLATIONS } from "./patience-fasting-translations";
+import { BATTLES_GHURBA_TRANSLATIONS } from "./battles-ghurba-translations";
 
 export type CorePageTranslation = {
   slug: string;
@@ -7,6 +11,7 @@ export type CorePageTranslation = {
   summary: string;
   body: string;
   trust: TranslationTrust;
+  reviewNote?: string;
 };
 
 const reviewedAt = "2026-09-24";
@@ -158,6 +163,16 @@ Ben7afez 3ala el-khosooseyya w benmna3 ay daght deeni aw mali aw 3atefi. El-mora
 El-morafe2 mesh mofti. Law so2alak 7okm shar3i shakhsi, hay7awelak le 3alem mo2ahhal. Law fe khatar aw esa2a, salamtak wel-geha el-mokhtassa fe baladak homa el-awlaweyya.`, 0),
 ];
 
-export function getCorePageTranslation(slug: string, locale: string): CorePageTranslation | null {
-  return CORE_PAGE_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ?? null;
+export function getCorePageTranslation(
+  slug: string,
+  locale: string,
+): Omit<CorePageTranslation, "locale"> & { locale: string } | null {
+  return (
+    CORE_PAGE_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
+    EXTRA_PAGE_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
+    DAWAH_PAGE_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
+    PATIENCE_FASTING_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
+    BATTLES_GHURBA_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
+    null
+  );
 }

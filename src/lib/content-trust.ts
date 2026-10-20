@@ -60,6 +60,9 @@ function rec(p: Partial<TrustRecord> & { sources: number; certainty: Certainty }
 
 export const TRUST_REGISTRY: Record<string, TrustRecord> = {
   "/about": rec({ sources: 0, certainty: "informational", note: "صفحة تعريفيّة بالمنصّة ومنهجها وليست فتوى.", noteEn: "An overview of the platform and its method, not a fatwa." }),
+  "/patience": rec({ author: "نص بمساعدة الذكاء الاصطناعي", authorEn: "AI-assisted text", reviewer: null, reviewerEn: null, lastReview: null, sources: 4, certainty: "informational", note: "المراجعة البشرية والشرعية لم تتم بعد؛ ذكر المصادر ليس اعتمادًا للنص.", noteEn: "Human and scholarly review is pending; cited sources do not certify this text." }),
+  "/battles": rec({ author: "نص بمساعدة الذكاء الاصطناعي", authorEn: "AI-assisted text", reviewer: null, reviewerEn: null, lastReview: null, sources: 6, certainty: "informational", note: "المراجعة البشرية والشرعية لم تتم بعد؛ ذكر المصادر ليس اعتمادًا للنص.", noteEn: "Human and scholarly review is pending; cited sources do not certify this text." }),
+  "/ghurba": rec({ author: "نص بمساعدة الذكاء الاصطناعي", authorEn: "AI-assisted text", reviewer: null, reviewerEn: null, lastReview: null, sources: 4, certainty: "informational", note: "المراجعة البشرية والشرعية لم تتم بعد؛ ذكر المصادر ليس اعتمادًا للنص.", noteEn: "Human and scholarly review is pending; cited sources do not certify this text." }),
   "/prayer": rec({ sources: 6, certainty: "agreed" }),
   "/taharah": rec({ sources: 5, certainty: "agreed" }),
   "/zakat": rec({ sources: 5, certainty: "disputed", note: "تفاصيل النِّصاب والأصناف تختلف بين المذاهب.", noteEn: "Nisab details and categories differ between schools." }),
