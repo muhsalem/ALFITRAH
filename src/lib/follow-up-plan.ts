@@ -117,15 +117,15 @@ export const FOLLOW_UP_PLAN: DayLesson[] = [
     ar: {
       title: "الصلاة — عمود الدين",
       focus: "الأساسيّات",
-      body: "خمس صلوات في اليوم: الفجر، الظهر، العصر، المغرب، العشاء. ابدأ بواحدة، ثم اثنتين، ثم الخمس.",
-      action: "صلِّ صلاة المغرب الليلة (٣ ركعات) — أسهل بداية.",
+      body: "خمس صلوات في اليوم: الفجر، الظهر، العصر، المغرب، العشاء — وهي فرضٌ عليك من أوّل يوم. صلِّها بما تستطيع، والإتقان يأتي مع الوقت.",
+      action: "صلِّ فروض اليوم كلّها، وابدأ بالتي يحين وقتها الآن.",
       verse: "﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا﴾ [النساء: 103]",
     },
     en: {
       title: "Prayer — the pillar of religion",
       focus: "Foundations",
-      body: "Five prayers a day: Fajr, Dhuhr, ʿAsr, Maghrib, ʿIshāʾ. Start with one, then two, then all five.",
-      action: "Pray Maghrib tonight (3 rakʿahs) — the easiest start.",
+      body: "Five prayers a day: Fajr, Dhuhr, ʿAsr, Maghrib, ʿIshāʾ — obligatory from your very first day. Pray them as best you can; mastery comes with time.",
+      action: "Pray all of today's prayers, starting with the next one that is due.",
       verse: "\"Prayer is decreed upon the believers at specific times.\" (4:103)",
     },
   },
@@ -134,14 +134,14 @@ export const FOLLOW_UP_PLAN: DayLesson[] = [
     ar: {
       title: "الفاتحة — أعظم سورة",
       focus: "الأساسيّات",
-      body: "تُقرأ في كل ركعة. من لم يحفظها فصلاته ناقصة. سبع آيات فقط.",
+      body: "تُقرأ في كل ركعة، وهي ركنٌ عند جمهور العلماء. ومن لم يحفظها بعد يقول في موضعها: «سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر» حتى يحفظها. سبع آيات فقط.",
       action: "احفظ الفاتحة نطقًا (بالصوت). لا يهمّ الفهم أوّلًا — الحفظ ثم المعنى.",
       verse: "«لا صلاة لمن لم يقرأ بفاتحة الكتاب» [متّفق عليه]",
     },
     en: {
       title: "Al-Fātiḥa — the greatest chapter",
       focus: "Foundations",
-      body: "Recited in every rakʿah. Without it, the prayer is incomplete. Only seven verses.",
+      body: "Recited in every rakʿah — a pillar of the prayer according to most scholars. Until you memorize it, say in its place: 'Subḥān Allāh, al-ḥamdu lillāh, lā ilāha illa Allāh, Allāhu akbar'. Only seven verses.",
       action: "Memorize Al-Fātiḥa phonetically first. Meaning comes after.",
       verse: "\"No prayer for one who does not recite Al-Fātiḥa.\" (Bukhari & Muslim)",
     },
@@ -186,14 +186,14 @@ export const FOLLOW_UP_PLAN: DayLesson[] = [
     ar: {
       title: "الطعام والشراب الحلال",
       focus: "الأساسيّات",
-      body: "لا خمر، لا لحم خنزير، ولحم مذبوح ذبحًا شرعيًّا. تدرّج — ابدأ بترك الخمر والخنزير.",
+      body: "لا خمر، لا لحم خنزير، ولحم مذبوح ذبحًا شرعيًّا. اترك المحرّم الظاهر فورًا، وتعلّم تفاصيل الحلال بالتدريج.",
       action: "افحص خزانتك اليوم وأبعد المحرّم الظاهر.",
       verse: "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا كُلُوا مِن طَيِّبَاتِ مَا رَزَقْنَاكُمْ﴾ [البقرة: 172]",
     },
     en: {
       title: "Halal food and drink",
       focus: "Foundations",
-      body: "No alcohol, no pork, meat slaughtered Islamically. Go gradually — start with alcohol and pork.",
+      body: "No alcohol, no pork, meat slaughtered Islamically. Leave the clear haram right away; learn the finer details of halal food gradually.",
       action: "Check your kitchen today and remove the obvious haram.",
       verse: "\"O believers, eat from the good things We have provided you.\" (2:172)",
     },
@@ -201,13 +201,13 @@ export const FOLLOW_UP_PLAN: DayLesson[] = [
   // Weeks 3-4: Worship deep dive
   {
     day: 11,
-    ar: { title: "الفجر — بركة الصباح", focus: "العبادة", body: "أثقل صلاة على المنافقين، وأكثرها بركة. ركعتان فقط.", action: "اضبط منبّه الفجر الليلة. حاول غدًا.", verse: "«ركعتا الفجر خير من الدنيا وما فيها» [مسلم]" },
-    en: { title: "Fajr — morning blessing", focus: "Worship", body: "The heaviest prayer on hypocrites, the most blessed. Just two rakʿahs.", action: "Set your Fajr alarm tonight. Try tomorrow.", verse: "\"The two rakʿahs of Fajr are better than the world and all it contains.\" (Muslim)" },
+    ar: { title: "الفجر — بركة الصباح", focus: "العبادة", body: "هي والعشاء أثقلُ الصلوات على المنافقين، ومن أعظمها بركة. ركعتان فقط.", action: "اضبط منبّه الفجر الليلة. حاول غدًا.", verse: "«من صلّى الصبح فهو في ذمّة الله» [مسلم]" },
+    en: { title: "Fajr — morning blessing", focus: "Worship", body: "Together with ʿIshāʾ, the heaviest prayer on hypocrites — and among the most blessed. Just two rakʿahs.", action: "Set your Fajr alarm tonight. Try tomorrow.", verse: "\"Whoever prays the dawn prayer is under the protection of Allah.\" (Muslim)" },
   },
   {
     day: 12,
-    ar: { title: "أذكار الصباح والمساء", focus: "العبادة", body: "كلمات قصيرة تحميك طول اليوم من الشرّ.", action: "اقرأ آية الكرسي بعد الفجر وقبل النوم.", verse: "«من قال آية الكرسي دبر كل صلاة لم يمنعه من دخول الجنة إلا أن يموت» [النسائي]" },
-    en: { title: "Morning & evening remembrance", focus: "Worship", body: "Short words that protect you all day from harm.", action: "Recite Ayat al-Kursī after Fajr and before sleeping.", verse: "\"Whoever recites Ayat al-Kursī after every prayer, only death separates him from Paradise.\" (Nasa'i)" },
+    ar: { title: "أذكار الصباح والمساء", focus: "العبادة", body: "كلمات قصيرة تحميك طول اليوم من الشرّ.", action: "اقرأ آية الكرسي بعد كلّ صلاة مفروضة وقبل النوم.", verse: "«من قرأ آية الكرسي دبر كل صلاة مكتوبة لم يمنعه من دخول الجنة إلا أن يموت» [النسائي]" },
+    en: { title: "Morning & evening remembrance", focus: "Worship", body: "Short words that protect you all day from harm.", action: "Recite Ayat al-Kursī after every obligatory prayer and before sleeping.", verse: "\"Whoever recites Ayat al-Kursī after every obligatory prayer, only death separates him from Paradise.\" (Nasa'i)" },
   },
   {
     day: 13,
@@ -231,8 +231,8 @@ export const FOLLOW_UP_PLAN: DayLesson[] = [
   },
   {
     day: 17,
-    ar: { title: "الزكاة والصدقة", focus: "العبادة", body: "الزكاة ٢.٥٪ سنويًّا من المال المدَّخر بعد سنة. الصدقة في أيّ وقت، بأيّ مبلغ.", action: "تصدّق بأيّ مبلغ اليوم — حتى دولار واحد.", verse: "«ما نقصت صدقة من مال» [مسلم]" },
-    en: { title: "Zakat & charity", focus: "Worship", body: "Zakat is 2.5% yearly on savings held one year. Charity is any time, any amount.", action: "Give any charity today — even one dollar.", verse: "\"Charity does not decrease wealth.\" (Muslim)" },
+    ar: { title: "الزكاة والصدقة", focus: "العبادة", body: "الزكاة ٢.٥٪ من المال المدَّخر إذا بلغ النصاب (قيمة ٨٥ غرامًا من الذهب تقريبًا) ومرّت عليه سنة هجريّة. الصدقة في أيّ وقت، بأيّ مبلغ.", action: "تصدّق بأيّ مبلغ اليوم — حتى دولار واحد.", verse: "«ما نقصت صدقة من مال» [مسلم]" },
+    en: { title: "Zakat & charity", focus: "Worship", body: "Zakat is 2.5% on savings that reach the nisab (about the value of 85 g of gold) and are held for a lunar year. Charity is any time, any amount.", action: "Give any charity today — even one dollar.", verse: "\"Charity does not decrease wealth.\" (Muslim)" },
   },
   {
     day: 18,
@@ -241,7 +241,7 @@ export const FOLLOW_UP_PLAN: DayLesson[] = [
   },
   {
     day: 19,
-    ar: { title: "الاستغفار", focus: "العبادة", body: "«أستغفر الله» — سبع كلمات تفتح أبواب الرحمة.", action: "قل «أستغفر الله» ١٠٠ مرة اليوم.", verse: "﴿اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا﴾ [نوح: 10]" },
+    ar: { title: "الاستغفار", focus: "العبادة", body: "«أستغفر الله» — كلمتان تفتحان أبواب الرحمة.", action: "قل «أستغفر الله» ١٠٠ مرة اليوم.", verse: "﴿اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا﴾ [نوح: 10]" },
     en: { title: "Seeking forgiveness", focus: "Worship", body: "\"Astaghfirullāh\" — one word that opens the doors of mercy.", action: "Say \"Astaghfirullāh\" 100 times today.", verse: "\"Seek forgiveness from your Lord — indeed, He is ever-Forgiving.\" (71:10)" },
   },
   {
@@ -272,8 +272,8 @@ export const FOLLOW_UP_PLAN: DayLesson[] = [
   },
   {
     day: 25,
-    ar: { title: "اللباس والحياء", focus: "الأخلاق والأسرة", body: "الحياء من الإيمان. اللباس ساتر، محترم، غير لافت. للمرأة: الحجاب تدرّج بحكمة.", action: "راجع خزانتك — احتفظ بما يوافق الحياء.", verse: "«الحياء من الإيمان» [متّفق عليه]" },
-    en: { title: "Dress & modesty", focus: "Character & Family", body: "Modesty is part of faith. Dress that covers, respects, does not draw attention. For women: hijab, gradually, with wisdom.", action: "Review your wardrobe — keep what fits modesty.", verse: "\"Modesty is part of faith.\" (Bukhari & Muslim)" },
+    ar: { title: "اللباس والحياء", focus: "الأخلاق والأسرة", body: "الحياء من الإيمان. اللباس ساتر، محترم، غير لافت. للمرأة: الحجاب فريضة؛ ومن شقّ عليها الالتزام فلتستعن بالله وتجاهد نفسها برفق، ولا تيأس.", action: "راجع خزانتك — احتفظ بما يوافق الحياء.", verse: "«الحياء من الإيمان» [متّفق عليه]" },
+    en: { title: "Dress & modesty", focus: "Character & Family", body: "Modesty is part of faith. Dress that covers, respects, does not draw attention. For women: the hijab is an obligation; if it feels hard, seek Allah's help and strive gently — never despair.", action: "Review your wardrobe — keep what fits modesty.", verse: "\"Modesty is part of faith.\" (Bukhari & Muslim)" },
   },
   {
     day: 26,
@@ -282,8 +282,8 @@ export const FOLLOW_UP_PLAN: DayLesson[] = [
   },
   {
     day: 27,
-    ar: { title: "المال الحلال", focus: "الأخلاق والأسرة", body: "لا رِبا، لا غشّ، لا سرقة، لا قِمار. الرزق الحلال بركة.", action: "راجع دخلك: هل فيه ربا أو حرام؟ خطّط للتحوّل تدريجيًّا.", verse: "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَذَرُوا مَا بَقِيَ مِنَ الرِّبَا﴾ [البقرة: 278]" },
-    en: { title: "Halal income", focus: "Character & Family", body: "No riba (interest), no cheating, no theft, no gambling. Halal earnings bring blessing.", action: "Review your income: any interest or haram? Plan a gradual switch.", verse: "\"O believers, fear Allah and leave what remains of interest.\" (2:278)" },
+    ar: { title: "المال الحلال", focus: "الأخلاق والأسرة", body: "لا رِبا، لا غشّ، لا سرقة، لا قِمار. الرزق الحلال بركة.", action: "راجع دخلك: هل فيه ربا أو حرام؟ لا تدخل في معاملة ربويّة جديدة، واسأل عالمًا موثوقًا عن التزاماتك القائمة.", verse: "﴿يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَذَرُوا مَا بَقِيَ مِنَ الرِّبَا﴾ [البقرة: 278]" },
+    en: { title: "Halal income", focus: "Character & Family", body: "No riba (interest), no cheating, no theft, no gambling. Halal earnings bring blessing.", action: "Review your income: any interest or haram? Enter no new interest-based dealings, and ask a trusted scholar about existing commitments.", verse: "\"O believers, fear Allah and leave what remains of interest.\" (2:278)" },
   },
   {
     day: 28,
@@ -329,8 +329,8 @@ export const FOLLOW_UP_PLAN: DayLesson[] = [
   },
   {
     day: 36,
-    ar: { title: "اسم عربيّ إسلاميّ (اختياريّ)", focus: "المجتمع والنمو", body: "ليس شرطًا لتغيير اسمك. إذا أردت، اختر اسمًا يحمل معنى طيّبًا (عبد الله، عبد الرحمن…).", action: "ابحث عن اسم إسلاميّ ومعناه. لا تلزم نفسك.", verse: "«إنّكم تُدعَون يوم القيامة بأسمائكم وأسماء آبائكم فأحسنوا أسماءكم» [أبو داود]" },
-    en: { title: "An Arabic Islamic name (optional)", focus: "Community & Growth", body: "You do not have to change your name. If you wish, pick one with a good meaning (ʿAbdullāh, ʿAbdurraḥmān…).", action: "Look up an Islamic name and its meaning. Not obligatory.", verse: "\"You will be called on Judgment Day by your names and your fathers' names — so make your names good.\" (Abu Dāwūd)" },
+    ar: { title: "اسم عربيّ إسلاميّ (اختياريّ)", focus: "المجتمع والنمو", body: "ليس شرطًا لتغيير اسمك. إذا أردت، اختر اسمًا يحمل معنى طيّبًا (عبد الله، عبد الرحمن…).", action: "ابحث عن اسم إسلاميّ ومعناه. لا تلزم نفسك.", verse: "«إنّ أحبّ أسمائكم إلى الله عبد الله وعبد الرحمن» [مسلم]" },
+    en: { title: "An Arabic Islamic name (optional)", focus: "Community & Growth", body: "You do not have to change your name. If you wish, pick one with a good meaning (ʿAbdullāh, ʿAbdurraḥmān…).", action: "Look up an Islamic name and its meaning. Not obligatory.", verse: "\"The most beloved of your names to Allah are ʿAbdullāh and ʿAbd ar-Raḥmān.\" (Muslim)" },
   },
   {
     day: 37,

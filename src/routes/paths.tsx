@@ -142,10 +142,10 @@ const PATHS: PathStage[] = [
       az: "Et3allem bel-tadrig mesh mara wa7da: el-salah w el-tahara el-awel, ba3dein el-siyam w el-zakah w el-sira, ma3 mrafe2 yerod 3aleik.",
     },
     action: {
-      ar: "صلِّ فرضًا واحدًا اليوم، وتعلَّم الوضوء.",
-      en: "Pray one prayer today, and learn wudu.",
-      fr: "Accomplissez une prière aujourd'hui et apprenez les ablutions.",
-      az: "Salli fard wa7ed el-nharda, w et3allem el-wodo2.",
+      ar: "صلِّ فروض اليوم بما تستطيع، وتعلَّم الوضوء.",
+      en: "Pray today's obligatory prayers as best you can, and learn wudu.",
+      fr: "Accomplissez les prières obligatoires d'aujourd'hui du mieux que vous pouvez, et apprenez les ablutions.",
+      az: "Salli el-forood el-nharda 3ala add ma te2dar, w et3allem el-wodo2.",
     },
     items: [
       { ar: "الصلاة والوضوء", en: "Prayer & wudu", fr: "Prière et ablutions", az: "El-salah w el-wodo2", href: "/prayer" },

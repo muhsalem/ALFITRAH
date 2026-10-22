@@ -25,7 +25,7 @@ const CONTENT = {
       },
       {
         q: "لا أعرف كيف أصلّي…",
-        a: "ابدأ بكلمة واحدة: «الله أكبر». ثم تعلّم خطوة كل يوم. أوّل أسبوع: الوضوء. الثاني: الفاتحة. الثالث: ركعة كاملة. لن يحاسبك الله على ما لم تعلم — بل على ما تعلّمته ولم تعمل به.",
+        a: "صلِّ الصلوات الخمس من اليوم بما تستطيع: كبّر «الله أكبر»، ومن لم يحفظ الفاتحة يقول في موضعها: «سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر» (رواه أبو داود). وفي الأثناء تعلّم خطوةً كلّ يوم: الوضوء، ثم الفاتحة، ثم صفة الصلاة كاملة. لن يحاسبك الله على ما لم تعلم — بل على ما تعلّمته ولم تعمل به.",
       },
       {
         q: "إذا تراجعتُ بعد أيام…",
@@ -58,7 +58,7 @@ const CONTENT = {
       },
       {
         q: "I don't know how to pray…",
-        a: "Start with one word: 'Allahu Akbar'. Then learn one step a day. Week 1: ablution (wudu). Week 2: Al-Fatihah. Week 3: a complete rak'ah. God won't hold you accountable for what you don't yet know — only for what you learned and ignored.",
+        a: "Pray the five daily prayers from today as best you can: say 'Allahu Akbar', and if you haven't memorized Al-Fatihah yet, say in its place 'Subhan Allah, al-hamdu lillah, la ilaha illa Allah, Allahu akbar' (Abu Dawud). Meanwhile learn one step a day: wudu, then Al-Fatihah, then the full prayer. God won't hold you accountable for what you don't yet know — only for what you learned and ignored.",
       },
       {
         q: "What if I slip back after a few days?",

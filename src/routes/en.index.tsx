@@ -200,7 +200,7 @@ function EnglishPage() {
           </div>
           <div className="space-y-4">
             {[
-              { q: "Was Islam spread by the sword?", a: "‘There is no compulsion in religion’ (Qur'an 2:256). The two largest Muslim countries — Indonesia and Pakistan — embraced Islam through trade and character, not armies." },
+              { q: "Was Islam spread by the sword?", a: "‘There is no compulsion in religion’ (Qur'an 2:256). Indonesia — the largest Muslim country in the world — and Malaysia embraced Islam through trade and character, not armies." },
               { q: "Does Islam oppress women?", a: "Islam granted women the right to inheritance, work, and property 1,400 years ago — when Europe was still debating whether women had souls. Cultural injustices in some societies are not from the religion itself." },
               { q: "What is the difference between Islam and Muslims?", a: "Judge Islam by its sources (Qur'an and authentic Sunnah), not by every act of its followers. Muslims are human and make mistakes. Islam is the complete message; Muslims are not." },
               { q: "Terrorism and Islam?", a: "‘Whoever kills a soul... it is as if he killed all of mankind’ (Qur'an 5:32). Killing one innocent soul equals killing all humanity in God's scale." },

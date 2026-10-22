@@ -10,7 +10,7 @@ const T = {
     title: "كيف أُصلّي؟ كيف أتوضّأ؟",
     subtitle: "دليلٌ بصريّ بسيط، خطوة خطوة — لا تحتاج أكثر من ٥ دقائق.",
     tabs: { wudu: "الوضوء", salah: "الصلاة", ghusl: "الغُسْل" },
-    tip: "نصيحة: ابدأ بصلاةٍ واحدة في اليوم، ثم زِد تدريجيًا. الله يحبّ القليل الدائم.",
+    tip: "الصلوات الخمس فرضٌ من أوّل يوم. إن لم تحفظ الفاتحة بعد، فقل في موضعها: «سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر» حتى تتعلّمها — وتعلّم الباقي خطوةً خطوة.",
     watch: "شاهد فيديو عمليّ",
     wudu: {
       intro: "قبل كلّ صلاة، طهارة بسيطة بالماء.",
@@ -60,7 +60,7 @@ const T = {
     title: "How do I pray? How do I make wudu?",
     subtitle: "A simple visual guide, step by step — takes 5 minutes to learn.",
     tabs: { wudu: "Wudu", salah: "Prayer", ghusl: "Ghusl" },
-    tip: "Tip: Start with one prayer a day, then build up. Allah loves what is small and consistent.",
+    tip: "The five daily prayers are obligatory from day one. If you haven't memorized Al-Fātiḥa yet, say in its place: 'Subḥān Allāh, al-ḥamdu lillāh, lā ilāha illa Allāh, Allāhu akbar' until you learn it — and learn the rest step by step.",
     watch: "Watch a short video",
     wudu: {
       intro: "Before every prayer, a simple water purification.",
