@@ -120,7 +120,7 @@ export function SafetyBanner({ lang = "ar" }: { lang?: Lang }) {
           onClick={toggleSecret}
           aria-label={secret ? L.secretOn : L.secretOff}
           title={L.secretHint}
-          className={`fixed bottom-4 ${lang === "ar" ? "left-4" : "right-4"} z-30 w-11 h-11 rounded-full shadow-elegant flex items-center justify-center transition ${
+          className={`fixed bottom-[4.25rem] ${lang === "ar" ? "right-4" : "left-4"} z-30 w-11 h-11 rounded-full shadow-elegant flex items-center justify-center transition ${
             secret ? "bg-destructive text-destructive-foreground" : "bg-card border border-border/60 text-foreground/70 hover:text-gold hover:border-gold/60"
           }`}
         >

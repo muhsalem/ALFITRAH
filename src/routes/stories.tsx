@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Stories } from "@/components/site/Stories";
 import { VideoStories } from "@/components/site/VideoStories";
-import { ReportButton } from "@/components/site/ReportButton";
 import { ProgressChecklist } from "@/components/site/ProgressChecklist";
 import { Heart } from "lucide-react";
 
@@ -115,7 +114,6 @@ function StoriesPage() {
         </div>
       </section>
 
-      <ReportButton />
     </main>
   );
 }

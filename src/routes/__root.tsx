@@ -168,6 +168,10 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // Arabic pages live at the root (no language prefix).
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const seg = pathname.split("/")[1] ?? "";
+  const pageLang: "ar" | "en" = SITE_LANGS.includes(seg as never) && seg !== "ar" ? "en" : "ar";
 
   useEffect(() => {
     // Quiet fallback: no-op unless VITE_SENTRY_DSN is set.
@@ -186,8 +190,8 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <ConsentBanner />
-      <AccessibilityBar />
-      <ReportButton />
+      <AccessibilityBar lang={pageLang} />
+      <ReportButton lang={pageLang} />
     </QueryClientProvider>
   );
 

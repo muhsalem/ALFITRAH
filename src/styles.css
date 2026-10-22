@@ -143,9 +143,9 @@
 
 @utility text-balance { text-wrap: balance; }
 
-@utility bg-hero { background: var(--gradient-hero); }
-@utility bg-gold-gradient { background: var(--gradient-gold); }
-@utility bg-emerald-gradient { background: var(--gradient-emerald); }
+@utility bg-hero { background-image: var(--gradient-hero); }
+@utility bg-gold-gradient { background-image: var(--gradient-gold); }
+@utility bg-emerald-gradient { background-image: var(--gradient-emerald); }
 @utility shadow-glow { box-shadow: var(--shadow-glow); }
 @utility shadow-elegant { box-shadow: var(--shadow-elegant); }
 
