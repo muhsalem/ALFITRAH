@@ -111,6 +111,7 @@ export const NAV_GROUPS: Record<NavLang, NavGroup[]> = {
         { href: "/favorites", label: "آياتي المفضّلة" },
         { href: "/reflect", label: "بوّابة التأمّل" },
         { href: "/trusted-sources", label: "شركاء موثوقون" },
+        { href: "/reviewed-references", label: "المراجع المعتمدة وصفحاتها" },
         { href: "/advisory-board", label: "المجلس الاستشاريّ" },
         { href: "/why-bayyinah", label: "لماذا الفرقان؟" },
         { href: "/playbook", label: "دليل الداعية" },
