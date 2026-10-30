@@ -33,6 +33,11 @@ const TRUST_ACTION_UI: Record<string, {
   ur: { written: "تحریر:", reviewed: "نظرثانی:", cited: "حوالہ جات", report: "غلطی کی اطلاع دیں", reviewers: "مواد کا جائزہ کون لیتا ہے؟", corrections: "اصلاح کی پالیسی" },
 };
 
+const ORIGINAL_LABEL: Record<string, string> = {
+  ar: "النص الأصلي", en: "Original text", az: "El-nass el-asli", tr: "Asıl metin", id: "Teks asli", ur: "اصل متن",
+  fr: "Texte original", es: "Texto original", de: "Originaltext", pt: "Texto original", ru: "Оригинал", hi: "मूल पाठ", zh: "原文", ja: "原文",
+};
+
 const AZ_TRUST = {
   hint: {
     agreed: "Mas2ala mottafa2 3aleiha bein 3olama2 ahl el-sunna.",
@@ -173,6 +178,17 @@ export function TrustBar({ path, lang = "ar", translationPending = false }: { pa
                    {referenceText.author}
                   {r.year ? ` (${r.year})` : ""}
                 </span>
+                {r.url && (
+                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="ms-2 inline-flex items-center rounded-full border border-gold/40 px-2 py-0.5 text-[10px] text-gold hover:bg-gold/10">
+                    {ORIGINAL_LABEL[lang] ?? ORIGINAL_LABEL.en} ↗
+                  </a>
+                )}
+                {lang !== "az" && (() => {
+                  const az = referenceTextForLocale(r, "az");
+                  return az.title !== referenceText.title ? (
+                    <span lang="ar-Latn" dir="ltr" className="block text-[11px] text-muted-foreground">Arabizi: {az.title} — {az.author}</span>
+                  ) : null;
+                })()}
                </li>;
              })}
           </ul>

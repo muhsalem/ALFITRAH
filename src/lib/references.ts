@@ -37,6 +37,9 @@ const REFERENCE_TRANSLATIONS: Record<string, Partial<Record<string, LocalisedRef
   "sealed-nectar": {
     fr: { title: "Le Nectar cacheté", author: "Safi-ur-Rahman al-Mubarakpuri" }, az: { title: "El-Ra7ee2 el-Makhtoum", author: "Safi el-Ra7man el-Mubarakfouri" }, es: { title: "El néctar sellado", author: "Safi-ur-Rahman al-Mubarakpuri" }, pt: { title: "O Néctar Selado", author: "Safi-ur-Rahman al-Mubarakpuri" }, de: { title: "Der versiegelte Nektar", author: "Safi-ur-Rahman al-Mubarakpuri" }, ru: { title: "Запечатанный нектар", author: "Сафи ар-Рахман аль-Мубаракфури" }, tr: { title: "Mühürlü Nektar", author: "Safiyyurrahman el-Mübarekfurî" }, id: { title: "Sirah Nabawiyah: Ar-Rahiq al-Makhtum", author: "Shafiyurrahman al-Mubarakfuri" }, hi: { title: "अर-रहीक़ अल-मख़तूम", author: "सफ़ीउर्रहमान अल-मुबारकपुरी" }, ur: { title: "الرحیق المختوم", author: "صفی الرحمن مبارکپوری" }, zh: { title: "《封印的甘露》", author: "萨菲·拉赫曼·穆巴拉克普里" },
   },
+  "aqidah-wasitiyyah": {
+    az: { title: "El-3a2eeda el-Wasiteyya", author: "Ibn Taymeyya" },
+  },
   "islamweb-fatwa": {
     az: { title: "Markaz el-fatwa — IslamWeb", author: "Hay2et 3olama IslamWeb" },
     tr: { title: "Fetva Merkezi — IslamWeb", author: "IslamWeb ilim heyeti" },
