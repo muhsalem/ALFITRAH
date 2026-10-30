@@ -80,6 +80,7 @@ import { Route as ReflectRouteImport } from './routes/reflect'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ReturnToAllahRouteImport } from './routes/return-to-allah'
+import { Route as ReviewedReferencesRouteImport } from './routes/reviewed-references'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as RuRouteImport } from './routes/ru'
 import { Route as SafeguardingRouteImport } from './routes/safeguarding'
@@ -581,6 +582,11 @@ const ResourcesRoute = ResourcesRouteImport.update({
 const ReturnToAllahRoute = ReturnToAllahRouteImport.update({
   id: '/return-to-allah',
   path: '/return-to-allah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewedReferencesRoute = ReviewedReferencesRouteImport.update({
+  id: '/reviewed-references',
+  path: '/reviewed-references',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
@@ -1391,6 +1397,7 @@ export interface FileRoutesByFullPath {
   '/reports': typeof ReportsRoute
   '/resources': typeof ResourcesRoute
   '/return-to-allah': typeof ReturnToAllahRoute
+  '/reviewed-references': typeof ReviewedReferencesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
   '/safeguarding': typeof SafeguardingRoute
@@ -1603,6 +1610,7 @@ export interface FileRoutesByTo {
   '/reports': typeof ReportsRoute
   '/resources': typeof ResourcesRoute
   '/return-to-allah': typeof ReturnToAllahRoute
+  '/reviewed-references': typeof ReviewedReferencesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/safeguarding': typeof SafeguardingRoute
   '/sahabah': typeof SahabahRoute
@@ -1820,6 +1828,7 @@ export interface FileRoutesById {
   '/reports': typeof ReportsRoute
   '/resources': typeof ResourcesRoute
   '/return-to-allah': typeof ReturnToAllahRoute
+  '/reviewed-references': typeof ReviewedReferencesRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/ru': typeof RuRouteWithChildren
   '/safeguarding': typeof SafeguardingRoute
@@ -2042,6 +2051,7 @@ export interface FileRouteTypes {
     | '/reports'
     | '/resources'
     | '/return-to-allah'
+    | '/reviewed-references'
     | '/robots.txt'
     | '/ru'
     | '/safeguarding'
@@ -2254,6 +2264,7 @@ export interface FileRouteTypes {
     | '/reports'
     | '/resources'
     | '/return-to-allah'
+    | '/reviewed-references'
     | '/robots.txt'
     | '/safeguarding'
     | '/sahabah'
@@ -2470,6 +2481,7 @@ export interface FileRouteTypes {
     | '/reports'
     | '/resources'
     | '/return-to-allah'
+    | '/reviewed-references'
     | '/robots.txt'
     | '/ru'
     | '/safeguarding'
@@ -2691,6 +2703,7 @@ export interface RootRouteChildren {
   ReportsRoute: typeof ReportsRoute
   ResourcesRoute: typeof ResourcesRoute
   ReturnToAllahRoute: typeof ReturnToAllahRoute
+  ReviewedReferencesRoute: typeof ReviewedReferencesRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   RuRoute: typeof RuRouteWithChildren
   SafeguardingRoute: typeof SafeguardingRoute
@@ -3242,6 +3255,13 @@ declare module '@tanstack/react-router' {
       path: '/return-to-allah'
       fullPath: '/return-to-allah'
       preLoaderRoute: typeof ReturnToAllahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviewed-references': {
+      id: '/reviewed-references'
+      path: '/reviewed-references'
+      fullPath: '/reviewed-references'
+      preLoaderRoute: typeof ReviewedReferencesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/robots.txt': {
@@ -4661,6 +4681,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReportsRoute: ReportsRoute,
   ResourcesRoute: ResourcesRoute,
   ReturnToAllahRoute: ReturnToAllahRoute,
+  ReviewedReferencesRoute: ReviewedReferencesRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   RuRoute: RuRouteWithChildren,
   SafeguardingRoute: SafeguardingRoute,
