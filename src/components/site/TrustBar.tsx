@@ -33,6 +33,17 @@ const TRUST_ACTION_UI: Record<string, {
   ur: { written: "تحریر:", reviewed: "نظرثانی:", cited: "حوالہ جات", report: "غلطی کی اطلاع دیں", reviewers: "مواد کا جائزہ کون لیتا ہے؟", corrections: "اصلاح کی پالیسی" },
 };
 
+const AZ_TRUST = {
+  hint: {
+    agreed: "Mas2ala mottafa2 3aleiha bein 3olama2 ahl el-sunna.",
+    disputed: "Feeh aktar men 2awl mo3tabar; da 3ard lel-a2wal mesh fatwa molzema.",
+    informational: "Ta3reef 3am, mesh fatwa. Es2al 3alem mo2ahhal fe 7altak.",
+  } as Record<string, string>,
+  unregistered: "El-saf7a di lesa mesh mesaggala fe segell el-moraga3a el-share3eyya. E3tebrha mosawwada ta3reefeyya, w matbneesh 3aleiha 7okm.",
+  aria: "Esnad el-mo7tawa w moraga3to",
+  ariaPending: "7alet moraga3et el-mo7tawa",
+};
+
 /** المراجع التي أضافها المسؤولون من /admin/references وتخصّ هذه الصفحة. */
 export function useCmsReferences(path: string): ScholarlyReference[] {
   const fetchCms = useServerFn(getPublishedCms);
@@ -79,12 +90,12 @@ export function TrustBar({ path, lang = "ar", translationPending = false }: { pa
     return (
       <section
         dir={isAr ? "rtl" : "ltr"}
-        aria-label={isAr ? "حالة مراجعة المحتوى" : "Content review status"}
+        aria-label={lang === "az" ? AZ_TRUST.ariaPending : isAr ? "حالة مراجعة المحتوى" : "Content review status"}
         className={`max-w-3xl mx-auto mt-16 rounded-xl border border-border/70 bg-muted/30 p-4 text-xs text-muted-foreground ${font}`}
       >
         <span className="inline-flex items-center gap-2">
           <ShieldQuestion className="w-4 h-4 shrink-0" aria-hidden="true" />
-          {isAr
+          {lang === "az" ? AZ_TRUST.unregistered : isAr
             ? "هذه الصفحة لم تُسجَّل بعد في سجلّ المراجعة الشرعيّة. تعامل معها كمسوّدة تعريفيّة، ولا تبنِ عليها حكمًا."
             : "This page is not yet in the review registry. Treat it as an informational draft, not a ruling."}
         </span>
@@ -93,14 +104,14 @@ export function TrustBar({ path, lang = "ar", translationPending = false }: { pa
   }
 
   const c = CERTAINTY_LABEL[t.certainty];
-  const author = isAr ? t.author : t.authorEn;
+  const author = lang === "az" && /AI-assisted/i.test(t.authorEn ?? "") ? "Nass be-mosa3det el-zakaa2 el-estena3y" : isAr ? t.author : t.authorEn;
   const reviewer = translationPending ? null : isAr ? t.reviewer : t.reviewerEn;
   const note = isAr ? t.note : t.noteEn;
 
   return (
     <section
       dir={isAr ? "rtl" : "ltr"}
-      aria-label={isAr ? "إسناد المحتوى ومراجعته" : "Content provenance and review"}
+      aria-label={lang === "az" ? AZ_TRUST.aria : isAr ? "إسناد المحتوى ومراجعته" : "Content provenance and review"}
       className={`max-w-3xl mx-auto mt-16 rounded-xl border border-gold/30 bg-gold/5 p-5 ${font}`}
     >
       <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-foreground/80 list-none p-0 m-0">
@@ -132,7 +143,7 @@ export function TrustBar({ path, lang = "ar", translationPending = false }: { pa
         <span className="inline-block rounded-full border border-emerald/40 bg-emerald/10 px-2 py-0.5 text-emerald">
            {labels.certainty} {labels.cert[t.certainty]}
         </span>{" "}
-        <span className="text-muted-foreground">{isAr ? c.hint : c.hintEn}</span>
+        <span className="text-muted-foreground">{lang === "az" ? AZ_TRUST.hint[t.certainty] ?? c.hintEn : isAr ? c.hint : c.hintEn}</span>
       </p>
 
       {translationPending && <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{lang === "az" ? "El-moraga3a el-share3eyya lel-targama lesa ma et3emletsh; el-masader wel-tawthee2 lel-nass el-asli." : lang === "tr" ? "Bu çevirinin ayrıca ilmî incelemesi yapılmadı; kaynaklar ve kayıt asıl metne aittir." : lang === "id" ? "Terjemahan ini belum ditinjau secara keilmuan; sumber dan catatan peninjauan berlaku untuk teks asli." : "اس ترجمے کا الگ علمی جائزہ ابھی نہیں ہوا؛ مآخذ اور توثیق اصل متن سے متعلق ہیں۔"}</p>}
