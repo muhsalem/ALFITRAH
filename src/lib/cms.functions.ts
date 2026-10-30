@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireEditor } from "@/integrations/supabase/admin-middleware";
 
 // Headless CMS for human translators: articles, questions and glossary terms
 // in any locale. Content is edited here and read at runtime, so translating
@@ -38,30 +38,15 @@ const entrySchema = z.object({
   sort_order: z.number().int().min(0).max(9999).default(0),
 });
 
-/** Throws unless the caller holds the admin or translator role. */
-async function assertEditor(supabase: unknown, userId: string) {
-  const client = supabase as {
-    rpc: (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: unknown }>;
-  };
-  const [admin, translator] = await Promise.all([
-    client.rpc("has_role", { _user_id: userId, _role: "admin" }),
-    client.rpc("has_role", { _user_id: userId, _role: "translator" }),
-  ]);
-  if (admin.data !== true && translator.data !== true) {
-    throw new Error("Forbidden: editor role required");
-  }
-}
-
 /** All entries (including drafts) for the editing workbench. */
 export const listCmsEntries = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireEditor])
   .inputValidator((data: unknown) =>
     z
       .object({ kind: z.enum(CMS_KINDS).optional(), locale: z.string().max(8).optional() })
       .parse(data ?? {}),
   )
-  .handler(async ({ data, context }) => {
-    await assertEditor(context.supabase, context.userId);
+  .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     let q = (supabaseAdmin as any)
       .from("cms_entries")
@@ -78,10 +63,9 @@ export const listCmsEntries = createServerFn({ method: "GET" })
 
 /** Create or update one entry (unique per kind + locale + slug). */
 export const saveCmsEntry = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireEditor])
   .inputValidator((data: unknown) => entrySchema.parse(data))
   .handler(async ({ data, context }) => {
-    await assertEditor(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const payload = { ...data, updated_by: context.userId };
     const { data: row, error } = await (supabaseAdmin as any)
@@ -94,10 +78,9 @@ export const saveCmsEntry = createServerFn({ method: "POST" })
   });
 
 export const deleteCmsEntry = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireEditor])
   .inputValidator((data: unknown) => z.object({ id: z.string().uuid() }).parse(data))
-  .handler(async ({ data, context }) => {
-    await assertEditor(context.supabase, context.userId);
+  .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await (supabaseAdmin as any).from("cms_entries").delete().eq("id", data.id);
     if (error) throw new Error(error.message);

@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { requireAdmin } from "@/integrations/supabase/admin-middleware";
 
 const EXPERIMENT = "first_impression_v1";
 const ALLOWED_VARIANTS = ["A", "B"] as const;
@@ -20,7 +21,11 @@ const logSchema = z.object({
   experiment: z.string().trim().max(64).default(EXPERIMENT),
   variant: z.enum(ALLOWED_VARIANTS),
   event: z.enum(ALLOWED_EVENTS),
-  meta: z.record(z.string(), z.any()).optional(),
+  // Bounded: this endpoint is public, so cap the payload stored per event.
+  meta: z
+    .record(z.string().max(32), z.any())
+    .refine((m) => Object.keys(m).length <= 20 && JSON.stringify(m).length <= 2000, "meta too large")
+    .optional(),
 });
 
 export const logAbEvent = createServerFn({ method: "POST" })
@@ -97,6 +102,7 @@ export type AbStats = {
 };
 
 export const getAbStats = createServerFn({ method: "GET" })
+  .middleware([requireAdmin])
   .inputValidator((data: unknown) => statsSchema.parse(data))
   .handler(async ({ data }): Promise<AbStats> => {
     const { supabaseAdmin } = await import(
@@ -268,6 +274,7 @@ function isoWeekKey(d: Date): string {
 }
 
 export const getConversionSeries = createServerFn({ method: "GET" })
+  .middleware([requireAdmin])
   .inputValidator((data: unknown) => seriesSchema.parse(data))
   .handler(async ({ data }): Promise<ConversionSeries> => {
     const { supabaseAdmin } = await import(
@@ -387,6 +394,7 @@ export type MetaFacetValue = { value: string; count: number };
 export type MetaFacets = Record<string, MetaFacetValue[]>;
 
 export const getMetaFacets = createServerFn({ method: "GET" })
+  .middleware([requireAdmin])
   .inputValidator((data: unknown) => facetsSchema.parse(data))
   .handler(async ({ data }): Promise<MetaFacets> => {
     const { supabaseAdmin } = await import(

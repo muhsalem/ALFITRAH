@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireAdmin } from "@/integrations/supabase/admin-middleware";
 import { z } from "zod";
 
 export const ALLOWED_PRIMARY_EVENTS = [
@@ -116,7 +116,7 @@ export const getActiveExperiments = createServerFn({ method: "GET" }).handler(
 );
 
 export const listExperiments = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireAdmin])
   .handler(async (): Promise<Experiment[]> => {
     const { supabaseAdmin } = await import(
       "@/integrations/supabase/client.server"
@@ -130,7 +130,7 @@ export const listExperiments = createServerFn({ method: "GET" })
   });
 
 export const upsertExperiment = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireAdmin])
   .inputValidator((data: unknown) => upsertSchema.parse(data))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import(
@@ -165,7 +165,7 @@ export const upsertExperiment = createServerFn({ method: "POST" })
   });
 
 export const toggleExperiment = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireAdmin])
   .inputValidator((data: unknown) =>
     z.object({ id: z.string().uuid(), active: z.boolean() }).parse(data),
   )
@@ -182,7 +182,7 @@ export const toggleExperiment = createServerFn({ method: "POST" })
   });
 
 export const deleteExperiment = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireAdmin])
   .inputValidator((data: unknown) =>
     z.object({ id: z.string().uuid() }).parse(data),
   )
@@ -208,7 +208,7 @@ export type AssignmentRow = {
 };
 
 export const listAssignments = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireAdmin])
   .inputValidator((data: unknown) =>
     z
       .object({
@@ -292,7 +292,7 @@ export type EventRow = {
 };
 
 export const listEvents = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireAdmin])
   .inputValidator((data: unknown) =>
     z
       .object({

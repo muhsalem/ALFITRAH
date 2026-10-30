@@ -1,5 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { requireAdmin } from "@/integrations/supabase/admin-middleware";
+import { checkDonorEmail } from "./donor-verify";
 
 const phoneSchema = z
   .string()
@@ -29,13 +31,17 @@ const schema = z.object({
 
 function makeReceipt() {
   const t = Date.now().toString(36).toUpperCase();
-  const r = Math.random().toString(36).slice(2, 6).toUpperCase();
+  // 64 bits of CSPRNG entropy — receipts double as lookup keys, so they must not be guessable.
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const r = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
   return `AL-FURQAN-${t}-${r}`;
 }
 
 export const submitDonation = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => schema.parse(data))
   .handler(async ({ data }) => {
+    const { enforceRateLimit } = await import("./rate-limit.server");
+    await enforceRateLimit("donation-submit", 10, 60 * 60_000);
     if (data.website) return { ok: true, receipt_number: "BOT", skipped: true };
     { const { verifyTurnstile } = await import("./turnstile.server"); if (!(await verifyTurnstile(data.turnstileToken))) throw new Error("Verification failed. Please retry."); }
 
@@ -77,7 +83,7 @@ export const submitDonation = createServerFn({ method: "POST" })
       throw new Error("Failed to record donation");
     }
 
-    console.log("[donation] pledge recorded", { receipt_number, email: data.email, channel, stages });
+    console.log("[donation] pledge recorded", { receipt_number, channel, stages });
 
     // Fire-and-forget initial notification — only if donor opted in to "pending"
     if (phone && channel !== "none" && stages.includes("pending")) {
@@ -174,6 +180,8 @@ const managePrefsSchema = z.object({
 export const manageDonationNotifications = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => managePrefsSchema.parse(data))
   .handler(async ({ data }) => {
+    const { enforceRateLimit } = await import("./rate-limit.server");
+    await enforceRateLimit("donation-manage", 10, 10 * 60_000);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const { data: row, error } = await supabaseAdmin
@@ -184,14 +192,12 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
 
     if (error || !row) return { ok: false as const, reason: "not_found" as const };
 
-    // If donation has an email on file, require matching email for verification.
-    const emailOnFile = (row.donor_email as string | null) ?? null;
-    if (emailOnFile) {
-      const provided = (data.email ?? "").trim().toLowerCase();
-      if (!provided || provided !== emailOnFile.toLowerCase()) {
-        return { ok: false as const, reason: "email_mismatch" as const };
-      }
-    }
+    const verified = checkDonorEmail(
+      (row.donor_email as string | null) ?? null,
+      data.email,
+      data.action === "unsubscribe",
+    );
+    if (verified !== "ok") return { ok: false as const, reason: verified };
 
     if (data.action === "unsubscribe") {
       const { error: upErr } = await supabaseAdmin
@@ -283,6 +289,8 @@ const toggleSchema = z.object({
 export const toggleDonationChannel = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => toggleSchema.parse(data))
   .handler(async ({ data }) => {
+    const { enforceRateLimit } = await import("./rate-limit.server");
+    await enforceRateLimit("donation-manage", 10, 10 * 60_000);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const { data: row, error } = await supabaseAdmin
@@ -293,21 +301,17 @@ export const toggleDonationChannel = createServerFn({ method: "POST" })
     if (error || !row) return { ok: false as const, reason: "not_found" as const };
 
     const emailOnFile = (row.donor_email as string | null) ?? null;
-    if (emailOnFile) {
-      const provided = (data.email ?? "").trim().toLowerCase();
-      if (!provided || provided !== emailOnFile.toLowerCase()) {
-        return { ok: false as const, reason: "email_mismatch" as const };
-      }
+    if (data.channel === "email" && data.enable && !emailOnFile) {
+      return { ok: false as const, reason: "no_email_on_file" as const };
     }
+    const verified = checkDonorEmail(emailOnFile, data.email, !data.enable);
+    if (verified !== "ok") return { ok: false as const, reason: verified };
 
     const nowIso = new Date().toISOString();
     const patch: Record<string, unknown> = {};
     let toMasked: string | null = null;
 
     if (data.channel === "email") {
-      if (data.enable && !emailOnFile) {
-        return { ok: false as const, reason: "no_email_on_file" as const };
-      }
       patch.notify_email_enabled = data.enable;
       toMasked = emailOnFile;
     } else if (data.channel === "sms" || data.channel === "whatsapp") {
@@ -438,14 +442,16 @@ export type NotifyTemplateRow = {
   updated_at: string;
 };
 
-export const listNotifyTemplates = createServerFn({ method: "GET" }).handler(async () => {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data, error } = await supabaseAdmin
-    .from("notify_templates")
-    .select("channel, status, lang, body, updated_at");
-  if (error) return { ok: false as const, reason: "query_failed" as const };
-  return { ok: true as const, rows: (data ?? []) as unknown as NotifyTemplateRow[] };
-});
+export const listNotifyTemplates = createServerFn({ method: "GET" })
+  .middleware([requireAdmin])
+  .handler(async () => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data, error } = await supabaseAdmin
+      .from("notify_templates")
+      .select("channel, status, lang, body, updated_at");
+    if (error) return { ok: false as const, reason: "query_failed" as const };
+    return { ok: true as const, rows: (data ?? []) as unknown as NotifyTemplateRow[] };
+  });
 
 const saveTplSchema = z.object({
   channel: CHANNEL,
@@ -455,6 +461,7 @@ const saveTplSchema = z.object({
 });
 
 export const saveNotifyTemplate = createServerFn({ method: "POST" })
+  .middleware([requireAdmin])
   .inputValidator((data: unknown) => saveTplSchema.parse(data))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -470,6 +477,7 @@ export const saveNotifyTemplate = createServerFn({ method: "POST" })
 
 const delTplSchema = z.object({ channel: CHANNEL, status: STATUS, lang: LANG });
 export const resetNotifyTemplate = createServerFn({ method: "POST" })
+  .middleware([requireAdmin])
   .inputValidator((data: unknown) => delTplSchema.parse(data))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
