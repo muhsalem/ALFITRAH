@@ -263,16 +263,36 @@ export const REFERENCE_CMS_LOCALE = "ref";
 
 /** Keyword hints used to link a new reference to the matching dawah page automatically. */
 const PATH_KEYWORDS: { path: string; words: string[] }[] = [
-  { path: "/battles", words: ["غزو", "بدر", "أحد", "خندق", "حديبي", "سيرة", "battle", "badr", "uhud"] },
+  { path: "/battles", words: ["غزو", "بدر", "أحد", "خندق", "حديبي", "battle", "battles", "badr", "uhud"] },
+  { path: "/seerah", words: ["سيرة", "seerah"] },
+  { path: "/taharah", words: ["طهارة", "وضوء", "taharah", "wudu"] },
   { path: "/ghurba", words: ["غرب", "غريب", "عزلة", "stranger", "ghurba", "lonel"] },
   { path: "/jihad", words: ["جهاد", "قتال", "حرب", "jihad", "war"] },
   { path: "/women-in-islam", words: ["مرأة", "نساء", "حجاب", "ميراث", "women", "hijab"] },
   { path: "/patience", words: ["صبر", "ابتلاء", "patience", "trial"] },
   { path: "/fasting", words: ["صيام", "صوم", "رمضان", "fast", "ramadan"] },
-  { path: "/prayer", words: ["صلاة", "وضوء", "prayer", "salah"] },
+  { path: "/prayer", words: ["صلاة", "prayer", "salah"] },
 ];
 
 export function suggestPaths(text: string): string[] {
-  const t = text.toLowerCase();
-  return PATH_KEYWORDS.filter((k) => k.words.some((w) => t.includes(w))).map((k) => k.path);
+  const normalize = (value: string) => value.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآ]/g, "ا");
+  const t = normalize(text);
+  return [...new Set([
+    ...PATH_KEYWORDS.filter((k) => k.words.some((w) => /^[a-z]+$/.test(w) ? new RegExp(`\\b${w}\\b`).test(t) : t.includes(normalize(w)))).map((k) => k.path),
+    ...LINKABLE_PATHS.filter((page) => t.includes(normalize(page.label))).map((page) => page.path),
+  ])];
+}
+
+/** External source addresses only; a URL is not evidence of scholarly review. */
+export function originalReferenceUrl(value: string, appOrigin?: string): string | null {
+  try {
+    const url = new URL(value.trim());
+    if (url.protocol !== "https:" || url.username || url.password) return null;
+    if (url.hostname === "localhost" || url.hostname === "127.0.0.1" || url.hostname === "[::1]") return null;
+    if (url.hostname === "open-hearts-bridge.lovable.app" || url.hostname.endsWith(".lovable.app")) return null;
+    if (appOrigin && url.origin === new URL(appOrigin).origin) return null;
+    return url.href;
+  } catch {
+    return null;
+  }
 }
