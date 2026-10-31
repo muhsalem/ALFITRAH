@@ -12,16 +12,22 @@ import {
   decodeReference,
   encodeReference,
   suggestPaths,
+  originalReferenceUrl,
   type ReferenceKind,
   type StoredReference,
 } from "@/lib/references";
 import { ArrowRight, BookOpen, RefreshCw, Save, Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/admin/references")({
   head: () => ({
     meta: [
-      { title: "لوحة المراجع الشرعيّة | الفرقان" },
+      { title: "إدارة المراجع ونصوصها الأصلية | البيّنة" },
       { name: "description", content: "أضف مرجعًا شرعيًّا واربطه بصفحات الدعوة ليظهر في شارة الثقة." },
+      { property: "og:title", content: "إدارة المراجع ونصوصها الأصلية | البيّنة" },
+      { property: "og:description", content: "إدارة روابط النصوص الأصلية وربط المراجع بصفحات الدعوة." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -54,6 +60,9 @@ function ReferencesAdmin() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const suggestedPaths = suggestPaths(draft.title);
+  const effectivePaths = draft.paths.length ? draft.paths : suggestedPaths;
+  const sourceUrl = originalReferenceUrl(draft.url ?? "");
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => setSession(!!data.user));
@@ -90,7 +99,13 @@ function ReferencesAdmin() {
     setBusy(true);
     setError(null);
     setMsg(null);
-    const paths = draft.paths.length ? draft.paths : suggestPaths(`${draft.title} ${draft.author} ${draft.publisher ?? ""}`);
+    const url = originalReferenceUrl(draft.url ?? "", window.location.origin);
+    if (!url) {
+      setError("أدخل رابط HTTPS خارجيًا للنص الأصلي، وليس رابطًا لصفحة داخل المنصة.");
+      setBusy(false);
+      return;
+    }
+    const paths = effectivePaths;
     if (!paths.length) {
       setError("اختر صفحة واحدة على الأقل؛ لم نجد صفحة مناسبة تلقائيًا.");
       setBusy(false);
@@ -110,14 +125,14 @@ function ReferencesAdmin() {
             author: draft.author,
             publisher: draft.publisher || undefined,
             year: draft.year || undefined,
-            url: draft.url || undefined,
+            url,
             paths,
           }),
           status: "published",
           sort_order: 0,
         },
       });
-      setMsg(`تم حفظ المرجع وربطه بـ ${paths.join("، ")} — يظهر في شارة الثقة وفي الترجمات.`);
+      setMsg(`تم حفظ المرجع وربطه بـ ${paths.map((path) => LINKABLE_PATHS.find((page) => page.path === path)?.label ?? path).join("، ")}.`);
       setDraft(EMPTY);
       await refresh();
     } catch (e) {
@@ -221,49 +236,61 @@ function ReferencesAdmin() {
                   className="h-10 px-3 rounded-lg border border-border/60 bg-background font-arabic"
                 />
               </div>
+              <label htmlFor="reference-original-url" className="block font-arabic text-sm">رابط النص الأصلي *</label>
               <input
+                id="reference-original-url"
+                type="url"
+                required
                 value={draft.url ?? ""}
                 onChange={(e) => setDraft({ ...draft, url: e.target.value })}
-                placeholder="https://… (اختياري)"
+                placeholder="https://…"
                 dir="ltr"
                 className="w-full h-10 px-3 rounded-lg border border-border/60 bg-background"
               />
+              {draft.url && !sourceUrl && <p role="alert" className="text-sm text-destructive font-arabic">يلزم رابط HTTPS خارجي للنص الأصلي.</p>}
+              {sourceUrl && <Button asChild variant="link" size="sm"><a href={sourceUrl} target="_blank" rel="noopener noreferrer">النص الأصلي ↗</a></Button>}
 
               <div>
-                <p className="font-arabic text-sm text-foreground/70 mb-2">الصفحات المرتبطة (اتركها فارغة للربط التلقائي حسب العنوان)</p>
+                <p className="font-arabic text-sm text-foreground/70 mb-2">الصفحات المرتبطة</p>
+                <p aria-live="polite" className="font-arabic text-sm text-muted-foreground mb-2">{draft.paths.length ? "الاختيار اليدوي:" : "الربط التلقائي:"} {effectivePaths.length ? effectivePaths.map((path) => LINKABLE_PATHS.find((page) => page.path === path)?.label ?? path).join("، ") : "لم تُحدَّد صفحة مناسبة بعد"}</p>
+                {draft.paths.length > 0 && <Button variant="link" size="sm" onClick={() => setDraft((d) => ({ ...d, paths: [] }))}>استعادة الربط التلقائي</Button>}
                 <div className="flex flex-wrap gap-2 max-h-48 overflow-auto">
                   {LINKABLE_PATHS.map((p) => (
-                    <button
+                    <Button
+                      variant="outline"
+                      size="sm"
                       key={p.path}
                       type="button"
+                      aria-pressed={effectivePaths.includes(p.path)}
                       onClick={() => togglePath(p.path)}
                       className={`px-3 py-1.5 rounded-full text-xs font-arabic border ${
-                        draft.paths.includes(p.path)
+                        effectivePaths.includes(p.path)
                           ? "border-gold text-gold bg-gold/10"
                           : "border-border/60 text-foreground/70"
                       }`}
                     >
                       {p.label}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
 
               <div className="flex gap-3 pt-1">
-                <button
+                <Button
                   onClick={onSave}
-                  disabled={busy || !draft.slug || !draft.title || !draft.author}
-                  className="h-10 px-5 rounded-lg bg-gold-gradient text-white font-bold inline-flex items-center gap-2 font-arabic disabled:opacity-50"
+                  disabled={busy || !draft.slug || !draft.title || !draft.author || !sourceUrl}
+                  className="font-arabic"
                 >
                   <Save className="w-4 h-4" /> حفظ المرجع
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="outline"
                   onClick={refresh}
                   disabled={busy}
                   className="h-10 px-4 rounded-lg border border-border/60 inline-flex items-center gap-2 font-arabic"
                 >
                   <RefreshCw className={`w-4 h-4 ${busy ? "animate-spin" : ""}`} /> تحديث
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -279,7 +306,8 @@ function ReferencesAdmin() {
                   const ref = decodeReference(r.body);
                   return (
                     <li key={r.id} className="flex items-center gap-2 border border-border/50 rounded-lg px-3 py-2">
-                      <button
+                      <Button
+                        variant="ghost"
                         onClick={() =>
                           setDraft({
                             id: r.id,
@@ -293,16 +321,20 @@ function ReferencesAdmin() {
                             paths: ref?.paths ?? [],
                           })
                         }
-                        className="flex-1 text-start font-arabic text-sm hover:text-gold"
+                        className="flex-1 min-w-0 h-auto whitespace-normal block text-start font-arabic text-sm hover:text-gold"
                       >
                         {r.title}
                         <span className="block text-[11px] text-muted-foreground">
                           {ref ? REFERENCE_KIND_LABEL[ref.kind].ar : "—"} · {ref?.paths.length ?? 0} صفحة
                         </span>
-                      </button>
-                      <button onClick={() => onDelete(r.id)} aria-label="حذف" className="text-destructive p-2">
+                      </Button>
+                      <div className="flex flex-col items-start gap-1 text-xs font-arabic">
+                        {ref?.url && originalReferenceUrl(ref.url) ? <a href={originalReferenceUrl(ref.url) ?? undefined} target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">النص الأصلي ↗</a> : <span className="text-muted-foreground">رابط النص الأصلي مفقود</span>}
+                        {ref?.paths.map((path) => <a key={path} href={path} className="text-gold hover:underline">{LINKABLE_PATHS.find((page) => page.path === path)?.label ?? path}</a>)}
+                      </div>
+                      <Button variant="ghost" size="icon" onClick={() => onDelete(r.id)} aria-label={`حذف ${r.title}`} className="text-destructive">
                         <Trash2 className="w-4 h-4" />
-                      </button>
+                      </Button>
                     </li>
                   );
                 })}
