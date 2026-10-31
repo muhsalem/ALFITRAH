@@ -1,7 +1,8 @@
 # Remaining dawah translations
 
-- [ ] Require a direct external original-text URL for added references, preview automatic page matching, and show source/page links in reference administration.
-- [ ] Test source URL validation and automatic linking; verify the admin flow where an authorized session is available.
+- [x] Require a direct external original-text URL for added references, preview automatic page matching, and show source/page links in reference administration.
+- [x] Test source URL validation and automatic linking; verify the protected admin page loads without runtime errors.
+- [ ] Verify saving and public read-back with an authorized editor account. Blocked: there are no auth users to test as.
 
 - [ ] Add missing battles and ghurba reading texts in Arabizi, Turkish, Indonesian, and Urdu, with Arabic originals.
 - [ ] Preserve existing jihad/women translations and connect the four topics to translation navigation, canonical sources, and pending-review badges.

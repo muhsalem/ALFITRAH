@@ -27,6 +27,11 @@ describe("automatic dawah page association", () => {
   it("leaves unknown topics for manual selection", () => {
     expect(suggestPaths("مرجع عام")).toEqual([]);
   });
+  it("does not confuse seerah with battles or purification with prayer", () => {
+    expect(suggestPaths("السيرة النبوية")).toEqual(["/seerah"]);
+    expect(suggestPaths("الوضوء")).toEqual(["/taharah"]);
+    expect(suggestPaths("reward")).toEqual([]);
+  });
   it("stores the original text address with its associated page", () => {
     const ref = { kind: "quran" as const, author: "القرآن الكريم", url: "https://quran.com/2/153", paths: suggestPaths("الصبر") };
     expect(decodeReference(encodeReference(ref))).toEqual({ ...ref, paths: ["/patience"] });
