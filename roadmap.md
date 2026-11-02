@@ -2,7 +2,8 @@
 
 - [x] Require a direct external original-text URL for added references, preview automatic page matching, and show source/page links in reference administration.
 - [x] Test source URL validation and automatic linking; verify the protected admin page loads without runtime errors.
-- [ ] Verify saving and public read-back with an authorized editor account. Blocked: there are no auth users to test as.
+- [ ] Grant the requested account its admin role and verify saving a reference plus public read-back. Blocked: the requested email has no auth account; the owner must send an invitation through More → Users → Add user → Send invitation, since no invitation tool is available.
+- [x] Keep human/scholarly review pending: the owner confirmed that neither review has taken place.
 
 - [ ] Add missing battles and ghurba reading texts in Arabizi, Turkish, Indonesian, and Urdu, with Arabic originals.
 - [ ] Preserve existing jihad/women translations and connect the four topics to translation navigation, canonical sources, and pending-review badges.
