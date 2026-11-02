@@ -5,6 +5,7 @@
 // single HTML comment on the first line of the entry body. Readers strip it.
 
 import type { Certainty } from "./content-trust";
+import type { HumanScholarlyReview } from "./guidance-review";
 
 export type TranslatablePage = {
   /** CMS slug (a-z0-9-). */
@@ -54,6 +55,7 @@ export type TranslationTrust = {
   reviewedAt: string; // YYYY-MM or YYYY-MM-DD
   certainty: Certainty;
   sources: number;
+  review?: HumanScholarlyReview;
 };
 
 export const EMPTY_TRUST: TranslationTrust = {
