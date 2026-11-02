@@ -13,6 +13,7 @@ import {
 } from "@/lib/references";
 import { getPublishedCms } from "@/lib/cms.functions";
 import { TRUST_UI } from "@/lib/core-page-translations-extra";
+import type { TranslationTrust } from "@/lib/page-translations";
 
 const TRUST_ACTION_UI: Record<string, {
   written: string; reviewed: string; cited: string; report: string; reviewers: string; corrections: string;
@@ -82,7 +83,7 @@ export function useCmsReferences(path: string): ScholarlyReference[] {
  * when it was last reviewed, how many primary sources it cites, and how
  * certain the ruling is. Rendered at the bottom of every content page.
  */
-export function TrustBar({ path, lang = "ar", translationPending = false }: { path: string; lang?: string; translationPending?: boolean }) {
+export function TrustBar({ path, lang = "ar", translationPending = false, reviewTrust }: { path: string; lang?: string; translationPending?: boolean; reviewTrust?: TranslationTrust | null }) {
   const isAr = lang === "ar" || lang === "ur";
   const labels = TRUST_UI[lang] ?? TRUST_UI.en;
   const actions = TRUST_ACTION_UI[lang] ?? TRUST_ACTION_UI.en;
@@ -110,8 +111,9 @@ export function TrustBar({ path, lang = "ar", translationPending = false }: { pa
 
   const c = CERTAINTY_LABEL[t.certainty];
   const author = lang === "az" && /AI-assisted/i.test(t.authorEn ?? "") ? "Nass be-mosa3det el-zakaa2 el-estena3y" : isAr ? t.author : t.authorEn;
-  const reviewer = translationPending ? null : isAr ? t.reviewer : t.reviewerEn;
-  const note = isAr ? t.note : t.noteEn;
+  const reviewer = translationPending ? null : reviewTrust?.reviewer || (isAr ? t.reviewer : t.reviewerEn);
+  const reviewDate = reviewTrust?.reviewedAt || t.lastReview;
+  const note = reviewTrust ? null : isAr ? t.note : t.noteEn;
 
   return (
     <section
@@ -130,10 +132,10 @@ export function TrustBar({ path, lang = "ar", translationPending = false }: { pa
              <span>{actions.reviewed} {reviewer}</span>
           </li>
         )}
-        {t.lastReview && !translationPending && (
+        {reviewDate && !translationPending && (
           <li className="inline-flex items-center gap-1.5">
             <CalendarDays className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
-             <span>{labels.date} <span dir="ltr">{t.lastReview}</span></span>
+             <span>{labels.date} <span dir="ltr">{reviewDate}</span></span>
           </li>
         )}
         {t.sources > 0 && !translationPending && (
@@ -143,6 +145,8 @@ export function TrustBar({ path, lang = "ar", translationPending = false }: { pa
           </li>
         )}
       </ul>
+
+      {reviewTrust?.review && <p className="mt-3 text-xs text-emerald">مراجَع بشريًا وشرعيًا · المراجع البشري: {reviewTrust.review.humanReviewer} · مؤهل المراجع الشرعي: {reviewTrust.review.scholarlyQualification}</p>}
 
       <p className="mt-3 text-xs text-foreground/75 leading-relaxed">
         <span className="inline-block rounded-full border border-emerald/40 bg-emerald/10 px-2 py-0.5 text-emerald">

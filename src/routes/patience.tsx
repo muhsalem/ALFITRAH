@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { DocPage } from "@/components/site/DocPage";
-import { PageLanguageBar } from "@/components/site/PageLanguageBar";
+import { GuidanceDocPage } from "@/components/site/GuidanceDocPage";
 import { PATIENCE_FASTING_TRANSLATIONS } from "@/lib/patience-fasting-translations";
 
 const content = PATIENCE_FASTING_TRANSLATIONS.find((row) => row.slug === "patience" && row.locale === "ar");
@@ -19,12 +18,5 @@ export const Route = createFileRoute("/patience")({
 
 function PatiencePage() {
   if (!content) return null;
-  const sections = content.body.split(/\n{2,}/).map((paragraph) => {
-    const [heading, ...body] = paragraph.split("\n");
-    return { heading: heading ?? "", body };
-  });
-  return <DocPage eyebrow="الصبر والثبات" title={content.title} intro={content.summary} sections={sections} path="/patience" footer={<>
-    <p className="text-sm text-muted-foreground leading-loose">{content.reviewNote}</p>
-    <PageLanguageBar path="/patience" />
-  </>} />;
+  return <GuidanceDocPage slug="patience" eyebrow="الصبر والثبات" content={content} />;
 }

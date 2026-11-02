@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { TrustBar } from "@/components/site/TrustBar";
+import type { TranslationTrust } from "@/lib/page-translations";
 
 export type DocSection = {
   heading: string;
@@ -21,6 +22,7 @@ export function DocPage({
   footer,
   path,
   lang = "ar",
+  reviewTrust,
 }: {
   eyebrow: string;
   title: string;
@@ -29,6 +31,7 @@ export function DocPage({
   footer?: ReactNode;
   path: string;
   lang?: "ar" | "en";
+  reviewTrust?: TranslationTrust | null;
 }) {
   const isAr = lang === "ar";
   const font = isAr ? "font-arabic" : "font-display";
@@ -69,7 +72,7 @@ export function DocPage({
 
         {footer && <div className="max-w-3xl mx-auto mt-12">{footer}</div>}
 
-        <TrustBar path={path} lang={lang} />
+        <TrustBar path={path} lang={lang} reviewTrust={reviewTrust} />
       </main>
       <SiteFooter lang={lang} />
     </div>
