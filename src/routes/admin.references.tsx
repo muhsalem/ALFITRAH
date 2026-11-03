@@ -22,7 +22,7 @@ import { TRANSLATABLE_PAGES, TRANSLATION_LOCALES } from "@/lib/page-translations
 import { isReviewableGuidance } from "@/lib/guidance-review";
 
 export const Route = createFileRoute("/admin/references")({
-  validateSearch: (search: Record<string, unknown>) => ({ page: typeof search.page === "string" && LINKABLE_PATHS.some((p) => p.path === search.page) ? search.page : undefined }),
+  validateSearch: (search: Record<string, unknown>): { page?: string } => ({ page: typeof search.page === "string" && LINKABLE_PATHS.some((p) => p.path === search.page) ? search.page : undefined }),
   head: () => ({
     meta: [
       { title: "إدارة المراجع ونصوصها الأصلية | البيّنة" },

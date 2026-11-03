@@ -18,7 +18,7 @@ import { getCorePageTranslation } from "@/lib/core-page-translations";
 import { hasCompletedReview, isReviewableGuidance, reviewSnapshot } from "@/lib/guidance-review";
 
 export const Route = createFileRoute("/admin/translations")({
-  validateSearch: (search: Record<string, unknown>) => ({
+  validateSearch: (search: Record<string, unknown>): { page?: string; locale?: string } => ({
     page: typeof search.page === "string" && TRANSLATABLE_PAGES.some((p) => p.slug === search.page) ? search.page : undefined,
     locale: typeof search.locale === "string" && TRANSLATION_LOCALES.some((l) => l.id === search.locale) ? search.locale : undefined,
   }),
