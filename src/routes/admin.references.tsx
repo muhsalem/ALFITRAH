@@ -18,8 +18,11 @@ import {
 } from "@/lib/references";
 import { ArrowRight, BookOpen, RefreshCw, Save, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { TRANSLATABLE_PAGES, TRANSLATION_LOCALES } from "@/lib/page-translations";
+import { isReviewableGuidance } from "@/lib/guidance-review";
 
 export const Route = createFileRoute("/admin/references")({
+  validateSearch: (search: Record<string, unknown>) => ({ page: typeof search.page === "string" && LINKABLE_PATHS.some((p) => p.path === search.page) ? search.page : undefined }),
   head: () => ({
     meta: [
       { title: "إدارة المراجع ونصوصها الأصلية | البيّنة" },
@@ -50,13 +53,14 @@ const EMPTY: Draft = {
 };
 
 function ReferencesAdmin() {
+  const { page: selectedPage } = Route.useSearch();
   const load = useServerFn(listCmsEntries);
   const save = useServerFn(saveCmsEntry);
   const remove = useServerFn(deleteCmsEntry);
 
   const [session, setSession] = useState<boolean | null>(null);
   const [rows, setRows] = useState<CmsEntry[]>([]);
-  const [draft, setDraft] = useState<Draft>(EMPTY);
+  const [draft, setDraft] = useState<Draft>(() => ({ ...EMPTY, paths: selectedPage ? [selectedPage] : [] }));
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -176,7 +180,7 @@ function ReferencesAdmin() {
         <header className="mb-8">
           <h1 className="font-arabic text-3xl font-bold text-primary mb-2">لوحة المراجع الشرعيّة</h1>
           <p className="font-arabic text-foreground/70">
-            أضف مرجعًا معتمدًا واربطه بصفحات الدعوة؛ يظهر مباشرةً داخل شارة الثقة أسفل تلك الصفحات.
+            المراجع المرتبطة لا تعني اعتماد الصفحة؛ يلزم إتمام مراجعتها البشرية والشرعية بشكل مستقل.
           </p>
           <Link to="/admin/cms" className="inline-block mt-3 text-sm text-gold font-arabic hover:underline">
             ← عودة إلى لوحة المحتوى
@@ -185,6 +189,17 @@ function ReferencesAdmin() {
 
         {error && <p className="mb-4 text-sm text-destructive font-arabic">{error}</p>}
         {msg && <p className="mb-4 text-sm text-gold font-arabic">{msg}</p>}
+
+        <section className="mb-8 border-y border-border py-5" aria-labelledby="guidance-review-heading">
+          <h2 id="guidance-review-heading" className="font-arabic text-xl text-primary mb-4">مراجع ومراجعة الصبر والغزوات والغُربة</h2>
+          <div className="space-y-4">
+            {TRANSLATABLE_PAGES.filter((p) => isReviewableGuidance(p.slug)).map((p) => <div key={p.slug} className="flex flex-wrap items-center gap-3">
+              <a href={p.path} className="font-arabic text-gold underline">{p.titleAr} ↗</a>
+              <Button variant="outline" size="sm" onClick={() => setDraft({ ...EMPTY, paths: [p.path] })}>إضافة مرجع لهذه الصفحة</Button>
+              {TRANSLATION_LOCALES.filter((l) => ["ar", "az", "tr", "id", "ur"].includes(l.id)).map((l) => <Link key={l.id} to="/admin/translations" search={{ page: p.slug, locale: l.id }} className="text-sm text-gold hover:underline">مراجعة {l.label}</Link>)}
+            </div>)}
+          </div>
+        </section>
 
         <section className="grid lg:grid-cols-2 gap-6">
           <div className="rounded-2xl border border-border/60 bg-card p-5">

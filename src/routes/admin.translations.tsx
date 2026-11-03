@@ -13,11 +13,22 @@ import {
 } from "@/lib/page-translations";
 import { CERTAINTY_LABEL, type Certainty } from "@/lib/content-trust";
 import { ArrowRight, CheckCircle2, RefreshCw, Save, ShieldCheck } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { getCorePageTranslation } from "@/lib/core-page-translations";
+import { hasCompletedReview, isReviewableGuidance, reviewSnapshot } from "@/lib/guidance-review";
 
 export const Route = createFileRoute("/admin/translations")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    page: typeof search.page === "string" && TRANSLATABLE_PAGES.some((p) => p.slug === search.page) ? search.page : undefined,
+    locale: typeof search.locale === "string" && TRANSLATION_LOCALES.some((l) => l.id === search.locale) ? search.locale : undefined,
+  }),
   head: () => ({
     meta: [
-      { title: "إدارة ترجمات الصفحات | الفرقان" },
+      { title: "إدارة ترجمات الصفحات ومراجعتها | البيّنة" },
+      { property: "og:title", content: "إدارة ترجمات الصفحات ومراجعتها | البيّنة" },
+      { property: "og:description", content: "مراجعة النصوص البشرية والشرعية مع توثيق المراجعين لكل لغة." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       {
         name: "description",
         content: "اختر الصفحة واللغة وأدخل النصّ المترجَم مع شارة ثقة لكلّ ترجمة.",
@@ -31,12 +42,13 @@ export const Route = createFileRoute("/admin/translations")({
 const CERTAINTIES: Certainty[] = ["agreed", "disputed", "informational"];
 
 function TranslationsAdmin() {
+  const search = Route.useSearch();
   const load = useServerFn(listCmsEntries);
   const save = useServerFn(saveCmsEntry);
 
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
-  const [slug, setSlug] = useState(TRANSLATABLE_PAGES[0]!.slug);
-  const [locale, setLocale] = useState("en");
+  const [slug, setSlug] = useState(search.page ?? TRANSLATABLE_PAGES[0]?.slug ?? "patience");
+  const [locale, setLocale] = useState(search.locale ?? "en");
   const [rows, setRows] = useState<CmsEntry[]>([]);
   const [title, setTitle] = useState("");
   const [summary, setSummary] = useState("");
@@ -47,7 +59,11 @@ function TranslationsAdmin() {
   const [msg, setMsg] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const page = TRANSLATABLE_PAGES.find((p) => p.slug === slug)!;
+  const page = TRANSLATABLE_PAGES.find((p) => p.slug === slug);
+  const reviewable = isReviewableGuidance(slug);
+  const review = trust.review ?? { humanReviewer: "", scholarlyQualification: "", humanConfirmed: false, scholarlyConfirmed: false, contentSnapshot: "" };
+  const reviewCandidate = { ...trust, review: { ...review, contentSnapshot: reviewSnapshot(title, summary, text) } };
+  const canApprove = hasCompletedReview(reviewCandidate, title, summary, text);
   const dir = TRANSLATION_LOCALES.find((l) => l.id === locale)?.dir ?? "ltr";
 
   useEffect(() => {
@@ -71,11 +87,12 @@ function TranslationsAdmin() {
         setStatus(found.status);
         setTrust(t ?? EMPTY_TRUST);
       } else {
-        setTitle("");
-        setSummary("");
-        setText("");
+        const fallback = getCorePageTranslation(slug, locale);
+        setTitle(fallback?.title ?? "");
+        setSummary(fallback?.summary ?? "");
+        setText(fallback?.body ?? "");
         setStatus("draft");
-        setTrust(EMPTY_TRUST);
+        setTrust(fallback?.trust ?? EMPTY_TRUST);
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -101,12 +118,12 @@ function TranslationsAdmin() {
           slug,
           title,
           summary: summary || null,
-          body: encodeTrust(trust, text),
+          body: encodeTrust(reviewable ? (canApprove ? reviewCandidate : { ...trust, reviewer: "", reviewedAt: "", review: { ...review, humanConfirmed: false, scholarlyConfirmed: false, contentSnapshot: "" } }) : trust, text),
           status,
           sort_order: 0,
         },
       });
-      setMsg("تم حفظ الترجمة مع شارة الثقة.");
+      setMsg(reviewable && !canApprove ? "تم حفظ النص؛ شارة المراجعة البشرية والشرعية ما زالت معلّقة." : "تم حفظ النص وبيانات المراجعة المسجّلة.");
       await refresh();
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -132,6 +149,7 @@ function TranslationsAdmin() {
     );
 
   const done = new Set(rows.filter((r) => r.status === "published").map((r) => r.slug));
+  if (!page) return null;
 
   return (
     <main dir="rtl" className="min-h-screen bg-background text-foreground px-6 py-12">
@@ -182,6 +200,8 @@ function TranslationsAdmin() {
           <a href={page.path} className="h-10 px-4 rounded-lg border border-gold/50 text-gold inline-flex items-center font-arabic">
             معاينة الصفحة الأصليّة
           </a>
+          <Link to="/admin/references" search={{ page: page.path }} className="text-gold hover:underline">مراجع هذه الصفحة</Link>
+          <Link to="/t/$locale/$slug" params={{ locale, slug }} className="text-gold hover:underline">معاينة النص بهذه اللغة ↗</Link>
         </div>
 
         {error && <p className="mb-4 text-sm text-destructive font-arabic">{error}</p>}
@@ -223,13 +243,13 @@ function TranslationsAdmin() {
                 <option value="draft">مسودّة</option>
                 <option value="published">منشور</option>
               </select>
-              <button
+              <Button
                 onClick={onSave}
                 disabled={busy || !title || !text}
                 className="h-10 px-5 rounded-lg bg-gold-gradient text-white font-bold inline-flex items-center gap-2 font-arabic disabled:opacity-50"
               >
                 <Save className="w-4 h-4" /> حفظ الترجمة
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -237,6 +257,14 @@ function TranslationsAdmin() {
             <h2 className="font-arabic text-lg font-bold text-primary inline-flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-gold" /> شارة ثقة الترجمة
             </h2>
+            {reviewable && <div className="space-y-3">
+              <p className="text-sm text-muted-foreground">لا تسجّل الاعتماد إلا بعد مراجعة فعلية لهذا النص وهذه اللغة؛ ذكر المصادر ليس اعتمادًا.</p>
+              <label className="block text-sm">اسم المراجع البشري<input value={review.humanReviewer} onChange={(e) => setTrust({ ...trust, review: { ...review, humanReviewer: e.target.value } })} className="mt-1 w-full h-10 px-3 rounded-lg border border-border bg-background" /></label>
+              <label className="block text-sm">مؤهل المراجع الشرعي<input value={review.scholarlyQualification} onChange={(e) => setTrust({ ...trust, review: { ...review, scholarlyQualification: e.target.value } })} className="mt-1 w-full h-10 px-3 rounded-lg border border-border bg-background" /></label>
+              <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={review.humanConfirmed} onChange={(e) => setTrust({ ...trust, review: { ...review, humanConfirmed: e.target.checked } })} />أؤكد أن المراجعة البشرية لهذا النص تمت بالفعل</label>
+              <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={review.scholarlyConfirmed} onChange={(e) => setTrust({ ...trust, review: { ...review, scholarlyConfirmed: e.target.checked } })} />أؤكد أن عالمًا مؤهلًا أتم المراجعة الشرعية بالفعل</label>
+              <p aria-live="polite" className="text-sm text-muted-foreground">{canApprove ? "بيانات المراجعة مكتملة؛ تظهر الشارة بعد حفظ النص منشورًا." : "بانتظار المراجعة البشرية والشرعية واسمَي المراجعين والمؤهل وتاريخ صحيح غير مستقبلي."}</p>
+            </div>}
             <input
               value={trust.translator}
               onChange={(e) => setTrust({ ...trust, translator: e.target.value })}
@@ -246,10 +274,11 @@ function TranslationsAdmin() {
             <input
               value={trust.reviewer}
               onChange={(e) => setTrust({ ...trust, reviewer: e.target.value })}
-              placeholder="المراجع الشرعيّ/اللغويّ"
+              placeholder={reviewable ? "اسم المراجع الشرعي المؤهل" : "المراجع الشرعيّ/اللغويّ"}
               className="w-full h-10 px-3 rounded-lg border border-border/60 bg-background font-arabic"
             />
             <input
+              type={reviewable ? "date" : "text"}
               value={trust.reviewedAt}
               onChange={(e) => setTrust({ ...trust, reviewedAt: e.target.value })}
               placeholder="تاريخ المراجعة (2026-09)"
