@@ -67,6 +67,14 @@ function TranslationsAdmin() {
   const dir = TRANSLATION_LOCALES.find((l) => l.id === locale)?.dir ?? "ltr";
 
   useEffect(() => {
+    setTrust((current) => {
+      const saved = current.review;
+      if (!saved?.contentSnapshot || saved.contentSnapshot === reviewSnapshot(title, summary, text)) return current;
+      return { ...current, review: { ...saved, humanConfirmed: false, scholarlyConfirmed: false, contentSnapshot: "" } };
+    });
+  }, [title, summary, text]);
+
+  useEffect(() => {
     supabase.auth.getUser().then(({ data }) => setSignedIn(!!data.user));
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSignedIn(!!s?.user));
     return () => sub.subscription.unsubscribe();
