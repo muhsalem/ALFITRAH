@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { decodeTrust } from "./page-translations";
+import { hasCompletedReview, isReviewableGuidance } from "./guidance-review";
 
 // Headless CMS for human translators: articles, questions and glossary terms
 // in any locale. Content is edited here and read at runtime, so translating
@@ -82,6 +84,13 @@ export const saveCmsEntry = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => entrySchema.parse(data))
   .handler(async ({ data, context }) => {
     await assertEditor(context.supabase, context.userId);
+    if (data.kind === "article" && isReviewableGuidance(data.slug)) {
+      const decoded = decodeTrust(data.body);
+      const claimsReview = decoded.trust?.reviewer || decoded.trust?.reviewedAt || decoded.trust?.review?.humanConfirmed || decoded.trust?.review?.scholarlyConfirmed;
+      if (claimsReview && !hasCompletedReview(decoded.trust, data.title, data.summary ?? null, decoded.text)) {
+        throw new Error("يلزم توثيق مراجعة بشرية وشرعية فعلية لهذا النص، بأسماء المراجعين والمؤهل وتاريخ صحيح.");
+      }
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const payload = { ...data, updated_by: context.userId };
     const { data: row, error } = await (supabaseAdmin as any)
@@ -116,6 +125,12 @@ export const getPublishedCms = createServerFn({ method: "GET" })
     if (!url || !key) return [] as CmsEntry[];
     const client = createClient(url, key, {
       auth: { persistSession: false, autoRefreshToken: false },
+      global: { fetch: (input, init) => {
+        const headers = new Headers(init?.headers);
+        if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`) headers.delete("Authorization");
+        headers.set("apikey", key);
+        return fetch(input, { ...init, headers });
+      } },
     });
     const query = (client as any)
       .from("cms_entries")
