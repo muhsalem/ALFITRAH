@@ -270,7 +270,7 @@ function PersonaGateModal({
 
         <div className="text-center mb-8">
           <div className="text-[10px] tracking-[0.4em] text-gold font-display uppercase mb-3">
-            AL-FURQAN · الفرقان
+            AL-FITRAH · الفطرة
           </div>
           <h2
             id="persona-gate-title"
