@@ -29,7 +29,7 @@ export const EXTRA_LANGS: Record<string, LangContent> = {
     ],
     mythsH: "প্রচলিত ভুল ধারণা",
     myths: [
-      { q: "ইসলাম কি তলোয়ার দিয়ে ছড়িয়েছে?", a: "«ধর্মে কোনো জবরদস্তি নেই» (কুরআন ২:২৫৬)। সবচেয়ে বড় দুই মুসলিম দেশ — ইন্দোনেশিয়া ও পাকিস্তান — ইসলাম গ্রহণ করেছে ব্যবসা ও চরিত্রের মাধ্যমে, সেনাবাহিনী দিয়ে নয়।" },
+      { q: "ইসলাম কি তলোয়ার দিয়ে ছড়িয়েছে?", a: "«ধর্মে কোনো জবরদস্তি নেই» (কুরআন ২:২৫৬)। বিশ্বের সবচেয়ে বড় মুসলিম দেশ ইন্দোনেশিয়া এবং মালয়েশিয়া ইসলাম গ্রহণ করেছে ব্যবসা ও চরিত্রের মাধ্যমে, সেনাবাহিনী দিয়ে নয়।" },
       { q: "ইসলাম কি নারীর প্রতি অবিচার করে?", a: "১৪০০ বছর আগে ইসলাম নারীকে উত্তরাধিকার, সম্পত্তি ও কাজের অধিকার দিয়েছে। সাংস্কৃতিক অবিচার ধর্ম থেকে আসেনি।" },
       { q: "ইসলাম ও সন্ত্রাসবাদ?", a: "«যে একজনকে হত্যা করল, সে যেন সমগ্র মানবজাতিকে হত্যা করল» (কুরআন ৫:৩২)। নিরপরাধ হত্যা সম্পূর্ণ হারাম।" },
       { q: "ইসলাম ও মুসলিমদের পার্থক্য কী?", a: "ইসলামকে বিচার করুন তার উৎস দিয়ে (কুরআন ও সহিহ সুন্নাহ), অনুসারীদের ভুল দিয়ে নয়।" },
@@ -94,7 +94,7 @@ export const EXTRA_LANGS: Record<string, LangContent> = {
     ],
     mythsH: "برداشت‌های نادرست رایج",
     myths: [
-      { q: "آیا اسلام با شمشیر گسترش یافت؟", a: "«لا إکراه فی الدین» (قرآن ۲:۲۵۶). دو کشور بزرگ مسلمان — اندونزی و پاکستان — با تجارت و اخلاق مسلمان شدند، نه با لشکر." },
+      { q: "آیا اسلام با شمشیر گسترش یافت؟", a: "«لا إکراه فی الدین» (قرآن ۲:۲۵۶). بزرگ‌ترین کشور مسلمان جهان، اندونزی، و نیز مالزی با تجارت و اخلاق مسلمان شدند، نه با لشکرکشی." },
       { q: "آیا اسلام به زن ستم می‌کند؟", a: "اسلام ۱۴۰۰ سال پیش حق ارث، مالکیت، آموزش و انتخاب همسر را به زن داد. بی‌عدالتی‌های فرهنگی از دین نیست." },
       { q: "اسلام و تروریسم؟", a: "«هرکس انسانی را بکشد، گویی همهٔ مردم را کشته است» (قرآن ۵:۳۲). کشتن بی‌گناه مطلقاً حرام است." },
       { q: "تفاوت اسلام و مسلمانان چیست؟", a: "اسلام را با منابعش بسنج (قرآن و سنت صحیح)، نه با رفتار هر پیرو." },
@@ -159,7 +159,7 @@ export const EXTRA_LANGS: Record<string, LangContent> = {
     ],
     mythsH: "Karaniwang maling akala",
     myths: [
-      { q: "Kumalat ba ang Islam sa pamamagitan ng espada?", a: "«Walang pamimilit sa relihiyon» (Qur'an 2:256). Ang dalawang pinakamalaking bansang Muslim — Indonesia at Pakistan — yumakap sa Islam sa pamamagitan ng kalakalan at kagandahang-asal." },
+      { q: "Kumalat ba ang Islam sa pamamagitan ng espada?", a: "«Walang pamimilit sa relihiyon» (Qur'an 2:256). Ang Indonesia — ang pinakamalaking bansang Muslim sa mundo — at ang Malaysia ay yumakap sa Islam sa pamamagitan ng kalakalan at kagandahang-asal, hindi ng hukbo." },
       { q: "Inaapi ba ng Islam ang kababaihan?", a: "1,400 taon na ang nakalipas, binigyan ng Islam ang babae ng karapatang magmana, magtrabaho at magmay-ari. Ang kaugaliang mapang-api ay hindi galing sa relihiyon." },
       { q: "Islam at terorismo?", a: "«Ang pumatay ng isang kaluluwa… ay para na ring pumatay ng buong sangkatauhan» (Qur'an 5:32)." },
       { q: "Ano ang pagkakaiba ng Islam at ng mga Muslim?", a: "Hatulan ang Islam batay sa pinagmulan nito (Qur'an at tunay na Sunnah), hindi sa bawat gawa ng tagasunod." },
@@ -224,7 +224,7 @@ export const EXTRA_LANGS: Record<string, LangContent> = {
     ],
     mythsH: "Những hiểu lầm phổ biến",
     myths: [
-      { q: "Islam lan rộng bằng gươm đao?", a: "«Không có sự cưỡng ép trong tôn giáo» (Qur'an 2:256). Hai quốc gia Hồi giáo lớn nhất — Indonesia và Pakistan — đón nhận Islam qua thương mại và đạo đức." },
+      { q: "Islam lan rộng bằng gươm đao?", a: "«Không có sự cưỡng ép trong tôn giáo» (Qur'an 2:256). Indonesia — quốc gia Hồi giáo lớn nhất thế giới — và Malaysia đón nhận Islam qua thương mại và đạo đức, không phải quân đội." },
       { q: "Islam áp bức phụ nữ?", a: "Cách đây 1.400 năm, Islam trao cho phụ nữ quyền thừa kế, sở hữu, học tập và chọn bạn đời. Bất công văn hóa không đến từ tôn giáo." },
       { q: "Islam và khủng bố?", a: "«Ai giết một sinh mạng… như thể giết cả nhân loại» (Qur'an 5:32). Giết người vô tội bị cấm tuyệt đối." },
       { q: "Khác biệt giữa Islam và người Muslim?", a: "Hãy đánh giá Islam qua nguồn gốc (Qur'an và Sunnah xác thực), không qua hành vi của từng người." },
@@ -289,7 +289,7 @@ export const EXTRA_LANGS: Record<string, LangContent> = {
     ],
     mythsH: "ความเข้าใจผิดที่พบบ่อย",
     myths: [
-      { q: "อิสลามแพร่ด้วยดาบหรือ?", a: "«ไม่มีการบังคับในศาสนา» (อัลกุรอาน 2:256) สองประเทศมุสลิมที่ใหญ่ที่สุด — อินโดนีเซียและปากีสถาน — รับอิสลามผ่านการค้าและจริยธรรม" },
+      { q: "อิสลามแพร่ด้วยดาบหรือ?", a: "«ไม่มีการบังคับในศาสนา» (อัลกุรอาน 2:256) อินโดนีเซีย ประเทศมุสลิมที่ใหญ่ที่สุดในโลก และมาเลเซีย รับอิสลามผ่านการค้าและจริยธรรม ไม่ใช่กองทัพ" },
       { q: "อิสลามกดขี่ผู้หญิงหรือ?", a: "เมื่อ 1,400 ปีก่อน อิสลามให้สิทธิผู้หญิงในการรับมรดก ครอบครองทรัพย์สิน เรียนรู้ และเลือกคู่ครอง ความอยุติธรรมทางวัฒนธรรมไม่ได้มาจากศาสนา" },
       { q: "อิสลามกับการก่อการร้าย?", a: "«ผู้ใดฆ่าชีวิตหนึ่ง… ประหนึ่งฆ่ามนุษย์ทั้งมวล» (อัลกุรอาน 5:32) การฆ่าผู้บริสุทธิ์เป็นสิ่งต้องห้ามโดยเด็ดขาด" },
       { q: "อิสลามกับมุสลิมต่างกันอย่างไร?", a: "จงตัดสินอิสลามจากแหล่งที่มา (อัลกุรอานและซุนนะฮ์ที่ถูกต้อง) ไม่ใช่จากการกระทำของผู้ตามทุกคน" },
@@ -354,7 +354,7 @@ export const EXTRA_LANGS: Record<string, LangContent> = {
     ],
     mythsH: "Idee sbagliate comuni",
     myths: [
-      { q: "L'Islam si è diffuso con la spada?", a: "«Nessuna costrizione nella religione» (Corano 2:256). I due maggiori paesi musulmani — Indonesia e Pakistan — abbracciarono l'Islam grazie al commercio e al carattere, non agli eserciti." },
+      { q: "L'Islam si è diffuso con la spada?", a: "«Nessuna costrizione nella religione» (Corano 2:256). L'Indonesia, il più grande paese musulmano del mondo, e la Malesia abbracciarono l'Islam grazie al commercio e al carattere, non agli eserciti." },
       { q: "L'Islam opprime la donna?", a: "1.400 anni fa l'Islam diede alla donna il diritto di ereditare, possedere, studiare e scegliere il coniuge. Le ingiustizie culturali non vengono dalla religione." },
       { q: "Islam e terrorismo?", a: "«Chi uccide un'anima… è come se avesse ucciso l'intera umanità» (Corano 5:32). Uccidere innocenti è assolutamente proibito." },
       { q: "Qual è la differenza tra l'Islam e i musulmani?", a: "Giudica l'Islam dalle sue fonti (Corano e Sunnah autentica), non da ogni gesto dei suoi seguaci." },

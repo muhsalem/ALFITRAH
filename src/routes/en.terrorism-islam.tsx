@@ -29,10 +29,10 @@ const BLOCKS: MythBlock[] = [
   },
   {
     myth: "Most terrorists are Muslims.",
-    reality: "According to Europol and FBI data, the overwhelming majority of terror attacks in the West are not carried out by Muslims.",
+    reality: "Europol and FBI data show that most terror attacks in the West are not carried out by Muslims — and the overwhelming majority of Muslims reject terrorism outright.",
     body: [
       "FBI data from 1980-2005 shows only 6% of US terror attacks were by Muslims — the rest by Latino, extreme-left, Jewish, and communist groups.",
-      "Europol's yearly reports consistently show less than 2% of European terror attacks are religiously motivated by Muslims.",
+      "Europol's annual TE-SAT reports show that most attacks recorded in the EU are separatist, left-wing or right-wing; attacks by self-described jihadists are a minority — though often the deadliest, which Muslim scholars condemn without reservation.",
       "The victims of groups like ISIS are overwhelmingly Muslims themselves — a fact rarely reported.",
     ],
   },

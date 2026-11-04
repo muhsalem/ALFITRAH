@@ -5,10 +5,10 @@ import { MythPage, type MythBlock } from "@/components/site/MythPage";
 const BLOCKS: MythBlock[] = [
   {
     myth: "Jihad means 'holy war' against non-Muslims.",
-    reality: "Jihad literally means 'to strive' — the greatest jihad, the Prophet ﷺ said, is against one's own ego.",
+    reality: "Jihad literally means 'to strive' — and one of its greatest forms is striving against one's own ego.",
     body: [
       "The Arabic root j-h-d means effort. It covers charity, seeking knowledge, honesty at work, and defense against aggression.",
-      "The Prophet ﷺ returning from a battle said: 'We have returned from the lesser jihad to the greater jihad — the jihad against the self.'",
+      "The Prophet ﷺ said: 'The mujahid is the one who strives against his own self in obedience to God' (at-Tirmidhi and Ahmad; graded authentic by al-Albani).",
       "Islam does not have a word that translates to 'holy war' — the phrase is a European invention from the Crusades.",
     ],
     citations: [

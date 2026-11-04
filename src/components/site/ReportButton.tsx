@@ -13,7 +13,7 @@ const KINDS: { value: string; ar: string }[] = [
   { value: "other", ar: "أخرى" },
 ];
 
-export function ReportButton() {
+export function ReportButton({ lang = "ar" }: { lang?: "ar" | "en" }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const send = useServerFn(submitContentReport);
   const [open, setOpen] = useState(false);
@@ -55,7 +55,7 @@ export function ReportButton() {
           setOpen(true);
         }}
         aria-label="أبلغ عن خطأ في هذه الصفحة"
-        className="fixed bottom-3 left-3 z-40 inline-flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1.5 text-[11px] text-muted-foreground shadow-sm backdrop-blur transition hover:text-foreground print:hidden"
+        className={`fixed bottom-6 ${lang === "ar" ? "right-[4.25rem]" : "left-[4.25rem]"} z-40 inline-flex items-center gap-1.5 rounded-full border border-border bg-card/90 px-3 py-1.5 text-[11px] text-muted-foreground shadow-sm backdrop-blur transition hover:text-foreground print:hidden`}
       >
         <Flag className="h-3.5 w-3.5" />
         أبلغ عن خطأ

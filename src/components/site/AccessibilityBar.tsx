@@ -64,7 +64,7 @@ export function AccessibilityBar({ lang = "ar" }: { lang?: "ar" | "en" }) {
   return (
     <div
       dir={isAr ? "rtl" : "ltr"}
-      className={`fixed bottom-4 z-[70] ${isAr ? "left-4" : "right-4"} print:hidden`}
+      className={`fixed bottom-4 z-[70] ${isAr ? "right-4" : "left-4"} print:hidden`}
     >
       {open && (
         <div

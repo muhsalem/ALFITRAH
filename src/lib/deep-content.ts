@@ -100,7 +100,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
       intro: "«Yihad» significa esforzarse — principalmente contra el propio ego. La yihad militar tiene reglas estrictas que prohíben matar a civiles, mujeres, niños e incluso árboles.",
       meta: { title: "El Jihad en el Islam — Reglas y realidad | Al-Furqan", description: "El significado real de la yihad, sus condiciones y sus estrictas reglas éticas." },
       blocks: [
-        { myth: "Yihad significa guerra santa contra los no musulmanes.", reality: "Yihad significa «esforzarse». El Profeta ﷺ llamó a la lucha interna contra el ego «la mayor yihad».",
+        { myth: "Yihad significa guerra santa contra los no musulmanes.", reality: "Yihad significa «esforzarse». El Profeta ﷺ dijo: «El muyahid es quien lucha contra su propio ego en obediencia a Dios» (at-Tirmidhi, auténtico).",
           body: ["La guerra en el Islam es defensiva y solo la declara una autoridad legítima. El Corán dice: «Combatid en el camino de Dios a los que os combaten, pero no os excedáis»."],
           citations: [QURAN.baqarah190] },
         { myth: "El Islam permite matar a inocentes.", reality: "El Corán equipara matar a un solo inocente con matar a toda la humanidad.",
@@ -162,7 +162,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
       intro: "« Jihad » signifie s'efforcer — d'abord contre son propre ego. Le jihad militaire suit des règles strictes qui interdisent de tuer civils, femmes, enfants et même arbres.",
       meta: { title: "Le Jihad en Islam — Règles et réalité | Al-Furqan", description: "Le vrai sens du jihad, ses conditions et ses règles éthiques strictes." },
       blocks: [
-        { myth: "Jihad signifie guerre sainte contre les non-musulmans.", reality: "Jihad signifie « s'efforcer ». Le Prophète ﷺ a appelé la lutte contre l'ego « le plus grand jihad ».",
+        { myth: "Jihad signifie guerre sainte contre les non-musulmans.", reality: "Jihad signifie « s'efforcer ». Le Prophète ﷺ a dit : « Le moujahid est celui qui lutte contre son propre ego dans l'obéissance à Dieu » (at-Tirmidhi, authentique).",
           body: ["La guerre en Islam est défensive et déclarée par une autorité légitime. Le Coran dit : « Combattez dans le sentier d'Allah ceux qui vous combattent, mais ne transgressez pas »."],
           citations: [QURAN.baqarah190] },
         { myth: "L'Islam permet de tuer des innocents.", reality: "Le Coran assimile tuer un seul innocent à tuer toute l'humanité.",
@@ -224,7 +224,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
       intro: "„Dschihad“ heißt sich anstrengen — vor allem gegen das eigene Ego. Militärischer Dschihad hat strenge Regeln: keine Zivilisten, Frauen, Kinder, nicht einmal Bäume dürfen verletzt werden.",
       meta: { title: "Der Dschihad im Islam — Regeln und Realität | Al-Furqan", description: "Die wahre Bedeutung des Dschihad, seine Bedingungen und strengen ethischen Regeln." },
       blocks: [
-        { myth: "Dschihad bedeutet heiliger Krieg gegen Nichtmuslime.", reality: "Dschihad heißt „sich bemühen“. Der Prophet ﷺ nannte den Kampf gegen das Ego „den größeren Dschihad“.",
+        { myth: "Dschihad bedeutet heiliger Krieg gegen Nichtmuslime.", reality: "Dschihad heißt „sich bemühen“. Der Prophet ﷺ sagte: „Der Mudschahid ist, wer gegen sein eigenes Ego im Gehorsam gegenüber Gott ankämpft“ (at-Tirmidhi, authentisch).",
           body: ["Krieg im Islam ist defensiv und wird nur von einer legitimen Autorität erklärt. Der Koran: „Kämpft auf Allahs Weg gegen jene, die euch bekämpfen, aber übertretet nicht“."],
           citations: [QURAN.baqarah190] },
         { myth: "Der Islam erlaubt das Töten Unschuldiger.", reality: "Der Koran gleicht das Töten eines Unschuldigen dem Töten der ganzen Menschheit gleich.",
@@ -286,7 +286,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
       intro: "«Jihad» significa esforçar-se — sobretudo contra o próprio ego. O jihad militar tem regras estritas que proíbem matar civis, mulheres, crianças e até árvores.",
       meta: { title: "O Jihad no Islam — Regras e realidade | Al-Furqan", description: "O verdadeiro sentido do jihad, suas condições e regras éticas rigorosas." },
       blocks: [
-        { myth: "Jihad significa guerra santa contra não muçulmanos.", reality: "Jihad significa «esforçar-se». O Profeta ﷺ chamou a luta contra o ego «o maior jihad».",
+        { myth: "Jihad significa guerra santa contra não muçulmanos.", reality: "Jihad significa «esforçar-se». O Profeta ﷺ disse: «O mujahid é quem luta contra o próprio ego em obediência a Deus» (at-Tirmidhi, autêntico).",
           body: ["A guerra no Islam é defensiva e declarada por autoridade legítima. O Alcorão: «Combatei no caminho de Deus os que vos combatem, mas não excedais»."],
           citations: [QURAN.baqarah190] },
         { myth: "O Islam permite matar inocentes.", reality: "O Alcorão iguala matar um inocente a matar toda a humanidade.",
@@ -348,7 +348,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
       intro: "«Джихад» означает усердствовать — прежде всего против собственного эго. Военный джихад имеет строгие правила: нельзя убивать мирных, женщин, детей и даже рубить деревья.",
       meta: { title: "Джихад в Исламе — Правила и реальность | Al-Furqan", description: "Истинное значение джихада, его условия и строгие этические нормы." },
       blocks: [
-        { myth: "Джихад — священная война против немусульман.", reality: "Джихад означает «стараться». Пророк ﷺ назвал борьбу с эго «величайшим джихадом».",
+        { myth: "Джихад — священная война против немусульман.", reality: "Джихад означает «стараться». Пророк ﷺ сказал: «Муджахид — тот, кто борется со своим эго, повинуясь Богу» (ат-Тирмизи, достоверный хадис).",
           body: ["Война в Исламе — оборонительная и объявляется законной властью. Коран: «Сражайтесь на пути Аллаха с теми, кто сражается с вами, но не переступайте границ»."],
           citations: [QURAN.baqarah190] },
         { myth: "Ислам разрешает убивать невинных.", reality: "Коран приравнивает убийство одного невинного к убийству всего человечества.",
@@ -410,7 +410,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
       intro: "'जिहाद' का अर्थ है प्रयास — मुख्यतः अपने अहंकार के विरुद्ध। सैन्य जिहाद के कठोर नियम हैं: नागरिकों, महिलाओं, बच्चों और पेड़ों तक को हानि पहुँचाना वर्जित है।",
       meta: { title: "इस्लाम में जिहाद — नियम और वास्तविकता | Al-Furqan", description: "जिहाद का सच्चा अर्थ, उसकी शर्तें और कठोर नैतिक नियम।" },
       blocks: [
-        { myth: "जिहाद का मतलब गैर-मुस्लिमों पर पवित्र युद्ध है।", reality: "जिहाद का अर्थ है 'प्रयास करना'। पैग़म्बर ﷺ ने अहंकार के विरुद्ध संघर्ष को 'सबसे बड़ा जिहाद' कहा।",
+        { myth: "जिहाद का मतलब गैर-मुस्लिमों पर पवित्र युद्ध है।", reality: "जिहाद का अर्थ है 'प्रयास करना'। पैग़म्बर ﷺ ने फ़रमाया: 'मुजाहिद वह है जो अल्लाह की आज्ञा में अपने नफ़्स (अहंकार) से संघर्ष करे' (तिर्मिज़ी, सहीह)।",
           body: ["इस्लाम में युद्ध रक्षात्मक है और वैध अधिकारी ही घोषित करता है। कुरआन: 'अल्लाह की राह में उनसे लड़ो जो तुमसे लड़ें, पर सीमा मत लांघो'।"],
           citations: [QURAN.baqarah190] },
         { myth: "इस्लाम निर्दोषों की हत्या की अनुमति देता है।", reality: "कुरआन एक निर्दोष की हत्या को समस्त मानवता की हत्या के बराबर मानता है।",
@@ -472,7 +472,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
       intro: "「吉哈德」意为奋斗——主要是对抗自我。军事吉哈德有严格规则：禁止杀害平民、妇女、儿童，甚至禁止砍伐树木。",
       meta: { title: "伊斯兰中的吉哈德 — 规则与现实 | Al-Furqan", description: "吉哈德的真意、条件与严格伦理规范。" },
       blocks: [
-        { myth: "吉哈德意味着对非穆斯林的圣战。", reality: "吉哈德意为「努力」。先知ﷺ称对抗自我为「最大的吉哈德」。",
+        { myth: "吉哈德意味着对非穆斯林的圣战。", reality: "吉哈德意为「努力」。先知ﷺ说：「真正的奋斗者，是为顺从真主而与自我奋斗的人」(提尔米基辑录，健全)。",
           body: ["伊斯兰的战争是防御性的，须由合法权威宣布。《古兰经》：「你们当为主道抵抗攻击你们的人，你们不要过分」。"],
           citations: [QURAN.baqarah190] },
         { myth: "伊斯兰允许杀害无辜。", reality: "《古兰经》将杀害一个无辜者等同于杀害全人类。",
@@ -534,7 +534,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
       intro: "「ジハード」は努力を意味する——まず自我との闘い。軍事的ジハードには厳格な規則があり、市民・女性・子ども、さらには樹木を害することも禁じられる。",
       meta: { title: "イスラームのジハード — 規則と現実 | Al-Furqan", description: "ジハードの真の意味、条件、厳格な倫理規則。" },
       blocks: [
-        { myth: "ジハードは非ムスリムへの聖戦を意味する。", reality: "ジハードは「努力する」の意。預言者ﷺは自我との闘いを「最大のジハード」と呼んだ。",
+        { myth: "ジハードは非ムスリムへの聖戦を意味する。", reality: "ジハードは「努力する」の意。預言者ﷺは「ムジャーヒドとは、神への服従のために自我と闘う者である」と言われた(ティルミズィー、真正)。",
           body: ["イスラームの戦争は防衛的で、正当な権威のみが宣言できる。クルアーン：「あなた方に戦いを挑む者と主の道で戦え、しかし度を越すな」。"],
           citations: [QURAN.baqarah190] },
         { myth: "イスラームは無辜の殺害を許す。", reality: "クルアーンは一人の無辜の殺害を全人類の殺害と等しいとする。",

@@ -74,7 +74,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     mythsH: "Ideas equivocadas comunes",
     myths: [
-      { q: "¿El Islam se difundió por la espada?", a: "«No hay coacción en la religión» (Corán 2:256). Los dos países musulmanes más grandes — Indonesia y Pakistán — abrazaron el Islam por comercio y carácter, no por ejércitos." },
+      { q: "¿El Islam se difundió por la espada?", a: "«No hay coacción en la religión» (Corán 2:256). Indonesia, el país musulmán más grande del mundo, y Malasia abrazaron el Islam por comercio y carácter, no por ejércitos." },
       { q: "¿El Islam oprime a la mujer?", a: "El Islam concedió a la mujer el derecho a heredar, trabajar y poseer bienes hace 1.400 años — cuando Europa aún discutía si tenía alma. Las injusticias culturales no vienen de la religión." },
       { q: "¿Islam y terrorismo?", a: "«Quien mata a un alma… es como si matara a toda la humanidad» (Corán 5:32). El Islam prohíbe absolutamente matar inocentes." },
       { q: "¿Cuál es la diferencia entre el Islam y los musulmanes?", a: "Juzga al Islam por sus fuentes (Corán y Sunnah auténtica), no por cada acto de sus seguidores. Los musulmanes son humanos y cometen errores." },
@@ -139,7 +139,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     mythsH: "Idées reçues courantes",
     myths: [
-      { q: "L'Islam s'est-il répandu par l'épée ?", a: "« Nulle contrainte en religion » (Coran 2:256). Les deux plus grands pays musulmans — Indonésie et Pakistan — ont embrassé l'Islam par le commerce et le caractère, non par les armes." },
+      { q: "L'Islam s'est-il répandu par l'épée ?", a: "« Nulle contrainte en religion » (Coran 2:256). L'Indonésie, le plus grand pays musulman du monde, et la Malaisie ont embrassé l'Islam par le commerce et le caractère, non par les armes." },
       { q: "L'Islam opprime-t-il les femmes ?", a: "L'Islam a accordé aux femmes le droit à l'héritage, au travail et à la propriété il y a 1400 ans, alors que l'Europe débattait encore de leur âme. Les injustices culturelles ne viennent pas de la religion." },
       { q: "Islam et terrorisme ?", a: "« Quiconque tue une âme… c'est comme s'il avait tué toute l'humanité » (Coran 5:32). L'Islam interdit absolument de tuer un innocent." },
       { q: "Quelle différence entre l'Islam et les musulmans ?", a: "Jugez l'Islam à ses sources (Coran et Sunnah authentique), non à chaque acte de ses fidèles. Les musulmans sont humains et se trompent." },
@@ -204,7 +204,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     mythsH: "Ideias erradas comuns",
     myths: [
-      { q: "O Islã foi espalhado pela espada?", a: "«Não há coação em religião» (Alcorão 2:256). Os dois maiores países muçulmanos — Indonésia e Paquistão — abraçaram o Islã pelo comércio e pelo caráter, não por exércitos." },
+      { q: "O Islã foi espalhado pela espada?", a: "«Não há coação em religião» (Alcorão 2:256). A Indonésia, o maior país muçulmano do mundo, e a Malásia abraçaram o Islã pelo comércio e pelo caráter, não por exércitos." },
       { q: "O Islã oprime as mulheres?", a: "O Islã concedeu à mulher o direito à herança, ao trabalho e à propriedade há 1400 anos — enquanto a Europa ainda debatia se ela tinha alma. Injustiças culturais não vêm da religião." },
       { q: "Islã e terrorismo?", a: "«Quem mata uma alma… é como se matasse toda a humanidade» (Alcorão 5:32). O Islã proíbe absolutamente matar inocentes." },
       { q: "Qual a diferença entre o Islã e os muçulmanos?", a: "Julgue o Islã pelas suas fontes (Alcorão e Sunnah autêntica), não por cada ato dos seguidores. Muçulmanos são humanos e erram." },
@@ -269,7 +269,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     mythsH: "Häufige Missverständnisse",
     myths: [
-      { q: "Wurde der Islam mit dem Schwert verbreitet?", a: "«Kein Zwang in der Religion» (Koran 2:256). Die zwei größten muslimischen Länder — Indonesien und Pakistan — nahmen den Islam durch Handel und Charakter an, nicht durch Armeen." },
+      { q: "Wurde der Islam mit dem Schwert verbreitet?", a: "«Kein Zwang in der Religion» (Koran 2:256). Indonesien, das größte muslimische Land der Welt, und Malaysia nahmen den Islam durch Handel und Charakter an, nicht durch Armeen." },
       { q: "Unterdrückt der Islam Frauen?", a: "Der Islam gewährte Frauen Erbrecht, Arbeitsrecht und Eigentum vor 1400 Jahren — als Europa noch debattierte, ob Frauen eine Seele haben. Kulturelle Ungerechtigkeiten stammen nicht aus der Religion." },
       { q: "Islam und Terrorismus?", a: "«Wer einen Menschen tötet… es ist, als hätte er die ganze Menschheit getötet» (Koran 5:32). Der Islam verbietet absolut, Unschuldige zu töten." },
       { q: "Was ist der Unterschied zwischen dem Islam und Muslimen?", a: "Beurteile den Islam nach seinen Quellen (Koran und authentische Sunnah), nicht nach jeder Tat seiner Anhänger. Muslime sind Menschen und machen Fehler." },
@@ -334,7 +334,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     mythsH: "Распространённые заблуждения",
     myths: [
-      { q: "Ислам распространялся мечом?", a: "«Нет принуждения в религии» (Коран 2:256). Две крупнейшие мусульманские страны — Индонезия и Пакистан — приняли ислам через торговлю и нрав, а не через армии." },
+      { q: "Ислам распространялся мечом?", a: "«Нет принуждения в религии» (Коран 2:256). Индонезия — крупнейшая мусульманская страна мира — и Малайзия приняли ислам через торговлю и нрав, а не через армии." },
       { q: "Ислам угнетает женщин?", a: "Ислам дал женщине право на наследство, работу и собственность 1400 лет назад — когда в Европе ещё спорили, есть ли у неё душа. Культурная несправедливость — не от религии." },
       { q: "Ислам и терроризм?", a: "«Кто убил душу… как будто убил всё человечество» (Коран 5:32). Ислам категорически запрещает убийство невинных." },
       { q: "В чём разница между исламом и мусульманами?", a: "Судите об исламе по его источникам (Коран и достоверная Сунна), а не по каждому поступку последователей. Мусульмане — люди и ошибаются." },
@@ -399,7 +399,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     mythsH: "आम भ्रांतियाँ",
     myths: [
-      { q: "क्या इस्लाम तलवार से फैला?", a: "'धर्म में कोई ज़बरदस्ती नहीं' (क़ुरआन 2:256)। दुनिया के दो सबसे बड़े मुस्लिम देश — इंडोनेशिया और पाकिस्तान — व्यापार और चरित्र से इस्लाम में आए, सेना से नहीं।" },
+      { q: "क्या इस्लाम तलवार से फैला?", a: "'धर्म में कोई ज़बरदस्ती नहीं' (क़ुरआन 2:256)। दुनिया का सबसे बड़ा मुस्लिम देश इंडोनेशिया, और मलेशिया भी, व्यापार और चरित्र से इस्लाम में आए, सेना से नहीं।" },
       { q: "क्या इस्लाम स्त्रियों पर अत्याचार करता है?", a: "इस्लाम ने 1400 वर्ष पहले स्त्री को उत्तराधिकार, काम और संपत्ति का अधिकार दिया — जब यूरोप बहस कर रहा था कि उसकी आत्मा है या नहीं। सांस्कृतिक अन्याय धर्म से नहीं है।" },
       { q: "इस्लाम और आतंकवाद?", a: "'जिसने एक आत्मा को मारा… मानो उसने पूरी मानवजाति को मारा' (क़ुरआन 5:32)। इस्लाम निर्दोष की हत्या पूर्णतया मना करता है।" },
       { q: "इस्लाम और मुसलमानों में क्या फ़र्क़ है?", a: "इस्लाम को उसके स्रोतों (क़ुरआन और सही सुन्नत) से जज करें, हर अनुयायी के कर्म से नहीं। मुसलमान इंसान हैं, ग़लती करते हैं।" },
@@ -464,7 +464,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     mythsH: "常见误解",
     myths: [
-      { q: "伊斯兰是靠剑传播的吗?", a: "「宗教绝无强迫」(《古兰经》2:256)。世界上最大的两个穆斯林国家——印度尼西亚和巴基斯坦——都是通过贸易与品德接受伊斯兰,而非军队。" },
+      { q: "伊斯兰是靠剑传播的吗?", a: "「宗教绝无强迫」(《古兰经》2:256)。世界上最大的穆斯林国家印度尼西亚以及马来西亚,都是通过贸易与品德接受伊斯兰,而非军队。" },
       { q: "伊斯兰压迫女性吗?", a: "伊斯兰在1400年前就赋予女性继承、工作和财产的权利,那时欧洲还在争论女性是否有灵魂。文化上的不公不是宗教本身。" },
       { q: "伊斯兰与恐怖主义?", a: "「谁杀了一个人……如同杀了全人类」(《古兰经》5:32)。伊斯兰绝对禁止杀害无辜者。" },
       { q: "伊斯兰与穆斯林有何区别?", a: "以伊斯兰的经典(《古兰经》与真实的圣行)来判断伊斯兰,而非以每个穆斯林的行为。穆斯林是人,也会犯错。" },
@@ -529,7 +529,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     mythsH: "よくある誤解",
     myths: [
-      { q: "イスラームは剣で広まった?", a: "「宗教に強制なし」(クルアーン 2:256)。世界最大のムスリム国であるインドネシアとパキスタンは、軍ではなく交易と人格を通じてイスラームを受け入れた。" },
+      { q: "イスラームは剣で広まった?", a: "「宗教に強制なし」(クルアーン 2:256)。世界最大のムスリム国インドネシアとマレーシアは、軍ではなく交易と人格を通じてイスラームを受け入れた。" },
       { q: "イスラームは女性を抑圧する?", a: "イスラームは1400年前、女性に相続・労働・所有の権利を与えた。ヨーロッパがまだ女性に魂があるか論じていた時代である。文化的不正は宗教そのものではない。" },
       { q: "イスラームとテロリズム?", a: "「一人の魂を殺す者は、全人類を殺したのに等しい」(クルアーン 5:32)。イスラームは無辜の殺害を絶対に禁じる。" },
       { q: "イスラームとムスリムの違いは?", a: "イスラームはその源(クルアーンと真正なスンナ)によって判断すべきであり、個々の信者の行為ではない。ムスリムも人であり、過ちを犯す。" },
@@ -594,7 +594,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     mythsH: "Συνηθισμένες παρανοήσεις",
     myths: [
-      { q: "Διαδόθηκε το Ισλάμ με το σπαθί;", a: "«Κανένας εξαναγκασμός στη θρησκεία» (Κοράνι 2:256). Οι δύο μεγαλύτερες μουσουλμανικές χώρες — Ινδονησία και Πακιστάν — αγκάλιασαν το Ισλάμ μέσω εμπορίου και χαρακτήρα, όχι στρατών." },
+      { q: "Διαδόθηκε το Ισλάμ με το σπαθί;", a: "«Κανένας εξαναγκασμός στη θρησκεία» (Κοράνι 2:256). Η Ινδονησία, η μεγαλύτερη μουσουλμανική χώρα στον κόσμο, και η Μαλαισία αγκάλιασαν το Ισλάμ μέσω εμπορίου και χαρακτήρα, όχι στρατών." },
       { q: "Καταπιέζει το Ισλάμ τις γυναίκες;", a: "Το Ισλάμ έδωσε στις γυναίκες δικαιώματα κληρονομιάς, εργασίας και ιδιοκτησίας πριν από 1400 χρόνια — όταν η Ευρώπη ακόμη συζητούσε αν έχουν ψυχή. Οι πολιτισμικές αδικίες δεν προέρχονται από τη θρησκεία." },
       { q: "Ισλάμ και τρομοκρατία;", a: "«Όποιος σκοτώσει μια ψυχή… είναι σαν να σκότωσε όλη την ανθρωπότητα» (Κοράνι 5:32). Το Ισλάμ απαγορεύει απολύτως τη δολοφονία αθώων." },
       { q: "Ποια είναι η διαφορά μεταξύ Ισλάμ και μουσουλμάνων;", a: "Κρίνε το Ισλάμ από τις πηγές του (Κοράνι και αυθεντική Σούννα), όχι από κάθε πράξη των οπαδών του. Οι μουσουλμάνοι είναι άνθρωποι και κάνουν λάθη." },
@@ -657,7 +657,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     mythsH: "Yaygın yanılgılar",
     myths: [
-      { q: "İslam kılıçla mı yayıldı?", a: "«Dinde zorlama yoktur» (Kur'an 2:256). En büyük iki Müslüman ülke — Endonezya ve Pakistan — İslam'ı ticaret ve ahlakla benimsedi, ordularla değil." },
+      { q: "İslam kılıçla mı yayıldı?", a: "«Dinde zorlama yoktur» (Kur'an 2:256). Dünyanın en büyük Müslüman ülkesi Endonezya ve Malezya, İslam'ı ordularla değil ticaret ve ahlakla benimsedi." },
       { q: "İslam kadınları eziyor mu?", a: "İslam kadına miras, çalışma ve mülkiyet hakkını 1400 yıl önce verdi — Avrupa hâlâ ruhu olup olmadığını tartışırken. Kültürel adaletsizlikler dinin değildir." },
       { q: "İslam ve terör?", a: "«Kim bir cana kıyarsa… bütün insanlığı öldürmüş gibidir» (Kur'an 5:32). İslam masum öldürmeyi kesinlikle yasaklar." },
       { q: "İslam ile Müslümanlar arasındaki fark?", a: "İslam'ı kaynaklarından (Kur'an ve sahih Sünnet) tanı; her müminin davranışından değil. Müslümanlar insandır, hata eder." },
@@ -720,7 +720,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     mythsH: "Kesalahpahaman umum",
     myths: [
-      { q: "Apakah Islam disebarkan dengan pedang?", a: "«Tidak ada paksaan dalam agama» (Al-Qur'an 2:256). Dua negara Muslim terbesar — Indonesia dan Pakistan — memeluk Islam melalui perdagangan dan akhlak, bukan tentara." },
+      { q: "Apakah Islam disebarkan dengan pedang?", a: "«Tidak ada paksaan dalam agama» (Al-Qur'an 2:256). Indonesia, negara Muslim terbesar di dunia, dan Malaysia memeluk Islam melalui perdagangan dan akhlak, bukan tentara." },
       { q: "Apakah Islam menindas wanita?", a: "Islam memberi wanita hak waris, bekerja, dan memiliki 1400 tahun lalu — saat Eropa masih memperdebatkan apakah wanita punya jiwa. Ketidakadilan budaya bukan dari agama." },
       { q: "Islam dan terorisme?", a: "«Barangsiapa membunuh satu jiwa… seakan membunuh seluruh manusia» (Al-Qur'an 5:32). Islam mutlak melarang membunuh orang tak berdosa." },
       { q: "Apa beda Islam dengan Muslim?", a: "Nilailah Islam dari sumbernya (Al-Qur'an dan Sunnah sahih), bukan dari setiap perbuatan pengikutnya. Muslim manusia biasa yang bisa salah." },
@@ -783,7 +783,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     mythsH: "عام غلط فہمیاں",
     myths: [
-      { q: "کیا اسلام تلوار سے پھیلا؟", a: "«دین میں کوئی جبر نہیں» (قرآن 2:256)۔ سب سے بڑے دو مسلم ممالک — انڈونیشیا اور پاکستان — نے اسلام تجارت اور کردار سے قبول کیا، فوج سے نہیں۔" },
+      { q: "کیا اسلام تلوار سے پھیلا؟", a: "«دین میں کوئی جبر نہیں» (قرآن 2:256)۔ دنیا کے سب سے بڑے مسلم ملک انڈونیشیا اور ملائیشیا نے اسلام تجارت اور کردار سے قبول کیا، فوجوں سے نہیں۔" },
       { q: "کیا اسلام عورت پر ظلم کرتا ہے؟", a: "اسلام نے عورت کو 1400 سال پہلے وراثت، کام اور ملکیت کا حق دیا — جب یورپ اب بھی بحث کر رہا تھا کہ عورت میں روح ہے یا نہیں۔ ثقافتی زیادتیاں دین سے نہیں۔" },
       { q: "اسلام اور دہشت گردی؟", a: "«جس نے ایک جان کو قتل کیا… گویا اُس نے ساری انسانیت کو قتل کیا» (قرآن 5:32)۔ اسلام معصوم کے قتل کو مکمل حرام قرار دیتا ہے۔" },
       { q: "اسلام اور مسلمانوں میں فرق؟", a: "اسلام کو اس کے مصادر (قرآن اور صحیح سنّت) سے جانو، ہر پیروکار کے عمل سے نہیں۔ مسلمان انسان ہیں، غلطی کرتے ہیں۔" },
@@ -846,7 +846,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     mythsH: "Uelewa potofu wa kawaida",
     myths: [
-      { q: "Je, Uislamu ulienea kwa upanga?", a: "«Hakuna kulazimisha katika dini» (Qur'an 2:256). Nchi mbili kubwa zaidi za Kiislamu — Indonesia na Pakistan — zilikubali Uislamu kupitia biashara na tabia, si majeshi." },
+      { q: "Je, Uislamu ulienea kwa upanga?", a: "«Hakuna kulazimisha katika dini» (Qur'an 2:256). Indonesia, nchi kubwa zaidi ya Kiislamu duniani, na Malaysia zilikubali Uislamu kupitia biashara na tabia, si majeshi." },
       { q: "Je, Uislamu unadhalilisha wanawake?", a: "Uislamu ulimpa mwanamke haki ya urithi, kazi na kumiliki miaka 1400 iliyopita — wakati Ulaya bado inajadili kama ana roho. Dhuluma za kitamaduni si za dini." },
       { q: "Uislamu na ugaidi?", a: "«Anayeua nafsi moja… ni kama ameua ubinadamu wote» (Qur'an 5:32). Uislamu unakataza kabisa kuua wasio na hatia." },
       { q: "Kuna tofauti gani kati ya Uislamu na Waislamu?", a: "Hukumu Uislamu kwa vyanzo vyake (Qur'an na Sunnah sahihi), si kwa kila tendo la wafuasi. Waislamu ni binadamu wanaokosea." },
@@ -909,7 +909,7 @@ export const LANGS: Record<string, LangContent> = {
     ],
     mythsH: "흔한 오해",
     myths: [
-      { q: "이슬람은 칼로 전파되었는가?", a: "「종교에는 강요가 없다」 (꾸란 2:256). 가장 큰 두 이슬람 국가 — 인도네시아와 파키스탄 — 는 군대가 아닌 무역과 인격을 통해 이슬람을 받아들였습니다." },
+      { q: "이슬람은 칼로 전파되었는가?", a: "「종교에는 강요가 없다」 (꾸란 2:256). 세계 최대의 이슬람 국가 인도네시아와 말레이시아는 군대가 아닌 무역과 인격을 통해 이슬람을 받아들였습니다." },
       { q: "이슬람은 여성을 억압하는가?", a: "이슬람은 1400년 전에 여성에게 상속권, 노동권, 재산권을 부여했습니다 — 유럽이 여성에게 영혼이 있는지 논쟁하던 시절입니다. 문화적 부당함은 종교에서 온 것이 아닙니다." },
       { q: "이슬람과 테러는?", a: "「한 생명을 죽이는 자는… 온 인류를 죽인 것과 같다」 (꾸란 5:32). 이슬람은 무고한 자의 살해를 절대적으로 금합니다." },
       { q: "이슬람과 무슬림의 차이는?", a: "이슬람을 그 원천(꾸란과 진정한 순나)으로 판단하십시오. 무슬림은 사람이며 실수합니다." },

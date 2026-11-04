@@ -54,7 +54,7 @@ export const RAG_ENTRIES: RagEntry[] = [
       "jihad", "terrorism", "violence", "sword", "war",
     ],
     snippet:
-      "Jihad literally = striving. Greater jihad = struggle against one's own ego (hadith narrated by al-Bayhaqi). Armed jihad is defensive, regulated, declared by a legitimate authority, forbids killing non-combatants — women, children, elderly, monks, even cutting trees (Bukhari & Muslim; Abu Bakr's instructions to Usama). Qur'an 5:32: killing one innocent soul is as killing all humanity.",
+      "Jihad literally = striving. Striving against one's own ego is among its greatest forms: \"The mujahid is the one who strives against himself in obedience to Allah\" (Tirmidhi 1621, Ahmad; sahih per al-Albani). Do NOT cite \"we returned from the lesser jihad to the greater jihad\" as a hadith — hadith scholars graded it weak/unfounded. Armed jihad is defensive, regulated, declared by a legitimate authority, forbids killing non-combatants — women, children, elderly, monks, even cutting trees (Bukhari & Muslim; Abu Bakr's instructions to his commanders, reported in Malik's Muwatta). Qur'an 5:32: killing one innocent soul is as killing all humanity.",
   },
   {
     id: "shahada",
