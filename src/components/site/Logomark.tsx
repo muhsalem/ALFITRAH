@@ -1,11 +1,11 @@
 /**
- * Al-Furqan signature logomark.
- * Eight-point Islamic star (Rub el Hizb ٨) enclosing the Arabic letter ب —
+ * Al-Fitrah signature logomark.
+ * Eight-point Islamic star (Rub el Hizb ٨) enclosing the Arabic letter ف —
  * echoing the domes of Samarkand while remaining unmistakably ours.
  */
 export function Logomark({
   className = "w-8 h-8",
-  title = "Al-Furqan",
+  title = "الفطرة — Al-Fitrah",
 }: {
   className?: string;
   title?: string;
@@ -46,7 +46,7 @@ export function Logomark({
         stroke="url(#bay-gold)"
         strokeWidth="1.2"
       />
-      {/* Arabic ب (Ba) — the first letter of الفرقان */}
+      {/* Arabic ف (Fa) — the brand monogram */}
       <text
         x="32"
         y="40"
@@ -56,7 +56,7 @@ export function Logomark({
         fontWeight="700"
         fill="url(#bay-gold)"
       >
-        ب
+        ف
       </text>
     </svg>
   );

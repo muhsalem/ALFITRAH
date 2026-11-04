@@ -28,17 +28,17 @@ import { Link } from "@tanstack/react-router";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "الفرقان — تعرّف على الإسلام | Al-Furqan — Discover Islam" },
+      { title: "الفطرة — تعرّف على الإسلام | Al-Fitrah — Discover Islam" },
       { name: "description", content: "رحلة هادئة وصادقة لاكتشاف الإسلام: من هو الله؟ من هو محمد ﷺ؟ ولماذا الإسلام؟ A peaceful, honest invitation to discover Islam — without pressure." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:title", content: "الفرقان — Discover Islam" },
+      { property: "og:title", content: "الفطرة — Discover Islam" },
       { property: "og:description", content: "Who is Allah? Who is Muhammad ﷺ? Why Islam? A calm bilingual journey." },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "الفرقان — Al-Furqan · A Global Dawah Platform" },
+      { property: "og:image:alt", content: "الفطرة — Al-Fitrah · A Global Dawah Platform" },
       { property: "og:url", content: "/" },
-      { name: "twitter:title", content: "Al-Furqan — Discover Islam" },
+      { name: "twitter:title", content: "Al-Fitrah — Discover Islam" },
       { name: "twitter:description", content: "A peaceful invitation to discover Islam." },
     ],
     links: landingHeadLinks("ar"),

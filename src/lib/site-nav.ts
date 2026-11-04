@@ -113,7 +113,7 @@ export const NAV_GROUPS: Record<NavLang, NavGroup[]> = {
         { href: "/trusted-sources", label: "شركاء موثوقون" },
         { href: "/reviewed-references", label: "المراجع المعتمدة وصفحاتها" },
         { href: "/advisory-board", label: "المجلس الاستشاريّ" },
-        { href: "/why-bayyinah", label: "لماذا الفرقان؟" },
+        { href: "/why-bayyinah", label: "لماذا الفطرة؟" },
         { href: "/playbook", label: "دليل الداعية" },
         { href: "/map", label: "خريطة الموقع" },
       ],
@@ -222,7 +222,7 @@ export const NAV_GROUPS: Record<NavLang, NavGroup[]> = {
       title: "Resources & Community",
       items: [
         { href: "/resources", label: "Resources" },
-        { href: "/en/why-bayyinah", label: "Why Al-Furqan?" },
+        { href: "/en/why-bayyinah", label: "Why Al-Fitrah?" },
         { href: "/trusted-sources", label: "Trusted Partners" },
         { href: "/en/advisory-board", label: "Advisory Board" },
         { href: "/map", label: "Site map" },
