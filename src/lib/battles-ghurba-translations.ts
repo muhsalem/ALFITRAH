@@ -5,7 +5,7 @@ type Locale = "ar" | "az" | "tr" | "id" | "ur";
 type Text = { title: string; summary: string; body: string };
 const pending: Record<Locale, string> = {
   ar: "أُعدّ هذا النص بمساعدة الذكاء الاصطناعي؛ لم يراجعه بعد محرر بشري أو عالم مؤهل. ذكر المصادر لا يعني اعتماد النص شرعيًا.",
-  az: "El-nass da et3amal be mosa3adet el-zaka2 el-estena3i; lesa ma etrage3sh men motargem bashari aw 3alem mo2ahhal. El-masader mesh e3temad shar3i lel-nass.",
+  az: "أُعدّ هذا النص بمساعدة الذكاء الاصطناعي؛ لم يراجعه بعد مترجم بشري ولا عالم مؤهل. ذكر المصادر لا يعني اعتماد النص شرعيًا.",
   tr: "Bu metin yapay zekâ yardımıyla hazırlanmıştır; henüz bir insan çevirmen veya yetkin din âlimi tarafından incelenmemiştir. Kaynakların gösterilmesi dinî onay anlamına gelmez.",
   id: "Teks ini disusun dengan bantuan AI dan belum ditinjau oleh penerjemah manusia atau ahli agama yang kompeten. Rujukan bukan pengesahan keagamaan atas teks ini.",
   ur: "یہ متن مصنوعی ذہانت کی مدد سے تیار ہوا ہے؛ ابھی کسی انسانی مترجم یا اہل عالم نے جائزہ نہیں لیا۔ مآخذ کا ذکر شرعی توثیق نہیں ہے۔",

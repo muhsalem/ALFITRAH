@@ -5,7 +5,7 @@ type Slug = "quran-first-time" | "tell-family" | "objections";
 type Row = { title: string; summary: string; body: string };
 
 const REVIEW_PENDING: Record<Locale, string> = {
-  az: "Di targama mosa3ada bel-zaka2 el-estena3i; lesa ma etrage3etsh men motargem bashari aw 3alem mo2ahhal. El-marage3 lel-erga3, mesh shahada be moraga3et el-targama.",
+  az: "هذه الترجمة أُعدّت بمساعدة الذكاء الاصطناعي؛ لم يراجعها بعد مترجم بشري ولا عالم مؤهل. المراجع للرجوع إليها، وليست شهادة بمراجعة الترجمة.",
   tr: "Bu çeviri yapay zekâ yardımıyla hazırlanmıştır; henüz bir insan çevirmen veya yetkin din âlimi tarafından incelenmemiştir. Kaynakların gösterilmesi çevirinin onaylandığı anlamına gelmez.",
   id: "Terjemahan ini disusun dengan bantuan AI dan belum ditinjau oleh penerjemah manusia atau ahli agama yang kompeten. Pencantuman rujukan bukan pengesahan terjemahan.",
   ur: "یہ ترجمہ مصنوعی ذہانت کی مدد سے تیار ہوا ہے؛ ابھی کسی انسانی مترجم یا اہل عالم نے اس کا جائزہ نہیں لیا۔ مآخذ کا ذکر ترجمے کی توثیق نہیں ہے۔",

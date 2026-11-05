@@ -5,7 +5,7 @@ type Row = { title: string; summary: string; body: string };
 
 const pending: Record<Locale, string> = {
   ar: "أُعدّ هذا النص بمساعدة الذكاء الاصطناعي، ولم يراجعه بعد محرر بشري أو عالم مؤهل؛ إيراد المصادر لا يعني اعتماد النص شرعيًا.",
-  az: "El-nass da bel-mosa3ada men el-zaka2 el-estena3i; lesa ma etrage3sh men motargem bashari aw 3alem mo2ahhal. El-marage3 mesh shahada be moraga3et el-targama.",
+  az: "أُعدّ هذا النص بمساعدة الذكاء الاصطناعي؛ لم يراجعه بعد مترجم بشري ولا عالم مؤهل. المراجع للرجوع إليها، وليست شهادة بمراجعة الترجمة.",
   tr: "Bu metin yapay zekâ yardımıyla hazırlanmıştır; henüz bir insan çevirmen veya yetkin din âlimi tarafından incelenmemiştir. Kaynakların gösterilmesi çevirinin onaylandığı anlamına gelmez.",
   id: "Teks ini disusun dengan bantuan AI dan belum ditinjau oleh penerjemah manusia atau ahli agama yang kompeten. Pencantuman rujukan bukan pengesahan terjemahan.",
   ur: "یہ متن مصنوعی ذہانت کی مدد سے تیار ہوا ہے؛ ابھی کسی انسانی مترجم یا اہل عالم نے اس کا جائزہ نہیں لیا۔ مآخذ کا ذکر ترجمے کی توثیق نہیں ہے۔",

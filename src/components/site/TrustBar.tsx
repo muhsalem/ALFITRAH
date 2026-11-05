@@ -28,26 +28,26 @@ const TRUST_ACTION_UI: Record<string, {
   hi: { written: "लेखक:", reviewed: "समीक्षक:", cited: "उद्धृत संदर्भ", report: "त्रुटि की सूचना दें", reviewers: "सामग्री की समीक्षा कौन करता है?", corrections: "सुधार नीति" },
   zh: { written: "撰写：", reviewed: "审阅：", cited: "引用文献", report: "报告页面错误", reviewers: "谁负责内容审阅？", corrections: "更正政策" },
   ja: { written: "執筆：", reviewed: "監修：", cited: "引用文献", report: "誤りを報告する", reviewers: "誰が内容を監修しますか？", corrections: "訂正方針" },
-  az: { written: "Katab:", reviewed: "Moraga3a:", cited: "El-marage3", report: "Ballagh 3an ghalat", reviewers: "Meen byerage3 el-mo7tawa?", corrections: "Seyaset el-tas7ee7" },
+  az: { written: "كتبه:", reviewed: "راجعه شرعيًّا:", cited: "المراجع المعتمدة", report: "أبلغ عن خطأ في هذه الصفحة", reviewers: "من يراجع المحتوى؟", corrections: "سياسة التصحيح" },
   tr: { written: "Yazan:", reviewed: "İnceleyen:", cited: "Kaynaklar", report: "Hata bildir", reviewers: "İçeriği kim inceliyor?", corrections: "Düzeltme politikası" },
   id: { written: "Penulis:", reviewed: "Peninjau:", cited: "Rujukan", report: "Laporkan kesalahan", reviewers: "Siapa yang meninjau?", corrections: "Kebijakan koreksi" },
   ur: { written: "تحریر:", reviewed: "نظرثانی:", cited: "حوالہ جات", report: "غلطی کی اطلاع دیں", reviewers: "مواد کا جائزہ کون لیتا ہے؟", corrections: "اصلاح کی پالیسی" },
 };
 
 const ORIGINAL_LABEL: Record<string, string> = {
-  ar: "النص الأصلي", en: "Original text", az: "El-nass el-asli", tr: "Asıl metin", id: "Teks asli", ur: "اصل متن",
+  ar: "النص الأصلي", en: "Original text", az: "النص الأصلي", tr: "Asıl metin", id: "Teks asli", ur: "اصل متن",
   fr: "Texte original", es: "Texto original", de: "Originaltext", pt: "Texto original", ru: "Оригинал", hi: "मूल पाठ", zh: "原文", ja: "原文",
 };
 
 const AZ_TRUST = {
   hint: {
-    agreed: "Mas2ala mottafa2 3aleiha bein 3olama2 ahl el-sunna.",
-    disputed: "Feeh aktar men 2awl mo3tabar; da 3ard lel-a2wal mesh fatwa molzema.",
-    informational: "Ta3reef 3am, mesh fatwa. Es2al 3alem mo2ahhal fe 7altak.",
+    agreed: "مسألة متّفق عليها بين علماء أهل السنّة.",
+    disputed: "فيها أكثر من قول معتبر؛ هذا عرض للأقوال لا فتوى ملزمة.",
+    informational: "تعريف عام لا فتوى. اسأل عالمًا مؤهلًا في حالتك.",
   } as Record<string, string>,
-  unregistered: "El-saf7a di lesa mesh mesaggala fe segell el-moraga3a el-share3eyya. E3tebrha mosawwada ta3reefeyya, w matbneesh 3aleiha 7okm.",
-  aria: "Esnad el-mo7tawa w moraga3to",
-  ariaPending: "7alet moraga3et el-mo7tawa",
+  unregistered: "هذه الصفحة لم تُسجَّل بعد في سجلّ المراجعة الشرعيّة. تعامل معها كمسوّدة تعريفيّة، ولا تبنِ عليها حكمًا.",
+  aria: "إسناد المحتوى ومراجعته",
+  ariaPending: "حالة مراجعة المحتوى",
 };
 
 /** المراجع التي أضافها المسؤولون من /admin/references وتخصّ هذه الصفحة. */
@@ -84,7 +84,7 @@ export function useCmsReferences(path: string): ScholarlyReference[] {
  * certain the ruling is. Rendered at the bottom of every content page.
  */
 export function TrustBar({ path, lang = "ar", translationPending = false, reviewTrust }: { path: string; lang?: string; translationPending?: boolean; reviewTrust?: TranslationTrust | null }) {
-  const isAr = lang === "ar" || lang === "ur";
+  const isAr = lang === "ar" || lang === "ur" || lang === "az";
   const labels = TRUST_UI[lang] ?? TRUST_UI.en;
   const actions = TRUST_ACTION_UI[lang] ?? TRUST_ACTION_UI.en;
   const canonicalPath = path.replace(/^\/(?:en|es|fr|de|pt|ru|hi|zh|ja|az|tr|id|ur)(?=\/)/, "");
@@ -110,7 +110,7 @@ export function TrustBar({ path, lang = "ar", translationPending = false, review
   }
 
   const c = CERTAINTY_LABEL[t.certainty];
-  const author = lang === "az" && /AI-assisted/i.test(t.authorEn ?? "") ? "Nass be-mosa3det el-zakaa2 el-estena3y" : isAr ? t.author : t.authorEn;
+  const author = lang === "az" && /AI-assisted/i.test(t.authorEn ?? "") ? "نص بمساعدة الذكاء الاصطناعي" : isAr ? t.author : t.authorEn;
   const reviewer = translationPending ? null : reviewTrust?.reviewer || (isAr ? t.reviewer : t.reviewerEn);
   const reviewDate = reviewTrust?.reviewedAt || t.lastReview;
   const note = reviewTrust ? null : isAr ? t.note : t.noteEn;
@@ -155,7 +155,7 @@ export function TrustBar({ path, lang = "ar", translationPending = false, review
         <span className="text-muted-foreground">{lang === "az" ? AZ_TRUST.hint[t.certainty] ?? c.hintEn : isAr ? c.hint : c.hintEn}</span>
       </p>
 
-      {translationPending && <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{lang === "az" ? "El-moraga3a el-share3eyya lel-targama lesa ma et3emletsh; el-masader wel-tawthee2 lel-nass el-asli." : lang === "tr" ? "Bu çevirinin ayrıca ilmî incelemesi yapılmadı; kaynaklar ve kayıt asıl metne aittir." : lang === "id" ? "Terjemahan ini belum ditinjau secara keilmuan; sumber dan catatan peninjauan berlaku untuk teks asli." : "اس ترجمے کا الگ علمی جائزہ ابھی نہیں ہوا؛ مآخذ اور توثیق اصل متن سے متعلق ہیں۔"}</p>}
+      {translationPending && <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{lang === "az" ? "المراجعة الشرعيّة لهذه الترجمة لم تتم بعد؛ المصادر والتوثيق يخصّان النص الأصلي." : lang === "tr" ? "Bu çevirinin ayrıca ilmî incelemesi yapılmadı; kaynaklar ve kayıt asıl metne aittir." : lang === "id" ? "Terjemahan ini belum ditinjau secara keilmuan; sumber dan catatan peninjauan berlaku untuk teks asli." : "اس ترجمے کا الگ علمی جائزہ ابھی نہیں ہوا؛ مآخذ اور توثیق اصل متن سے متعلق ہیں۔"}</p>}
       {note && <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{note}</p>}
 
       {refs.length > 0 && (
@@ -165,7 +165,7 @@ export function TrustBar({ path, lang = "ar", translationPending = false, review
           </summary>
           <ul className="mt-2 space-y-1.5 list-none p-0 text-foreground/75">
              {refs.map((r) => {
-               const referenceText = referenceTextForLocale(r, lang);
+               const referenceText = lang === "az" ? referenceTextForLocale(r, "ar") : referenceTextForLocale(r, lang);
                return <li key={r.id} className="leading-relaxed">
                 <span className="inline-block rounded border border-border/60 px-1.5 py-0.5 text-[10px] text-muted-foreground me-2">
                    {labels.kind[r.kind]}
@@ -187,7 +187,7 @@ export function TrustBar({ path, lang = "ar", translationPending = false, review
                     {ORIGINAL_LABEL[lang] ?? ORIGINAL_LABEL.en} ↗
                   </a>
                 )}
-                {lang !== "az" && (() => {
+                {(() => {
                   const az = referenceTextForLocale(r, "az");
                   return az.title !== referenceText.title ? (
                     <span lang="ar-Latn" dir="ltr" className="block text-[11px] text-muted-foreground">Arabizi: {az.title} — {az.author}</span>
