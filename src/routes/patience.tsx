@@ -6,9 +6,9 @@ const content = PATIENCE_FASTING_TRANSLATIONS.find((row) => row.slug === "patien
 
 export const Route = createFileRoute("/patience")({
   head: () => ({ meta: [
-    { title: "الصبر عند الابتلاء — البيّنة" },
+    { title: "الصبر عند الابتلاء — الفطرة" },
     { name: "description", content: "الصبر والحزن في الإسلام، وخطوات للثبات مع طلب الحماية والعلاج عند الحاجة ومراجع القرآن والسنة." },
-    { property: "og:title", content: "الصبر عند الابتلاء — البيّنة" },
+    { property: "og:title", content: "الصبر عند الابتلاء — الفطرة" },
     { property: "og:description", content: "إرشاد للمسلم الجديد عن الصبر دون إهمال المشاعر أو السلامة أو العلاج." },
     { property: "og:type", content: "article" },
     { name: "twitter:card", content: "summary_large_image" },

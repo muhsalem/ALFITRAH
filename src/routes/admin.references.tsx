@@ -25,9 +25,9 @@ export const Route = createFileRoute("/admin/references")({
   validateSearch: (search: Record<string, unknown>): { page?: string } => ({ page: typeof search.page === "string" && LINKABLE_PATHS.some((p) => p.path === search.page) ? search.page : undefined }),
   head: () => ({
     meta: [
-      { title: "إدارة المراجع ونصوصها الأصلية | البيّنة" },
+      { title: "إدارة المراجع ونصوصها الأصلية | الفطرة" },
       { name: "description", content: "أضف مرجعًا شرعيًّا واربطه بصفحات الدعوة ليظهر في شارة الثقة." },
-      { property: "og:title", content: "إدارة المراجع ونصوصها الأصلية | البيّنة" },
+      { property: "og:title", content: "إدارة المراجع ونصوصها الأصلية | الفطرة" },
       { property: "og:description", content: "إدارة روابط النصوص الأصلية وربط المراجع بصفحات الدعوة." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

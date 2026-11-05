@@ -6,9 +6,9 @@ const content = BATTLES_GHURBA_TRANSLATIONS.find((row) => row.slug === "ghurba" 
 
 export const Route = createFileRoute("/ghurba")({
   head: () => ({ meta: [
-    { title: "الغُربة والثبات دون عزلة — البيّنة" },
+    { title: "الغُربة والثبات دون عزلة — الفطرة" },
     { name: "description", content: "إرشاد للمسلم الجديد حين يشعر بالغربة: الثبات مع البرّ بالأهل والصحبة الآمنة." },
-    { property: "og:title", content: "الغُربة والثبات دون عزلة — البيّنة" },
+    { property: "og:title", content: "الغُربة والثبات دون عزلة — الفطرة" },
     { property: "og:description", content: "إرشاد للمسلم الجديد حين يشعر بالغربة: الثبات مع البرّ بالأهل والصحبة الآمنة." },
     { property: "og:type", content: "article" },
     { name: "twitter:card", content: "summary_large_image" },

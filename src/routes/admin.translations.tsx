@@ -24,8 +24,8 @@ export const Route = createFileRoute("/admin/translations")({
   }),
   head: () => ({
     meta: [
-      { title: "إدارة ترجمات الصفحات ومراجعتها | البيّنة" },
-      { property: "og:title", content: "إدارة ترجمات الصفحات ومراجعتها | البيّنة" },
+      { title: "إدارة ترجمات الصفحات ومراجعتها | الفطرة" },
+      { property: "og:title", content: "إدارة ترجمات الصفحات ومراجعتها | الفطرة" },
       { property: "og:description", content: "مراجعة النصوص البشرية والشرعية مع توثيق المراجعين لكل لغة." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -6,9 +6,9 @@ const content = BATTLES_GHURBA_TRANSLATIONS.find((row) => row.slug === "battles"
 
 export const Route = createFileRoute("/battles")({
   head: () => ({ meta: [
-    { title: "الغزوات في سياق السيرة — البيّنة" },
+    { title: "الغزوات في سياق السيرة — الفطرة" },
     { name: "description", content: "مدخل إلى بدر وأحد والخندق والحديبية وفتح مكة مع التفريق بين التاريخ والحكم الشرعي." },
-    { property: "og:title", content: "الغزوات في سياق السيرة — البيّنة" },
+    { property: "og:title", content: "الغزوات في سياق السيرة — الفطرة" },
     { property: "og:description", content: "مدخل إلى بدر وأحد والخندق والحديبية وفتح مكة مع التفريق بين التاريخ والحكم الشرعي." },
     { property: "og:type", content: "article" },
     { name: "twitter:card", content: "summary_large_image" },

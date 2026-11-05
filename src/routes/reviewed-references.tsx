@@ -7,9 +7,9 @@ import { LINKABLE_PATHS, REFERENCE_KIND_LABEL, referencesForPath } from "@/lib/r
 export const Route = createFileRoute("/reviewed-references")({
   head: () => ({
     meta: [
-      { title: "المراجع المعتمدة وصفحاتها | البيّنة — Al-Bayyinah" },
+      { title: "المراجع المعتمدة وصفحاتها | الفطرة — Al-Fitrah" },
       { name: "description", content: "كل مرجع شرعي مع الصفحة المرتبطة به، وحالة مراجعة تلك الصفحة بشريًا وشرعيًا بوضوح." },
-      { property: "og:title", content: "المراجع المعتمدة وصفحاتها | البيّنة" },
+      { property: "og:title", content: "المراجع المعتمدة وصفحاتها | الفطرة" },
       { property: "og:description", content: "اعرف أي الصفحات راجعها المجلس الشرعي وأيها ما زال بانتظار المراجعة." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

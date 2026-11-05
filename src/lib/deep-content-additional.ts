@@ -15,7 +15,7 @@ type TopicDraft = { eyebrow: string; title: string; intro: string; description: 
 function page(draft: TopicDraft, citations: MythBlock["citations"][]): TopicContent {
   return {
     eyebrow: draft.eyebrow, title: draft.title, intro: draft.intro,
-    meta: { title: `${draft.title} | Al-Bayyinah`, description: draft.description },
+    meta: { title: `${draft.title} | Al-Fitrah`, description: draft.description },
     blocks: draft.answers.map(([myth, reality, body], i) => ({ myth, reality, body: [body], citations: citations[i] })),
   };
 }
