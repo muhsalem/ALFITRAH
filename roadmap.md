@@ -1,6 +1,6 @@
 # Remaining dawah translations
 
-- [ ] Rename the visible site brand to «الفطرة — Al-Fitrah» while preserving existing links, citations, and the dedication footer.
+- [x] Rename the visible site brand to «الفطرة — Al-Fitrah» while preserving existing links, citations, and the dedication footer.
 - [ ] Review the requested guidance/rebuttal pages and clarify the unfinished badge level. Blocked: the requested target level and remaining rebuttal pages were not specified; no human/scholarly review evidence supplied.
 
 - [x] Connect patience, battles, and ghurba to references administration and the existing per-language review editor.
