@@ -28,7 +28,7 @@ const LABELS: Record<Lang, { myth: string; reality: string; cta: string }> = {
   hi: { myth: "दावा", reality: "सच्चाई", cta: "कोई अनुत्तरित प्रश्न है? हमसे संपर्क करें" },
   zh: { myth: "常见说法", reality: "事实真相", cta: "还有未解答的问题？联系我们" },
   ja: { myth: "主張", reality: "真実", cta: "未解決の質問がありますか？お問い合わせください" },
-  az: { myth: "El-shobha", reality: "El-7a2ee2a", cta: "3andak so2al lesa mal2etloosh egaba? Ekteblena" },
+  az: { myth: "الشبهة", reality: "الحقيقة", cta: "لديك سؤال لم يُجب عنه؟ تواصل معنا" },
   tr: { myth: "İDDİA", reality: "GERÇEK", cta: "Yanıtlanmamış bir sorunuz mu var? Bize ulaşın" },
   id: { myth: "ANGGAPAN", reality: "KENYATAAN", cta: "Masih ada pertanyaan? Hubungi kami" },
   ur: { myth: "دعویٰ", reality: "حقیقت", cta: "کوئی سوال باقی ہے؟ ہم سے رابطہ کریں" },
@@ -49,7 +49,7 @@ export function MythPage({
   closing?: ReactNode;
   lang?: Lang;
 }) {
-  const isAr = lang === "ar" || lang === "ur";
+  const isAr = lang === "ar" || lang === "az" || lang === "ur";
   const t = LABELS[lang];
   const font = isAr ? "font-arabic" : "font-display";
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -72,7 +72,7 @@ export function MythPage({
             {intro}
           </p>
           {topic && deepTopics.includes(topic) && <nav aria-label="Languages" className="mt-6 flex flex-wrap justify-center gap-x-3 gap-y-2 text-xs text-gold">
-            {DEEP_HREFLANGS.map((code) => <a key={code} href={code === "ar" ? `/${topic}` : `/${code}/${topic}`} lang={code === "az" ? "ar-Latn" : code} aria-current={lang === code ? "page" : undefined} className="hover:underline aria-[current=page]:font-bold aria-[current=page]:underline">{languageNames[code]}</a>)}
+            {DEEP_HREFLANGS.filter((code) => code !== "az").map((code) => <a key={code} href={code === "ar" ? `/${topic}` : `/${code}/${topic}`} lang={code} aria-current={lang === code ? "page" : undefined} className="hover:underline aria-[current=page]:font-bold aria-[current=page]:underline">{languageNames[code]}</a>)}
           </nav>}
           <div className="mx-auto mt-8 h-px w-24 bg-gold-gradient" />
         </section>

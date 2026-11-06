@@ -7,3 +7,4 @@
 - Keep the patience reading page separate from the steadfastness checklist and link between them, because translations of guidance must not replace interactive progress tracking.
 - Use the canonical reference registry for admin page suggestions and external source URL validation; persist confirmed page associations with the reference so trust badges reuse the same links without implying review approval.
 - For reviewed guidance, persist review evidence with the exact CMS text per language and validate it on save and display; reference associations alone never confer human or scholarly approval.
+- Treat legacy Latin-script Arabic URLs as aliases of the Arabic edition and use its published CMS content and review identity, so obsolete links cannot display divergent text or approval.

@@ -187,7 +187,7 @@ export function TrustBar({ path, lang = "ar", translationPending = false, review
                     {ORIGINAL_LABEL[lang] ?? ORIGINAL_LABEL.en} ↗
                   </a>
                 )}
-                {(() => {
+                {lang !== "ar" && lang !== "az" && (() => {
                   const az = referenceTextForLocale(r, "az");
                   return az.title !== referenceText.title ? (
                     <span lang="ar-Latn" dir="ltr" className="block text-[11px] text-muted-foreground">Arabizi: {az.title} — {az.author}</span>

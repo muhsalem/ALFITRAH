@@ -18,7 +18,6 @@ const LANGS: { id: Lang; label: string; dir: "rtl" | "ltr" }[] = [
   { id: "ar", label: "العربية", dir: "rtl" },
   { id: "en", label: "English", dir: "ltr" },
   { id: "fr", label: "Français", dir: "ltr" },
-  { id: "az", label: "3araby", dir: "ltr" },
 ];
 
 type L10n = Record<Lang, string>;
@@ -229,14 +228,14 @@ const PATHS: PathStage[] = [
 export const Route = createFileRoute("/paths")({
   head: () => ({
     meta: [
-      { title: "لوحة مسارات الدعوة — من الاستكشاف إلى الممارسة · الفرقان" },
+      { title: "لوحة مسارات الدعوة — من الاستكشاف إلى الممارسة · الفطرة" },
       {
         name: "description",
         content:
           "خمس مراحل واضحة: غير مسلم، مقتنع، مسلم جديد، متردّد، ممارس — بأربع لغات، لكلّ مرحلة سؤالها وشرحها ومحتواها وخطوتها.",
       },
-      { property: "og:title", content: "لوحة مسارات الدعوة — الفرقان" },
-      { property: "og:description", content: "اعرف مرحلتك، ثم امشِ خطوةً واحدة في كلّ مرّة — بالعربية والإنجليزية والفرنسية والعربي المكتوب." },
+      { property: "og:title", content: "لوحة مسارات الدعوة — الفطرة" },
+      { property: "og:description", content: "اعرف مرحلتك، ثم امشِ خطوةً واحدة في كلّ مرّة — بالعربية والإنجليزية والفرنسية." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -256,7 +255,7 @@ function PathsPage() {
       <PageLanguageBar path="/paths" lang={lang === "ar" ? "ar" : "en"} />
 
       <section className="pt-32 pb-12 px-6 text-center border-b border-border/50">
-        <div className="text-xs tracking-[0.4em] font-display text-gold mb-4 uppercase">DAWAH PATHS</div>
+        <div className="text-xs font-display text-gold mb-4">{lang === "ar" ? "مسارات الدعوة" : "DAWAH PATHS"}</div>
         <h1 className={`text-4xl md:text-6xl font-bold text-primary mb-4 ${font}`}>{UI["pageTitle"]![lang]}</h1>
         <p className={`text-muted-foreground max-w-2xl mx-auto leading-loose ${font}`}>{UI["intro"]![lang]}</p>
 

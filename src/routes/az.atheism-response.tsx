@@ -1,11 +1,12 @@
 import { topicAlternates, DEEP_HREFLANGS } from "@/lib/hreflang";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { MythPage } from "@/components/site/MythPage";
 import { getDeepContent } from "@/lib/deep-content";
 
 const C = getDeepContent("az", "atheism-response");
 
 export const Route = createFileRoute("/az/atheism-response")({
+  beforeLoad: () => { throw redirect({ to: "/atheism-response", replace: true }); },
   head: () => ({
     meta: [
       { title: C.meta.title },

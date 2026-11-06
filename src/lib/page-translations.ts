@@ -32,12 +32,11 @@ export const TRANSLATABLE_PAGES: TranslatablePage[] = [
   { slug: "ghurba", path: "/ghurba", titleAr: "الغُربة والثبات", titleEn: "Feeling a stranger" },
 ];
 
-/** Supported editorial locales, including Arabic written in Latin characters. */
+/** Active editorial locales; legacy az URLs resolve to the Arabic edition. */
 export const TRANSLATION_LOCALES: { id: string; label: string; dir: "rtl" | "ltr" }[] = [
   { id: "ar", label: "العربية", dir: "rtl" },
   { id: "en", label: "English", dir: "ltr" },
   { id: "fr", label: "Français", dir: "ltr" },
-  { id: "az", label: "3araby", dir: "ltr" },
   { id: "es", label: "Español", dir: "ltr" },
   { id: "pt", label: "Português", dir: "ltr" },
   { id: "de", label: "Deutsch", dir: "ltr" },

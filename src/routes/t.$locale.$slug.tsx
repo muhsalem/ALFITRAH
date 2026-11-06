@@ -20,14 +20,15 @@ import { hasCompletedReview, isReviewableGuidance } from "@/lib/guidance-review"
 
 export const Route = createFileRoute("/t/$locale/$slug")({
   beforeLoad: ({ params }) => {
-    const okLocale = TRANSLATION_LOCALES.some((l) => l.id === params.locale);
+    const okLocale = params.locale === "az" || TRANSLATION_LOCALES.some((l) => l.id === params.locale);
     const okSlug = TRANSLATABLE_PAGES.some((p) => p.slug === params.slug);
     if (!okLocale || !okSlug) throw notFound();
   },
   head: ({ params }) => {
     const page = TRANSLATABLE_PAGES.find((p) => p.slug === params.slug);
     const bundled = getCorePageTranslation(params.slug, params.locale);
-    const title = `${bundled?.title ?? page?.titleEn ?? "Page"} — Al-Fitrah (${params.locale})`;
+    const isArabic = params.locale === "ar" || params.locale === "az";
+    const title = `${bundled?.title ?? (isArabic ? page?.titleAr : page?.titleEn) ?? "Page"} — ${isArabic ? "الفطرة" : "Al-Fitrah"}`;
     const description = bundled?.summary ?? `Explore ${page?.titleEn ?? "Islam"} in ${params.locale} on Al-Fitrah, with sources and translation provenance.`;
     return {
       meta: [
@@ -54,7 +55,8 @@ export const Route = createFileRoute("/t/$locale/$slug")({
 });
 
 function TranslatedPage() {
-  const { locale, slug } = Route.useParams();
+  const { locale: requestedLocale, slug } = Route.useParams();
+  const locale = requestedLocale === "az" ? "ar" : requestedLocale;
   const page = TRANSLATABLE_PAGES.find((p) => p.slug === slug);
   const meta = TRANSLATION_LOCALES.find((l) => l.id === locale);
   const fetchCms = useServerFn(getPublishedCms);
@@ -88,7 +90,7 @@ function TranslatedPage() {
   const refs = [...referencesForPath(page.path), ...cmsRefs];
 
   return (
-    <div dir={meta.dir} className="min-h-screen bg-background">
+    <div lang={locale} dir={meta.dir} className={`min-h-screen bg-background ${locale === "ar" ? "font-arabic" : ""}`}>
       <SiteHeader lang={locale === "ar" ? "ar" : "en"} />
       <main id="main-content" className="pt-28 pb-24 px-6">
         <header className="max-w-3xl mx-auto text-center mb-10">
@@ -125,7 +127,7 @@ function TranslatedPage() {
 
         {trust && (
           <section
-            aria-label="Translation provenance"
+            aria-label={locale === "ar" ? "إسناد المحتوى ومراجعته" : "Translation provenance"}
             className="max-w-3xl mx-auto mt-12 rounded-xl border border-gold/30 bg-gold/5 p-5 text-xs text-foreground/80"
           >
             <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 list-none p-0 m-0">
@@ -154,7 +156,7 @@ function TranslatedPage() {
                 </li>
               )}
             </ul>
-            {approved && trust.review && <p className="mt-3 text-emerald">{locale === "az" ? "Moraga3a bashareyya w share3eyya moktamela" : locale === "tr" ? "İnsan ve ilmî inceleme tamamlandı" : locale === "id" ? "Peninjauan manusia dan keilmuan selesai" : locale === "ur" ? "انسانی اور شرعی جائزہ مکمل" : "مراجَع بشريًا وشرعيًا"} · {trust.review.humanReviewer} · {trust.review.scholarlyQualification}</p>}
+            {approved && trust.review && <p className="mt-3 text-emerald">{locale === "tr" ? "İnsan ve ilmî inceleme tamamlandı" : locale === "id" ? "Peninjauan manusia dan keilmuan selesai" : locale === "ur" ? "انسانی اور شرعی جائزہ مکمل" : "مراجَع بشريًا وشرعيًا"} · {trust.review.humanReviewer} · {trust.review.scholarlyQualification}</p>}
             <p className="mt-3">
               <span className="inline-block rounded-full border border-emerald/40 bg-emerald/10 px-2 py-0.5 text-emerald">
                 {labels.certainty} {labels.cert[trust.certainty]}

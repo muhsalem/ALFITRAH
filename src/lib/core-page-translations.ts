@@ -3,6 +3,7 @@ import { EXTRA_PAGE_TRANSLATIONS } from "./core-page-translations-extra";
 import { DAWAH_PAGE_TRANSLATIONS } from "./dawah-page-translations";
 import { PATIENCE_FASTING_TRANSLATIONS } from "./patience-fasting-translations";
 import { BATTLES_GHURBA_TRANSLATIONS } from "./battles-ghurba-translations";
+import { ARABIC_GUIDANCE_TRANSLATIONS } from "./arabic-guidance-translations";
 
 export type CorePageTranslation = {
   slug: string;
@@ -17,7 +18,7 @@ export type CorePageTranslation = {
 const reviewedAt = "2026-09-24";
 
 const trustByLocale: Record<CorePageTranslation["locale"], Omit<TranslationTrust, "sources">> = {
-  ar: { translator: "فريق تحرير الفرقان", reviewer: "مراجعة تحريرية داخلية", reviewedAt, certainty: "informational" },
+  ar: { translator: "فريق تحرير الفطرة", reviewer: "مراجعة تحريرية داخلية", reviewedAt, certainty: "informational" },
   en: { translator: "Al-Furqan editorial team", reviewer: "Internal editorial review", reviewedAt, certainty: "informational" },
   fr: { translator: "Équipe éditoriale d’Al-Furqan", reviewer: "Révision éditoriale interne", reviewedAt, certainty: "informational" },
   az: { translator: "Faree2 ta7rir Al-Furqan", reviewer: "Moraga3a ta7ririyya dakhiliyya", reviewedAt, certainty: "informational" },
@@ -36,11 +37,11 @@ function entry(
 }
 
 export const CORE_PAGE_TRANSLATIONS: CorePageTranslation[] = [
-  entry("about", "ar", "من نحن", "الفرقان منصّة هادئة للتعريف بالإسلام ومرافقة من يبحث عنه أو يبدأ حياته مسلمًا.", `نقدّم الإسلام كما يعرّف نفسه: عبادة الله وحده، واتباع رسوله محمد ﷺ، وبناء حياة تقوم على الرحمة والعدل والصدق. نخاطب غير المسلم باحترام، ونترك له مساحة السؤال والتفكير بلا ضغط.
+  entry("about", "ar", "من نحن", "الفطرة منصّة هادئة للتعريف بالإسلام ومرافقة من يبحث عنه أو يبدأ حياته مسلمًا.", `نقدّم الإسلام كما يعرّف نفسه: عبادة الله وحده، واتباع رسوله محمد ﷺ، وبناء حياة تقوم على الرحمة والعدل والصدق. نخاطب غير المسلم باحترام، ونترك له مساحة السؤال والتفكير بلا ضغط.
 
 نرتّب المحتوى في مسارات واضحة: تعرّف على أصول الإيمان، اقرأ القرآن للمرة الأولى، اسأل عن الشبهات، أو ابدأ خطوات الصلاة والحياة اليومية. ونربط كل موضوع بمصادره، مع بيان ما هو متفق عليه وما فيه خلاف معتبر.
 
-الفرقان منصّة تعليم وتعريف وليست جهة إفتاء. المسائل الشخصية والحساسة تحتاج إلى عالم مؤهل يعرف حال السائل وبلده. كما أن خدمة المرافقين للدعم والإرشاد العام، لا للحكم على الناس أو إصدار الفتاوى.`, 0),
+الفطرة منصّة تعليم وتعريف وليست جهة إفتاء. المسائل الشخصية والحساسة تحتاج إلى عالم مؤهل يعرف حال السائل وبلده. كما أن خدمة المرافقين للدعم والإرشاد العام، لا للحكم على الناس أو إصدار الفتاوى.`, 0),
   entry("about", "en", "About us", "Al-Furqan is a calm place to explore Islam and find practical support when beginning life as a Muslim.", `We present Islam in its own terms: worship God alone, follow His messenger Muhammad, and build a life shaped by mercy, justice, and honesty. Non-Muslim visitors are welcomed with respect and given room to ask, reflect, and disagree without pressure.
 
 Content is arranged as clear paths. You can learn the foundations of faith, read the Qur’an for the first time, examine difficult questions, or begin learning prayer and daily practice. Sources are shown, and we distinguish settled teachings from matters where qualified scholars differ.
@@ -167,7 +168,10 @@ export function getCorePageTranslation(
   slug: string,
   locale: string,
 ): Omit<CorePageTranslation, "locale"> & { locale: string } | null {
+  // Old /t/az links share the Arabic text, never a separate review identity.
+  locale = locale === "az" ? "ar" : locale;
   return (
+    ARABIC_GUIDANCE_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
     CORE_PAGE_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
     EXTRA_PAGE_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
     DAWAH_PAGE_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??

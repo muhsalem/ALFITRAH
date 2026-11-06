@@ -54,9 +54,8 @@ export function SiteFooter({ lang = "ar" }: { lang?: NavLang }) {
             لا أبتغي به أجرًا ولا شكرًا ولا ثناءً من أحد، وأرجو أن يبقى من بعد موتي صدقةً جارية
             وسببًا للهداية.
           </p>
-          <p className="text-xs text-muted-foreground tracking-wider" dir="ltr">
-            Made with love, mercy, and the sincere hope it guides one heart · Sadaqah Jāriyah · Free
-            to share
+          <p className={`text-xs text-muted-foreground ${font}`} dir={isAr ? "rtl" : "ltr"}>
+            {isAr ? "صُنع بمحبة ورحمة، ورجاء هداية قلب · صدقة جارية · متاح للمشاركة" : "Made with love, mercy, and the sincere hope it guides one heart · Sadaqah Jāriyah · Free to share"}
           </p>
           <nav className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs">
             <a href="/map" className={`${font} text-muted-foreground hover:text-gold transition`}>

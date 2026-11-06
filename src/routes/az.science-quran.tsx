@@ -1,11 +1,12 @@
 import { topicAlternates, DEEP_HREFLANGS } from "@/lib/hreflang";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { MythPage } from "@/components/site/MythPage";
 import { getDeepContent } from "@/lib/deep-content";
 
 const C = getDeepContent("az", "science-quran");
 
 export const Route = createFileRoute("/az/science-quran")({
+  beforeLoad: () => { throw redirect({ to: "/science-quran", replace: true }); },
   head: () => ({
     meta: [
       { title: C.meta.title },
