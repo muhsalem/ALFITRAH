@@ -65,9 +65,10 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/atheism-response")({
   head: () => ({
     meta: [
-      { title: "الردّ على الإلحاد — الله والعقل | الفرقان" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "الردّ على الإلحاد — الله والعقل | الفطرة" },
       { name: "description", content: "ردودٌ عقليّةٌ هادئة على أشهر شبهات الإلحاد الجديد: العلم، التطوّر، الشرور، والأخلاق." },
-      { property: "og:title", content: "الردّ على الإلحاد | الفرقان" },
+      { property: "og:title", content: "الردّ على الإلحاد | الفطرة" },
       { property: "og:description", content: "العقل يقود إلى الله." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/atheism-response" },
@@ -93,7 +94,7 @@ export const Route = createFileRoute("/atheism-response")({
   }),
   component: () => (
     <MythPage
-      eyebrow="RESPONSE TO ATHEISM"
+      eyebrow="حوار حول الإلحاد"
       title="الإلحاد الجديد — وحوارٌ هادئ"
       intro="الملحد صادقٌ في بحثه أحيانًا. هنا ردودٌ عقليّة على أهمّ شبهاته، بلا سخريّة ولا استعلاء."
       blocks={BLOCKS}

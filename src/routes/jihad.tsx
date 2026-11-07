@@ -5,13 +5,15 @@ import { MythPage, type MythBlock } from "@/components/site/MythPage";
 export const Route = createFileRoute("/jihad")({
   head: () => ({
     meta: [
-      { title: "الجهاد في الإسلام — المعنى الحقيقيّ | الفرقان" },
+      { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "الجهاد في الإسلام — المعنى الحقيقيّ | الفطرة" },
       {
         name: "description",
         content:
           "هل الجهاد إرهاب؟ تعرّف على المعنى الحقيقيّ للجهاد في القرآن والسنّة، وضوابطه الصارمة التي تمنع الظلم والاعتداء.",
       },
-      { property: "og:title", content: "الجهاد في الإسلام — الفرقان" },
+      { property: "og:title", content: "الجهاد في الإسلام — الفطرة" },
       {
         property: "og:description",
         content: "المعنى الحقيقيّ للجهاد وضوابطه في الإسلام.",
@@ -25,7 +27,7 @@ export const Route = createFileRoute("/jihad")({
   }),
   component: () => (
     <MythPage
-      eyebrow="JIHAD — TRUE MEANING"
+      eyebrow="الجهاد في الإسلام"
       title="الجهاد في الإسلام — حقيقةٌ لا صورةً مشوّهة"
       intro="كلمة «جهاد» في الإعلام تختلف تمامًا عن معناها في الإسلام. هنا نعرض المعنى الأصليّ، وضوابطه التي تجعل الاعتداء على الأبرياء جريمةً عظمى عند الله."
       blocks={BLOCKS}

@@ -5,13 +5,14 @@ import { MythPage, type MythBlock } from "@/components/site/MythPage";
 export const Route = createFileRoute("/science-quran")({
   head: () => ({
     meta: [
-      { title: "العلم والقرآن — منهج متوازن | الفرقان" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { title: "العلم والقرآن — منهج متوازن | الفطرة" },
       {
         name: "description",
         content:
           "علاقة القرآن بالعلم الحديث — بلا مبالغة ولا تسطيح. آياتٌ سبقت ما اكتشفه العلم بقرون، مع منهجٍ نقديّ متوازن.",
       },
-      { property: "og:title", content: "العلم والقرآن | الفرقان" },
+      { property: "og:title", content: "العلم والقرآن | الفطرة" },
       { property: "og:description", content: "منهج متوازن في قراءة الإشارات الكونيّة في القرآن." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/science-quran" },
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/science-quran")({
   }),
   component: () => (
     <MythPage
-      eyebrow="QUR'AN & SCIENCE"
+      eyebrow="القرآن والعلم"
       title="القرآن والعلم — منهج متوازن"
       intro="القرآن ليس كتاب علوم، بل كتاب هداية. لكن فيه إشاراتٍ كونيّةٍ دقيقة سبقت العلم بقرون. نعرضها هنا بمنهجٍ علميّ نزيه — بلا تكلّف ولا مبالغة."
       blocks={BLOCKS}
