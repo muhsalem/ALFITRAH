@@ -18,7 +18,7 @@ import type { TranslationTrust } from "@/lib/page-translations";
 const TRUST_ACTION_UI: Record<string, {
   written: string; reviewed: string; cited: string; report: string; reviewers: string; corrections: string;
 }> = {
-  ar: { written: "كتبه:", reviewed: "راجعه شرعيًّا:", cited: "المراجع المعتمدة", report: "أبلغ عن خطأ في هذه الصفحة", reviewers: "من يراجع المحتوى؟", corrections: "سياسة التصحيح" },
+  ar: { written: "كتبه:", reviewed: "راجعه شرعيًّا:", cited: "المصادر والمراجع المذكورة", report: "أبلغ عن خطأ في هذه الصفحة", reviewers: "من يراجع المحتوى؟", corrections: "سياسة التصحيح" },
   en: { written: "Written by:", reviewed: "Reviewed by:", cited: "Cited references", report: "Report an error on this page", reviewers: "Who reviews our content?", corrections: "Corrections policy" },
   es: { written: "Autoría:", reviewed: "Revisión:", cited: "Referencias citadas", report: "Informar de un error", reviewers: "¿Quién revisa el contenido?", corrections: "Política de correcciones" },
   fr: { written: "Rédaction :", reviewed: "Révision :", cited: "Références citées", report: "Signaler une erreur", reviewers: "Qui révise le contenu ?", corrections: "Politique de correction" },
@@ -28,7 +28,7 @@ const TRUST_ACTION_UI: Record<string, {
   hi: { written: "लेखक:", reviewed: "समीक्षक:", cited: "उद्धृत संदर्भ", report: "त्रुटि की सूचना दें", reviewers: "सामग्री की समीक्षा कौन करता है?", corrections: "सुधार नीति" },
   zh: { written: "撰写：", reviewed: "审阅：", cited: "引用文献", report: "报告页面错误", reviewers: "谁负责内容审阅？", corrections: "更正政策" },
   ja: { written: "執筆：", reviewed: "監修：", cited: "引用文献", report: "誤りを報告する", reviewers: "誰が内容を監修しますか？", corrections: "訂正方針" },
-  az: { written: "كتبه:", reviewed: "راجعه شرعيًّا:", cited: "المراجع المعتمدة", report: "أبلغ عن خطأ في هذه الصفحة", reviewers: "من يراجع المحتوى؟", corrections: "سياسة التصحيح" },
+  az: { written: "كتبه:", reviewed: "راجعه شرعيًّا:", cited: "المصادر والمراجع المذكورة", report: "أبلغ عن خطأ في هذه الصفحة", reviewers: "من يراجع المحتوى؟", corrections: "سياسة التصحيح" },
   tr: { written: "Yazan:", reviewed: "İnceleyen:", cited: "Kaynaklar", report: "Hata bildir", reviewers: "İçeriği kim inceliyor?", corrections: "Düzeltme politikası" },
   id: { written: "Penulis:", reviewed: "Peninjau:", cited: "Rujukan", report: "Laporkan kesalahan", reviewers: "Siapa yang meninjau?", corrections: "Kebijakan koreksi" },
   ur: { written: "تحریر:", reviewed: "نظرثانی:", cited: "حوالہ جات", report: "غلطی کی اطلاع دیں", reviewers: "مواد کا جائزہ کون لیتا ہے؟", corrections: "اصلاح کی پالیسی" },

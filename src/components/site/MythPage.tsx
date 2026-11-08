@@ -18,7 +18,7 @@ export type MythBlock = {
 type Lang = "ar" | "en" | "es" | "fr" | "de" | "pt" | "ru" | "hi" | "zh" | "ja" | "az" | "tr" | "id" | "ur";
 
 const LABELS: Record<Lang, { myth: string; reality: string; cta: string }> = {
-  ar: { myth: "الشُّبهة", reality: "الحقيقة", cta: "عندك سؤال لم يُجَب؟ تواصل معنا" },
+  ar: { myth: "السؤال أو الادعاء", reality: "المناقشة", cta: "عندك سؤال لم يُجَب؟ تواصل معنا" },
   en: { myth: "THE CLAIM", reality: "THE REALITY", cta: "Have an unanswered question? Contact us" },
   es: { myth: "LA AFIRMACIÓN", reality: "LA REALIDAD", cta: "¿Tienes una pregunta sin respuesta? Contáctanos" },
   fr: { myth: "L'AFFIRMATION", reality: "LA RÉALITÉ", cta: "Une question sans réponse ? Contactez-nous" },
@@ -28,7 +28,7 @@ const LABELS: Record<Lang, { myth: string; reality: string; cta: string }> = {
   hi: { myth: "दावा", reality: "सच्चाई", cta: "कोई अनुत्तरित प्रश्न है? हमसे संपर्क करें" },
   zh: { myth: "常见说法", reality: "事实真相", cta: "还有未解答的问题？联系我们" },
   ja: { myth: "主張", reality: "真実", cta: "未解決の質問がありますか？お問い合わせください" },
-  az: { myth: "الشبهة", reality: "الحقيقة", cta: "لديك سؤال لم يُجب عنه؟ تواصل معنا" },
+  az: { myth: "السؤال أو الادعاء", reality: "المناقشة", cta: "لديك سؤال لم يُجب عنه؟ تواصل معنا" },
   tr: { myth: "İDDİA", reality: "GERÇEK", cta: "Yanıtlanmamış bir sorunuz mu var? Bize ulaşın" },
   id: { myth: "ANGGAPAN", reality: "KENYATAAN", cta: "Masih ada pertanyaan? Hubungi kami" },
   ur: { myth: "دعویٰ", reality: "حقیقت", cta: "کوئی سوال باقی ہے؟ ہم سے رابطہ کریں" },
