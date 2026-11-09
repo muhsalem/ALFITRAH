@@ -12,9 +12,9 @@ import { PageLanguageBar } from "@/components/site/PageLanguageBar";
 export const Route = createFileRoute("/faq-non-muslims")({
   head: () => ({
     meta: [
-      { title: "أسئلة شائعة لغير المسلمين | الفرقان" },
+      { title: "أسئلة شائعة لغير المسلمين | الفطرة" },
       { name: "description", content: "إجابات مختصرة وواضحة لأكثر ما يسأله غير المسلمين عن الإسلام، مع مصادر موثوقة قابلة للنسخ." },
-      { property: "og:title", content: "أسئلة شائعة لغير المسلمين | الفرقان" },
+      { property: "og:title", content: "أسئلة شائعة لغير المسلمين | الفطرة" },
       { property: "og:description", content: "أجوبة مدروسة ومصادر يمكن نسخها بضغطة." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/faq-non-muslims" },

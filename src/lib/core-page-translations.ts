@@ -19,9 +19,9 @@ const reviewedAt = "2026-09-24";
 
 const trustByLocale: Record<CorePageTranslation["locale"], Omit<TranslationTrust, "sources">> = {
   ar: { translator: "فريق تحرير الفطرة", reviewer: "مراجعة تحريرية داخلية", reviewedAt, certainty: "informational" },
-  en: { translator: "Al-Furqan editorial team", reviewer: "Internal editorial review", reviewedAt, certainty: "informational" },
-  fr: { translator: "Équipe éditoriale d’Al-Furqan", reviewer: "Révision éditoriale interne", reviewedAt, certainty: "informational" },
-  az: { translator: "Faree2 ta7rir Al-Furqan", reviewer: "Moraga3a ta7ririyya dakhiliyya", reviewedAt, certainty: "informational" },
+  en: { translator: "Al-Fitrah editorial team", reviewer: "Internal editorial review", reviewedAt, certainty: "informational" },
+  fr: { translator: "Équipe éditoriale d’Al-Fitrah", reviewer: "Révision éditoriale interne", reviewedAt, certainty: "informational" },
+  az: { translator: "Faree2 ta7rir Al-Fitrah", reviewer: "Moraga3a ta7ririyya dakhiliyya", reviewedAt, certainty: "informational" },
 };
 
 function entry(
@@ -42,21 +42,21 @@ export const CORE_PAGE_TRANSLATIONS: CorePageTranslation[] = [
 نرتّب المحتوى في مسارات واضحة: تعرّف على أصول الإيمان، اقرأ القرآن للمرة الأولى، اسأل عن الشبهات، أو ابدأ خطوات الصلاة والحياة اليومية. ونربط كل موضوع بمصادره، مع بيان ما هو متفق عليه وما فيه خلاف معتبر.
 
 الفطرة منصّة تعليم وتعريف وليست جهة إفتاء. المسائل الشخصية والحساسة تحتاج إلى عالم مؤهل يعرف حال السائل وبلده. كما أن خدمة المرافقين للدعم والإرشاد العام، لا للحكم على الناس أو إصدار الفتاوى.`, 0),
-  entry("about", "en", "About us", "Al-Furqan is a calm place to explore Islam and find practical support when beginning life as a Muslim.", `We present Islam in its own terms: worship God alone, follow His messenger Muhammad, and build a life shaped by mercy, justice, and honesty. Non-Muslim visitors are welcomed with respect and given room to ask, reflect, and disagree without pressure.
+  entry("about", "en", "About us", "Al-Fitrah is a calm place to explore Islam and find practical support when beginning life as a Muslim.", `We present Islam in its own terms: worship God alone, follow His messenger Muhammad, and build a life shaped by mercy, justice, and honesty. Non-Muslim visitors are welcomed with respect and given room to ask, reflect, and disagree without pressure.
 
 Content is arranged as clear paths. You can learn the foundations of faith, read the Qur’an for the first time, examine difficult questions, or begin learning prayer and daily practice. Sources are shown, and we distinguish settled teachings from matters where qualified scholars differ.
 
-Al-Furqan is an educational platform, not a fatwa authority. Personal or sensitive rulings require a qualified local scholar who understands your circumstances. Our companions provide general support and a listening ear; they do not judge visitors or issue religious rulings.`, 0),
-  entry("about", "fr", "Qui sommes-nous ?", "Al-Furqan est un espace serein pour découvrir l’islam et être accompagné dans ses premiers pas comme musulman.", `Nous présentons l’islam selon ses propres sources : adorer Dieu seul, suivre Son messager Muhammad et construire une vie fondée sur la miséricorde, la justice et la sincérité. Les visiteurs non musulmans peuvent poser leurs questions, réfléchir et ne pas être d’accord, sans pression.
+Al-Fitrah is an educational platform, not a fatwa authority. Personal or sensitive rulings require a qualified local scholar who understands your circumstances. Our companions provide general support and a listening ear; they do not judge visitors or issue religious rulings.`, 0),
+  entry("about", "fr", "Qui sommes-nous ?", "Al-Fitrah est un espace serein pour découvrir l’islam et être accompagné dans ses premiers pas comme musulman.", `Nous présentons l’islam selon ses propres sources : adorer Dieu seul, suivre Son messager Muhammad et construire une vie fondée sur la miséricorde, la justice et la sincérité. Les visiteurs non musulmans peuvent poser leurs questions, réfléchir et ne pas être d’accord, sans pression.
 
 Le contenu suit des parcours clairs. Vous pouvez découvrir les fondements de la foi, lire le Coran pour la première fois, examiner des questions difficiles ou apprendre la prière et la pratique quotidienne. Les sources sont indiquées et les sujets de divergence savante sont signalés.
 
-Al-Furqan est une plateforme éducative, pas une autorité de fatwa. Les situations personnelles nécessitent un savant qualifié qui connaît votre contexte. Nos accompagnants offrent une écoute et une orientation générales ; ils ne jugent pas et ne délivrent pas d’avis religieux.`, 0),
-  entry("about", "az", "Meen e7na?", "Al-Furqan makan hadi 3ashan te3raf el-Islam w tela2i mosa3ada fe awel khatawatak.", `Bene2addem el-Islam zay ma howa: te3bod Allah lwa7do, tettabe3 rasoolo Muhammad, w tebni 7ayatak 3ala el-ra7ma wel-3adl wel-sed2. Ay za2er mesh Muslim ye2dar yes2al w yefakkar men gheir daght.
+Al-Fitrah est une plateforme éducative, pas une autorité de fatwa. Les situations personnelles nécessitent un savant qualifié qui connaît votre contexte. Nos accompagnants offrent une écoute et une orientation générales ; ils ne jugent pas et ne délivrent pas d’avis religieux.`, 0),
+  entry("about", "az", "Meen e7na?", "Al-Fitrah makan hadi 3ashan te3raf el-Islam w tela2i mosa3ada fe awel khatawatak.", `Bene2addem el-Islam zay ma howa: te3bod Allah lwa7do, tettabe3 rasoolo Muhammad, w tebni 7ayatak 3ala el-ra7ma wel-3adl wel-sed2. Ay za2er mesh Muslim ye2dar yes2al w yefakkar men gheir daght.
 
 El-mo7tawa metratab fe masarat wad7a: osool el-iman, el-Qur'an le awel marra, el-as2ela el-sa3ba, wel-salah wel-7ayah el-yawmeyya. Benbayyen el-masader w benfarra2 ben el-omoor el-mottafa2 3aleha wel-masa2el elli feeha ekhtelaf mo3tabar.
 
-Al-Furqan mansa ta3leemeyya, mesh geha lel-fatwa. El-7alat el-shakhseyya te7tag 3alem mo2ahhal fahem zorofak. El-morafe2een leld3m wel-ershad el-3am, mesh lel-7okm 3ala el-nas aw esdar fatawa.`, 0),
+Al-Fitrah mansa ta3leemeyya, mesh geha lel-fatwa. El-7alat el-shakhseyya te7tag 3alem mo2ahhal fahem zorofak. El-morafe2een leld3m wel-ershad el-3am, mesh lel-7okm 3ala el-nas aw esdar fatawa.`, 0),
 
   entry("prayer", "ar", "الصلاة والوضوء", "مدخل عملي مبسّط للطهارة والصلوات الخمس، مناسب لمن يتعلّم للمرة الأولى.", `الصلاة صلة يومية بالله، تؤدّى خمس مرات في أوقات معلومة. يبدأ المسلم بالوضوء: النية، ثم غسل الوجه واليدين إلى المرفقين، ومسح الرأس، وغسل القدمين إلى الكعبين بالترتيب.
 

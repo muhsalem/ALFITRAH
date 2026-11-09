@@ -36,7 +36,7 @@ export const Route = createFileRoute("/admin/experiments")({
   component: ExperimentsAdminPage,
   head: () => ({
     meta: [
-      { title: "إدارة التجارب — الفرقان" },
+      { title: "إدارة التجارب — الفطرة" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

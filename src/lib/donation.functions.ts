@@ -30,7 +30,7 @@ const schema = z.object({
 function makeReceipt() {
   const t = Date.now().toString(36).toUpperCase();
   const r = Math.random().toString(36).slice(2, 6).toUpperCase();
-  return `AL-FURQAN-${t}-${r}`;
+  return `AL-FITRAH-${t}-${r}`;
 }
 
 export const submitDonation = createServerFn({ method: "POST" })
@@ -527,14 +527,14 @@ export const previewChannelMessage = createServerFn({ method: "POST" })
         body = renderTpl(tpl, { receipt: data.receipt_number, track_url: trackUrl, amount: "", currency: "", donor: "" });
       } else {
         body = data.lang === "ar"
-          ? `الفرقان — ${base.ar}\nرقم الإيصال: ${data.receipt_number}\nمتابعة: ${trackUrl}`
-          : `Al-Furqan — ${base.en}\nReceipt: ${data.receipt_number}\nTrack: ${trackUrl}`;
+          ? `الفطرة — ${base.ar}\nرقم الإيصال: ${data.receipt_number}\nمتابعة: ${trackUrl}`
+          : `Al-Fitrah — ${base.en}\nReceipt: ${data.receipt_number}\nTrack: ${trackUrl}`;
       }
     } else {
       // email: default status-line body (no per-channel DB template today)
       body = data.lang === "ar"
-        ? `السلام عليكم،\n\n${base.ar}\n\nرقم الإيصال: ${data.receipt_number}\nمتابعة الحالة: ${trackUrl}\n\nمنصة الفرقان`
-        : `Assalamu alaikum,\n\n${base.en}\n\nReceipt: ${data.receipt_number}\nTrack status: ${trackUrl}\n\nAl-Furqan`;
+        ? `السلام عليكم،\n\n${base.ar}\n\nرقم الإيصال: ${data.receipt_number}\nمتابعة الحالة: ${trackUrl}\n\nمنصة الفطرة`
+        : `Assalamu alaikum,\n\n${base.en}\n\nReceipt: ${data.receipt_number}\nTrack status: ${trackUrl}\n\nAl-Fitrah`;
     }
 
     return { ok: true as const, body, source, channel: data.channel, status: data.status, lang: data.lang };

@@ -4,13 +4,13 @@ import { MythPage, type MythBlock } from "@/components/site/MythPage";
 export const Route = createFileRoute("/terrorism-islam")({
   head: () => ({
     meta: [
-      { title: "الإسلام والإرهاب — الحقيقة كما هي | الفرقان" },
+      { title: "الإسلام والإرهاب — الحقيقة كما هي | الفطرة" },
       {
         name: "description",
         content:
           "هل الإسلام يُشجّع على الإرهاب؟ الجواب من القرآن والسنّة، ومن أفعال 1.8 مليار مسلم يعيشون بسلام.",
       },
-      { property: "og:title", content: "الإسلام والإرهاب — الفرقان" },
+      { property: "og:title", content: "الإسلام والإرهاب — الفطرة" },
       { property: "og:description", content: "الرد العلميّ على أشهر تهمة تُلصق بالإسلام." },
       { property: "og:url", content: "/terrorism-islam" },
     ],

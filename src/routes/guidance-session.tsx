@@ -10,13 +10,13 @@ export const Route = createFileRoute("/guidance-session")({
   component: GuidanceSessionPage,
   head: () => ({
     meta: [
-      { title: "احجز جلسة إرشاد أوّليّة للمهتدين الجدد | الفرقان" },
+      { title: "احجز جلسة إرشاد أوّليّة للمهتدين الجدد | الفطرة" },
       {
         name: "description",
         content:
           "احجز جلسة إرشاد أوّليّة مجّانيّة وسرّيّة: اختر اليوم والوقت المناسبين وأرسل رسالة تعريفيّة قصيرة تمنح الفريق سياقًا قبل الموعد.",
       },
-      { property: "og:title", content: "جلسة إرشاد أوّليّة — الفرقان" },
+      { property: "og:title", content: "جلسة إرشاد أوّليّة — الفطرة" },
       {
         property: "og:description",
         content: "٣٠ دقيقة مع مرشد: اختر وقتك واكتب سياقك، ونتواصل معك للتأكيد.",
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/guidance-session")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/guidance-session" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "جلسة إرشاد أوّليّة — الفرقان" },
+      { name: "twitter:title", content: "جلسة إرشاد أوّليّة — الفطرة" },
       { name: "twitter:description", content: "اختر وقتًا مناسبًا وتحدّث مع مرشد." },
     ],
     links: [{ rel: "canonical", href: "/guidance-session" }],

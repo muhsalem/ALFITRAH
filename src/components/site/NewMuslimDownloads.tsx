@@ -27,10 +27,10 @@ export function NewMuslimDownloads({ lang = "ar" }: { lang?: Lang }) {
     const shareUrl =
       (typeof window !== "undefined" ? window.location.origin : "") + GUIDE_PDF;
     const data = {
-      title: "دليل المسلم الجديد — الفرقان",
+      title: "دليل المسلم الجديد — الفطرة",
       text: isAr
-        ? "دليل المسلم الجديد بصيغة PDF — هديّة من «الفرقان»."
-        : "New Muslim Guide (PDF) — a gift from Al-Furqan.",
+        ? "دليل المسلم الجديد بصيغة PDF — هديّة من «الفطرة»."
+        : "New Muslim Guide (PDF) — a gift from Al-Fitrah.",
       url: shareUrl,
     };
     if (typeof navigator !== "undefined" && (navigator as any).share) {
@@ -97,8 +97,8 @@ export function NewMuslimDownloads({ lang = "ar" }: { lang?: Lang }) {
             className={`text-foreground/70 max-w-2xl mx-auto ${isAr ? "font-arabic" : ""}`}
           >
             {isAr
-              ? "حمّل دليل المسلم الجديد، أو احصل على فلاشة «الفرقان» الدعويّة رقميًا، أو اطلب نسخة مادية تصلك إلى بابك."
-              : "Download the New Muslim Guide, get the Al-Furqan Da'wah Flash digitally, or request a physical USB delivered to your door."}
+              ? "حمّل دليل المسلم الجديد، أو احصل على فلاشة «الفطرة» الدعويّة رقميًا، أو اطلب نسخة مادية تصلك إلى بابك."
+              : "Download the New Muslim Guide, get the Al-Fitrah Da'wah Flash digitally, or request a physical USB delivered to your door."}
           </p>
         </div>
 
@@ -141,7 +141,7 @@ export function NewMuslimDownloads({ lang = "ar" }: { lang?: Lang }) {
               <Usb className="w-5 h-5" />
             </div>
             <h3 className={`text-lg font-bold text-primary mb-2 ${isAr ? "font-arabic" : "font-display"}`}>
-              {isAr ? "فلاشة «الفرقان» الرقميّة" : "Al-Furqan Flash — Digital"}
+              {isAr ? "فلاشة «الفطرة» الرقميّة" : "Al-Fitrah Flash — Digital"}
             </h3>
             <p className={`text-sm text-foreground/70 mb-4 flex-1 ${isAr ? "font-arabic" : ""}`}>
               {isAr
@@ -259,7 +259,7 @@ export function NewMuslimDownloads({ lang = "ar" }: { lang?: Lang }) {
             ) : (
               <form onSubmit={onSubmit} className={`space-y-3 ${isAr ? "font-arabic" : ""}`}>
                 <h3 className={`text-xl font-bold text-primary mb-1 ${isAr ? "font-arabic" : "font-display"}`}>
-                  {isAr ? "طلب فلاشة «الفرقان» الدعويّة" : "Request the Al-Furqan Da'wah USB"}
+                  {isAr ? "طلب فلاشة «الفطرة» الدعويّة" : "Request the Al-Fitrah Da'wah USB"}
                 </h3>
                 <p className="text-xs text-muted-foreground mb-2">
                   {isAr

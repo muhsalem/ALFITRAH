@@ -339,8 +339,8 @@ export const FOLLOW_UP_PLAN: DayLesson[] = [
   },
   {
     day: 38,
-    ar: { title: "أنت داعية الآن", focus: "المجتمع والنمو", body: "لست وحدك. غيرك يبحث عن الحقّ. كن جسرًا — بلطف.", action: "شارك رابط «الفرقان» مع صديق باحث.", verse: "﴿وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ﴾ [فصّلت: 33]" },
-    en: { title: "You are a caller now", focus: "Community & Growth", body: "You are not alone. Others are searching for truth. Be a bridge — gently.", action: "Share the Al-Furqan link with a seeking friend.", verse: "\"Who is better in speech than one who calls to Allah?\" (41:33)" },
+    ar: { title: "أنت داعية الآن", focus: "المجتمع والنمو", body: "لست وحدك. غيرك يبحث عن الحقّ. كن جسرًا — بلطف.", action: "شارك رابط «الفطرة» مع صديق باحث.", verse: "﴿وَمَنْ أَحْسَنُ قَوْلًا مِّمَّن دَعَا إِلَى اللَّهِ﴾ [فصّلت: 33]" },
+    en: { title: "You are a caller now", focus: "Community & Growth", body: "You are not alone. Others are searching for truth. Be a bridge — gently.", action: "Share the Al-Fitrah link with a seeking friend.", verse: "\"Who is better in speech than one who calls to Allah?\" (41:33)" },
   },
   {
     day: 39,

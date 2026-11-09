@@ -6,20 +6,20 @@ import { Logomark } from "@/components/site/Logomark";
 export const Route = createFileRoute("/why-bayyinah")({
   head: () => ({
     meta: [
-      { title: "لماذا الفرقان؟ — تموضع المنصّة بين منصّات التعريف بالإسلام" },
+      { title: "لماذا الفطرة؟ — تموضع المنصّة بين منصّات التعريف بالإسلام" },
       {
         name: "description",
         content:
-          "ما الذي يميّز الفرقان عن IslamReligion وWhyIslam وAboutIslam وIslamQA: رحلة شخصيّة، شفافية إسناد، حوكمة ذكاء اصطناعي، خصوصية أولًا، و22 لغة.",
+          "ما الذي يميّز الفطرة عن IslamReligion وWhyIslam وAboutIslam وIslamQA: رحلة شخصيّة، شفافية إسناد، حوكمة ذكاء اصطناعي، خصوصية أولًا، و22 لغة.",
       },
-      { property: "og:title", content: "لماذا الفرقان؟ — تموضع المنصّة" },
+      { property: "og:title", content: "لماذا الفطرة؟ — تموضع المنصّة" },
       {
         property: "og:description",
         content: "رحلة لا موسوعة: إسناد شفّاف، حوكمة للمساعد الآليّ، خصوصية أولًا، و22 لغة.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Why Al-Furqan?" },
+      { name: "twitter:title", content: "Why Al-Fitrah?" },
       { name: "twitter:description", content: "A journey, not an encyclopedia — transparent sourcing, AI governance, privacy-first." },
     ],
     links: [{ rel: "canonical", href: "/why-bayyinah" }],
@@ -32,7 +32,7 @@ const PILLARS: { ar: string; en: string; body: string; num: string }[] = [
     num: "01",
     ar: "رحلةٌ لا موسوعة",
     en: "A journey, not an encyclopedia",
-    body: "أكثر المواقع أرشيفُ مقالات يبدأ من محرّك البحث وينتهي عنده. الفرقان تبدأ من حالِ قلبك: مسار متدرّج يعرف أين توقّفت، ويقترح الخطوة التالية وحدها — لا مئة رابط دفعةً واحدة.",
+    body: "أكثر المواقع أرشيفُ مقالات يبدأ من محرّك البحث وينتهي عنده. الفطرة تبدأ من حالِ قلبك: مسار متدرّج يعرف أين توقّفت، ويقترح الخطوة التالية وحدها — لا مئة رابط دفعةً واحدة.",
   },
   {
     num: "02",
@@ -115,10 +115,10 @@ function WhyBayyinah() {
           </div>
           <p className="text-[10px] tracking-[0.4em] text-gold font-display uppercase mb-4">POSITIONING</p>
           <h1 className="font-arabic text-4xl md:text-5xl font-bold text-primary mb-5 text-balance leading-tight">
-            لماذا الفرقان؟
+            لماذا الفطرة؟
           </h1>
           <p className="font-arabic text-lg text-foreground/80 leading-loose text-balance">
-            هناك مواقعُ كثيرة تشرح الإسلام. الفرقان لا تنافسها في عدد المقالات — بل في شيءٍ آخر:
+            هناك مواقعُ كثيرة تشرح الإسلام. الفطرة لا تنافسها في عدد المقالات — بل في شيءٍ آخر:
             أن يجد الباحثُ نفسَه مفهومًا، والمصدرَ ظاهرًا، والطريقَ واضحًا خطوةً بخطوة، بلا ضغطٍ ولا وصاية.
           </p>
           <p className="mt-4 text-sm text-muted-foreground" dir="ltr">
@@ -134,7 +134,7 @@ function WhyBayyinah() {
               جملةُ التموضع
             </h2>
             <p className="font-arabic text-xl md:text-2xl leading-loose text-foreground text-balance">
-              «الفرقان منصّةٌ ترافق الباحثَ عن الحقيقة — لا تُلقّنه — من أوّل سؤالٍ صادق إلى أوّل صلاة،
+              «الفطرة منصّةٌ ترافق الباحثَ عن الحقيقة — لا تُلقّنه — من أوّل سؤالٍ صادق إلى أوّل صلاة،
               بمحتوًى مُسنَدٍ شفّاف، وأدواتٍ تحترم خصوصيّته وسلامته، بلغتِه هو.»
             </p>
           </div>
@@ -173,12 +173,12 @@ function WhyBayyinah() {
             مقارنةٌ أمينة مع منصّاتٍ نحترمها
           </h2>
           <p className="font-arabic text-center text-foreground/70 leading-loose mb-8 max-w-2xl mx-auto">
-            هذه المنصّات سبقتنا وخدمت الدعوة عقودًا، وننصح بها. نذكر هنا ما تتفوّق فيه بصدق، وأين تقع الفرقان.
+            هذه المنصّات سبقتنا وخدمت الدعوة عقودًا، وننصح بها. نذكر هنا ما تتفوّق فيه بصدق، وأين تقع الفطرة.
           </p>
 
           <div className="overflow-x-auto rounded-2xl border border-border/60">
             <table className="w-full text-right border-collapse min-w-[640px]">
-              <caption className="sr-only">مقارنة بين الفرقان ومنصّات التعريف بالإسلام</caption>
+              <caption className="sr-only">مقارنة بين الفطرة ومنصّات التعريف بالإسلام</caption>
               <thead>
                 <tr className="bg-muted/50">
                   <th scope="col" className="font-arabic text-sm font-bold text-primary p-4 border-b border-border/60">
@@ -188,7 +188,7 @@ function WhyBayyinah() {
                     ما تتفوّق فيه
                   </th>
                   <th scope="col" className="font-arabic text-sm font-bold text-primary p-4 border-b border-border/60">
-                    الفجوة التي تسدّها الفرقان
+                    الفجوة التي تسدّها الفطرة
                   </th>
                 </tr>
               </thead>
@@ -208,7 +208,7 @@ function WhyBayyinah() {
                 ))}
                 <tr className="bg-gold/5">
                   <th scope="row" className="p-4 align-top font-display text-sm text-gold" dir="ltr">
-                    Al-Furqan
+                    Al-Fitrah
                   </th>
                   <td className="p-4 align-top font-arabic text-sm leading-loose text-foreground/85">
                     مسارٌ شخصيّ متدرّج، شريط ثقةٍ بالإسناد، مساعدٌ آليّ محكوم، خصوصيّة وسلامةٌ أوّلًا، ٢٢ لغة.

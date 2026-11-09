@@ -5,13 +5,13 @@ import { ConvertNow } from "@/components/site/ConvertNow";
 export const Route = createFileRoute("/for-christians")({
   head: () => ({
     meta: [
-      { title: "For Christians — Jesus, the Trinity & the Bible | Al-Furqan" },
+      { title: "For Christians — Jesus, the Trinity & the Bible | Al-Fitrah" },
       {
         name: "description",
         content:
           "Honest answers for Christian seekers: Jesus in Islam, the Trinity, the Crucifixion, and the preservation of scripture — with biblical references.",
       },
-      { property: "og:title", content: "For Christians — Al-Furqan" },
+      { property: "og:title", content: "For Christians — Al-Fitrah" },
       {
         property: "og:description",
         content:
@@ -111,7 +111,7 @@ function ForChristiansPage() {
 
           <div className="mt-10 text-center">
             <Link to="/en" className="text-sm text-gold hover:underline">
-              ← Back to Al-Furqan
+              ← Back to Al-Fitrah
             </Link>
           </div>
         </section>

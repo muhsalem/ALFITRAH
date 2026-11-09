@@ -5,9 +5,9 @@ import { GraduationCap, BookOpen, Globe } from "lucide-react";
 export const Route = createFileRoute("/advisory-board")({
   head: () => ({
     meta: [
-      { title: "المجلس الاستشاريّ — العلماء المعتمدون | الفرقان" },
-      { name: "description", content: "قائمة الدعاة والعلماء الذين نستأنس بآرائهم ونحيل إلى دروسهم في «الفرقان» — منهج أهل السنّة والجماعة." },
-      { property: "og:title", content: "المجلس الاستشاريّ | الفرقان" },
+      { title: "المجلس الاستشاريّ — العلماء المعتمدون | الفطرة" },
+      { name: "description", content: "قائمة الدعاة والعلماء الذين نستأنس بآرائهم ونحيل إلى دروسهم في «الفطرة» — منهج أهل السنّة والجماعة." },
+      { property: "og:title", content: "المجلس الاستشاريّ | الفطرة" },
       { property: "og:description", content: "نستند إلى علماء موثوقين — لا آراء فرديّة." },
       { property: "og:url", content: "/advisory-board" },
       { property: "og:type", content: "website" },
@@ -86,7 +86,7 @@ const REFERENCES = [
   { nameAr: "IslamQA — الشيخ محمد المنجّد", desc: "فتاوى موثّقة بمنهج أهل السنّة.", link: "https://islamqa.info" },
   { nameAr: "لجنة التعريف بالإسلام — الكويت (EDC)", desc: "أعرق لجان التعريف بالإسلام في العالم.", link: "https://www.edc.org.kw" },
   { nameAr: "دار الإفتاء المصريّة", desc: "مرجع فتوى معتمد.", link: "https://www.dar-alifta.org" },
-  { nameAr: "منصّة الفرقان الكويتيّة (Byenah.com)", desc: "شركاؤنا في التعريف بالإسلام.", link: "https://byenah.com" },
+  { nameAr: "منصّة الفطرة الكويتيّة (Byenah.com)", desc: "شركاؤنا في التعريف بالإسلام.", link: "https://byenah.com" },
 ];
 
 function AdvisoryBoardPage() {
@@ -102,7 +102,7 @@ function AdvisoryBoardPage() {
             المجلس الاستشاريّ
           </h1>
           <p className="font-arabic text-lg text-foreground/75 leading-loose">
-            «الفرقان» لا تصدر فتاوى ولا تجتهد. نستند إلى كلام أهل العلم من علماء أهل السنّة والجماعة المعاصرين، ونحيل الباحث إلى دروسهم ومراجعهم مباشرةً.
+            «الفطرة» لا تصدر فتاوى ولا تجتهد. نستند إلى كلام أهل العلم من علماء أهل السنّة والجماعة المعاصرين، ونحيل الباحث إلى دروسهم ومراجعهم مباشرةً.
           </p>
           <div className="mx-auto mt-8 h-px w-24 bg-gold-gradient" />
         </section>

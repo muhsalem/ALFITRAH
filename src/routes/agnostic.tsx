@@ -62,7 +62,7 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/agnostic")({
   head: () => ({
     meta: [
-      { title: "للاأدريّين — الفرقان | هل يمكن معرفة الحقيقة؟" },
+      { title: "للاأدريّين — الفطرة | هل يمكن معرفة الحقيقة؟" },
       { name: "description", content: "صفحة خاصّة بمن يقول «لا أدري»: هل تعليق الحكم موقفٌ محايد؟ ما الدليل الكافي؟ وكيف تختار بين الأديان بمعيارٍ لا بذوق." },
       { property: "og:title", content: "للاأدريّين — هل يمكن معرفة الحقيقة؟" },
       { property: "og:description", content: "لا نطلب منك يقينًا لا تملكه — نطلب منك أن تنظر." },

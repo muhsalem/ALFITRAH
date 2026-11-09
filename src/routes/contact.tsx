@@ -5,13 +5,13 @@ import { ContactForm } from "@/components/site/ContactForm";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "تواصل معنا — الفرقان" },
+      { title: "تواصل معنا — الفطرة" },
       {
         name: "description",
         content:
-          "اكتب سؤالك بسرّيّة تامّة — فريق «الفرقان» سيردّ عليك بهدوءٍ وبدون أحكام، مستندًا إلى القرآن والسنّة.",
+          "اكتب سؤالك بسرّيّة تامّة — فريق «الفطرة» سيردّ عليك بهدوءٍ وبدون أحكام، مستندًا إلى القرآن والسنّة.",
       },
-      { property: "og:title", content: "تواصل معنا — الفرقان" },
+      { property: "og:title", content: "تواصل معنا — الفطرة" },
       {
         property: "og:description",
         content: "اكتب سؤالك بسرّيّة. لا ضغط ولا أحكام.",
@@ -22,9 +22,9 @@ export const Route = createFileRoute("/contact")({
       { property: "og:image", content: "/og-image-ar.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "الفرقان — تواصل معنا" },
+      { property: "og:image:alt", content: "الفطرة — تواصل معنا" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "تواصل معنا — الفرقان" },
+      { name: "twitter:title", content: "تواصل معنا — الفطرة" },
       { name: "twitter:description", content: "اكتب سؤالك بسرّيّة. لا ضغط ولا أحكام." },
       { name: "twitter:image", content: "/og-image-ar.jpg" },
     ],
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/contact")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          name: "تواصل معنا — الفرقان",
+          name: "تواصل معنا — الفطرة",
           inLanguage: "ar",
         }),
       },

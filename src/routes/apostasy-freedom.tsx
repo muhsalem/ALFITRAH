@@ -4,13 +4,13 @@ import { MythPage, type MythBlock } from "@/components/site/MythPage";
 export const Route = createFileRoute("/apostasy-freedom")({
   head: () => ({
     meta: [
-      { title: "حرّيّة الاعتقاد وحكم الردّة | الفرقان" },
+      { title: "حرّيّة الاعتقاد وحكم الردّة | الفطرة" },
       {
         name: "description",
         content:
           "هل يُقتَل تارك الإسلام؟ فهم حكم الردّة في سياقه التاريخيّ والقانونيّ الصحيح، وأنّ الإسلام يقوم على الاختيار الحرّ.",
       },
-      { property: "og:title", content: "حرّيّة الاعتقاد والردّة | الفرقان" },
+      { property: "og:title", content: "حرّيّة الاعتقاد والردّة | الفطرة" },
       { property: "og:description", content: "الإسلام والاختيار الحرّ." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/apostasy-freedom" },

@@ -12,9 +12,9 @@ import { PageLanguageBar } from "@/components/site/PageLanguageBar";
 export const Route = createFileRoute("/prayer")({
   head: () => ({
     meta: [
-      { title: "كيف أُصلّي؟ دليل الوضوء والصلاة · الفرقان" },
+      { title: "كيف أُصلّي؟ دليل الوضوء والصلاة · الفطرة" },
       { name: "description", content: "دليل بصري خطوة بخطوة للوضوء والصلاة والغُسْل — للمسلم الجديد وللمتعلّم." },
-      { property: "og:title", content: "دليل الصلاة والوضوء — الفرقان" },
+      { property: "og:title", content: "دليل الصلاة والوضوء — الفطرة" },
       { property: "og:description", content: "٥ دقائق تكفيك لتتعلّم الصلاة والوضوء بشكل صحيح." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -57,9 +57,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/en/women-in-islam")({
   head: () => ({
     meta: [
-      { title: "Women in Islam — Rights and Dignity | Al-Furqan" },
+      { title: "Women in Islam — Rights and Dignity | Al-Fitrah" },
       { name: "description", content: "Hijab, inheritance, marriage, and violence: the four biggest questions about women in Islam, answered with sources." },
-      { property: "og:title", content: "Women in Islam | Al-Furqan" },
+      { property: "og:title", content: "Women in Islam | Al-Fitrah" },
       { property: "og:description", content: "Rights granted 1400 years ago." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/en/women-in-islam" },

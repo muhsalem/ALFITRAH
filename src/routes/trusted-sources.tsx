@@ -5,13 +5,13 @@ import { TrustedSources } from "@/components/site/TrustedSources";
 export const Route = createFileRoute("/trusted-sources")({
   head: () => ({
     meta: [
-      { title: "مصادر موثوقة للتعرّف على الإسلام | الفرقان — Al-Furqan" },
+      { title: "مصادر موثوقة للتعرّف على الإسلام | الفطرة — Al-Fitrah" },
       {
         name: "description",
         content:
-          "روابط مباشرة إلى أعرق المؤسّسات الدعويّة: IslamHouse، منصّة الفرقان الكويتيّة، ولجنة التعريف بالإسلام EDC.",
+          "روابط مباشرة إلى أعرق المؤسّسات الدعويّة: IslamHouse، منصّة الفطرة الكويتيّة، ولجنة التعريف بالإسلام EDC.",
       },
-      { property: "og:title", content: "مصادر موثوقة | الفرقان" },
+      { property: "og:title", content: "مصادر موثوقة | الفطرة" },
       {
         property: "og:description",
         content: "شركاؤنا الدعويّون الموثوقون — بأكثر من 100 لغة.",

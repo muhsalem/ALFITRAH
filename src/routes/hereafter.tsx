@@ -4,13 +4,13 @@ import { MythPage, type MythBlock } from "@/components/site/MythPage";
 export const Route = createFileRoute("/hereafter")({
   head: () => ({
     meta: [
-      { title: "اليوم الآخر — الجنّة والنار في الإسلام | الفرقان" },
+      { title: "اليوم الآخر — الجنّة والنار في الإسلام | الفطرة" },
       {
         name: "description",
         content:
           "ماذا يحدث بعد الموت؟ رحلة الروح، الحساب، الميزان، الصراط، الجنّة والنار كما وردت في القرآن والسنّة الصحيحة.",
       },
-      { property: "og:title", content: "اليوم الآخر — الفرقان" },
+      { property: "og:title", content: "اليوم الآخر — الفطرة" },
       { property: "og:description", content: "الجنّة والنار والحساب في القرآن والسنّة." },
       { property: "og:url", content: "/hereafter" },
     ],

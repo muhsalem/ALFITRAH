@@ -7,13 +7,13 @@ import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 export const Route = createFileRoute("/islam-10")({
   head: () => ({
     meta: [
-      { title: "الإسلام في ١٠ دقائق — عشر شاشات هادئة · الفرقان" },
+      { title: "الإسلام في ١٠ دقائق — عشر شاشات هادئة · الفطرة" },
       {
         name: "description",
         content:
           "تجربة تفاعليّة من عشر شاشات: فكرة واحدة في كلّ شاشة — من خلق الكون؟ لماذا نحن هنا؟ من هو الله؟ من هو محمد ﷺ؟ وماذا بعد الموت؟",
       },
-      { property: "og:title", content: "الإسلام في ١٠ دقائق — الفرقان" },
+      { property: "og:title", content: "الإسلام في ١٠ دقائق — الفطرة" },
       {
         property: "og:description",
         content: "عشر شاشات، فكرة واحدة في كلٍّ منها، ثم تختار وجهتك بنفسك.",

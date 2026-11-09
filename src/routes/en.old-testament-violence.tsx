@@ -64,9 +64,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/en/old-testament-violence")({
   head: () => ({
     meta: [
-      { title: "Violence in the Old Testament and the Qur'an — A Fair Comparison | Al-Furqan" },
+      { title: "Violence in the Old Testament and the Qur'an — A Fair Comparison | Al-Fitrah" },
       { name: "description", content: "A fair comparison between violence texts in the Old Testament and the Qur'an — numbers, contexts, and the rulings of the Prophet ﷺ." },
-      { property: "og:title", content: "OT vs Qur'an on Violence | Al-Furqan" },
+      { property: "og:title", content: "OT vs Qur'an on Violence | Al-Fitrah" },
       { property: "og:description", content: "An honest reading of war texts in both books." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/en/old-testament-violence" },

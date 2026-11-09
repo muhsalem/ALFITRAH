@@ -9,7 +9,7 @@ export const Route = createFileRoute("/new-muslim/manage")({
   validateSearch: (s: Record<string, unknown>) => ({ token: String(s.token ?? "") }),
   head: () => ({
     meta: [
-      { title: "إدارة اشتراك المتابعة | الفرقان" },
+      { title: "إدارة اشتراك المتابعة | الفطرة" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

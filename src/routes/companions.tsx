@@ -10,13 +10,13 @@ import { COMPANION_LOCALES, tc, type CompanionLocale } from "@/lib/companions-i1
 export const Route = createFileRoute("/companions")({
   head: () => ({
     meta: [
-      { title: "تحدَّث إلى مرافق — مرافقة بشريّة · الفرقان" },
+      { title: "تحدَّث إلى مرافق — مرافقة بشريّة · الفطرة" },
       {
         name: "description",
         content:
           "مرافقون حقيقيّون مسجّلون بـ١٢ لغة: أسئلة غير المسلم، الشبهات، مقارنة الأديان، الصلاة، الأسرة — تواصل آمن وبلا ضغط.",
       },
-      { property: "og:title", content: "تحدَّث إلى مرافق — الفرقان" },
+      { property: "og:title", content: "تحدَّث إلى مرافق — الفطرة" },
       { property: "og:description", content: "لست وحدك: مرافقة بشريّة تجيبك وتمشي معك خطوة بخطوة، بلغتك." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

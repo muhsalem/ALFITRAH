@@ -10,13 +10,13 @@ import { PageLanguageBar } from "@/components/site/PageLanguageBar";
 export const Route = createFileRoute("/return-to-allah")({
   head: () => ({
     meta: [
-      { title: "عدتُ إلى الله — بابٌ لا يُغلق · الفرقان" },
+      { title: "عدتُ إلى الله — بابٌ لا يُغلق · الفطرة" },
       {
         name: "description",
         content:
           "لمن ترك الصلاة أو ابتعد أو أثقلته الذنوب: معنى التوبة، كيف تبدأ بخطوة واحدة، وماذا تفعل إذا تعثّرت — بلا اعترافٍ ولا تأنيب.",
       },
-      { property: "og:title", content: "عدتُ إلى الله — الفرقان" },
+      { property: "og:title", content: "عدتُ إلى الله — الفطرة" },
       {
         property: "og:description",
         content: "يمكنك أن تبدأ من جديد. خطوة واحدة اليوم تكفي.",

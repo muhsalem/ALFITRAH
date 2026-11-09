@@ -9,9 +9,9 @@ import { Link } from "@tanstack/react-router";
 export const Route = createFileRoute("/impact")({
   head: () => ({
     meta: [
-      { title: "شاشة الأثر — تقدّم الوقف | الفرقان" },
+      { title: "شاشة الأثر — تقدّم الوقف | الفطرة" },
       { name: "description", content: "لوحة شفافة تعرض إجمالي المساهمات، المستفيدين، وتحديثات دورية من جهة الوقف." },
-      { property: "og:title", content: "شاشة الأثر — تقدّم الوقف | الفرقان" },
+      { property: "og:title", content: "شاشة الأثر — تقدّم الوقف | الفطرة" },
       { property: "og:description", content: "شفافيّة كاملة لأثر تبرّعك: أرقام حيّة وتحديثات دوريّة." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/impact" },

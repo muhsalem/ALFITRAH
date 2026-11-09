@@ -62,9 +62,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/en/judaism-islam")({
   head: () => ({
     meta: [
-      { title: "Islam & Judaism — Bridges and Truths | Al-Furqan" },
+      { title: "Islam & Judaism — Bridges and Truths | Al-Fitrah" },
       { name: "description", content: "Islam's relationship with Judaism: honoring Moses and the Torah, a history of coexistence, and answers to modern misconceptions." },
-      { property: "og:title", content: "Islam & Judaism | Al-Furqan" },
+      { property: "og:title", content: "Islam & Judaism | Al-Fitrah" },
       { property: "og:description", content: "Bridges between the two monotheisms — not endless conflict." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/en/judaism-islam" },

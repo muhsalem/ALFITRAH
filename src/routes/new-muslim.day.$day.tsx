@@ -14,8 +14,8 @@ export const Route = createFileRoute("/new-muslim/day/$day")({
   head: ({ params, loaderData }) => {
     const l = loaderData?.lesson;
     const title = l
-      ? `اليوم ${l.day}: ${l.ar.title} | خطة ٤٠ يومًا — الفرقان`
-      : `اليوم — الفرقان`;
+      ? `اليوم ${l.day}: ${l.ar.title} | خطة ٤٠ يومًا — الفطرة`
+      : `اليوم — الفطرة`;
     const desc = l ? l.ar.body.slice(0, 180) : "خطة متابعة المسلم الجديد لمدة ٤٠ يومًا.";
     const phase = l ? Math.min(4, Math.ceil(l.day / 10)) : 1;
     const ogImage = `/og/day-phase-${phase}.jpg`;
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/new-muslim/day/$day")({
         { property: "og:image", content: ogImage },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
-        { property: "og:image:alt", content: l ? `اليوم ${l.day} — ${l.ar.title}` : "الفرقان — خطة ٤٠ يومًا" },
+        { property: "og:image:alt", content: l ? `اليوم ${l.day} — ${l.ar.title}` : "الفطرة — خطة ٤٠ يومًا" },
         { property: "article:section", content: "خطة المسلم الجديد" },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },

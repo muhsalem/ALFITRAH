@@ -17,7 +17,7 @@ export const checkLink = createServerFn({ method: "POST" })
           method: "HEAD",
           redirect: "follow",
           signal: controller.signal,
-          headers: { "User-Agent": "Al-Furqan-LinkChecker/1.0" },
+          headers: { "User-Agent": "Al-Fitrah-LinkChecker/1.0" },
         });
         // Some servers reject HEAD; fall back to GET
         if (res.status === 405 || res.status === 501) {
@@ -25,7 +25,7 @@ export const checkLink = createServerFn({ method: "POST" })
             method: "GET",
             redirect: "follow",
             signal: controller.signal,
-            headers: { "User-Agent": "Al-Furqan-LinkChecker/1.0" },
+            headers: { "User-Agent": "Al-Fitrah-LinkChecker/1.0" },
           });
         }
       } catch {
@@ -33,7 +33,7 @@ export const checkLink = createServerFn({ method: "POST" })
           method: "GET",
           redirect: "follow",
           signal: controller.signal,
-          headers: { "User-Agent": "Al-Furqan-LinkChecker/1.0" },
+          headers: { "User-Agent": "Al-Fitrah-LinkChecker/1.0" },
         });
       }
       return {

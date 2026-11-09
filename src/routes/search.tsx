@@ -12,12 +12,12 @@ export const Route = createFileRoute("/search")({
 
   head: () => ({
     meta: [
-      { title: "نتائج البحث — ابحث بالمعنى لا بالكلمة · الفرقان" },
+      { title: "نتائج البحث — ابحث بالمعنى لا بالكلمة · الفطرة" },
       {
         name: "description",
         content: "بحث داخليّ يفهم سؤالك ويربطه بشجرة المفاهيم وبمسار الدعوة المناسب لمرحلتك.",
       },
-      { property: "og:title", content: "نتائج البحث — الفرقان" },
+      { property: "og:title", content: "نتائج البحث — الفطرة" },
       { property: "og:description", content: "اكتب ما تشعر به أو ما تسأل عنه، ونحن نوصلك للصفحة والخطوة." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

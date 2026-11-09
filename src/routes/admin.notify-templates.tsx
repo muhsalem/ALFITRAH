@@ -7,7 +7,7 @@ import { listNotifyTemplates, saveNotifyTemplate, resetNotifyTemplate } from "@/
 export const Route = createFileRoute("/admin/notify-templates")({
   head: () => ({
     meta: [
-      { title: "قوالب رسائل التبرع | الفرقان" },
+      { title: "قوالب رسائل التبرع | الفطرة" },
       { name: "description", content: "تخصيص ومعاينة قوالب رسائل SMS/WhatsApp لكل مرحلة من مراحل التبرع." },
       { name: "robots", content: "noindex, nofollow" },
     ],
@@ -31,32 +31,32 @@ const STATUSES: { key: Status; ar: string; en: string; color: string }[] = [
 
 const DEFAULTS: Record<Status, Record<Lang, string>> = {
   pending: {
-    ar: "الفرقان — تم تسجيل تبرعك ({amount} {currency})، بانتظار تأكيد الدفع.\nرقم الإيصال: {receipt}\nمتابعة: {track_url}",
-    en: "Al-Furqan — Your pledge ({amount} {currency}) is recorded, awaiting payment confirmation.\nReceipt: {receipt}\nTrack: {track_url}",
+    ar: "الفطرة — تم تسجيل تبرعك ({amount} {currency})، بانتظار تأكيد الدفع.\nرقم الإيصال: {receipt}\nمتابعة: {track_url}",
+    en: "Al-Fitrah — Your pledge ({amount} {currency}) is recorded, awaiting payment confirmation.\nReceipt: {receipt}\nTrack: {track_url}",
   },
   paid: {
-    ar: "الفرقان — تم استلام الدفع ({amount} {currency}) وجاري التأكيد.\nرقم الإيصال: {receipt}\nمتابعة: {track_url}",
-    en: "Al-Furqan — Payment received ({amount} {currency}), confirmation in progress.\nReceipt: {receipt}\nTrack: {track_url}",
+    ar: "الفطرة — تم استلام الدفع ({amount} {currency}) وجاري التأكيد.\nرقم الإيصال: {receipt}\nمتابعة: {track_url}",
+    en: "Al-Fitrah — Payment received ({amount} {currency}), confirmation in progress.\nReceipt: {receipt}\nTrack: {track_url}",
   },
   confirmed: {
-    ar: "الفرقان — تم تأكيد تبرعك ({amount} {currency}). جزاك الله خيرًا يا {donor}.\nرقم الإيصال: {receipt}\nمتابعة: {track_url}",
-    en: "Al-Furqan — Your donation ({amount} {currency}) is confirmed. May Allah reward you, {donor}.\nReceipt: {receipt}\nTrack: {track_url}",
+    ar: "الفطرة — تم تأكيد تبرعك ({amount} {currency}). جزاك الله خيرًا يا {donor}.\nرقم الإيصال: {receipt}\nمتابعة: {track_url}",
+    en: "Al-Fitrah — Your donation ({amount} {currency}) is confirmed. May Allah reward you, {donor}.\nReceipt: {receipt}\nTrack: {track_url}",
   },
   allocated: {
-    ar: "الفرقان — تم توجيه تبرعك ({amount} {currency}) إلى المشروع الوقفي المحدد.\nرقم الإيصال: {receipt}\nمتابعة: {track_url}",
-    en: "Al-Furqan — Your donation ({amount} {currency}) has been allocated to the waqf project.\nReceipt: {receipt}\nTrack: {track_url}",
+    ar: "الفطرة — تم توجيه تبرعك ({amount} {currency}) إلى المشروع الوقفي المحدد.\nرقم الإيصال: {receipt}\nمتابعة: {track_url}",
+    en: "Al-Fitrah — Your donation ({amount} {currency}) has been allocated to the waqf project.\nReceipt: {receipt}\nTrack: {track_url}",
   },
   impact_reported: {
-    ar: "الفرقان — تم إصدار تقرير الأثر لتبرعك ({amount} {currency}) — اطّلع عليه الآن.\nرقم الإيصال: {receipt}\nتقرير الأثر: {track_url}",
-    en: "Al-Furqan — Impact report for your donation ({amount} {currency}) is available now.\nReceipt: {receipt}\nReport: {track_url}",
+    ar: "الفطرة — تم إصدار تقرير الأثر لتبرعك ({amount} {currency}) — اطّلع عليه الآن.\nرقم الإيصال: {receipt}\nتقرير الأثر: {track_url}",
+    en: "Al-Fitrah — Impact report for your donation ({amount} {currency}) is available now.\nReceipt: {receipt}\nReport: {track_url}",
   },
   cancelled: {
-    ar: "الفرقان — تم إلغاء طلب التبرع ({amount} {currency}).\nرقم الإيصال: {receipt}",
-    en: "Al-Furqan — Your donation request ({amount} {currency}) was cancelled.\nReceipt: {receipt}",
+    ar: "الفطرة — تم إلغاء طلب التبرع ({amount} {currency}).\nرقم الإيصال: {receipt}",
+    en: "Al-Fitrah — Your donation request ({amount} {currency}) was cancelled.\nReceipt: {receipt}",
   },
   failed: {
-    ar: "الفرقان — تعذّر إتمام الدفع ({amount} {currency}). يمكنك المحاولة مجددًا.\nرقم الإيصال: {receipt}\nمتابعة: {track_url}",
-    en: "Al-Furqan — Payment failed ({amount} {currency}). You can try again.\nReceipt: {receipt}\nTrack: {track_url}",
+    ar: "الفطرة — تعذّر إتمام الدفع ({amount} {currency}). يمكنك المحاولة مجددًا.\nرقم الإيصال: {receipt}\nمتابعة: {track_url}",
+    en: "Al-Fitrah — Payment failed ({amount} {currency}). You can try again.\nReceipt: {receipt}\nTrack: {track_url}",
   },
 };
 
@@ -342,7 +342,7 @@ function NotifyTemplatesPage() {
                     <Smartphone className="w-5 h-5 text-sky-400" />
                   )}
                   <div className="text-xs text-zinc-400">
-                    {channel === "whatsapp" ? "WhatsApp" : "SMS"} · Al-Furqan
+                    {channel === "whatsapp" ? "WhatsApp" : "SMS"} · Al-Fitrah
                   </div>
                 </div>
                 <div className="mt-4 flex-1">

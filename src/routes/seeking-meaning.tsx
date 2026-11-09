@@ -68,7 +68,7 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/seeking-meaning")({
   head: () => ({
     meta: [
-      { title: "أبحث عن معنى — الفرقان | لماذا نحن هنا؟" },
+      { title: "أبحث عن معنى — الفطرة | لماذا نحن هنا؟" },
       { name: "description", content: "لمن يبحث عن معنى الحياة والسكينة أكثر من بحثه عن دين: الفراغ، الخوف من الموت، ثقل الماضي، وجوابٌ هادئ من القرآن." },
       { property: "og:title", content: "أبحث عن معنى — لماذا نحن هنا؟" },
       { property: "og:description", content: "بلا وعظ ولا ضغط — أسئلة المعنى وجوابها." },

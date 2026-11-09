@@ -16,7 +16,7 @@ import { ArrowRight, Plus, RefreshCw, Save, Trash2 } from "lucide-react";
 export const Route = createFileRoute("/admin/cms")({
   head: () => ({
     meta: [
-      { title: "لوحة الترجمة وإدارة المحتوى | الفرقان" },
+      { title: "لوحة الترجمة وإدارة المحتوى | الفطرة" },
       { name: "description", content: "لوحة إدارية للمترجمين لتحرير المقالات والأسئلة والمعجم بأيّ لغة." },
       { name: "robots", content: "noindex, nofollow" },
     ],

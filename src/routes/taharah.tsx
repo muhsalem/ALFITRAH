@@ -5,9 +5,9 @@ import { FiqhDisclaimer } from "@/components/site/FiqhDisclaimer";
 export const Route = createFileRoute("/taharah")({
   head: () => ({
     meta: [
-      { title: "الطهارة — الوضوء والغسل والتيمّم خطوة بخطوة · الفرقان" },
+      { title: "الطهارة — الوضوء والغسل والتيمّم خطوة بخطوة · الفطرة" },
       { name: "description", content: "دليل عمليّ للطهارة: نواقض الوضوء، صفة الغسل من الجنابة، التيمّم عند تعذّر الماء، وأحكام الحيض والنفاس — بلغةٍ واضحة للمسلم الجديد." },
-      { property: "og:title", content: "الطهارة — الفرقان" },
+      { property: "og:title", content: "الطهارة — الفطرة" },
       { property: "og:description", content: "«الطهور شطر الإيمان» — خطوات عمليّة بلا تعقيد." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

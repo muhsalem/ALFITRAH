@@ -8,9 +8,9 @@ import { UserPlus, Check } from "lucide-react";
 export const Route = createFileRoute("/en/buddy-match")({
   head: () => ({
     meta: [
-      { title: "Convert Buddy — A Mentor for New Muslims | Al-Furqan" },
+      { title: "Convert Buddy — A Mentor for New Muslims | Al-Fitrah" },
       { name: "description", content: "Get a Muslim mentor to walk with you at the start: questions, prayer, Qur'an — a quiet presence. Free and confidential." },
-      { property: "og:title", content: "Convert Buddy | Al-Furqan" },
+      { property: "og:title", content: "Convert Buddy | Al-Fitrah" },
       { property: "og:description", content: "You won't walk alone — a mentor walks with you." },
       { property: "og:url", content: "/en/buddy-match" },
       { property: "og:type", content: "website" },

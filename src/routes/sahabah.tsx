@@ -4,9 +4,9 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 export const Route = createFileRoute("/sahabah")({
   head: () => ({
     meta: [
-      { title: "الصحابة — الجيل الأوّل ونماذج من كلّ خلفيّة · الفرقان" },
+      { title: "الصحابة — الجيل الأوّل ونماذج من كلّ خلفيّة · الفطرة" },
       { name: "description", content: "من هم الصحابة؟ نماذج من الجيل الأوّل: أبو بكر، عمر، بلال الحبشيّ، سلمان الفارسيّ، صهيب الروميّ، خديجة وعائشة — وتنوّع أعراقهم وطبقاتهم." },
-      { property: "og:title", content: "الصحابة — الفرقان" },
+      { property: "og:title", content: "الصحابة — الفطرة" },
       { property: "og:description", content: "جيلٌ من كلّ لونٍ وعرقٍ وطبقة، وحّدته كلمةٌ واحدة." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

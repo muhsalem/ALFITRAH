@@ -3,10 +3,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy — Al-Furqan | سياسة الخصوصية" },
-      { name: "description", content: "How Al-Furqan handles your data — privacy, retention, deletion, and your rights under GDPR / CCPA." },
-      { property: "og:title", content: "Privacy Policy — Al-Furqan" },
-      { property: "og:description", content: "How Al-Furqan handles your data." },
+      { title: "Privacy Policy — Al-Fitrah | سياسة الخصوصية" },
+      { name: "description", content: "How Al-Fitrah handles your data — privacy, retention, deletion, and your rights under GDPR / CCPA." },
+      { property: "og:title", content: "Privacy Policy — Al-Fitrah" },
+      { property: "og:description", content: "How Al-Fitrah handles your data." },
       { property: "og:url", content: "/privacy" },
     ],
     links: [{ rel: "canonical", href: "/privacy" }],

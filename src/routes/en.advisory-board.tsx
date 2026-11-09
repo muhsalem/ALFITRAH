@@ -5,9 +5,9 @@ import { GraduationCap, BookOpen, Globe } from "lucide-react";
 export const Route = createFileRoute("/en/advisory-board")({
   head: () => ({
     meta: [
-      { title: "Advisory Board — Trusted Scholars | Al-Furqan" },
-      { name: "description", content: "The scholars and callers whose teachings inform Al-Furqan — following the methodology of Ahl al-Sunnah wa'l-Jama'ah." },
-      { property: "og:title", content: "Advisory Board | Al-Furqan" },
+      { title: "Advisory Board — Trusted Scholars | Al-Fitrah" },
+      { name: "description", content: "The scholars and callers whose teachings inform Al-Fitrah — following the methodology of Ahl al-Sunnah wa'l-Jama'ah." },
+      { property: "og:title", content: "Advisory Board | Al-Fitrah" },
       { property: "og:description", content: "Grounded in trusted scholarship — never personal opinion." },
       { property: "og:url", content: "/en/advisory-board" },
       { property: "og:type", content: "website" },
@@ -95,7 +95,7 @@ function AdvisoryBoardPage() {
             Advisory Board
           </h1>
           <p className="text-lg text-foreground/75 leading-loose">
-            Al-Furqan does not issue fatwas or engage in independent ijtihad. We draw on the works of contemporary scholars of Ahl al-Sunnah wa'l-Jama'ah, and refer the seeker directly to their lessons and sources.
+            Al-Fitrah does not issue fatwas or engage in independent ijtihad. We draw on the works of contemporary scholars of Ahl al-Sunnah wa'l-Jama'ah, and refer the seeker directly to their lessons and sources.
           </p>
           <div className="mx-auto mt-8 h-px w-24 bg-gold-gradient" />
         </section>

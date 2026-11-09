@@ -19,13 +19,13 @@ const PATHS = [
 export const Route = createFileRoute("/gift-send")({
   head: () => ({
     meta: [
-      { title: "أهدِ رابطًا شخصيًّا — الفرقان | Send a Personal Invite — Al-Furqan" },
+      { title: "أهدِ رابطًا شخصيًّا — الفطرة | Send a Personal Invite — Al-Fitrah" },
       {
         name: "description",
         content:
-          "اكتب رسالة قصيرة لصديق واختر له طريقًا مناسبًا في الفرقان. Send a friend a short personal note with a ready reading path — and track when they open it.",
+          "اكتب رسالة قصيرة لصديق واختر له طريقًا مناسبًا في الفطرة. Send a friend a short personal note with a ready reading path — and track when they open it.",
       },
-      { property: "og:title", content: "Send a Personal Invite — Al-Furqan" },
+      { property: "og:title", content: "Send a Personal Invite — Al-Fitrah" },
       { name: "robots", content: "index, follow" },
     ],
     links: [{ rel: "canonical", href: "/gift-send" }],
@@ -87,7 +87,7 @@ function GiftSendPage() {
               <Gift className="w-6 h-6" />
             </div>
             <h1 className="font-display text-3xl md:text-4xl font-bold text-primary">
-              {isAr ? "أهدِ طريقًا للبيّنة" : "Gift a path to Al-Furqan"}
+              {isAr ? "أهدِ طريقًا للبيّنة" : "Gift a path to Al-Fitrah"}
             </h1>
           </div>
           <button
@@ -246,7 +246,7 @@ function GiftSendPage() {
               <button
                 onClick={() => {
                   if (navigator.share) {
-                    navigator.share({ title: "Al-Furqan", text: form.message, url: result.url });
+                    navigator.share({ title: "Al-Fitrah", text: form.message, url: result.url });
                   }
                 }}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border hover:border-gold/50"

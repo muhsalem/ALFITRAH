@@ -4,13 +4,13 @@ import { MythPage, type MythBlock } from "@/components/site/MythPage";
 export const Route = createFileRoute("/sharia-myths")({
   head: () => ({
     meta: [
-      { title: "الشريعة الإسلاميّة — شائعات وحقائق | الفرقان" },
+      { title: "الشريعة الإسلاميّة — شائعات وحقائق | الفطرة" },
       {
         name: "description",
         content:
           "ما هي الشريعة حقًّا؟ تعرّف على معناها ومقاصدها الخمسة، بعيدًا عن الصور النمطيّة والممارسات الخاطئة لبعض الحكومات.",
       },
-      { property: "og:title", content: "الشريعة الإسلاميّة — الفرقان" },
+      { property: "og:title", content: "الشريعة الإسلاميّة — الفطرة" },
       {
         property: "og:description",
         content: "حقائق موثّقة عن الشريعة ومقاصدها.",

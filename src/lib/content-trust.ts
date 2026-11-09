@@ -42,10 +42,10 @@ export const CERTAINTY_LABEL: Record<Certainty, { ar: string; en: string; hint: 
   },
 };
 
-const TEAM = "فريق تحرير الفرقان";
-const TEAM_EN = "Al-Furqan editorial team";
+const TEAM = "فريق تحرير الفطرة";
+const TEAM_EN = "Al-Fitrah editorial team";
 const BOARD = "المجلس الاستشاريّ الشرعيّ";
-const BOARD_EN = "Al-Furqan scholarly advisory board";
+const BOARD_EN = "Al-Fitrah scholarly advisory board";
 
 function rec(p: Partial<TrustRecord> & { sources: number; certainty: Certainty }): TrustRecord {
   return {

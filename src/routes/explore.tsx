@@ -11,9 +11,9 @@ import { ConvertNow } from "@/components/site/ConvertNow";
 export const Route = createFileRoute("/explore")({
   head: () => ({
     meta: [
-      { title: "استكشِف الإسلام — قصص، قرآن، حديث · الفرقان" },
+      { title: "استكشِف الإسلام — قصص، قرآن، حديث · الفطرة" },
       { name: "description", content: "قصص حقيقية لمعتنقي الإسلام، تلاوات قرآنية، أحاديث نبوية، ومكانة عيسى عليه السلام في الإسلام." },
-      { property: "og:title", content: "استكشِف الإسلام — الفرقان" },
+      { property: "og:title", content: "استكشِف الإسلام — الفطرة" },
       { property: "og:description", content: "قصص، قرآن، حديث، وفيديوهات لرحلة اكتشاف هادئة." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

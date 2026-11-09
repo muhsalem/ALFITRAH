@@ -8,7 +8,7 @@ export type SiteEntry = {
 };
 
 export const SITE_INDEX: SiteEntry[] = [
-  { href: "/", title: "الصفحة الرئيسيّة", desc: "مدخل الفرقان — لماذا الإسلام؟", keywords: "home رئيسية الفرقان islam", group: "ابدأ من هنا" },
+  { href: "/", title: "الصفحة الرئيسيّة", desc: "مدخل الفطرة — لماذا الإسلام؟", keywords: "home رئيسية الفطرة islam", group: "ابدأ من هنا" },
   { href: "/explore", title: "استكشِف", desc: "جولة هادئة في الإسلام بلا ضغط.", keywords: "explore استكشاف تعرف", group: "ابدأ من هنا" },
   { href: "/learning-path", title: "مسار تعلّم تفاعليّ", desc: "خطوات قراءة مقترحة حسب فئتك.", keywords: "path مسار تعلم خطة روتين learning", group: "ابدأ من هنا" },
   { href: "/journey", title: "مسار القراءة الموجَّه", desc: "٤ مسارات متدرّجة مع حفظ التقدّم.", keywords: "journey مسار قراءة تقدم", group: "ابدأ من هنا" },
@@ -62,7 +62,7 @@ export const SITE_INDEX: SiteEntry[] = [
   { href: "/reflect", title: "بوّابة التأمّل", desc: "جلسات تأمّل قصيرة.", keywords: "reflect تأمل جلسات", group: "الموارد والمجتمع" },
   { href: "/resources", title: "المصادر الموثّقة", desc: "كتب وروابط معتمدة.", keywords: "resources مصادر مراجع", group: "الموارد والمجتمع" },
   { href: "/osoul-books", title: "مكتبة أصول", desc: "كتب منهجيّة حسب المستوى.", keywords: "osoul كتب مكتبة اصول", group: "الموارد والمجتمع" },
-  { href: "/why-bayyinah", title: "لماذا الفرقان؟", desc: "تموضع المنصّة ومقارنتها بمنصّات التعريف بالإسلام.", keywords: "why bayyinah تموضع مقارنة تميز", group: "الموارد والمجتمع" },
+  { href: "/why-bayyinah", title: "لماذا الفطرة؟", desc: "تموضع المنصّة ومقارنتها بمنصّات التعريف بالإسلام.", keywords: "why bayyinah تموضع مقارنة تميز", group: "الموارد والمجتمع" },
   { href: "/trusted-sources", title: "شركاء موثوقون", desc: "جهات موصى بها.", keywords: "trusted شركاء جهات", group: "الموارد والمجتمع" },
   { href: "/advisory-board", title: "المجلس الاستشاريّ", desc: "من يراجع المحتوى.", keywords: "advisory مجلس مراجعة", group: "الموارد والمجتمع" },
   { href: "/donate", title: "تبرّع", desc: "ادعم الدعوة بصدقةٍ جارية.", keywords: "donate تبرع صدقة", group: "ادعم" },
@@ -75,7 +75,7 @@ export const SITE_INDEX: SiteEntry[] = [
   { href: "/order-status", title: "تتبّع الطلب", desc: "حالة طلب الهديّة.", keywords: "order طلب تتبع هدية", group: "ادعم" },
   { href: "/map", title: "خريطة الموقع", desc: "فهرس منظّم لكلّ أقسام المنصّة.", keywords: "map خريطة فهرس صفحات sitemap", group: "الموارد والمجتمع" },
   { href: "/donation-status", title: "حالة التبرّع", desc: "تابع مراحل تبرّعك.", keywords: "donation حالة تبرع ايصال", group: "ادعم" },
-  { href: "/en/about", title: "About Al-Furqan (EN)", desc: "Who we are, our principles and funding — English.", keywords: "about english من نحن انجليزي", group: "الموارد والمجتمع" },
+  { href: "/en/about", title: "About Al-Fitrah (EN)", desc: "Who we are, our principles and funding — English.", keywords: "about english من نحن انجليزي", group: "الموارد والمجتمع" },
   { href: "/en/faq-non-muslims", title: "FAQ for non-Muslims (EN)", desc: "Sourced answers to the most common questions — English.", keywords: "faq english اسئلة انجليزي", group: "شبهات وردود" },
   { href: "/en/objections", title: "Objections index (EN)", desc: "Every objection answered, in English.", keywords: "objections english شبهات انجليزي", group: "شبهات وردود" },
   { href: "/en/prayer", title: "How to pray (EN)", desc: "Wudu and salah step by step — English.", keywords: "prayer salah wudu english صلاة انجليزي", group: "بعد الشهادة" },

@@ -15,9 +15,9 @@ import { StageProgress } from "@/components/site/StageProgress";
 export const Route = createFileRoute("/questions")({
   head: () => ({
     meta: [
-      { title: "أسئلة وشُبهات — إجابات صادقة · الفرقان" },
+      { title: "أسئلة وشُبهات — إجابات صادقة · الفطرة" },
       { name: "description", content: "شُبهات شائعة، مخاوف حقيقية قبل الشهادة، ومقارنات صادقة بين الإسلام والأديان والفلسفات الأخرى." },
-      { property: "og:title", content: "أسئلة وشُبهات — الفرقان" },
+      { property: "og:title", content: "أسئلة وشُبهات — الفطرة" },
       { property: "og:description", content: "إجابات هادئة، مدروسة، وبلا مواعظ لأصعب الأسئلة." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

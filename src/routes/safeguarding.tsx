@@ -4,9 +4,9 @@ import { DocPage } from "@/components/site/DocPage";
 export const Route = createFileRoute("/safeguarding")({
   head: () => ({
     meta: [
-      { title: "سياسة الحماية والسلامة — الفرقان | Safeguarding" },
+      { title: "سياسة الحماية والسلامة — الفطرة | Safeguarding" },
       { name: "description", content: "سياسة حماية المستخدمين في برنامج المرافقة: التحقّق من المرافقين، الفصل بين الجنسين، آلية البلاغ، والحظر." },
-      { property: "og:title", content: "سياسة الحماية والسلامة — الفرقان" },
+      { property: "og:title", content: "سياسة الحماية والسلامة — الفطرة" },
       { property: "og:description", content: "لا مرافقة بلا تحقّق ولا رقابة — قواعد ملزمة لحماية المهتدين الجدد." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

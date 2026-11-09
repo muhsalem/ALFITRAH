@@ -73,7 +73,7 @@ const AR: Record<LandingKey, Omit<LandingPage, "lang" | "dir" | "key">> = {
     ctaLabel: "ابدأ الرحلة",
     ctaTo: "/journey",
     relatedTitle: "صفحاتٌ مرتبطة",
-    metaTitle: "أين أنت الآن؟ — اختر مسارك في الفرقان",
+    metaTitle: "أين أنت الآن؟ — اختر مسارك في الفطرة",
     metaDescription:
       "اختر حالتك الآن: أتعرّف على الإسلام، لديّ أسئلة، أسلمتُ حديثًا، أو أريد العودة إلى الله — وستُوجَّه إلى المسار المناسب فورًا.",
   },
@@ -91,7 +91,7 @@ const AR: Record<LandingKey, Omit<LandingPage, "lang" | "dir" | "key">> = {
     ctaLabel: "افتح التجربة التفاعليّة",
     ctaTo: "/islam-10",
     relatedTitle: "صفحاتٌ مرتبطة",
-    metaTitle: "الإسلام في ١٠ دقائق — مقدّمة سريعة | الفرقان",
+    metaTitle: "الإسلام في ١٠ دقائق — مقدّمة سريعة | الفطرة",
     metaDescription:
       "مقدّمة هادئة للإسلام في عشر دقائق: من خلق الكون؟ من هو الله؟ من هو محمد ﷺ؟ وماذا بعد الموت؟",
   },
@@ -109,7 +109,7 @@ const AR: Record<LandingKey, Omit<LandingPage, "lang" | "dir" | "key">> = {
     ctaLabel: "افتح مسار العودة",
     ctaTo: "/return-to-allah",
     relatedTitle: "صفحاتٌ مرتبطة",
-    metaTitle: "عودة إلى الله — طريق التوبة بلا يأس | الفرقان",
+    metaTitle: "عودة إلى الله — طريق التوبة بلا يأس | الفطرة",
     metaDescription:
       "خطوات عمليّة للعودة إلى الله بعد الانقطاع أو الذنب: التوبة، الصلاة، قطع الأسباب، والصحبة الصالحة.",
   },
@@ -127,7 +127,7 @@ const AR: Record<LandingKey, Omit<LandingPage, "lang" | "dir" | "key">> = {
     ctaLabel: "افتح برنامج الثبات",
     ctaTo: "/steadfast",
     relatedTitle: "صفحاتٌ مرتبطة",
-    metaTitle: "أثبت — برنامج الثبات بعد الإسلام | الفرقان",
+    metaTitle: "أثبت — برنامج الثبات بعد الإسلام | الفطرة",
     metaDescription:
       "برنامج «أثبت»: اثنا عشر محورًا عمليًّا للثبات بعد الإسلام أو بعد التوبة — الصلاة، القرآن، الأخلاق، والصحبة.",
   },
@@ -148,7 +148,7 @@ const EN: Record<LandingKey, Omit<LandingPage, "lang" | "dir" | "key">> = {
     ctaLabel: "Begin the journey",
     ctaTo: "/journey",
     relatedTitle: "Related pages",
-    metaTitle: "Where Are You Now? — Choose Your Path | Al-Furqan",
+    metaTitle: "Where Are You Now? — Choose Your Path | Al-Fitrah",
     metaDescription:
       "New to Islam, full of questions, newly Muslim, or returning to God? Pick your state and get taken to the right path instantly.",
   },
@@ -166,7 +166,7 @@ const EN: Record<LandingKey, Omit<LandingPage, "lang" | "dir" | "key">> = {
     ctaLabel: "Open the interactive story",
     ctaTo: "/islam-10",
     relatedTitle: "Related pages",
-    metaTitle: "Islam in 10 Minutes — A Calm Introduction | Al-Furqan",
+    metaTitle: "Islam in 10 Minutes — A Calm Introduction | Al-Fitrah",
     metaDescription:
       "A ten-minute introduction to Islam: who created the universe, who God is, who Muhammad ﷺ was, and what happens after death.",
   },
@@ -184,7 +184,7 @@ const EN: Record<LandingKey, Omit<LandingPage, "lang" | "dir" | "key">> = {
     ctaLabel: "Open the return path",
     ctaTo: "/return-to-allah",
     relatedTitle: "Related pages",
-    metaTitle: "Return to Allah — Repentance Without Despair | Al-Furqan",
+    metaTitle: "Return to Allah — Repentance Without Despair | Al-Fitrah",
     metaDescription:
       "Practical steps back to God after distance or sin: repentance, prayer, cutting causes, and honest companionship.",
   },
@@ -202,7 +202,7 @@ const EN: Record<LandingKey, Omit<LandingPage, "lang" | "dir" | "key">> = {
     ctaLabel: "Open the steadfastness program",
     ctaTo: "/steadfast",
     relatedTitle: "Related pages",
-    metaTitle: "Stay Steadfast — Life After Shahada | Al-Furqan",
+    metaTitle: "Stay Steadfast — Life After Shahada | Al-Fitrah",
     metaDescription:
       "The Steadfast program: twelve practical axes for staying firm after becoming Muslim or returning — prayer, Qur'an, character, company.",
   },
@@ -223,7 +223,7 @@ const FR: Record<LandingKey, Omit<LandingPage, "lang" | "dir" | "key">> = {
     ctaLabel: "Commencer le parcours",
     ctaTo: "/journey",
     relatedTitle: "Pages liées",
-    metaTitle: "Où en êtes-vous ? — Choisissez votre parcours | Al-Furqan",
+    metaTitle: "Où en êtes-vous ? — Choisissez votre parcours | Al-Fitrah",
     metaDescription:
       "Vous découvrez l'islam, vous avez des questions, vous venez de devenir musulman ou vous voulez revenir à Dieu ? Choisissez et accédez au bon parcours.",
   },
@@ -241,7 +241,7 @@ const FR: Record<LandingKey, Omit<LandingPage, "lang" | "dir" | "key">> = {
     ctaLabel: "Ouvrir l'expérience interactive",
     ctaTo: "/islam-10",
     relatedTitle: "Pages liées",
-    metaTitle: "L'islam en 10 minutes — Introduction calme | Al-Furqan",
+    metaTitle: "L'islam en 10 minutes — Introduction calme | Al-Fitrah",
     metaDescription:
       "Une introduction de dix minutes à l'islam : la création de l'univers, qui est Dieu, qui était Muhammad ﷺ, et l'après-mort.",
   },
@@ -259,7 +259,7 @@ const FR: Record<LandingKey, Omit<LandingPage, "lang" | "dir" | "key">> = {
     ctaLabel: "Ouvrir le parcours de retour",
     ctaTo: "/return-to-allah",
     relatedTitle: "Pages liées",
-    metaTitle: "Revenir à Dieu — Le repentir sans désespoir | Al-Furqan",
+    metaTitle: "Revenir à Dieu — Le repentir sans désespoir | Al-Fitrah",
     metaDescription:
       "Étapes concrètes pour revenir à Dieu après l'éloignement ou le péché : repentir, prière, couper les causes, bonne compagnie.",
   },
@@ -277,7 +277,7 @@ const FR: Record<LandingKey, Omit<LandingPage, "lang" | "dir" | "key">> = {
     ctaLabel: "Ouvrir le programme de fermeté",
     ctaTo: "/steadfast",
     relatedTitle: "Pages liées",
-    metaTitle: "Rester ferme — La vie après la Shahada | Al-Furqan",
+    metaTitle: "Rester ferme — La vie après la Shahada | Al-Fitrah",
     metaDescription:
       "Le programme « Rester ferme » : douze axes pratiques après la conversion ou le retour — prière, Coran, caractère, compagnie.",
   },

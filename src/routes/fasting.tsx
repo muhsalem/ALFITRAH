@@ -6,9 +6,9 @@ import { PageLanguageBar } from "@/components/site/PageLanguageBar";
 export const Route = createFileRoute("/fasting")({
   head: () => ({
     meta: [
-      { title: "الصيام ورمضان — دليل عمليّ للمسلم الجديد · الفرقان" },
+      { title: "الصيام ورمضان — دليل عمليّ للمسلم الجديد · الفطرة" },
       { name: "description", content: "كيف تصوم؟ وقت الإمساك والإفطار، المفطرات، الأعذار المبيحة للفطر، صيام التطوّع، وليلة القدر — دليل مبسّط لأوّل رمضان." },
-      { property: "og:title", content: "الصيام ورمضان — الفرقان" },
+      { property: "og:title", content: "الصيام ورمضان — الفطرة" },
       { property: "og:description", content: "أوّل رمضان لك: كل ما تحتاجه في صفحة واحدة." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

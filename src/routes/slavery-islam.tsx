@@ -4,13 +4,13 @@ import { MythPage, type MythBlock } from "@/components/site/MythPage";
 export const Route = createFileRoute("/slavery-islam")({
   head: () => ({
     meta: [
-      { title: "الإسلام والرقّ — الحقيقة التاريخيّة | الفرقان" },
+      { title: "الإسلام والرقّ — الحقيقة التاريخيّة | الفطرة" },
       {
         name: "description",
         content:
           "هل شرَّع الإسلام العبوديّة؟ كيف عالج الإسلام الرقّ الموجود قبله، وفتح كلّ الأبواب لتحريره تدريجيًّا.",
       },
-      { property: "og:title", content: "الإسلام والرقّ | الفرقان" },
+      { property: "og:title", content: "الإسلام والرقّ | الفطرة" },
       { property: "og:description", content: "الموقف التاريخيّ للإسلام من الرقّ." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/slavery-islam" },

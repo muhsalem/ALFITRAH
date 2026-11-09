@@ -17,13 +17,13 @@ export const Route = createFileRoute("/learning-path")({
   component: LearningPathPage,
   head: () => ({
     meta: [
-      { title: "مسار تعلّم تفاعليّ حسب حالتك | الفرقان" },
+      { title: "مسار تعلّم تفاعليّ حسب حالتك | الفطرة" },
       {
         name: "description",
         content:
-          "اختر فئتك (غير مسلم، باحث عن الحقيقة، مهتدٍ حديثًا) واحصل على خطوات قراءة مرتّبة تربطك مباشرةً بالمحتوى المناسب في الفرقان.",
+          "اختر فئتك (غير مسلم، باحث عن الحقيقة، مهتدٍ حديثًا) واحصل على خطوات قراءة مرتّبة تربطك مباشرةً بالمحتوى المناسب في الفطرة.",
       },
-      { property: "og:title", content: "مسار تعلّم تفاعليّ — الفرقان" },
+      { property: "og:title", content: "مسار تعلّم تفاعليّ — الفطرة" },
       {
         property: "og:description",
         content: "خطوات قراءة مقترحة حسب فئتك، مع روابط مباشرة للمحتوى المناسب.",
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/learning-path")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/learning-path" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "مسار تعلّم تفاعليّ — الفرقان" },
+      { name: "twitter:title", content: "مسار تعلّم تفاعليّ — الفطرة" },
       { name: "twitter:description", content: "خطوات مرتّبة تناسب حالتك تمامًا." },
     ],
     links: [{ rel: "canonical", href: "/learning-path" }],

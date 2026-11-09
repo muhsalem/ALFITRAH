@@ -50,8 +50,8 @@ const ITEMS = [
   },
   {
     icon: Usb,
-    ar: "فلاشة «الفرقان» الدعويّة — مصحفٌ مرتّل، تفسير، محاضرات، وأدلّة بلغتك",
-    en: "Al-Furqan Da'wah USB Flash — recited Qur'an, tafsir, lectures & guides in your language",
+    ar: "فلاشة «الفطرة» الدعويّة — مصحفٌ مرتّل، تفسير، محاضرات، وأدلّة بلغتك",
+    en: "Al-Fitrah Da'wah USB Flash — recited Qur'an, tafsir, lectures & guides in your language",
   },
   {
     icon: Package,
@@ -118,7 +118,7 @@ export function GiftBox({ lang = "ar" }: { lang?: Lang }) {
               isAr ? "font-arabic" : "font-display"
             }`}
           >
-            {isAr ? "هديّة «الفرقان» للمسلم الجديد" : "The Al-Furqan New-Muslim Gift Box"}
+            {isAr ? "هديّة «الفطرة» للمسلم الجديد" : "The Al-Fitrah New-Muslim Gift Box"}
           </h2>
           <p
             className={`text-base md:text-lg text-white/80 max-w-2xl mx-auto leading-relaxed ${
@@ -127,8 +127,8 @@ export function GiftBox({ lang = "ar" }: { lang?: Lang }) {
             dir={isAr ? "rtl" : "ltr"}
           >
             {isAr
-              ? "بوكسٌ هديّةٌ مجاني من «الفرقان» يصلك إلى بيتك أينما كنت — مصحفٌ بترجمتك، كتب السنّة، الأذكار، لباسٌ شرعي، سواكٌ، وفلاشة دعويّة شاملة لتبدأ بها رحلتك."
-              : "A free gift box from Al-Furqan, delivered to your door anywhere — a Mushaf in your language, hadith books, daily duas, modest garment, siwak, and a complete da'wah USB flash drive to begin your journey."}
+              ? "بوكسٌ هديّةٌ مجاني من «الفطرة» يصلك إلى بيتك أينما كنت — مصحفٌ بترجمتك، كتب السنّة، الأذكار، لباسٌ شرعي، سواكٌ، وفلاشة دعويّة شاملة لتبدأ بها رحلتك."
+              : "A free gift box from Al-Fitrah, delivered to your door anywhere — a Mushaf in your language, hadith books, daily duas, modest garment, siwak, and a complete da'wah USB flash drive to begin your journey."}
           </p>
           <div className="mx-auto mt-6 h-px w-24 bg-gold-gradient" />
         </div>

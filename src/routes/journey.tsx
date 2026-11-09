@@ -32,13 +32,13 @@ export const Route = createFileRoute("/journey")({
   component: JourneyPage,
   head: () => ({
     meta: [
-      { title: "مسار القراءة — التعريف، الوحي، الفهم، الحوار | AL-FURQAN" },
+      { title: "مسار القراءة — التعريف، الوحي، الفهم، الحوار | AL-FITRAH" },
       {
         name: "description",
         content:
           "رحلة قراءة من ٤ مسارات متدرّجة: التعريف بالإسلام، الوحي (قرآن وسنة)، الفهم (تفسير وسيرة)، الحوار (مقارنة وشبهات) — مع حفظ تقدّمك تلقائيًا.",
       },
-      { property: "og:title", content: "مسار القراءة الموجَّه — AL-FURQAN" },
+      { property: "og:title", content: "مسار القراءة الموجَّه — AL-FITRAH" },
       {
         property: "og:description",
         content: "٤ مسارات متدرّجة لفهم الإسلام، مع تتبّع تقدّمك وحفظه.",
@@ -49,9 +49,9 @@ export const Route = createFileRoute("/journey")({
       { property: "og:image", content: "/og-image-ar.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "الفرقان — مسار القراءة الموجَّه" },
+      { property: "og:image:alt", content: "الفطرة — مسار القراءة الموجَّه" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "مسار القراءة — الفرقان" },
+      { name: "twitter:title", content: "مسار القراءة — الفطرة" },
       { name: "twitter:description", content: "٤ مسارات متدرّجة لفهم الإسلام مع حفظ تقدّمك." },
       { name: "twitter:image", content: "/og-image-ar.jpg" },
     ],

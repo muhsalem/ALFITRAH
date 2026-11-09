@@ -53,9 +53,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/en/terrorism-islam")({
   head: () => ({
     meta: [
-      { title: "Islam and Terrorism — The Truth | Al-Furqan" },
+      { title: "Islam and Terrorism — The Truth | Al-Fitrah" },
       { name: "description", content: "Does Islam command violence? A data-driven, source-cited response to the most persistent modern accusation." },
-      { property: "og:title", content: "Islam and Terrorism | Al-Furqan" },
+      { property: "og:title", content: "Islam and Terrorism | Al-Fitrah" },
       { property: "og:description", content: "Facts, context, and Qur'anic sources." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/en/terrorism-islam" },

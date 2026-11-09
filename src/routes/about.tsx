@@ -6,13 +6,13 @@ import { Heart, BookOpen, Globe, ShieldCheck, Users, Sparkles } from "lucide-rea
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "من نحن — الفرقان | منصّة دعويّة عالميّة" },
+      { title: "من نحن — الفطرة | منصّة دعويّة عالميّة" },
       {
         name: "description",
         content:
-          "الفرقان: منصّة دعويّة هادئة تُعرّف غير المسلمين بالإسلام وترافق المسلمين الجدد في رحلتهم — بالقرآن والسنّة، بلا ضغط ولا أحكام.",
+          "الفطرة: منصّة دعويّة هادئة تُعرّف غير المسلمين بالإسلام وترافق المسلمين الجدد في رحلتهم — بالقرآن والسنّة، بلا ضغط ولا أحكام.",
       },
-      { property: "og:title", content: "من نحن — الفرقان" },
+      { property: "og:title", content: "من نحن — الفطرة" },
       {
         property: "og:description",
         content: "منصّة دعويّة عالميّة هادئة، تُعرّف بالإسلام بأسلوب علميّ موثّق.",
@@ -23,9 +23,9 @@ export const Route = createFileRoute("/about")({
       { property: "og:image", content: "/og-image-ar.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "الفرقان — من نحن" },
+      { property: "og:image:alt", content: "الفطرة — من نحن" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "من نحن — الفرقان" },
+      { name: "twitter:title", content: "من نحن — الفطرة" },
       { name: "twitter:description", content: "منصّة دعويّة عالميّة هادئة، تُعرّف بالإسلام بأسلوب علميّ موثّق." },
       { name: "twitter:image", content: "/og-image-ar.jpg" },
     ],
@@ -36,9 +36,9 @@ export const Route = createFileRoute("/about")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "AboutPage",
-          name: "من نحن — الفرقان",
+          name: "من نحن — الفطرة",
           inLanguage: "ar",
-          isPartOf: { "@type": "WebSite", name: "Al-Furqan — الفرقان" },
+          isPartOf: { "@type": "WebSite", name: "Al-Fitrah — الفطرة" },
         }),
       },
     ],
@@ -87,13 +87,13 @@ function AboutPage() {
         <PageLanguageBar path="/about" />
         <section className="max-w-3xl mx-auto text-center mb-20">
           <div className="text-[10px] tracking-[0.4em] text-gold font-display uppercase mb-4">
-            AL-FURQAN · الفرقان
+            AL-FITRAH · الفطرة
           </div>
           <h1 className="font-arabic text-4xl md:text-6xl font-bold text-primary mb-6 text-balance leading-tight">
             دعوةٌ هادئة إلى أعظم سؤال في حياتك
           </h1>
           <p className="font-arabic text-lg text-foreground/75 leading-loose">
-            «الفرقان» منصّة دعويّة عالميّة، تُقدّم الإسلام بصورته الصافية من القرآن
+            «الفطرة» منصّة دعويّة عالميّة، تُقدّم الإسلام بصورته الصافية من القرآن
             والسنّة الصحيحة. نُخاطب العقل قبل العاطفة، ونحترم رحلتك مهما طالت.
             هدفنا أن تصل إلى الحقيقة — بهدوء، ووضوح، وكرامة.
           </p>
@@ -160,7 +160,7 @@ function AboutPage() {
             </ul>
             <div className="mt-8 p-5 rounded-2xl bg-muted/40 border border-border/50">
               <p className="font-arabic text-sm text-foreground/70 leading-loose">
-                <span className="font-bold text-primary">ملاحظة صريحة:</span> «الفرقان» ليست جهةً إفتائيّة رسميّة. نحن منصّة تعريف وتيسير. في المسائل الشرعيّة الحسّاسة، استشر عالمًا موثوقًا في بلدك أو راسل <a href="/contact" className="text-gold underline">فريقنا</a> لنُحيلك.
+                <span className="font-bold text-primary">ملاحظة صريحة:</span> «الفطرة» ليست جهةً إفتائيّة رسميّة. نحن منصّة تعريف وتيسير. في المسائل الشرعيّة الحسّاسة، استشر عالمًا موثوقًا في بلدك أو راسل <a href="/contact" className="text-gold underline">فريقنا</a> لنُحيلك.
               </p>
             </div>
           </div>

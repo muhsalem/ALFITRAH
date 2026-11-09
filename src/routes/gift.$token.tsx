@@ -8,7 +8,7 @@ import { Gift, ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 export const Route = createFileRoute("/gift/$token")({
   head: () => ({
     meta: [
-      { title: "هديّة شخصية لك — الفرقان | A Personal Gift — Al-Furqan" },
+      { title: "هديّة شخصية لك — الفطرة | A Personal Gift — Al-Fitrah" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

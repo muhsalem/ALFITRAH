@@ -62,9 +62,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/judaism-islam")({
   head: () => ({
     meta: [
-      { title: "الإسلام واليهوديّة — جسورٌ وحقائق | الفرقان" },
+      { title: "الإسلام واليهوديّة — جسورٌ وحقائق | الفطرة" },
       { name: "description", content: "علاقة الإسلام باليهوديّة: تعظيم موسى والتوراة، تاريخ التعايش، والردّ على الشبهات المعاصرة." },
-      { property: "og:title", content: "الإسلام واليهوديّة | الفرقان" },
+      { property: "og:title", content: "الإسلام واليهوديّة | الفطرة" },
       { property: "og:description", content: "جسورٌ بين التوحيدَين، لا صراعٌ لا نهاية له." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/judaism-islam" },

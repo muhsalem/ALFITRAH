@@ -55,9 +55,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/en/science-quran")({
   head: () => ({
     meta: [
-      { title: "Science and the Qur'an — Reason and Revelation | Al-Furqan" },
+      { title: "Science and the Qur'an — Reason and Revelation | Al-Fitrah" },
       { name: "description", content: "Does the Qur'an contradict modern science? A calm look at embryology, cosmology, and the Islamic legacy in the sciences." },
-      { property: "og:title", content: "Science and the Qur'an | Al-Furqan" },
+      { property: "og:title", content: "Science and the Qur'an | Al-Fitrah" },
       { property: "og:description", content: "Revelation and reason are not enemies." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/en/science-quran" },

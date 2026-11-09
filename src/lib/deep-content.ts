@@ -83,7 +83,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     women: {
       eyebrow: "LA MUJER EN EL ISLAM", title: "Dignidad, no opresión",
       intro: "Pocos temas son tan tergiversados como la mujer en el Islam. Aquí las mayores afirmaciones — respondidas con el Corán, el ejemplo del Profeta ﷺ y la historia honesta.",
-      meta: { title: "La mujer en el Islam — Derechos y dignidad | Al-Furqan", description: "Hiyab, herencia, matrimonio y violencia: las cuatro grandes preguntas sobre la mujer en el Islam, respondidas con fuentes." },
+      meta: { title: "La mujer en el Islam — Derechos y dignidad | Al-Fitrah", description: "Hiyab, herencia, matrimonio y violencia: las cuatro grandes preguntas sobre la mujer en el Islam, respondidas con fuentes." },
       blocks: [
         { myth: "El Islam oprime a la mujer y la considera inferior al hombre.", reality: "El Islam otorgó a las mujeres derechos de propiedad, herencia, educación y consentimiento 1400 años antes que Occidente.",
           body: ["La mujer en el Islam conserva su nombre, riqueza y herencia — el marido no tiene derecho sobre nada de esto. El Profeta ﷺ dijo: «Los mejores de vosotros son los mejores con sus esposas»."],
@@ -98,7 +98,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     jihad: {
       eyebrow: "JIHAD", title: "Esfuerzo, no terror",
       intro: "«Yihad» significa esforzarse — principalmente contra el propio ego. La yihad militar tiene reglas estrictas que prohíben matar a civiles, mujeres, niños e incluso árboles.",
-      meta: { title: "El Jihad en el Islam — Reglas y realidad | Al-Furqan", description: "El significado real de la yihad, sus condiciones y sus estrictas reglas éticas." },
+      meta: { title: "El Jihad en el Islam — Reglas y realidad | Al-Fitrah", description: "El significado real de la yihad, sus condiciones y sus estrictas reglas éticas." },
       blocks: [
         { myth: "Yihad significa guerra santa contra los no musulmanes.", reality: "Yihad significa «esforzarse». El Profeta ﷺ dijo: «El muyahid es quien lucha contra su propio ego en obediencia a Dios» (at-Tirmidhi, auténtico).",
           body: ["La guerra en el Islam es defensiva y solo la declara una autoridad legítima. El Corán dice: «Combatid en el camino de Dios a los que os combaten, pero no os excedáis»."],
@@ -113,7 +113,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     science: {
       eyebrow: "CIENCIA Y CORÁN", title: "Un libro adelantado a su tiempo",
       intro: "El Corán no es un libro de ciencia, pero contiene afirmaciones sobre el universo confirmadas siglos después de su revelación.",
-      meta: { title: "Ciencia en el Corán — Signos para reflexionar | Al-Furqan", description: "Embrión, expansión del universo, cielos y agua: signos coránicos confirmados por la ciencia moderna." },
+      meta: { title: "Ciencia en el Corán — Signos para reflexionar | Al-Fitrah", description: "Embrión, expansión del universo, cielos y agua: signos coránicos confirmados por la ciencia moderna." },
       blocks: [
         { myth: "El Corán es un libro antiguo sin valor científico.", reality: "El Corán describe el Big Bang, el origen del agua en la vida y las etapas embrionarias — con precisión imposible para el siglo VII.",
           body: ["«¿No ven los que niegan que los cielos y la tierra formaban una masa y los separamos?» — descrito 1400 años antes que la teoría del Big Bang."],
@@ -129,7 +129,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     atheism: {
       eyebrow: "RESPUESTA AL ATEÍSMO", title: "Razón, no ciega fe",
       intro: "El Islam responde a las mayores objeciones ateas con lógica, evidencia y llamados a la razón — no con dogma ciego.",
-      meta: { title: "Respuesta al ateísmo — Razón e Islam | Al-Furqan", description: "Los grandes argumentos ateos respondidos desde la razón y el Corán." },
+      meta: { title: "Respuesta al ateísmo — Razón e Islam | Al-Fitrah", description: "Los grandes argumentos ateos respondidos desde la razón y el Corán." },
       blocks: [
         { myth: "No hay evidencia de Dios.", reality: "El universo comenzó — todo lo que comienza tiene causa. Esa Causa debe ser eterna, poderosa y consciente: Dios.",
           body: ["El Corán pregunta: «¿O fueron creados de la nada, o son ellos mismos los creadores?» — un desafío racional imposible de responder sin admitir un Creador."],
@@ -145,7 +145,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     women: {
       eyebrow: "LA FEMME EN ISLAM", title: "Dignité, pas oppression",
       intro: "Peu de sujets sont autant déformés que la femme en Islam. Voici les plus grandes affirmations — répondues par le Coran, l'exemple du Prophète ﷺ et l'histoire honnête.",
-      meta: { title: "La femme en Islam — Droits et dignité | Al-Furqan", description: "Hijab, héritage, mariage, violence : les quatre grandes questions sur la femme en Islam, avec sources." },
+      meta: { title: "La femme en Islam — Droits et dignité | Al-Fitrah", description: "Hijab, héritage, mariage, violence : les quatre grandes questions sur la femme en Islam, avec sources." },
       blocks: [
         { myth: "L'Islam opprime la femme et la considère inférieure à l'homme.", reality: "L'Islam a accordé aux femmes des droits de propriété, d'héritage, d'éducation et de consentement 1400 ans avant l'Occident.",
           body: ["La femme en Islam garde son nom, ses biens et son héritage — l'époux n'y a aucun droit. Le Prophète ﷺ a dit : « Les meilleurs d'entre vous sont ceux qui sont les meilleurs envers leurs épouses »."],
@@ -160,7 +160,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     jihad: {
       eyebrow: "JIHAD", title: "Effort, pas terreur",
       intro: "« Jihad » signifie s'efforcer — d'abord contre son propre ego. Le jihad militaire suit des règles strictes qui interdisent de tuer civils, femmes, enfants et même arbres.",
-      meta: { title: "Le Jihad en Islam — Règles et réalité | Al-Furqan", description: "Le vrai sens du jihad, ses conditions et ses règles éthiques strictes." },
+      meta: { title: "Le Jihad en Islam — Règles et réalité | Al-Fitrah", description: "Le vrai sens du jihad, ses conditions et ses règles éthiques strictes." },
       blocks: [
         { myth: "Jihad signifie guerre sainte contre les non-musulmans.", reality: "Jihad signifie « s'efforcer ». Le Prophète ﷺ a dit : « Le moujahid est celui qui lutte contre son propre ego dans l'obéissance à Dieu » (at-Tirmidhi, authentique).",
           body: ["La guerre en Islam est défensive et déclarée par une autorité légitime. Le Coran dit : « Combattez dans le sentier d'Allah ceux qui vous combattent, mais ne transgressez pas »."],
@@ -175,7 +175,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     science: {
       eyebrow: "SCIENCE ET CORAN", title: "Un Livre en avance sur son temps",
       intro: "Le Coran n'est pas un livre de science, mais il contient des affirmations sur l'univers confirmées des siècles après sa révélation.",
-      meta: { title: "Science dans le Coran — Signes pour réfléchir | Al-Furqan", description: "Embryon, expansion de l'univers, cieux et eau : signes coraniques confirmés par la science moderne." },
+      meta: { title: "Science dans le Coran — Signes pour réfléchir | Al-Fitrah", description: "Embryon, expansion de l'univers, cieux et eau : signes coraniques confirmés par la science moderne." },
       blocks: [
         { myth: "Le Coran est un livre ancien sans valeur scientifique.", reality: "Le Coran décrit le Big Bang, l'origine hydrique de la vie et les étapes embryonnaires — avec une précision impossible au VIIᵉ siècle.",
           body: ["« Ceux qui ont mécru n'ont-ils pas vu que les cieux et la terre formaient une masse compacte ? Ensuite Nous les avons séparés » — 1400 ans avant la théorie du Big Bang."],
@@ -191,7 +191,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     atheism: {
       eyebrow: "RÉPONSE À L'ATHÉISME", title: "Raison, pas foi aveugle",
       intro: "L'Islam répond aux plus grandes objections athées par la logique, la preuve et l'appel à la raison — non par un dogme aveugle.",
-      meta: { title: "Réponse à l'athéisme — Raison et Islam | Al-Furqan", description: "Les grands arguments athées répondus par la raison et le Coran." },
+      meta: { title: "Réponse à l'athéisme — Raison et Islam | Al-Fitrah", description: "Les grands arguments athées répondus par la raison et le Coran." },
       blocks: [
         { myth: "Il n'y a pas de preuve de Dieu.", reality: "L'univers a commencé — tout ce qui commence a une cause. Cette Cause doit être éternelle, puissante et consciente : Dieu.",
           body: ["Le Coran demande : « Ont-ils été créés à partir de rien, ou sont-ils eux-mêmes les créateurs ? » — un défi rationnel impossible à esquiver."],
@@ -207,7 +207,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     women: {
       eyebrow: "DIE FRAU IM ISLAM", title: "Würde, nicht Unterdrückung",
       intro: "Wenige Themen werden so verzerrt wie die Frau im Islam. Hier die größten Behauptungen — beantwortet mit Koran, dem Vorbild des Propheten ﷺ und ehrlicher Geschichte.",
-      meta: { title: "Die Frau im Islam — Rechte und Würde | Al-Furqan", description: "Hidschab, Erbe, Ehe und Gewalt: die vier größten Fragen zur Frau im Islam, mit Quellen beantwortet." },
+      meta: { title: "Die Frau im Islam — Rechte und Würde | Al-Fitrah", description: "Hidschab, Erbe, Ehe und Gewalt: die vier größten Fragen zur Frau im Islam, mit Quellen beantwortet." },
       blocks: [
         { myth: "Der Islam unterdrückt die Frau und stellt sie unter den Mann.", reality: "Der Islam gab Frauen Eigentums-, Erb-, Bildungs- und Einwilligungsrechte 1400 Jahre vor dem Westen.",
           body: ["Die Frau behält Namen, Vermögen und Erbe — der Ehemann hat keinen Anspruch darauf. Der Prophet ﷺ sagte: „Die Besten von euch sind die Besten zu ihren Frauen“."],
@@ -222,7 +222,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     jihad: {
       eyebrow: "DSCHIHAD", title: "Anstrengung, nicht Terror",
       intro: "„Dschihad“ heißt sich anstrengen — vor allem gegen das eigene Ego. Militärischer Dschihad hat strenge Regeln: keine Zivilisten, Frauen, Kinder, nicht einmal Bäume dürfen verletzt werden.",
-      meta: { title: "Der Dschihad im Islam — Regeln und Realität | Al-Furqan", description: "Die wahre Bedeutung des Dschihad, seine Bedingungen und strengen ethischen Regeln." },
+      meta: { title: "Der Dschihad im Islam — Regeln und Realität | Al-Fitrah", description: "Die wahre Bedeutung des Dschihad, seine Bedingungen und strengen ethischen Regeln." },
       blocks: [
         { myth: "Dschihad bedeutet heiliger Krieg gegen Nichtmuslime.", reality: "Dschihad heißt „sich bemühen“. Der Prophet ﷺ sagte: „Der Mudschahid ist, wer gegen sein eigenes Ego im Gehorsam gegenüber Gott ankämpft“ (at-Tirmidhi, authentisch).",
           body: ["Krieg im Islam ist defensiv und wird nur von einer legitimen Autorität erklärt. Der Koran: „Kämpft auf Allahs Weg gegen jene, die euch bekämpfen, aber übertretet nicht“."],
@@ -237,7 +237,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     science: {
       eyebrow: "WISSENSCHAFT & KORAN", title: "Ein Buch seiner Zeit voraus",
       intro: "Der Koran ist kein Wissenschaftsbuch, enthält aber Aussagen über das Universum, die Jahrhunderte später bestätigt wurden.",
-      meta: { title: "Wissenschaft im Koran — Zeichen zum Nachdenken | Al-Furqan", description: "Embryo, Expansion des Universums, Himmel und Wasser: Zeichen des Korans, bestätigt durch moderne Wissenschaft." },
+      meta: { title: "Wissenschaft im Koran — Zeichen zum Nachdenken | Al-Fitrah", description: "Embryo, Expansion des Universums, Himmel und Wasser: Zeichen des Korans, bestätigt durch moderne Wissenschaft." },
       blocks: [
         { myth: "Der Koran ist ein altes Buch ohne wissenschaftlichen Wert.", reality: "Der Koran beschreibt den Urknall, den wässrigen Ursprung des Lebens und Embryonalphasen — mit einer im 7. Jh. unmöglichen Präzision.",
           body: ["„Sehen die Ungläubigen nicht, dass Himmel und Erde eine Einheit waren, und Wir sie trennten?“ — 1400 Jahre vor der Urknalltheorie."],
@@ -253,7 +253,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     atheism: {
       eyebrow: "ANTWORT AN DEN ATHEISMUS", title: "Vernunft, nicht blinder Glaube",
       intro: "Der Islam beantwortet die größten atheistischen Einwände mit Logik, Beweis und Vernunftappell — nicht mit blindem Dogma.",
-      meta: { title: "Antwort an den Atheismus — Vernunft und Islam | Al-Furqan", description: "Große atheistische Argumente aus Vernunft und Koran beantwortet." },
+      meta: { title: "Antwort an den Atheismus — Vernunft und Islam | Al-Fitrah", description: "Große atheistische Argumente aus Vernunft und Koran beantwortet." },
       blocks: [
         { myth: "Es gibt keinen Beweis für Gott.", reality: "Das Universum begann — alles, was beginnt, hat eine Ursache. Diese Ursache muss ewig, mächtig und bewusst sein: Gott.",
           body: ["Der Koran fragt: „Oder wurden sie aus dem Nichts erschaffen, oder sind sie selbst die Schöpfer?“ — eine rationale Herausforderung."],
@@ -269,7 +269,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     women: {
       eyebrow: "A MULHER NO ISLAM", title: "Dignidade, não opressão",
       intro: "Poucos temas são tão distorcidos quanto a mulher no Islam. Aqui as maiores afirmações — respondidas com o Alcorão, o exemplo do Profeta ﷺ e a história honesta.",
-      meta: { title: "A mulher no Islam — Direitos e dignidade | Al-Furqan", description: "Hijab, herança, casamento e violência: as quatro grandes perguntas sobre a mulher no Islam, com fontes." },
+      meta: { title: "A mulher no Islam — Direitos e dignidade | Al-Fitrah", description: "Hijab, herança, casamento e violência: as quatro grandes perguntas sobre a mulher no Islam, com fontes." },
       blocks: [
         { myth: "O Islam oprime a mulher e a considera inferior ao homem.", reality: "O Islam concedeu à mulher direitos de propriedade, herança, educação e consentimento 1400 anos antes do Ocidente.",
           body: ["A mulher no Islam mantém nome, riqueza e herança — o marido não tem direito sobre eles. O Profeta ﷺ disse: «Os melhores de vós são os melhores para com suas esposas»."],
@@ -284,7 +284,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     jihad: {
       eyebrow: "JIHAD", title: "Esforço, não terror",
       intro: "«Jihad» significa esforçar-se — sobretudo contra o próprio ego. O jihad militar tem regras estritas que proíbem matar civis, mulheres, crianças e até árvores.",
-      meta: { title: "O Jihad no Islam — Regras e realidade | Al-Furqan", description: "O verdadeiro sentido do jihad, suas condições e regras éticas rigorosas." },
+      meta: { title: "O Jihad no Islam — Regras e realidade | Al-Fitrah", description: "O verdadeiro sentido do jihad, suas condições e regras éticas rigorosas." },
       blocks: [
         { myth: "Jihad significa guerra santa contra não muçulmanos.", reality: "Jihad significa «esforçar-se». O Profeta ﷺ disse: «O mujahid é quem luta contra o próprio ego em obediência a Deus» (at-Tirmidhi, autêntico).",
           body: ["A guerra no Islam é defensiva e declarada por autoridade legítima. O Alcorão: «Combatei no caminho de Deus os que vos combatem, mas não excedais»."],
@@ -299,7 +299,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     science: {
       eyebrow: "CIÊNCIA E ALCORÃO", title: "Um Livro à frente do seu tempo",
       intro: "O Alcorão não é livro de ciência, mas contém afirmações sobre o universo confirmadas séculos após sua revelação.",
-      meta: { title: "Ciência no Alcorão — Sinais para refletir | Al-Furqan", description: "Embrião, expansão do universo, céus e água: sinais do Alcorão confirmados pela ciência moderna." },
+      meta: { title: "Ciência no Alcorão — Sinais para refletir | Al-Fitrah", description: "Embrião, expansão do universo, céus e água: sinais do Alcorão confirmados pela ciência moderna." },
       blocks: [
         { myth: "O Alcorão é um livro antigo sem valor científico.", reality: "O Alcorão descreve o Big Bang, a origem aquática da vida e as etapas embrionárias — com precisão impossível no séc. VII.",
           body: ["«Os que descreem não veem que os céus e a terra eram uma massa única, e Nós os separamos?» — 1400 anos antes da teoria do Big Bang."],
@@ -315,7 +315,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     atheism: {
       eyebrow: "RESPOSTA AO ATEÍSMO", title: "Razão, não fé cega",
       intro: "O Islam responde às maiores objeções ateias com lógica, evidência e apelo à razão — não com dogma cego.",
-      meta: { title: "Resposta ao ateísmo — Razão e Islam | Al-Furqan", description: "Os grandes argumentos ateus respondidos pela razão e pelo Alcorão." },
+      meta: { title: "Resposta ao ateísmo — Razão e Islam | Al-Fitrah", description: "Os grandes argumentos ateus respondidos pela razão e pelo Alcorão." },
       blocks: [
         { myth: "Não há evidência de Deus.", reality: "O universo começou — tudo o que começa tem causa. Essa Causa deve ser eterna, poderosa e consciente: Deus.",
           body: ["O Alcorão pergunta: «Ou foram criados do nada, ou eles mesmos são os criadores?» — um desafio racional inescapável."],
@@ -331,7 +331,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     women: {
       eyebrow: "ЖЕНЩИНА В ИСЛАМЕ", title: "Достоинство, а не угнетение",
       intro: "Мало какие темы искажены так, как женщина в Исламе. Вот главные утверждения — с ответами из Корана, Сунны и честной истории.",
-      meta: { title: "Женщина в Исламе — Права и достоинство | Al-Furqan", description: "Хиджаб, наследство, брак и насилие: четыре главных вопроса о женщине в Исламе, с источниками." },
+      meta: { title: "Женщина в Исламе — Права и достоинство | Al-Fitrah", description: "Хиджаб, наследство, брак и насилие: четыре главных вопроса о женщине в Исламе, с источниками." },
       blocks: [
         { myth: "Ислам угнетает женщину и считает её ниже мужчины.", reality: "Ислам дал женщине права собственности, наследства, образования и согласия за 1400 лет до Запада.",
           body: ["Женщина в Исламе сохраняет имя, богатство и наследство — муж не имеет на них прав. Пророк ﷺ сказал: «Лучшие из вас — лучшие для своих жён»."],
@@ -346,7 +346,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     jihad: {
       eyebrow: "ДЖИХАД", title: "Усердие, а не террор",
       intro: "«Джихад» означает усердствовать — прежде всего против собственного эго. Военный джихад имеет строгие правила: нельзя убивать мирных, женщин, детей и даже рубить деревья.",
-      meta: { title: "Джихад в Исламе — Правила и реальность | Al-Furqan", description: "Истинное значение джихада, его условия и строгие этические нормы." },
+      meta: { title: "Джихад в Исламе — Правила и реальность | Al-Fitrah", description: "Истинное значение джихада, его условия и строгие этические нормы." },
       blocks: [
         { myth: "Джихад — священная война против немусульман.", reality: "Джихад означает «стараться». Пророк ﷺ сказал: «Муджахид — тот, кто борется со своим эго, повинуясь Богу» (ат-Тирмизи, достоверный хадис).",
           body: ["Война в Исламе — оборонительная и объявляется законной властью. Коран: «Сражайтесь на пути Аллаха с теми, кто сражается с вами, но не переступайте границ»."],
@@ -361,7 +361,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     science: {
       eyebrow: "НАУКА И КОРАН", title: "Книга, опередившая время",
       intro: "Коран — не учебник науки, но содержит утверждения о вселенной, подтверждённые века спустя после откровения.",
-      meta: { title: "Наука в Коране — Знамения для размышления | Al-Furqan", description: "Эмбрион, расширение вселенной, небеса и вода: знамения Корана, подтверждённые современной наукой." },
+      meta: { title: "Наука в Коране — Знамения для размышления | Al-Fitrah", description: "Эмбрион, расширение вселенной, небеса и вода: знамения Корана, подтверждённые современной наукой." },
       blocks: [
         { myth: "Коран — древняя книга без научной ценности.", reality: "Коран описывает Большой взрыв, водное происхождение жизни и стадии эмбриона — с невозможной для 7 века точностью.",
           body: ["«Разве неверующие не видели, что небеса и земля были единым целым, и Мы разделили их?» — за 1400 лет до теории Большого взрыва."],
@@ -377,7 +377,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     atheism: {
       eyebrow: "ОТВЕТ АТЕИЗМУ", title: "Разум, а не слепая вера",
       intro: "Ислам отвечает на главные возражения атеистов логикой, доказательством и призывом к разуму — а не слепой догмой.",
-      meta: { title: "Ответ атеизму — Разум и Ислам | Al-Furqan", description: "Главные аргументы атеистов, отвеченные разумом и Кораном." },
+      meta: { title: "Ответ атеизму — Разум и Ислам | Al-Fitrah", description: "Главные аргументы атеистов, отвеченные разумом и Кораном." },
       blocks: [
         { myth: "Нет доказательств Бога.", reality: "Вселенная имела начало — всё начинающееся имеет причину. Эта Причина должна быть вечной, могущественной и сознающей: Бог.",
           body: ["Коран спрашивает: «Или они сотворены из ничего? Или они сами творцы?» — рациональный вызов, от которого нельзя уйти."],
@@ -393,7 +393,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     women: {
       eyebrow: "इस्लाम में महिला", title: "गरिमा, दमन नहीं",
       intro: "इस्लाम में महिला जितना विकृत विषय शायद ही कोई हो। यहाँ बड़े दावों के उत्तर कुरआन, पैग़म्बर ﷺ के आदर्श और सच्चे इतिहास से।",
-      meta: { title: "इस्लाम में महिला — अधिकार और गरिमा | Al-Furqan", description: "हिजाब, विरासत, विवाह और हिंसा: महिला पर चार सबसे बड़े प्रश्न, स्रोतों सहित।" },
+      meta: { title: "इस्लाम में महिला — अधिकार और गरिमा | Al-Fitrah", description: "हिजाब, विरासत, विवाह और हिंसा: महिला पर चार सबसे बड़े प्रश्न, स्रोतों सहित।" },
       blocks: [
         { myth: "इस्लाम महिला को दबाता है और पुरुष से निम्न मानता है।", reality: "इस्लाम ने महिला को संपत्ति, विरासत, शिक्षा और सहमति के अधिकार पश्चिम से 1400 वर्ष पहले दिए।",
           body: ["इस्लाम में महिला अपना नाम, धन और विरासत रखती है — पति का कोई अधिकार नहीं। पैग़म्बर ﷺ ने कहा: 'तुम में सबसे अच्छे वे हैं जो अपनी पत्नियों के साथ सबसे अच्छे हैं'।"],
@@ -408,7 +408,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     jihad: {
       eyebrow: "जिहाद", title: "प्रयास, आतंक नहीं",
       intro: "'जिहाद' का अर्थ है प्रयास — मुख्यतः अपने अहंकार के विरुद्ध। सैन्य जिहाद के कठोर नियम हैं: नागरिकों, महिलाओं, बच्चों और पेड़ों तक को हानि पहुँचाना वर्जित है।",
-      meta: { title: "इस्लाम में जिहाद — नियम और वास्तविकता | Al-Furqan", description: "जिहाद का सच्चा अर्थ, उसकी शर्तें और कठोर नैतिक नियम।" },
+      meta: { title: "इस्लाम में जिहाद — नियम और वास्तविकता | Al-Fitrah", description: "जिहाद का सच्चा अर्थ, उसकी शर्तें और कठोर नैतिक नियम।" },
       blocks: [
         { myth: "जिहाद का मतलब गैर-मुस्लिमों पर पवित्र युद्ध है।", reality: "जिहाद का अर्थ है 'प्रयास करना'। पैग़म्बर ﷺ ने फ़रमाया: 'मुजाहिद वह है जो अल्लाह की आज्ञा में अपने नफ़्स (अहंकार) से संघर्ष करे' (तिर्मिज़ी, सहीह)।",
           body: ["इस्लाम में युद्ध रक्षात्मक है और वैध अधिकारी ही घोषित करता है। कुरआन: 'अल्लाह की राह में उनसे लड़ो जो तुमसे लड़ें, पर सीमा मत लांघो'।"],
@@ -423,7 +423,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     science: {
       eyebrow: "विज्ञान और कुरआन", title: "समय से आगे की पुस्तक",
       intro: "कुरआन विज्ञान की पुस्तक नहीं, पर उसमें ब्रह्मांड के विषय में ऐसे कथन हैं जिनकी पुष्टि सदियों बाद हुई।",
-      meta: { title: "कुरआन में विज्ञान — चिंतन के संकेत | Al-Furqan", description: "भ्रूण, ब्रह्मांड का विस्तार, आकाश और जल: आधुनिक विज्ञान द्वारा पुष्ट कुरआनी संकेत।" },
+      meta: { title: "कुरआन में विज्ञान — चिंतन के संकेत | Al-Fitrah", description: "भ्रूण, ब्रह्मांड का विस्तार, आकाश और जल: आधुनिक विज्ञान द्वारा पुष्ट कुरआनी संकेत।" },
       blocks: [
         { myth: "कुरआन एक पुरानी किताब है, वैज्ञानिक मूल्य नहीं।", reality: "कुरआन बिग बैंग, जीवन की जलीय उत्पत्ति और भ्रूण अवस्थाओं का ऐसा विवरण देता है जो 7वीं सदी में असंभव था।",
           body: ["'क्या इनकारी नहीं देखते कि आकाश और पृथ्वी मिले हुए थे, और हमने उन्हें अलग किया?' — बिग बैंग सिद्धांत से 1400 वर्ष पूर्व।"],
@@ -439,7 +439,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     atheism: {
       eyebrow: "नास्तिकता का उत्तर", title: "बुद्धि, अंधविश्वास नहीं",
       intro: "इस्लाम नास्तिकों की सबसे बड़ी आपत्तियों का उत्तर तर्क, प्रमाण और बुद्धि से देता है — अंधे विश्वास से नहीं।",
-      meta: { title: "नास्तिकता का उत्तर — बुद्धि और इस्लाम | Al-Furqan", description: "नास्तिक तर्कों का उत्तर बुद्धि और कुरआन से।" },
+      meta: { title: "नास्तिकता का उत्तर — बुद्धि और इस्लाम | Al-Fitrah", description: "नास्तिक तर्कों का उत्तर बुद्धि और कुरआन से।" },
       blocks: [
         { myth: "ईश्वर का कोई प्रमाण नहीं।", reality: "ब्रह्मांड का आरंभ हुआ — जो आरंभ होता है उसका कारण होता है। यह कारण शाश्वत, शक्तिशाली और चेतन होना चाहिए: ईश्वर।",
           body: ["कुरआन पूछता है: 'क्या वे शून्य से बनाए गए, या स्वयं सृष्टिकर्ता हैं?' — एक तर्कसंगत चुनौती।"],
@@ -455,7 +455,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     women: {
       eyebrow: "伊斯兰中的女性", title: "尊严，而非压迫",
       intro: "很少有话题像伊斯兰中的女性一样被严重歪曲。以下用《古兰经》、先知ﷺ的榜样和真实历史回应最大的指控。",
-      meta: { title: "伊斯兰中的女性 — 权利与尊严 | Al-Furqan", description: "头巾、遗产、婚姻和暴力：关于伊斯兰女性的四大问题，附来源。" },
+      meta: { title: "伊斯兰中的女性 — 权利与尊严 | Al-Fitrah", description: "头巾、遗产、婚姻和暴力：关于伊斯兰女性的四大问题，附来源。" },
       blocks: [
         { myth: "伊斯兰压迫女性，视其低于男性。", reality: "伊斯兰给予女性财产、继承、教育与同意的权利，比西方早1400年。",
           body: ["穆斯林女性保留自己的姓名、财产和遗产——丈夫无权占有。先知ﷺ说：「你们中最好的，是对妻子最好的人」。"],
@@ -470,7 +470,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     jihad: {
       eyebrow: "吉哈德", title: "奋斗，而非恐怖",
       intro: "「吉哈德」意为奋斗——主要是对抗自我。军事吉哈德有严格规则：禁止杀害平民、妇女、儿童，甚至禁止砍伐树木。",
-      meta: { title: "伊斯兰中的吉哈德 — 规则与现实 | Al-Furqan", description: "吉哈德的真意、条件与严格伦理规范。" },
+      meta: { title: "伊斯兰中的吉哈德 — 规则与现实 | Al-Fitrah", description: "吉哈德的真意、条件与严格伦理规范。" },
       blocks: [
         { myth: "吉哈德意味着对非穆斯林的圣战。", reality: "吉哈德意为「努力」。先知ﷺ说：「真正的奋斗者，是为顺从真主而与自我奋斗的人」(提尔米基辑录，健全)。",
           body: ["伊斯兰的战争是防御性的，须由合法权威宣布。《古兰经》：「你们当为主道抵抗攻击你们的人，你们不要过分」。"],
@@ -485,7 +485,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     science: {
       eyebrow: "科学与古兰经", title: "超越时代的一本经典",
       intro: "《古兰经》并非科学书，却包含关于宇宙的陈述，几百年后才被证实。",
-      meta: { title: "《古兰经》中的科学 — 供思考的迹象 | Al-Furqan", description: "胚胎、宇宙膨胀、诸天与水：现代科学证实的古兰迹象。" },
+      meta: { title: "《古兰经》中的科学 — 供思考的迹象 | Al-Fitrah", description: "胚胎、宇宙膨胀、诸天与水：现代科学证实的古兰迹象。" },
       blocks: [
         { myth: "《古兰经》是没有科学价值的古书。", reality: "《古兰经》描述了大爆炸、生命源于水与胚胎发展阶段——精确度在7世纪不可能。",
           body: ["「不信者难道没有看到天地原是浑然一体的，然后我把它们分开吗？」——比大爆炸理论早1400年。"],
@@ -501,7 +501,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     atheism: {
       eyebrow: "回应无神论", title: "理性，而非盲信",
       intro: "伊斯兰以逻辑、证据和理性回应无神论的最大异议——而非盲目教条。",
-      meta: { title: "回应无神论 — 理性与伊斯兰 | Al-Furqan", description: "以理性和《古兰经》回应主要的无神论论点。" },
+      meta: { title: "回应无神论 — 理性与伊斯兰 | Al-Fitrah", description: "以理性和《古兰经》回应主要的无神论论点。" },
       blocks: [
         { myth: "没有神存在的证据。", reality: "宇宙有开端——凡有开端者必有原因。此原因必是永恒、全能、有意识的：真主。",
           body: ["《古兰经》问：「他们是从无而被创造的呢？还是他们自己是创造者呢？」——理性无法回避的挑战。"],
@@ -517,7 +517,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     women: {
       eyebrow: "イスラームにおける女性", title: "尊厳であり、抑圧ではない",
       intro: "イスラームにおける女性ほど誤解されている話題は少ない。ここでは主要な主張に、クルアーン・預言者ﷺの模範・誠実な歴史で答える。",
-      meta: { title: "イスラームにおける女性 — 権利と尊厳 | Al-Furqan", description: "ヒジャブ、相続、結婚、暴力：イスラームの女性に関する4つの大きな問いに出典付きで答える。" },
+      meta: { title: "イスラームにおける女性 — 権利と尊厳 | Al-Fitrah", description: "ヒジャブ、相続、結婚、暴力：イスラームの女性に関する4つの大きな問いに出典付きで答える。" },
       blocks: [
         { myth: "イスラームは女性を抑圧し、男性より劣ると見なす。", reality: "イスラームは女性に財産・相続・教育・同意の権利を、西洋より1400年早く与えた。",
           body: ["ムスリム女性は自分の名・財産・相続を保持する——夫に権利はない。預言者ﷺは「あなた方の中で最良なのは妻に最も良い者だ」と述べた。"],
@@ -532,7 +532,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     jihad: {
       eyebrow: "ジハード", title: "努力であり、テロではない",
       intro: "「ジハード」は努力を意味する——まず自我との闘い。軍事的ジハードには厳格な規則があり、市民・女性・子ども、さらには樹木を害することも禁じられる。",
-      meta: { title: "イスラームのジハード — 規則と現実 | Al-Furqan", description: "ジハードの真の意味、条件、厳格な倫理規則。" },
+      meta: { title: "イスラームのジハード — 規則と現実 | Al-Fitrah", description: "ジハードの真の意味、条件、厳格な倫理規則。" },
       blocks: [
         { myth: "ジハードは非ムスリムへの聖戦を意味する。", reality: "ジハードは「努力する」の意。預言者ﷺは「ムジャーヒドとは、神への服従のために自我と闘う者である」と言われた(ティルミズィー、真正)。",
           body: ["イスラームの戦争は防衛的で、正当な権威のみが宣言できる。クルアーン：「あなた方に戦いを挑む者と主の道で戦え、しかし度を越すな」。"],
@@ -547,7 +547,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     science: {
       eyebrow: "科学とクルアーン", title: "時代を先取りした書",
       intro: "クルアーンは科学書ではないが、啓示から何世紀も後に確認された宇宙に関する記述を含む。",
-      meta: { title: "クルアーンの中の科学 — 熟考のための徴 | Al-Furqan", description: "胚、宇宙の膨張、諸天と水：現代科学が確認したクルアーンの徴。" },
+      meta: { title: "クルアーンの中の科学 — 熟考のための徴 | Al-Fitrah", description: "胚、宇宙の膨張、諸天と水：現代科学が確認したクルアーンの徴。" },
       blocks: [
         { myth: "クルアーンは科学的価値のない古い書物だ。", reality: "クルアーンはビッグバン、生命の水的起源、胚の段階を——7世紀には不可能な精度で描写する。",
           body: ["「不信者たちは、天と地が一つの塊であったのを、われが分離したのを見ないのか」——ビッグバン理論より1400年早い。"],
@@ -563,7 +563,7 @@ const CONTENT: Record<Exclude<DeepLang, "az" | "tr" | "id" | "ur">, {
     atheism: {
       eyebrow: "無神論への回答", title: "理性であり、盲信ではない",
       intro: "イスラームは無神論の主要な反論に、論理と証拠と理性への呼びかけで応じる——盲目的な教義ではなく。",
-      meta: { title: "無神論への回答 — 理性とイスラーム | Al-Furqan", description: "主要な無神論の議論に、理性とクルアーンから答える。" },
+      meta: { title: "無神論への回答 — 理性とイスラーム | Al-Fitrah", description: "主要な無神論の議論に、理性とクルアーンから答える。" },
       blocks: [
         { myth: "神の証拠はない。", reality: "宇宙には始まりがある——始まるものには原因がある。その原因は永遠・全能・意識ある存在でなければならない：神。",
           body: ["クルアーンは問う：「彼らは無から創られたのか、それとも自分自身の創造者なのか」——理性で避けられない挑戦。"],

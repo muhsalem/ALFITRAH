@@ -74,7 +74,7 @@ const SOURCES: Source[] = [
     },
   },
   {
-    name: { ar: "منصّة الفرقان — Byenah", en: "Byenah — Al-Furqan (Kuwait)" },
+    name: { ar: "منصّة الفطرة — Byenah", en: "Byenah — Al-Fitrah (Kuwait)" },
     url: "https://byenah.com/ar",
     desc: {
       ar: "منصّة تعريفٍ بالإسلام تابعة للجنة التعريف بالإسلام في الكويت — محتوى تفاعليّ حديث بلغاتٍ متعدّدة.",
@@ -99,8 +99,8 @@ const SOURCES: Source[] = [
       ],
     },
     citation: {
-      ar: "Byenah.com — منصّة الفرقان، لجنة التعريف بالإسلام، الكويت.",
-      en: "Byenah.com — Al-Furqan platform, Committee for the Introduction of Islam, Kuwait.",
+      ar: "Byenah.com — منصّة الفطرة، لجنة التعريف بالإسلام، الكويت.",
+      en: "Byenah.com — Al-Fitrah platform, Committee for the Introduction of Islam, Kuwait.",
     },
   },
   {

@@ -47,9 +47,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/en/apostasy-freedom")({
   head: () => ({
     meta: [
-      { title: "Freedom of Faith in Islam | Al-Furqan" },
+      { title: "Freedom of Faith in Islam | Al-Fitrah" },
       { name: "description", content: "Can a Muslim leave Islam? The Qur'anic answer on freedom of belief — with sources and historical context." },
-      { property: "og:title", content: "Freedom of Faith | Al-Furqan" },
+      { property: "og:title", content: "Freedom of Faith | Al-Fitrah" },
       { property: "og:description", content: "No compulsion in religion." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/en/apostasy-freedom" },

@@ -65,9 +65,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/en/atheism-response")({
   head: () => ({
     meta: [
-      { title: "Response to Atheism — God and Reason | Al-Furqan" },
+      { title: "Response to Atheism — God and Reason | Al-Fitrah" },
       { name: "description", content: "Calm rational answers to the most common New Atheist objections: science, evolution, evil and morality." },
-      { property: "og:title", content: "Response to Atheism | Al-Furqan" },
+      { property: "og:title", content: "Response to Atheism | Al-Fitrah" },
       { property: "og:description", content: "Reason leads to God." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/en/atheism-response" },

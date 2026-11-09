@@ -15,18 +15,18 @@ import { toE164, phoneErrorMessage, phoneExample, phoneHint } from "@/lib/phone"
 export const Route = createFileRoute("/donate")({
   head: () => ({
     meta: [
-      { title: "تبرّع وقف وصدقة جارية — الفرقان | Donate Waqf & Sadaqah Jariyah" },
+      { title: "تبرّع وقف وصدقة جارية — الفطرة | Donate Waqf & Sadaqah Jariyah" },
       { name: "description", content: "ساهم في دعم الدعوة إلى الإسلام عبر وقف دائم أو صدقة جارية. إيصال فوري وتأكيد بالبريد الإلكتروني." },
-      { property: "og:title", content: "تبرّع — وقف وصدقة جارية | الفرقان" },
+      { property: "og:title", content: "تبرّع — وقف وصدقة جارية | الفطرة" },
       { property: "og:description", content: "وقف دائم وصدقة جارية لدعم دعوة الإسلام حول العالم. إيصال فوريّ." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/donate" },
       { property: "og:image", content: "/og-image-ar.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "الفرقان — تبرّع وقف وصدقة جارية" },
+      { property: "og:image:alt", content: "الفطرة — تبرّع وقف وصدقة جارية" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "تبرّع — وقف وصدقة جارية | الفرقان" },
+      { name: "twitter:title", content: "تبرّع — وقف وصدقة جارية | الفطرة" },
       { name: "twitter:description", content: "وقف دائم وصدقة جارية لدعم دعوة الإسلام. إيصال فوريّ." },
       { name: "twitter:image", content: "/og-image-ar.jpg" },
     ],
@@ -37,8 +37,8 @@ export const Route = createFileRoute("/donate")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "DonateAction",
-          name: "Donate to Al-Furqan",
-          recipient: { "@type": "Organization", name: "Al-Furqan — الفرقان" },
+          name: "Donate to Al-Fitrah",
+          recipient: { "@type": "Organization", name: "Al-Fitrah — الفطرة" },
         }),
       },
     ],
@@ -672,7 +672,7 @@ function DonatePage() {
       const w = pageW - margin * 2;
       const h = (canvas.height * w) / canvas.width;
       pdf.addImage(img, "PNG", margin, margin, w, Math.min(h, pageH - margin * 2));
-      pdf.save(`Al-Furqan-Receipt-${receipt.number}.pdf`);
+      pdf.save(`Al-Fitrah-Receipt-${receipt.number}.pdf`);
       toast.success(t.pdfDone);
     } catch (e) {
       console.error(e);
@@ -701,7 +701,7 @@ function DonatePage() {
     const valStyle = "font-weight:700;color:#111;text-align:center;flex:1.2;";
     el.innerHTML = `
       <div style="text-align:center;border-bottom:3px solid ${gold};padding-bottom:20px;margin-bottom:24px;">
-        <div style="font-size:28px;font-weight:800;color:${gold};letter-spacing:1px;">الفرقان · Al-Furqan</div>
+        <div style="font-size:28px;font-weight:800;color:${gold};letter-spacing:1px;">الفطرة · Al-Fitrah</div>
         <div style="font-size:13px;color:#666;margin-top:6px;">إيصال تبرّع رسمي · Official Donation Receipt</div>
       </div>
       <div style="text-align:center;margin-bottom:28px;">
@@ -1100,8 +1100,8 @@ function DonatePage() {
                     />
                     <span>
                       {isAr
-                        ? "أوافق على استلام تحديثات تبرّعي عبر واتساب من «الفرقان». يمكنني إلغاء الاشتراك في أي وقت من صفحة حالة التبرع أو بالرد بكلمة \"إيقاف\"."
-                        : "I opt in to receive donation updates via WhatsApp from Al-Furqan. I can opt out anytime from the status page or by replying STOP."}
+                        ? "أوافق على استلام تحديثات تبرّعي عبر واتساب من «الفطرة». يمكنني إلغاء الاشتراك في أي وقت من صفحة حالة التبرع أو بالرد بكلمة \"إيقاف\"."
+                        : "I opt in to receive donation updates via WhatsApp from Al-Fitrah. I can opt out anytime from the status page or by replying STOP."}
                     </span>
                   </label>
                 )}

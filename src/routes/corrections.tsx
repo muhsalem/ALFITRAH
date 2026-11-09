@@ -4,9 +4,9 @@ import { DocPage } from "@/components/site/DocPage";
 export const Route = createFileRoute("/corrections")({
   head: () => ({
     meta: [
-      { title: "سياسة التصحيح — الفرقان | Corrections Policy" },
-      { name: "description", content: "كيف نصحّح أخطاءنا في الفرقان: مهلة الاستجابة، مستويات التصحيح، سجلّ التعديلات، وكيف تُبلغ عن خطأ شرعيّ أو لغويّ." },
-      { property: "og:title", content: "سياسة التصحيح — الفرقان" },
+      { title: "سياسة التصحيح — الفطرة | Corrections Policy" },
+      { name: "description", content: "كيف نصحّح أخطاءنا في الفطرة: مهلة الاستجابة، مستويات التصحيح، سجلّ التعديلات، وكيف تُبلغ عن خطأ شرعيّ أو لغويّ." },
+      { property: "og:title", content: "سياسة التصحيح — الفطرة" },
       { property: "og:description", content: "شفافيّة كاملة في تصحيح أخطاء المحتوى الشرعيّ والترجمة." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -195,7 +195,7 @@ export const EXTRA_LANGS: Record<string, LangContent> = {
     ],
     ctaWhatsApp: "Makipag-usap sa WhatsApp",
     ctaQuran: "Basahin ang Qur'an sa iyong wika",
-    ctaChat: "Magtanong kay Al-Furqan (AI)",
+    ctaChat: "Magtanong kay Al-Fitrah (AI)",
     footer: "Ang website na ito ay patuloy na kawanggawa. Nawa'y gabayan ng Diyos ang mga puso sa pamamagitan nito.",
   },
 
@@ -260,7 +260,7 @@ export const EXTRA_LANGS: Record<string, LangContent> = {
     ],
     ctaWhatsApp: "Trò chuyện qua WhatsApp",
     ctaQuran: "Đọc Qur'an bằng ngôn ngữ của bạn",
-    ctaChat: "Hỏi Al-Furqan (AI)",
+    ctaChat: "Hỏi Al-Fitrah (AI)",
     footer: "Trang web này là một việc thiện liên tục. Cầu xin Thượng Đế hướng dẫn những trái tim qua nó.",
   },
 
@@ -390,7 +390,7 @@ export const EXTRA_LANGS: Record<string, LangContent> = {
     ],
     ctaWhatsApp: "Parla con qualcuno su WhatsApp",
     ctaQuran: "Leggi il Corano nella tua lingua",
-    ctaChat: "Chiedi ad Al-Furqan (IA)",
+    ctaChat: "Chiedi ad Al-Fitrah (IA)",
     footer: "Questo sito è una carità continua. Chiediamo a Dio di guidare i cuori attraverso di esso.",
   },
 };

@@ -11,7 +11,7 @@ export interface SendEmailOpts {
 
 export async function sendEmail(opts: SendEmailOpts): Promise<{ success: boolean; id?: string; error?: string }> {
   const apiKey = process.env.RESEND_API_KEY;
-  const from = opts.from || process.env.EMAIL_FROM || "Al-Furqan <noreply@al-bayyinah.org>";
+  const from = opts.from || process.env.EMAIL_FROM || "Al-Fitrah <noreply@al-bayyinah.org>";
 
   if (!apiKey) {
     console.log("[email] RESEND_API_KEY is not configured. Would send email:", {

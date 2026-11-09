@@ -7,9 +7,9 @@ import { ArrowLeft, ArrowRight, Sparkles, RotateCcw } from "lucide-react";
 export const Route = createFileRoute("/start")({
   head: () => ({
     meta: [
-      { title: "ابدأ رحلتك — مسار تفاعلي | الفرقان" },
+      { title: "ابدأ رحلتك — مسار تفاعلي | الفطرة" },
       { name: "description", content: "أربع خطوات قصيرة تُوجّهك إلى المحتوى الأنسب لاهتمامك — سواء كنت باحثًا، متسائلًا، أو مسلمًا جديدًا." },
-      { property: "og:title", content: "ابدأ رحلتك — مسار تفاعلي | الفرقان" },
+      { property: "og:title", content: "ابدأ رحلتك — مسار تفاعلي | الفطرة" },
       { property: "og:description", content: "مسار قصير يوجّهك للمحتوى المناسب حسب خلفيتك وسؤالك." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/start" },

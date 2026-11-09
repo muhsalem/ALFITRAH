@@ -6,13 +6,13 @@ import { BookOpen, ArrowLeft, CheckCircle2, AlertTriangle } from "lucide-react";
 export const Route = createFileRoute("/quran-first-time")({
   head: () => ({
     meta: [
-      { title: "القرآن لأوّل مرّة — كيف تقرؤه؟ | الفرقان" },
+      { title: "القرآن لأوّل مرّة — كيف تقرؤه؟ | الفطرة" },
       {
         name: "description",
         content:
           "دليل هادئ لمن يفتح المصحف لأوّل مرّة: من أين تبدأ، ما لا تتوقّعه، وترتيب مقترح لأوّل عشر قراءات مع آداب بسيطة.",
       },
-      { property: "og:title", content: "القرآن لأوّل مرّة — كيف تقرؤه؟ | الفرقان" },
+      { property: "og:title", content: "القرآن لأوّل مرّة — كيف تقرؤه؟ | الفطرة" },
       { property: "og:description", content: "من أين تبدأ في القرآن، وكيف تقرؤه دون سوء فهم." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

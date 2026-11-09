@@ -4,13 +4,13 @@ import { MythPage, type MythBlock } from "@/components/site/MythPage";
 export const Route = createFileRoute("/women")({
   head: () => ({
     meta: [
-      { title: "المرأة في الإسلام — حقائق لا شائعات | الفرقان" },
+      { title: "المرأة في الإسلام — حقائق لا شائعات | الفطرة" },
       {
         name: "description",
         content:
           "هل ظلم الإسلامُ المرأة؟ تعرّف على مكانة المرأة الحقيقيّة في القرآن والسنّة، بعيدًا عن العادات والشائعات.",
       },
-      { property: "og:title", content: "المرأة في الإسلام — الفرقان" },
+      { property: "og:title", content: "المرأة في الإسلام — الفطرة" },
       {
         property: "og:description",
         content: "حقائق موثّقة عن مكانة المرأة في الإسلام.",

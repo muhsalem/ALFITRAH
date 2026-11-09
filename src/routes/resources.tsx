@@ -13,13 +13,13 @@ export const Route = createFileRoute("/resources")({
   component: ResourcesPage,
   head: () => ({
     meta: [
-      { title: "المصادر الموثّقة — كتب، قرآن، تفسير، مقارنة | AL-FURQAN" },
+      { title: "المصادر الموثّقة — كتب، قرآن، تفسير، مقارنة | AL-FITRAH" },
       {
         name: "description",
         content:
           "مكتبة موثّقة لكل مرحلة: تعريف مبسّط لغير المسلمين، الوحي (القرآن والسنة)، الفهم (التفسير والسيرة)، الحوار (مقارنة الأديان والشبهات).",
       },
-      { property: "og:title", content: "المصادر الموثّقة — AL-FURQAN" },
+      { property: "og:title", content: "المصادر الموثّقة — AL-FITRAH" },
       {
         property: "og:description",
         content:
@@ -31,9 +31,9 @@ export const Route = createFileRoute("/resources")({
       { property: "og:image", content: "/og-image-ar.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "الفرقان — المصادر الموثّقة" },
+      { property: "og:image:alt", content: "الفطرة — المصادر الموثّقة" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "المصادر الموثّقة — الفرقان" },
+      { name: "twitter:title", content: "المصادر الموثّقة — الفطرة" },
       { name: "twitter:description", content: "أربعة أبواب موثّقة: التعريف، الوحي، الفهم، الحوار." },
       { name: "twitter:image", content: "/og-image-ar.jpg" },
     ],
@@ -44,7 +44,7 @@ export const Route = createFileRoute("/resources")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "المصادر الموثّقة — AL-FURQAN",
+          name: "المصادر الموثّقة — AL-FITRAH",
           inLanguage: "ar",
           description:
             "أربعة أبواب موثّقة: التعريف، الوحي، الفهم، الحوار.",

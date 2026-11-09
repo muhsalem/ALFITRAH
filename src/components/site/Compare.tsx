@@ -65,7 +65,7 @@ export function Compare({ lang = "ar" }: { lang?: Lang }) {
         </div>
 
         <p className={`mt-6 text-xs text-muted-foreground text-center ${isAr ? "font-arabic" : ""}`}>
-          {isAr ? "هذه مقارنةٌ مبسّطة — للنقاش العميق اسأل «الفرقان» أو داعيةً مباشرة." : "A simplified comparison — for deeper discussion, ask Al-Furqan or a live mentor."}
+          {isAr ? "هذه مقارنةٌ مبسّطة — للنقاش العميق اسأل «الفطرة» أو داعيةً مباشرة." : "A simplified comparison — for deeper discussion, ask Al-Fitrah or a live mentor."}
         </p>
       </div>
     </section>

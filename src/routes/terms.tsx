@@ -3,9 +3,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms of Use — Al-Furqan | شروط الاستخدام" },
-      { name: "description", content: "Terms of use for the Al-Furqan platform — a free, non-commercial da'wah project." },
-      { property: "og:title", content: "Terms of Use — Al-Furqan" },
+      { title: "Terms of Use — Al-Fitrah | شروط الاستخدام" },
+      { name: "description", content: "Terms of use for the Al-Fitrah platform — a free, non-commercial da'wah project." },
+      { property: "og:title", content: "Terms of Use — Al-Fitrah" },
       { property: "og:url", content: "/terms" },
     ],
     links: [{ rel: "canonical", href: "/terms" }],
@@ -38,7 +38,7 @@ function TermsPage() {
             </>
           ) : (
             <>
-              <p><strong>1. Nature:</strong> Al-Furqan is a non-commercial da'wah platform. Its content is a continuing charity (Sadaqah Jāriyah), free to share with attribution.</p>
+              <p><strong>1. Nature:</strong> Al-Fitrah is a non-commercial da'wah platform. Its content is a continuing charity (Sadaqah Jāriyah), free to share with attribution.</p>
               <p><strong>2. Acceptable use:</strong> Forms must not be used for abuse, commercial ads, hate speech, or phishing. We reserve the right to remove any message that violates this.</p>
               <p><strong>3. Intellectual integrity:</strong> Qur'an and Hadith citations are taken from their original sources. Translations are human efforts and may be imperfect.</p>
               <p><strong>4. New Muslim gift box:</strong> The gift is free. Delivery is subject to your country's laws (customs, censorship, shipping availability). We are not liable for confiscation in countries that criminalize Islamic content.</p>

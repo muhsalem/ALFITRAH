@@ -63,9 +63,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/en/hinduism-islam")({
   head: () => ({
     meta: [
-      { title: "Islam & Hinduism — The Shared Monotheism | Al-Furqan" },
+      { title: "Islam & Hinduism — The Shared Monotheism | Al-Fitrah" },
       { name: "description", content: "Bridges of monotheism between Islam and Hinduism, the peaceful history of Islam in India, and answers to modern misconceptions." },
-      { property: "og:title", content: "Islam & Hinduism | Al-Furqan" },
+      { property: "og:title", content: "Islam & Hinduism | Al-Fitrah" },
       { property: "og:description", content: "Pure monotheism — the greatest bridge." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/en/hinduism-islam" },

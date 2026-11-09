@@ -5,13 +5,13 @@ import { ConvertNow } from "@/components/site/ConvertNow";
 export const Route = createFileRoute("/for-atheists")({
   head: () => ({
     meta: [
-      { title: "For Atheists & Agnostics — Is There a God? | Al-Furqan" },
+      { title: "For Atheists & Agnostics — Is There a God? | Al-Fitrah" },
       {
         name: "description",
         content:
           "Six rational arguments for the existence of God — cosmological, fine-tuning, moral, consciousness, contingency, and Qur'anic — for honest skeptics.",
       },
-      { property: "og:title", content: "For Atheists & Agnostics — Al-Furqan" },
+      { property: "og:title", content: "For Atheists & Agnostics — Al-Fitrah" },
       {
         property: "og:description",
         content: "Honest arguments for God's existence, written for thinking skeptics.",
@@ -109,7 +109,7 @@ function ForAtheistsPage() {
 
           <div className="mt-10 text-center">
             <Link to="/en" className="text-sm text-gold hover:underline">
-              ← Back to Al-Furqan
+              ← Back to Al-Fitrah
             </Link>
           </div>
         </section>

@@ -18,12 +18,12 @@ export const EN_DOCS: Record<string, EnDoc> = {
   about: {
     slug: "about",
     eyebrow: "WHO WE ARE",
-    title: "Al-Furqan — a calm place to discover Islam",
+    title: "Al-Fitrah — a calm place to discover Islam",
     intro:
       "We are a non-profit da'wah platform that introduces Islam to those exploring it, and walks beside new Muslims in their first steps — sourced from the Qur'an and the authenticated Sunnah, with no pressure and no judgement.",
-    metaTitle: "About Al-Furqan — A Calm Platform to Discover Islam",
+    metaTitle: "About Al-Fitrah — A Calm Platform to Discover Islam",
     metaDescription:
-      "Al-Furqan is a non-profit platform introducing Islam to seekers and accompanying new Muslims — transparent sourcing, governed AI, privacy-first, no pressure.",
+      "Al-Fitrah is a non-profit platform introducing Islam to seekers and accompanying new Muslims — transparent sourcing, governed AI, privacy-first, no pressure.",
     sections: [
       {
         heading: "What we believe about da'wah",

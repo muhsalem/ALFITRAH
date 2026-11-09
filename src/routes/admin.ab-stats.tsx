@@ -26,7 +26,7 @@ export const Route = createFileRoute("/admin/ab-stats")({
   component: AbStatsPage,
   head: () => ({
     meta: [
-      { title: "A/B Stats — الفرقان" },
+      { title: "A/B Stats — الفطرة" },
       { name: "robots", content: "noindex,nofollow" },
     ],
   }),

@@ -65,9 +65,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/en/buddhism-islam")({
   head: () => ({
     meta: [
-      { title: "Islam & Buddhism — Meaning and Purpose | Al-Furqan" },
+      { title: "Islam & Buddhism — Meaning and Purpose | Al-Fitrah" },
       { name: "description", content: "Islam and Buddhism: where they meet, where they diverge, and why Islam gives life meaning beyond the extinction of desire." },
-      { property: "og:title", content: "Islam & Buddhism | Al-Furqan" },
+      { property: "og:title", content: "Islam & Buddhism | Al-Fitrah" },
       { property: "og:description", content: "Beyond suffering — knowing God." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/en/buddhism-islam" },

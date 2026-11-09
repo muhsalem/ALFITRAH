@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/steadfast")({
   head: () => ({
     meta: [
-      { title: "أثبت — بناء حياةٍ إيمانيّة مستقرّة · الفرقان" },
+      { title: "أثبت — بناء حياةٍ إيمانيّة مستقرّة · الفطرة" },
       {
         name: "description",
         content:
           "برنامج «أثبت» بعد الإسلام أو بعد التوبة: اثنا عشر محورًا عمليًّا — الصلاة، القرآن، الذكر، الأخلاق، الصبر، ضبط النفس، الأسرة، المال، الوقت، والصحبة الصالحة.",
       },
-      { property: "og:title", content: "أثبت — الفرقان" },
+      { property: "og:title", content: "أثبت — الفطرة" },
       {
         property: "og:description",
         content: "١٢ محورًا صغيرًا يبني كلٌّ منها عادةً تدوم، مع تتبّع تقدّمك على جهازك.",

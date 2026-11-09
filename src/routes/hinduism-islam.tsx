@@ -63,9 +63,9 @@ const BLOCKS: MythBlock[] = [
 export const Route = createFileRoute("/hinduism-islam")({
   head: () => ({
     meta: [
-      { title: "الإسلام والهندوسيّة — التوحيد المشترك | الفرقان" },
+      { title: "الإسلام والهندوسيّة — التوحيد المشترك | الفطرة" },
       { name: "description", content: "جسور التوحيد بين الإسلام والهندوسيّة، تاريخ الإسلام السلميّ في الهند، والردّ على الشبهات المعاصرة." },
-      { property: "og:title", content: "الإسلام والهندوسيّة | الفرقان" },
+      { property: "og:title", content: "الإسلام والهندوسيّة | الفطرة" },
       { property: "og:description", content: "التوحيد النقيّ — الجسر الأعظم." },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "/hinduism-islam" },
