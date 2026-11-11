@@ -1,5 +1,7 @@
 # Remaining dawah translations
 
+- [ ] Improve fasting, Quran introduction, family disclosure and their Turkish, Indonesian and Urdu translations; verify public text and pending review states.
+
 - [x] Replace visible Arabizi with full Arabic text and verify navigation, footer, trust badges and all 17 legacy links, including mobile layout.
 
 - [x] Rename the visible site brand to «الفطرة — Al-Fitrah» while preserving existing links, citations, and the dedication footer.

@@ -1,6 +1,6 @@
 import type { TranslationTrust } from "./page-translations";
 
-export const REVIEWABLE_GUIDANCE = ["patience", "battles", "ghurba"] as const;
+export const REVIEWABLE_GUIDANCE = ["patience", "battles", "ghurba", "fasting", "quran-first-time", "tell-family", "objections"] as const;
 export function isReviewableGuidance(slug: string) {
   return REVIEWABLE_GUIDANCE.some((value) => value === slug);
 }

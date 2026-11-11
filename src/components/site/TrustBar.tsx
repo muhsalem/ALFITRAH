@@ -14,6 +14,7 @@ import {
 import { getPublishedCms } from "@/lib/cms.functions";
 import { TRUST_UI } from "@/lib/core-page-translations-extra";
 import type { TranslationTrust } from "@/lib/page-translations";
+import { isReviewableGuidance } from "@/lib/guidance-review";
 
 const TRUST_ACTION_UI: Record<string, {
   written: string; reviewed: string; cited: string; report: string; reviewers: string; corrections: string;
@@ -102,8 +103,8 @@ export function TrustBar({ path, lang = "ar", translationPending = false, review
         <span className="inline-flex items-center gap-2">
           <ShieldQuestion className="w-4 h-4 shrink-0" aria-hidden="true" />
           {lang === "az" ? AZ_TRUST.unregistered : isAr
-            ? "هذه الصفحة لم تُسجَّل بعد في سجلّ المراجعة الشرعيّة. تعامل معها كمسوّدة تعريفيّة، ولا تبنِ عليها حكمًا."
-            : "This page is not yet in the review registry. Treat it as an informational draft, not a ruling."}
+            ? "بانتظار المراجعة البشرية والشرعية الموثّقة. هذه الصفحة لم تُسجَّل بعد في سجلّ المراجعة الشرعيّة؛ تعامل معها كمسوّدة تعريفيّة، لا فتوى."
+            : "Documented human and scholarly review is pending. This page is not yet in the review registry; treat it as an informational draft, not a ruling."}
         </span>
       </section>
     );
@@ -111,8 +112,9 @@ export function TrustBar({ path, lang = "ar", translationPending = false, review
 
   const c = CERTAINTY_LABEL[t.certainty];
   const author = lang === "az" && /AI-assisted/i.test(t.authorEn ?? "") ? "نص بمساعدة الذكاء الاصطناعي" : isAr ? t.author : t.authorEn;
-  const reviewer = translationPending ? null : reviewTrust?.reviewer || (isAr ? t.reviewer : t.reviewerEn);
-  const reviewDate = reviewTrust?.reviewedAt || t.lastReview;
+  const requiresReview = isReviewableGuidance(canonicalPath.slice(1)) && !reviewTrust;
+  const reviewer = translationPending || requiresReview ? null : reviewTrust?.reviewer || (isAr ? t.reviewer : t.reviewerEn);
+  const reviewDate = requiresReview ? null : reviewTrust?.reviewedAt || t.lastReview;
   const note = reviewTrust ? null : isAr ? t.note : t.noteEn;
 
   return (
@@ -156,6 +158,7 @@ export function TrustBar({ path, lang = "ar", translationPending = false, review
       </p>
 
       {translationPending && <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{lang === "az" ? "المراجعة الشرعيّة لهذه الترجمة لم تتم بعد؛ المصادر والتوثيق يخصّان النص الأصلي." : lang === "tr" ? "Bu çevirinin ayrıca ilmî incelemesi yapılmadı; kaynaklar ve kayıt asıl metne aittir." : lang === "id" ? "Terjemahan ini belum ditinjau secara keilmuan; sumber dan catatan peninjauan berlaku untuk teks asli." : "اس ترجمے کا الگ علمی جائزہ ابھی نہیں ہوا؛ مآخذ اور توثیق اصل متن سے متعلق ہیں۔"}</p>}
+      {requiresReview && <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{isAr ? "بانتظار المراجعة البشرية والشرعية الموثّقة؛ تحسين الصياغة وإيراد المصادر لا يعنيان اعتماد النص." : "Documented human and scholarly review is pending; wording improvements and citations do not constitute approval."}</p>}
       {note && <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{note}</p>}
 
       {refs.length > 0 && (

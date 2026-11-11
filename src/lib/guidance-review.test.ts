@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasCompletedReview, reviewSnapshot } from "./guidance-review";
+import { hasCompletedReview, isReviewableGuidance, reviewSnapshot } from "./guidance-review";
 import { EMPTY_TRUST } from "./page-translations";
 
 const approved = {
@@ -10,6 +10,10 @@ const approved = {
 };
 const check = (trust: typeof approved | null, text = "النص") => hasCompletedReview(trust, "الصبر", "", text, "2026-11-02");
 describe("actual review requirements", () => {
+  it.each(["fasting", "quran-first-time", "tell-family", "objections"])("requires documented review for %s", (slug) => {
+    expect(isReviewableGuidance(slug)).toBe(true);
+    expect(hasCompletedReview(EMPTY_TRUST, slug, "", "نص محسّن")).toBe(false);
+  });
   it("keeps unreviewed guidance pending", () => expect(check(null)).toBe(false));
   it("requires both completed human and scholarly reviews", () => {
     expect(check({ ...approved, review: { ...approved.review, humanConfirmed: false } })).toBe(false);

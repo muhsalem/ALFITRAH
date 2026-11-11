@@ -120,7 +120,7 @@ Kimler oruç tutmayabilir?
 Hasta ve yolcu ruhsattan yararlanıp sonra kaza eder (2:184–185). Âdet ve lohusalık hâlinde oruç tutulmaz, günler sonra kaza edilir. Hamile veya emziren kişi kendisi ya da bebeği için endişe ediyorsa doktora danışmalıdır; kaza ve fidye ayrıntılarında farklı görüşler vardır. Kalıcı hastalık veya yaşlılık nedeniyle oruç tutamayan, yetkin rehberlikle her gün için bir yoksulu doyurur. Fidye, oruca gücü yetenin serbestçe seçebileceği bir alternatif değildir.
 
 Nafile oruçlar
-Pazartesi ve perşembe; ayda üç gün (13, 14, 15 dâhil); hacda olmayan için Arefe; öncesi veya sonrasına bir gün eklenen Âşûrâ; Şevval'de altı gün. Bunlar farz değil, nafiledir. Bayram günlerinde oruç yasaktır; teşrik günlerinin özel hükümleri vardır.
+Pazartesi ve perşembe; ayda üç gün (13, 14, 15 dâhil); hacda olmayan için Arefe; dokuzuncu günle birlikte tutulması tavsiye edilen Âşûrâ; Şevval'de altı gün. Bunlar farz değil, nafiledir. Bayram günlerinde oruç yasaktır; teşrik günlerinin özel hükümleri vardır.
 
 Teravih ve Kadir Gecesi
 Teravih yatsıdan sonra kılınan müstehap namazdır; camide veya evde kılınabilir. Kadir Gecesi son on gecede aranır; bin aydan hayırlıdır (97:3). Dualarından biri: "Allah'ım, Sen affedicisin, affetmeyi seversin; beni affet." Bu genel rehberdir, kişisel fetva değildir.`,
@@ -140,7 +140,7 @@ Siapa mendapat keringanan?
 Orang sakit dan musafir mendapat keringanan, lalu mengqada di kemudian hari (2:184–185). Saat haid atau nifas tidak berpuasa dan hari-harinya diqada. Ibu hamil atau menyusui yang khawatir akan diri atau bayinya perlu berkonsultasi kepada dokter; rincian qada dan fidyah berbeda dalam fikih. Lansia atau penderita penyakit menetap yang tidak mampu berpuasa memberi makan orang miskin untuk setiap hari sesuai bimbingan ahli. Fidyah bukan alternatif pilihan bagi orang yang mampu berpuasa.
 
 Puasa Sunnah
-Senin dan Kamis; tiga hari setiap bulan (termasuk tanggal 13, 14, 15); Arafah bagi yang tidak berhaji; Asyura dengan tambahan sehari sebelum atau sesudahnya; enam hari Syawal. Ini Sunnah, bukan wajib. Puasa pada hari raya dilarang; hari tasyrik memiliki ketentuan khusus.
+Senin dan Kamis; tiga hari setiap bulan (termasuk tanggal 13, 14, 15); Arafah bagi yang tidak berhaji; Asyura, yang dianjurkan disertai puasa tanggal sembilan; enam hari Syawal. Ini Sunnah, bukan wajib. Puasa pada hari raya dilarang; hari tasyrik memiliki ketentuan khusus.
 
 Tarawih dan Lailatulqadar
 Tarawih adalah salat yang dianjurkan setelah Isya, di masjid maupun di rumah. Carilah Lailatulqadar pada sepuluh malam terakhir; malam itu lebih baik daripada seribu bulan (97:3). Salah satu doanya: "Ya Allah, Engkau Maha Pemaaf dan menyukai maaf, maka maafkanlah aku." Ini panduan umum, bukan fatwa pribadi.`,
@@ -160,7 +160,7 @@ Tarawih adalah salat yang dianjurkan setelah Isya, di masjid maupun di rumah. Ca
 بیمار اور مسافر رخصت لے کر بعد میں قضا کرتے ہیں (2:184–185)۔ حیض یا نفاس میں روزہ نہیں رکھا جاتا، بعد میں دنوں کی قضا ہوتی ہے۔ حاملہ یا دودھ پلانے والی کو اپنے یا بچے کے نقصان کا اندیشہ ہو تو ڈاکٹر سے مشورہ کرے؛ قضا اور فدیے کی تفصیل میں اختلاف ہے۔ مستقل بیماری یا بڑھاپے کے باعث روزہ نہ رکھ سکنے والا اہل علم کی رہنمائی کے مطابق ہر دن ایک مسکین کو کھانا کھلاتا ہے۔ قادر شخص کے لیے فدیہ روزے کا اختیاری بدل نہیں۔
 
 نفلی روزے
-پیر اور جمعرات؛ ہر مہینے تین دن (جن میں 13، 14، 15 شامل ہیں)؛ غیر حاجی کے لیے عرفہ؛ عاشورا کے ساتھ ایک دن پہلے یا بعد؛ شوال کے چھ دن۔ یہ نفل ہیں، فرض نہیں۔ عید کے دن روزہ ممنوع ہے؛ ایامِ تشریق کے خاص احکام ہیں۔
+پیر اور جمعرات؛ ہر مہینے تین دن (جن میں 13، 14، 15 شامل ہیں)؛ غیر حاجی کے لیے عرفہ؛ عاشورا، جس کے ساتھ نو محرم کا روزہ مستحب ہے؛ شوال کے چھ دن۔ یہ نفل ہیں، فرض نہیں۔ عید کے دن روزہ ممنوع ہے؛ ایامِ تشریق کے خاص احکام ہیں۔
 
 تراویح اور شبِ قدر
 تراویح عشا کے بعد مستحب نماز ہے، مسجد یا گھر میں پڑھی جا سکتی ہے۔ آخری دس راتوں میں شبِ قدر تلاش کریں؛ وہ ہزار مہینوں سے بہتر ہے (97:3)۔ اس کی دعاؤں میں ہے: «اللهم إنك عفو تحب العفو فاعف عني»۔ یہ عمومی رہنمائی ہے، ذاتی فتویٰ نہیں۔`,

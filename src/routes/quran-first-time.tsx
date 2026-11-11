@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { TrustBar } from "@/components/site/TrustBar";
+import { PageLanguageBar } from "@/components/site/PageLanguageBar";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ProgressChecklist } from "@/components/site/ProgressChecklist";
 import { BookOpen, ArrowLeft, CheckCircle2, AlertTriangle } from "lucide-react";
@@ -30,7 +32,7 @@ export const Route = createFileRoute("/quran-first-time")({
               name: "من أين أبدأ قراءة القرآن لأوّل مرّة؟",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "ابدأ بسورة الفاتحة ثمّ الإخلاص ثمّ الرحمن، ولا تبدأ بالبقرة قبل أن تألف الأسلوب. الصفحة تعرض ترتيبًا مقترحًا لأوّل عشر قراءات.",
+                text: "ابدأ بسورة الفاتحة ثمّ الإخلاص ثمّ الرحمن، ويمكنك قراءة البقرة في أي وقت. هذا ترتيب تعليمي مقترح، لا ترتيب تعبدي ملزم.",
               },
             },
             {
@@ -38,7 +40,7 @@ export const Route = createFileRoute("/quran-first-time")({
               name: "هل يلزم غير المسلم وضوء لقراءة القرآن؟",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "قراءة ترجمة المعاني لا تلزمها طهارة، والأولى نظافة عامّة واحترام للنصّ.",
+                text: "قراءة ترجمة المعاني المجردة تختلف عن مس المصحف العربي؛ للكتب التي تجمعهما أحكام تفصيلية تُسأل فيها جهة علمية مؤهلة.",
               },
             },
             {
@@ -67,12 +69,12 @@ const FIRST_READS = [
   { s: "لقمان", n: "٣١", why: "وصايا أب لابنه — أخلاق الإسلام في صفحة." },
   { s: "الحجرات", n: "٤٩", why: "قواعد التعامل بين الناس: الغيبة، الظنّ، التقوى لا النسب." },
   { s: "الملك", n: "٦٧", why: "تأمّل في الكون ودعوة صريحة للتفكير." },
-  { s: "البقرة", n: "٢", why: "أطول سورة — اقرأها بعد أن تألف الأسلوب، لا قبل." },
+  { s: "البقرة", n: "٢", why: "أطول سورة؛ يمكنك قراءتها تدريجيًا في أي وقت، وليس تأخيرها شرطًا." },
 ];
 
 const EXPECT = [
   "القرآن ليس مرتّبًا زمنيًّا كسِيَر الأنبياء؛ هو خطاب متجدّد لا سرد تاريخيّ متسلسل.",
-  "الترجمة تفسير لمعنى، لا قرآن؛ اختلاف الترجمات طبيعيّ فارجع لأكثر من واحدة.",
+  "ترجمة المعاني اجتهاد بشري، وليست النص القرآني العربي؛ قد تختلف دقتها. اختر ترجمة معروفة المترجم والناشر، واستعن بتفسير مناسب ومعلّم مؤهل.",
   "بعض الآيات لها سياق نزول؛ لا تحكم على آية مقتطعة دون سابقها ولاحقها.",
   "التكرار مقصود — للتثبيت والتذكير، لا لضعف في التأليف.",
 ];
@@ -80,7 +82,7 @@ const EXPECT = [
 const ADAB = [
   "ابدأ بنيّة صادقة: «اللهمّ إن كان هذا حقًّا فاهدني إليه».",
   "اقرأ في مكان هادئ ووقت تصفو فيه، ولو عشر دقائق.",
-  "لا يلزم غير المسلم وضوء لقراءة الترجمة، والأولى نظافة عامّة واحترام.",
+  "ميّز بين ترجمة المعاني المجردة والمصحف العربي؛ لأحكام مس المصحف والكتب التي تجمع النص والترجمة تفصيل يُسأل فيه عالم مؤهل.",
   "دوّن سؤالك بدل أن تتوقّف عنده — واسأله لاحقًا.",
 ];
 
@@ -116,7 +118,7 @@ function QuranFirstTime() {
         </div>
 
         <div className="bg-card border border-border/60 rounded-3xl p-7 shadow-elegant mb-8">
-          <h2 className="font-arabic text-2xl font-bold text-primary mb-4">أوّل عشر قراءات — بالترتيب</h2>
+          <h2 className="font-arabic text-2xl font-bold text-primary mb-4">عشر قراءات مقترحة — ترتيب غير ملزم</h2>
           <ol className="space-y-3">
             {FIRST_READS.map((r, i) => (
               <li key={r.s} className="flex gap-3 items-start">
@@ -174,6 +176,8 @@ function QuranFirstTime() {
             <ArrowLeft className="w-4 h-4 text-gold mt-2 group-hover:-translate-x-1 transition-transform" />
           </Link>
         </div>
+        <TrustBar path="/quran-first-time" />
+        <PageLanguageBar path="/quran-first-time" />
       </section>
 
     </main>

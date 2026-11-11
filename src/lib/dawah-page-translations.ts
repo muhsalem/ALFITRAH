@@ -64,10 +64,10 @@ Qaren el-mo3taqadat men masaderha w men gheir so5reyya. El-Qur'an beyed3o lel-7e
       title: "Kur'an'ı ilk kez okumak",
       summary: "Okumaya başlamak, bir meal seçmek ve ayetleri bağlamında anlamak için sakin bir rehber.",
       body: `Nereden başlamalı?
-Kur'an sureleri vahyin geliş tarihine göre sıralanmaz. Fâtiha (1), Yûsuf (12), Meryem (19), Rahmân (55) ve son cüzün kısa sureleri (78–114) ile başlayabilirsiniz. Bu bir okuma önerisidir, zorunlu dinî sıra değildir. Fâtiha hidayet duasını, Yûsuf suresi sabır ve bağışlama üzerine bir kıssayı içerir.
+Kur'an sureleri vahyin geliş tarihine göre sıralanmaz. Fâtiha (1), Yûsuf (12), Meryem (19), Rahmân (55) ve son cüzdeki sureler (78–114) ile başlayabilirsiniz. Bu bir okuma önerisidir, zorunlu dinî sıra değildir. Fâtiha hidayet duasını, Yûsuf suresi sabır ve bağışlama üzerine bir kıssayı içerir.
 
 Meal seçimi
-Meal, Arapça metnin anlamlarının yorumlanarak aktarılmasıdır; Kur'an'ın özgün metniyle aynı değildir. Çevirmeni belli, açıklamalar içeren güvenilir bir meal seçin. Anlamakta zorlandığınız ayette iki meali karşılaştırın ve yetkin bir öğreticinin yardımıyla Taberî Tefsiri gibi bir tefsire başvurun.
+Meal, Arapça metnin anlamlarının yorumlanarak aktarılmasıdır; Kur'an'ın özgün metniyle aynı değildir. Çevirmeni belli, açıklamalar içeren güvenilir bir meal seçin. Anlamakta zorlandığınız ayette iki meali karşılaştırın ve yetkin bir öğreticinin yardımıyla başlangıç düzeyine uygun bir tefsire başvurun. Taberî gibi kapsamlı tefsirler dil, rivayet ve yorum farklılıkları konusunda ek bilgi gerektirebilir.
 
 Hüküm vermeden önce bağlam
 Ayetin öncesini ve sonrasını okuyun. Varsa güvenilir nüzul sebebi rivayetlerini inceleyin. Tarihî bir olayın anlatımıyla emir ve hukukî hükmü birbirinden ayırın. Savaşla ilgili ayetleri bağlamından koparmayın. Tek cümleden sonuca varmak yerine sorunuzu açıkça yazın.
@@ -82,7 +82,7 @@ Her gün size uygun bir zaman ayırın; anladıklarınızı ve sorularınızı n
 İslam'a girmek sosyal medyada duyuru yapmayı gerektirmez. Ailenizle konuşmanın zamanı şartlarınıza ve güvenliğinize bağlıdır. Gerçek bir tehlike varsa açıklamada acele etmeyin; kendinizi riske atmadan durumunuzu yetkin bir din âlimine danışın.
 
 Anne babaya iyi davranmak
-Kur'an, din konusunda anlaşmasanız bile anne babanızla iyi geçinmenizi öğütler (31:14–15). Dürüstlüğünüz, şefkatiniz ve yardımınız görünür olsun. Anne babaya saygı, Allah'a kulluğa aykırı bir emre itaat anlamına gelmez.
+Kur'an, din konusunda anlaşmasanız bile anne babanızla iyi geçinmenizi öğütler (31:14–15). Dürüstlüğünüz, şefkatiniz ve yardımınız görünür olsun. Anne babaya saygı, Allah'a ortak koşma yönündeki bir emre itaat anlamına gelmez.
 
 Konuşmaya nasıl başlayabilirsiniz?
 "Uzun süredir sorularıma cevap arıyordum. Düşünerek İslam'ı seçtim. Size olan sevgim değişmedi. Hemen aynı fikirde olmanızı istemiyorum; birbirimizi sakin biçimde dinleyebilmek istiyorum." Sorularına zaman tanıyın. İlk konuşmayı tartışmaya veya onların inancına saldırıya çevirmeyin.
@@ -100,7 +100,7 @@ Kur'an ve sünnet
 Bilim ve Kur'an konusunda ayetin anlamıyla değişebilen çağdaş yorum veya bilimsel teoriyi ayırın. Hadis konusunda isnadı, metni ve hadis âlimlerinin değerlendirmesini araştırın; Peygamber'e atfedilen her paylaşım sahih değildir. Buhârî ve Müslim sünnet kaynaklarıdır, bağlamı anlamanın yerine geçmezler.
 
 Hukuk ve toplum
-Kadın, cihad, kölelik tarihi ve dinden dönme hakkındaki sorular metinsel, tarihî ve fıkhî ayrıntı gerektirir. Vahiy, yorum, örf ve kişilerin veya devletlerin uygulamasını ayırın. Meşru fıkhî görüş ayrılıklarını dürüstçe belirtin; her meselede tek bir ortak hüküm yoktur. Ceza ve savaş yetkisi bireylere ait değildir.
+Kadın, cihad, kölelik tarihi ve dinden dönme hakkındaki sorular metinsel, tarihî ve fıkhî ayrıntı gerektirir. Vahiy, yorum, örf ve kişilerin veya devletlerin uygulamasını ayırın. Meşru fıkhî görüş ayrılıklarını dürüstçe belirtin; her meselede tek bir ortak hüküm yoktur. Bu sayfa, kendi başınıza ceza uygulamak, tehdit etmek veya şiddete başvurmak için gerekçe değildir.
 
 Dinler arası diyalog
 İnançları kendi kaynakları üzerinden ve alay etmeden karşılaştırın. Kur'an hikmet ve güzel öğütle davet eder (16:125). Soru sormak ayıp değildir; dinde zorlama yoktur (2:256). Bu sayfa sorular için bir haritadır, her itiraza ayrıntılı cevap veya fetva değildir. Belirli sorunuz için ilgili uzmana başvurun.`,
@@ -111,10 +111,10 @@ Dinler arası diyalog
       title: "Membaca Al-Qur'an untuk pertama kali",
       summary: "Panduan tenang untuk mulai membaca, memilih terjemahan makna, dan memahami konteks ayat.",
       body: `Mulai dari mana?
-Susunan surah Al-Qur'an tidak mengikuti urutan waktu turunnya wahyu. Anda dapat mulai dengan Al-Fatihah (1), Yusuf (12), Maryam (19), Ar-Rahman (55), dan surah pendek dalam juz terakhir (78–114). Ini saran membaca, bukan urutan keagamaan yang wajib. Al-Fatihah memuat doa memohon petunjuk; Yusuf memuat kisah kesabaran dan pengampunan.
+Susunan surah Al-Qur'an tidak mengikuti urutan waktu turunnya wahyu. Anda dapat mulai dengan Al-Fatihah (1), Yusuf (12), Maryam (19), Ar-Rahman (55), dan surah dalam juz terakhir (78–114). Ini saran membaca, bukan urutan keagamaan yang wajib. Al-Fatihah memuat doa memohon petunjuk; Yusuf memuat kisah kesabaran dan pengampunan.
 
 Memilih terjemahan
-Terjemahan merupakan penjelasan makna teks Arab, bukan teks asli Al-Qur'an itu sendiri. Pilih terjemahan tepercaya dengan nama penerjemah yang jelas dan catatan penjelas. Bila suatu ayat membingungkan, bandingkan dua terjemahan dan rujuk tafsir seperti Tafsir ath-Tabari dengan bantuan pengajar yang kompeten.
+Terjemahan merupakan penjelasan makna teks Arab, bukan teks asli Al-Qur'an itu sendiri. Pilih terjemahan tepercaya dengan nama penerjemah yang jelas dan catatan penjelas. Bila suatu ayat membingungkan, bandingkan dua terjemahan dan rujuk tafsir yang sesuai bagi pemula dengan bantuan pengajar yang kompeten. Tafsir panjang seperti ath-Tabari dapat memerlukan pengetahuan bahasa, riwayat, dan perbedaan penafsiran.
 
 Konteks sebelum kesimpulan
 Baca ayat sebelum dan sesudahnya. Periksa riwayat sebab turunnya ayat bila ada riwayat yang dapat dipercaya. Bedakan uraian peristiwa dari perintah atau ketentuan hukum. Jangan lepaskan ayat tentang peperangan dari konteksnya. Catat pertanyaan secara spesifik alih-alih menyimpulkan dari satu kalimat.
@@ -129,7 +129,7 @@ Sisihkan waktu yang sesuai setiap hari; catat pemahaman dan pertanyaan Anda. Al-
 Masuk Islam tidak memerlukan pengumuman di media sosial. Waktu berbicara dengan keluarga bergantung pada keadaan dan keselamatan Anda. Jika ada bahaya nyata, jangan terburu-buru mengungkapkannya; mintalah nasihat ahli agama yang kompeten tanpa membahayakan diri.
 
 Berbuat baik kepada orang tua
-Al-Qur'an mengajarkan pergaulan yang baik dengan orang tua meskipun berbeda keyakinan (31:14–15). Tunjukkan kejujuran, kasih sayang, dan bantuan Anda. Menghormati orang tua tidak berarti menaati perintah yang bertentangan dengan penghambaan kepada Allah.
+Al-Qur'an mengajarkan pergaulan yang baik dengan orang tua meskipun berbeda keyakinan (31:14–15). Tunjukkan kejujuran, kasih sayang, dan bantuan Anda. Menghormati orang tua tidak berarti menaati perintah untuk mempersekutukan Allah.
 
 Apa yang bisa dikatakan?
 "Saya sudah lama mencari jawaban dan memilih Islam setelah berpikir. Kasih sayang saya kepada kalian tidak berubah. Saya tidak meminta kalian langsung setuju, tetapi ingin kita saling mendengarkan dengan tenang." Beri mereka waktu untuk bertanya. Jangan mengubah percakapan pertama menjadi debat atau serangan terhadap keyakinan mereka.
@@ -147,7 +147,7 @@ Al-Qur'an dan Sunnah
 Dalam pembahasan sains dan Al-Qur'an, bedakan makna ayat dari penafsiran modern atau teori ilmiah yang dapat berubah. Tentang hadis, periksa sanad, matan, dan penilaian ahli hadis; tidak setiap unggahan yang dinisbatkan kepada Nabi itu sahih. Bukhari dan Muslim adalah sumber Sunnah, bukan pengganti pemahaman konteks.
 
 Hukum dan masyarakat
-Pertanyaan tentang perempuan, jihad, sejarah perbudakan, dan keluar dari agama memerlukan rincian teks, sejarah, dan fikih. Bedakan wahyu, ijtihad, adat, serta tindakan individu dan negara. Sampaikan perbedaan pendapat fikih yang diakui dengan jujur; tidak setiap persoalan memiliki satu jawaban yang disepakati. Hukuman dan perang bukan wewenang individu.
+Pertanyaan tentang perempuan, jihad, sejarah perbudakan, dan keluar dari agama memerlukan rincian teks, sejarah, dan fikih. Bedakan wahyu, ijtihad, adat, serta tindakan individu dan negara. Sampaikan perbedaan pendapat fikih yang diakui dengan jujur; tidak setiap persoalan memiliki satu jawaban yang disepakati. Halaman ini bukan pembenaran untuk menjatuhkan hukuman, mengancam, atau melakukan kekerasan atas inisiatif sendiri.
 
 Dialog antaragama
 Bandingkan keyakinan melalui sumbernya sendiri tanpa ejekan. Al-Qur'an menyeru dengan hikmah dan nasihat yang baik (16:125). Bertanya bukan aib; tidak ada paksaan dalam agama (2:256). Ini peta pertanyaan, bukan jawaban terperinci atas setiap keberatan atau fatwa. Mintalah bantuan pakar untuk persoalan tertentu.`,
@@ -158,10 +158,10 @@ Bandingkan keyakinan melalui sumbernya sendiri tanpa ejekan. Al-Qur'an menyeru d
       title: "پہلی بار قرآن پڑھنا",
       summary: "قرآن کا مطالعہ شروع کرنے، ترجمۂ معانی منتخب کرنے اور آیات کا سیاق سمجھنے کے لیے رہنمائی۔",
       body: `کہاں سے شروع کریں؟
-قرآن کی سورتیں نزول کی زمانی ترتیب میں نہیں ہیں۔ آپ فاتحہ (1)، یوسف (12)، مریم (19)، الرحمن (55) اور آخری پارے کی مختصر سورتوں (78–114) سے شروع کر سکتے ہیں۔ یہ مطالعے کی تجویز ہے، کوئی لازمی دینی ترتیب نہیں۔ فاتحہ میں ہدایت کی دعا ہے اور یوسف میں صبر اور معافی کا واقعہ ہے۔
+قرآن کی سورتیں نزول کی زمانی ترتیب میں نہیں ہیں۔ آپ فاتحہ (1)، یوسف (12)، مریم (19)، الرحمن (55) اور آخری پارے کی سورتوں (78–114) سے شروع کر سکتے ہیں۔ یہ مطالعے کی تجویز ہے، کوئی لازمی دینی ترتیب نہیں۔ فاتحہ میں ہدایت کی دعا ہے اور یوسف میں صبر اور معافی کا واقعہ ہے۔
 
 ترجمے کا انتخاب
-ترجمہ عربی متن کے معانی کی توضیح ہے، خود قرآن کا اصل متن نہیں۔ معتبر ترجمہ منتخب کریں جس کے مترجم کا نام واضح ہو اور توضیحی حواشی ہوں۔ کوئی آیت مشکل لگے تو دو ترجموں کا موازنہ کریں اور اہل استاد کی مدد سے تفسیر طبری جیسی تفسیر کی طرف رجوع کریں۔
+ترجمہ عربی متن کے معانی کی توضیح ہے، خود قرآن کا اصل متن نہیں۔ معتبر ترجمہ منتخب کریں جس کے مترجم کا نام واضح ہو اور توضیحی حواشی ہوں۔ کوئی آیت مشکل لگے تو دو ترجموں کا موازنہ کریں اور اہل استاد کی مدد سے ابتدائی مطالعے کے لیے موزوں تفسیر سے رجوع کریں۔ تفسیر طبری جیسی مفصل کتابوں کے لیے زبان، روایات اور تفسیری اختلافات کی مزید واقفیت درکار ہو سکتی ہے۔
 
 نتیجہ نکالنے سے پہلے سیاق
 آیت سے پہلے اور بعد کی آیات بھی پڑھیں۔ سببِ نزول کی معتبر روایت موجود ہو تو اسے دیکھیں۔ تاریخی واقعے کے بیان اور حکم میں فرق کریں۔ جنگ سے متعلق آیات کو سیاق سے الگ نہ کریں۔ ایک جملے سے فیصلہ کرنے کے بجائے اپنا سوال واضح طور پر لکھیں۔
@@ -176,13 +176,13 @@ Bandingkan keyakinan melalui sumbernya sendiri tanpa ejekan. Al-Qur'an menyeru d
 اسلام قبول کرنے کے لیے سوشل میڈیا پر اعلان ضروری نہیں۔ گھر والوں سے گفتگو کا وقت آپ کے حالات اور سلامتی پر منحصر ہے۔ حقیقی خطرہ ہو تو بتانے میں جلدی نہ کریں؛ خود کو خطرے میں ڈالے بغیر اپنی صورت حال کسی اہل عالم سے پوچھیں۔
 
 والدین کے ساتھ حسنِ سلوک
-قرآن عقیدے کے اختلاف کے باوجود والدین کے ساتھ اچھے برتاؤ کی تعلیم دیتا ہے (31:14–15)۔ اپنی سچائی، شفقت اور تعاون ظاہر کریں۔ والدین کا احترام ایسے حکم کی اطاعت نہیں جس میں اللہ کی عبادت سے انحراف ہو۔
+قرآن عقیدے کے اختلاف کے باوجود والدین کے ساتھ اچھے برتاؤ کی تعلیم دیتا ہے (31:14–15)۔ اپنی سچائی، شفقت اور تعاون ظاہر کریں۔ والدین کا احترام شرک کے حکم کی اطاعت کا نام نہیں۔
 
 کیا کہہ سکتے ہیں؟
 "میں کافی عرصے سے جواب تلاش کر رہا تھا اور غور کے بعد اسلام منتخب کیا ہے۔ آپ سے میری محبت نہیں بدلی۔ میں فوری اتفاق نہیں چاہتا، بلکہ چاہتا ہوں کہ ہم سکون سے ایک دوسرے کی بات سنیں۔" انہیں سوال کرنے کا وقت دیں۔ پہلی گفتگو کو مناظرے یا ان کے عقیدے پر حملے میں نہ بدلیں۔
 
 انکار یا دھمکی کی صورت میں
-بعض گھرانوں کو وقت چاہیے ہوتا ہے۔ رابطہ محفوظ ہو تو دل آزاری کے بغیر تعلق قائم رکھیں۔ تشدد یا گھر سے نکالنے کی دھمکی ہو تو محفوظ جگہ اور معتبر مقامی مدد تلاش کریں۔ فوری خطرے میں اپنے ملک کی ہنگامی خدمات سے رابطہ کریں۔ مرافق حفاظتی اداروں کا بدل نہیں؛ ذاتی شرعی احکام کے لیے اہل عالم سے رجوع کریں۔`,
+بعض گھرانوں کو وقت چاہیے ہوتا ہے۔ رابطہ محفوظ ہو تو دل آزاری کے بغیر تعلق قائم رکھیں۔ تشدد یا گھر سے نکالنے کی دھمکی ہو تو محفوظ جگہ اور معتبر مقامی مدد تلاش کریں۔ فوری خطرے میں اپنے ملک کی ہنگامی خدمات سے رابطہ کریں۔ ساتھ دینے والا شخص حفاظتی اداروں کا متبادل نہیں؛ ذاتی شرعی احکام کے لیے اہل عالم سے رجوع کریں۔`,
     },
     objections: {
       title: "اسلام کے بارے میں سوالات اور اعتراضات",
@@ -194,7 +194,7 @@ Bandingkan keyakinan melalui sumbernya sendiri tanpa ejekan. Al-Qur'an menyeru d
 سائنس اور قرآن کی بحث میں آیت کے معنی، جدید تعبیر اور بدل سکنے والے سائنسی نظریے کو الگ رکھیں۔ حدیث میں سند، متن اور محدثین کی تحقیق دیکھیں؛ نبی سے منسوب ہر پوسٹ صحیح نہیں ہوتی۔ بخاری اور مسلم سنت کے مآخذ ہیں، سیاق سمجھنے کا بدل نہیں۔
 
 شریعت اور معاشرہ
-عورت، جہاد، غلامی کی تاریخ اور ارتداد کے سوالات میں نصوص، تاریخ اور فقہ کی تفصیل ضروری ہے۔ وحی، اجتہاد، عرف اور افراد یا ریاستوں کے عمل میں فرق کریں۔ معتبر فقہی اختلاف دیانت سے بیان کریں؛ ہر مسئلے میں ایک متفقہ جواب نہیں۔ سزا اور جنگ کا اختیار کسی فرد کو خود سے حاصل نہیں۔
+عورت، جہاد، غلامی کی تاریخ اور ارتداد کے سوالات میں نصوص، تاریخ اور فقہ کی تفصیل ضروری ہے۔ وحی، اجتہاد، عرف اور افراد یا ریاستوں کے عمل میں فرق کریں۔ معتبر فقہی اختلاف دیانت سے بیان کریں؛ ہر مسئلے میں ایک متفقہ جواب نہیں۔ یہ صفحہ اپنی طرف سے سزا دینے، دھمکی دینے یا تشدد کرنے کا جواز نہیں۔
 
 مذاہب کے درمیان گفتگو
 عقائد کا موازنہ ان کے اپنے مآخذ سے کریں، تمسخر سے نہیں۔ قرآن حکمت اور اچھی نصیحت کی دعوت دیتا ہے (16:125)۔ سوال کرنا عیب نہیں؛ دین میں جبر نہیں (2:256)۔ یہ سوالات کا نقشہ ہے، ہر اعتراض کا تفصیلی جواب یا فتویٰ نہیں۔ مخصوص مسئلے کے لیے متعلقہ ماہر سے رجوع کریں۔`,
