@@ -185,18 +185,19 @@ function ReferencesAdmin() {
           <Link to="/admin/cms" className="inline-block mt-3 text-sm text-gold font-arabic hover:underline">
             ← عودة إلى لوحة المحتوى
           </Link>
+          <Link to="/admin/reviews" className="block mt-3 text-sm text-gold font-arabic hover:underline">مراجعات الصفحات والتصحيحات والاعتماد ←</Link>
         </header>
 
         {error && <p className="mb-4 text-sm text-destructive font-arabic">{error}</p>}
         {msg && <p className="mb-4 text-sm text-gold font-arabic">{msg}</p>}
 
         <section className="mb-8 border-y border-border py-5" aria-labelledby="guidance-review-heading">
-          <h2 id="guidance-review-heading" className="font-arabic text-xl text-primary mb-4">مراجع ومراجعة الصبر والغزوات والغُربة</h2>
+          <h2 id="guidance-review-heading" className="font-arabic text-xl text-primary mb-4">مراجع الصفحات ومراجعتها</h2>
           <div className="space-y-4">
             {TRANSLATABLE_PAGES.filter((p) => isReviewableGuidance(p.slug)).map((p) => <div key={p.slug} className="flex flex-wrap items-center gap-3">
               <a href={p.path} className="font-arabic text-gold underline">{p.titleAr} ↗</a>
               <Button variant="outline" size="sm" onClick={() => setDraft({ ...EMPTY, paths: [p.path] })}>إضافة مرجع لهذه الصفحة</Button>
-              {TRANSLATION_LOCALES.filter((l) => ["ar", "az", "tr", "id", "ur"].includes(l.id)).map((l) => <Link key={l.id} to="/admin/translations" search={{ page: p.slug, locale: l.id }} className="text-sm text-gold hover:underline">مراجعة {l.label}</Link>)}
+              {TRANSLATION_LOCALES.filter((l) => ["ar", "tr", "id", "ur"].includes(l.id)).map((l) => <Link key={l.id} to="/admin/reviews" search={{ page: p.slug, locale: l.id }} className="text-sm text-gold hover:underline">مراجعة {l.label}</Link>)}
             </div>)}
           </div>
         </section>

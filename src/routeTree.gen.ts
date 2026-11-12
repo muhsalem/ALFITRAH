@@ -123,6 +123,7 @@ import { Route as AdminExperimentsRouteImport } from './routes/admin.experiments
 import { Route as AdminKpisRouteImport } from './routes/admin.kpis'
 import { Route as AdminNotifyTemplatesRouteImport } from './routes/admin.notify-templates'
 import { Route as AdminReferencesRouteImport } from './routes/admin.references'
+import { Route as AdminReviewsRouteImport } from './routes/admin.reviews'
 import { Route as AdminTranslationsRouteImport } from './routes/admin.translations'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiSendDailyEmailsRouteImport } from './routes/api/send-daily-emails'
@@ -799,6 +800,11 @@ const AdminReferencesRoute = AdminReferencesRouteImport.update({
   path: '/admin/references',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminReviewsRoute = AdminReviewsRouteImport.update({
+  id: '/admin/reviews',
+  path: '/admin/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminTranslationsRoute = AdminTranslationsRouteImport.update({
   id: '/admin/translations',
   path: '/admin/translations',
@@ -1440,6 +1446,7 @@ export interface FileRoutesByFullPath {
   '/admin/kpis': typeof AdminKpisRoute
   '/admin/notify-templates': typeof AdminNotifyTemplatesRoute
   '/admin/references': typeof AdminReferencesRoute
+  '/admin/reviews': typeof AdminReviewsRoute
   '/admin/translations': typeof AdminTranslationsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/send-daily-emails': typeof ApiSendDailyEmailsRoute
@@ -1649,6 +1656,7 @@ export interface FileRoutesByTo {
   '/admin/kpis': typeof AdminKpisRoute
   '/admin/notify-templates': typeof AdminNotifyTemplatesRoute
   '/admin/references': typeof AdminReferencesRoute
+  '/admin/reviews': typeof AdminReviewsRoute
   '/admin/translations': typeof AdminTranslationsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/send-daily-emails': typeof ApiSendDailyEmailsRoute
@@ -1871,6 +1879,7 @@ export interface FileRoutesById {
   '/admin/kpis': typeof AdminKpisRoute
   '/admin/notify-templates': typeof AdminNotifyTemplatesRoute
   '/admin/references': typeof AdminReferencesRoute
+  '/admin/reviews': typeof AdminReviewsRoute
   '/admin/translations': typeof AdminTranslationsRoute
   '/api/chat': typeof ApiChatRoute
   '/api/send-daily-emails': typeof ApiSendDailyEmailsRoute
@@ -2094,6 +2103,7 @@ export interface FileRouteTypes {
     | '/admin/kpis'
     | '/admin/notify-templates'
     | '/admin/references'
+    | '/admin/reviews'
     | '/admin/translations'
     | '/api/chat'
     | '/api/send-daily-emails'
@@ -2303,6 +2313,7 @@ export interface FileRouteTypes {
     | '/admin/kpis'
     | '/admin/notify-templates'
     | '/admin/references'
+    | '/admin/reviews'
     | '/admin/translations'
     | '/api/chat'
     | '/api/send-daily-emails'
@@ -2524,6 +2535,7 @@ export interface FileRouteTypes {
     | '/admin/kpis'
     | '/admin/notify-templates'
     | '/admin/references'
+    | '/admin/reviews'
     | '/admin/translations'
     | '/api/chat'
     | '/api/send-daily-emails'
@@ -2746,6 +2758,7 @@ export interface RootRouteChildren {
   AdminKpisRoute: typeof AdminKpisRoute
   AdminNotifyTemplatesRoute: typeof AdminNotifyTemplatesRoute
   AdminReferencesRoute: typeof AdminReferencesRoute
+  AdminReviewsRoute: typeof AdminReviewsRoute
   AdminTranslationsRoute: typeof AdminTranslationsRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiSendDailyEmailsRoute: typeof ApiSendDailyEmailsRoute
@@ -3556,6 +3569,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/references'
       fullPath: '/admin/references'
       preLoaderRoute: typeof AdminReferencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/reviews': {
+      id: '/admin/reviews'
+      path: '/admin/reviews'
+      fullPath: '/admin/reviews'
+      preLoaderRoute: typeof AdminReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/translations': {
@@ -4724,6 +4744,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminKpisRoute: AdminKpisRoute,
   AdminNotifyTemplatesRoute: AdminNotifyTemplatesRoute,
   AdminReferencesRoute: AdminReferencesRoute,
+  AdminReviewsRoute: AdminReviewsRoute,
   AdminTranslationsRoute: AdminTranslationsRoute,
   ApiChatRoute: ApiChatRoute,
   ApiSendDailyEmailsRoute: ApiSendDailyEmailsRoute,

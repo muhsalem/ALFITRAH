@@ -7,7 +7,7 @@
 - [x] Rename the visible site brand to «الفطرة — Al-Fitrah» while preserving existing links, citations, and the dedication footer.
 - [ ] Improve Arabic patience, battles, ghurba, jihad, women and rebuttal summaries, including directly linked answers; verify visible text and honest pending review states.
 - [ ] Upgrade the badge after documented human/scholarly review. Blocked: no actual review evidence supplied; automated editing is not approval.
-- [ ] Add the requested interactive correction/review window in references administration. Deferred by the newer request to prioritize wording improvements.
+- [ ] Add a dedicated correction and approval page linked from references administration; verify exact-text approval, language/page selection and protected access.
 
 - [x] Connect patience, battles, and ghurba to references administration and the existing per-language review editor.
 - [x] Require named human/scholarly reviewers, qualification, date and explicit completion before displaying the upgraded badge for the exact reviewed text.
