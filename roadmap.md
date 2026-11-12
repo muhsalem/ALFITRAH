@@ -1,6 +1,6 @@
 # Remaining dawah translations
 
-- [ ] Improve fasting, Quran introduction, family disclosure and their Turkish, Indonesian and Urdu translations; verify public text and pending review states.
+- [x] Improve fasting, Quran introduction, family disclosure and their Turkish, Indonesian and Urdu translations; verify all 19 public pages and pending review states. Extend exact-text review eligibility to these topics and objections; 18 focused tests pass.
 
 - [x] Replace visible Arabizi with full Arabic text and verify navigation, footer, trust badges and all 17 legacy links, including mobile layout.
 
