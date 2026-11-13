@@ -7,12 +7,12 @@
 - [x] Rename the visible site brand to «الفطرة — Al-Fitrah» while preserving existing links, citations, and the dedication footer.
 - [ ] Improve Arabic patience, battles, ghurba, jihad, women and rebuttal summaries, including directly linked answers; verify visible text and honest pending review states.
 - [ ] Upgrade the badge after documented human/scholarly review. Blocked: no actual review evidence supplied; automated editing is not approval.
-- [ ] Add a dedicated correction and approval page linked from references administration; verify exact-text approval, language/page selection and protected access.
+- [x] Add a dedicated correction and approval page linked from references administration, reusing the per-language editor with separate correction-save and approval-publish actions; exact-text tests and protected access pass.
 
 - [x] Connect patience, battles, and ghurba to references administration and the existing per-language review editor.
 - [x] Require named human/scholarly reviewers, qualification, date and explicit completion before displaying the upgraded badge for the exact reviewed text.
 - [x] Test review eligibility and verify public pending states and protected administration entries without runtime errors.
-- [ ] Verify authenticated review saving and public read-back. Blocked: no auth users exist; actual human/scholarly reviews have not been supplied.
+- [ ] Verify authenticated review saving and public read-back. Blocked: session minting failed because the content service was inaccessible; actual human/scholarly reviews have not been supplied.
 
 - [x] Require a direct external original-text URL for added references, preview automatic page matching, and show source/page links in reference administration.
 - [x] Test source URL validation and automatic linking; verify the protected admin page loads without runtime errors.
