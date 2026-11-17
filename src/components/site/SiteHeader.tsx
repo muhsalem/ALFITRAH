@@ -11,6 +11,8 @@ import { Logomark } from "@/components/site/Logomark";
 import { SiteSearch } from "@/components/site/SiteSearch";
 import { setLangPref, applyDocumentLang } from "@/lib/lang-pref";
 import { NAV_GROUPS, PRIMARY_NAV } from "@/lib/site-nav";
+import { LANG_LIST } from "@/lib/translations";
+import { Button } from "@/components/ui/button";
 
 
 type Lang = "ar" | "en";
@@ -40,24 +42,22 @@ function ThemeToggle() {
   );
 }
 
-// The site interface is offered in Arabic and English only.
+// Navigation remains bilingual; the menu also opens localized reading editions.
 function LanguageMenu({ current }: { current: Lang }) {
   const [open, setOpen] = useState(false);
-  const options: { code: Lang; name: string; to: string }[] = [
-    { code: "ar", name: "العربية", to: "/" },
-    { code: "en", name: "English", to: "/en" },
-  ];
+  const options = LANG_LIST;
   return (
     <div className="relative">
-      <button
+      <Button variant="ghost" size="icon"
         onClick={() => setOpen((v) => !v)}
         aria-label="Choose language"
+        aria-expanded={open}
         className="w-9 h-9 rounded-full border border-border/60 flex items-center justify-center hover:border-gold/60 transition"
       >
         <Globe className="w-4 h-4" />
-      </button>
+      </Button>
       {open && (
-        <div className="absolute end-0 mt-2 w-44 rounded-xl border border-border/60 bg-background/95 backdrop-blur-xl shadow-elegant py-2 z-50">
+        <div className="absolute end-0 mt-2 w-56 max-h-[70vh] overflow-y-auto rounded-lg border border-border/60 bg-background/95 backdrop-blur-xl shadow-elegant py-2 z-50">
           {options.map((l) => (
             <a
               key={l.code}

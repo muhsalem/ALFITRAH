@@ -60,11 +60,13 @@ import { Route as JudaismIslamRouteImport } from './routes/judaism-islam'
 import { Route as KoRouteImport } from './routes/ko'
 import { Route as LearningPathRouteImport } from './routes/learning-path'
 import { Route as MapRouteImport } from './routes/map'
+import { Route as MrRouteImport } from './routes/mr'
 import { Route as NewMuslimHubRouteImport } from './routes/new-muslim-hub'
 import { Route as ObjectionsRouteImport } from './routes/objections'
 import { Route as OldTestamentViolenceRouteImport } from './routes/old-testament-violence'
 import { Route as OrderStatusRouteImport } from './routes/order-status'
 import { Route as OsoulBooksRouteImport } from './routes/osoul-books'
+import { Route as PaRouteImport } from './routes/pa'
 import { Route as PathsRouteImport } from './routes/paths'
 import { Route as PatienceRouteImport } from './routes/patience'
 import { Route as PlaybookRouteImport } from './routes/playbook'
@@ -96,7 +98,9 @@ import { Route as StartRouteImport } from './routes/start'
 import { Route as SteadfastRouteImport } from './routes/steadfast'
 import { Route as StoriesRouteImport } from './routes/stories'
 import { Route as SwRouteImport } from './routes/sw'
+import { Route as TaRouteImport } from './routes/ta'
 import { Route as TaharahRouteImport } from './routes/taharah'
+import { Route as TeRouteImport } from './routes/te'
 import { Route as TellFamilyRouteImport } from './routes/tell-family'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TerrorismIslamRouteImport } from './routes/terrorism-islam'
@@ -485,6 +489,11 @@ const MapRoute = MapRouteImport.update({
   path: '/map',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MrRoute = MrRouteImport.update({
+  id: '/mr',
+  path: '/mr',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NewMuslimHubRoute = NewMuslimHubRouteImport.update({
   id: '/new-muslim-hub',
   path: '/new-muslim-hub',
@@ -508,6 +517,11 @@ const OrderStatusRoute = OrderStatusRouteImport.update({
 const OsoulBooksRoute = OsoulBooksRouteImport.update({
   id: '/osoul-books',
   path: '/osoul-books',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaRoute = PaRouteImport.update({
+  id: '/pa',
+  path: '/pa',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PathsRoute = PathsRouteImport.update({
@@ -665,9 +679,19 @@ const SwRoute = SwRouteImport.update({
   path: '/sw',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TaRoute = TaRouteImport.update({
+  id: '/ta',
+  path: '/ta',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TaharahRoute = TaharahRouteImport.update({
   id: '/taharah',
   path: '/taharah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeRoute = TeRouteImport.update({
+  id: '/te',
+  path: '/te',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TellFamilyRoute = TellFamilyRouteImport.update({
@@ -1383,11 +1407,13 @@ export interface FileRoutesByFullPath {
   '/ko': typeof KoRoute
   '/learning-path': typeof LearningPathRoute
   '/map': typeof MapRoute
+  '/mr': typeof MrRoute
   '/new-muslim-hub': typeof NewMuslimHubRoute
   '/objections': typeof ObjectionsRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/osoul-books': typeof OsoulBooksRoute
+  '/pa': typeof PaRoute
   '/paths': typeof PathsRoute
   '/patience': typeof PatienceRoute
   '/playbook': typeof PlaybookRoute
@@ -1419,7 +1445,9 @@ export interface FileRoutesByFullPath {
   '/steadfast': typeof SteadfastRoute
   '/stories': typeof StoriesRoute
   '/sw': typeof SwRoute
+  '/ta': typeof TaRoute
   '/taharah': typeof TaharahRoute
+  '/te': typeof TeRoute
   '/tell-family': typeof TellFamilyRoute
   '/terms': typeof TermsRoute
   '/terrorism-islam': typeof TerrorismIslamRoute
@@ -1598,11 +1626,13 @@ export interface FileRoutesByTo {
   '/ko': typeof KoRoute
   '/learning-path': typeof LearningPathRoute
   '/map': typeof MapRoute
+  '/mr': typeof MrRoute
   '/new-muslim-hub': typeof NewMuslimHubRoute
   '/objections': typeof ObjectionsRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/osoul-books': typeof OsoulBooksRoute
+  '/pa': typeof PaRoute
   '/paths': typeof PathsRoute
   '/patience': typeof PatienceRoute
   '/playbook': typeof PlaybookRoute
@@ -1632,7 +1662,9 @@ export interface FileRoutesByTo {
   '/steadfast': typeof SteadfastRoute
   '/stories': typeof StoriesRoute
   '/sw': typeof SwRoute
+  '/ta': typeof TaRoute
   '/taharah': typeof TaharahRoute
+  '/te': typeof TeRoute
   '/tell-family': typeof TellFamilyRoute
   '/terms': typeof TermsRoute
   '/terrorism-islam': typeof TerrorismIslamRoute
@@ -1816,11 +1848,13 @@ export interface FileRoutesById {
   '/ko': typeof KoRoute
   '/learning-path': typeof LearningPathRoute
   '/map': typeof MapRoute
+  '/mr': typeof MrRoute
   '/new-muslim-hub': typeof NewMuslimHubRoute
   '/objections': typeof ObjectionsRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
   '/osoul-books': typeof OsoulBooksRoute
+  '/pa': typeof PaRoute
   '/paths': typeof PathsRoute
   '/patience': typeof PatienceRoute
   '/playbook': typeof PlaybookRoute
@@ -1852,7 +1886,9 @@ export interface FileRoutesById {
   '/steadfast': typeof SteadfastRoute
   '/stories': typeof StoriesRoute
   '/sw': typeof SwRoute
+  '/ta': typeof TaRoute
   '/taharah': typeof TaharahRoute
+  '/te': typeof TeRoute
   '/tell-family': typeof TellFamilyRoute
   '/terms': typeof TermsRoute
   '/terrorism-islam': typeof TerrorismIslamRoute
@@ -2040,11 +2076,13 @@ export interface FileRouteTypes {
     | '/ko'
     | '/learning-path'
     | '/map'
+    | '/mr'
     | '/new-muslim-hub'
     | '/objections'
     | '/old-testament-violence'
     | '/order-status'
     | '/osoul-books'
+    | '/pa'
     | '/paths'
     | '/patience'
     | '/playbook'
@@ -2076,7 +2114,9 @@ export interface FileRouteTypes {
     | '/steadfast'
     | '/stories'
     | '/sw'
+    | '/ta'
     | '/taharah'
+    | '/te'
     | '/tell-family'
     | '/terms'
     | '/terrorism-islam'
@@ -2255,11 +2295,13 @@ export interface FileRouteTypes {
     | '/ko'
     | '/learning-path'
     | '/map'
+    | '/mr'
     | '/new-muslim-hub'
     | '/objections'
     | '/old-testament-violence'
     | '/order-status'
     | '/osoul-books'
+    | '/pa'
     | '/paths'
     | '/patience'
     | '/playbook'
@@ -2289,7 +2331,9 @@ export interface FileRouteTypes {
     | '/steadfast'
     | '/stories'
     | '/sw'
+    | '/ta'
     | '/taharah'
+    | '/te'
     | '/tell-family'
     | '/terms'
     | '/terrorism-islam'
@@ -2472,11 +2516,13 @@ export interface FileRouteTypes {
     | '/ko'
     | '/learning-path'
     | '/map'
+    | '/mr'
     | '/new-muslim-hub'
     | '/objections'
     | '/old-testament-violence'
     | '/order-status'
     | '/osoul-books'
+    | '/pa'
     | '/paths'
     | '/patience'
     | '/playbook'
@@ -2508,7 +2554,9 @@ export interface FileRouteTypes {
     | '/steadfast'
     | '/stories'
     | '/sw'
+    | '/ta'
     | '/taharah'
+    | '/te'
     | '/tell-family'
     | '/terms'
     | '/terrorism-islam'
@@ -2695,11 +2743,13 @@ export interface RootRouteChildren {
   KoRoute: typeof KoRoute
   LearningPathRoute: typeof LearningPathRoute
   MapRoute: typeof MapRoute
+  MrRoute: typeof MrRoute
   NewMuslimHubRoute: typeof NewMuslimHubRoute
   ObjectionsRoute: typeof ObjectionsRoute
   OldTestamentViolenceRoute: typeof OldTestamentViolenceRoute
   OrderStatusRoute: typeof OrderStatusRoute
   OsoulBooksRoute: typeof OsoulBooksRoute
+  PaRoute: typeof PaRoute
   PathsRoute: typeof PathsRoute
   PatienceRoute: typeof PatienceRoute
   PlaybookRoute: typeof PlaybookRoute
@@ -2731,7 +2781,9 @@ export interface RootRouteChildren {
   SteadfastRoute: typeof SteadfastRoute
   StoriesRoute: typeof StoriesRoute
   SwRoute: typeof SwRoute
+  TaRoute: typeof TaRoute
   TaharahRoute: typeof TaharahRoute
+  TeRoute: typeof TeRoute
   TellFamilyRoute: typeof TellFamilyRoute
   TermsRoute: typeof TermsRoute
   TerrorismIslamRoute: typeof TerrorismIslamRoute
@@ -3130,6 +3182,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MapRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mr': {
+      id: '/mr'
+      path: '/mr'
+      fullPath: '/mr'
+      preLoaderRoute: typeof MrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/new-muslim-hub': {
       id: '/new-muslim-hub'
       path: '/new-muslim-hub'
@@ -3163,6 +3222,13 @@ declare module '@tanstack/react-router' {
       path: '/osoul-books'
       fullPath: '/osoul-books'
       preLoaderRoute: typeof OsoulBooksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pa': {
+      id: '/pa'
+      path: '/pa'
+      fullPath: '/pa'
+      preLoaderRoute: typeof PaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/paths': {
@@ -3382,11 +3448,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SwRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ta': {
+      id: '/ta'
+      path: '/ta'
+      fullPath: '/ta'
+      preLoaderRoute: typeof TaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/taharah': {
       id: '/taharah'
       path: '/taharah'
       fullPath: '/taharah'
       preLoaderRoute: typeof TaharahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te': {
+      id: '/te'
+      path: '/te'
+      fullPath: '/te'
+      preLoaderRoute: typeof TeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tell-family': {
@@ -4681,11 +4761,13 @@ const rootRouteChildren: RootRouteChildren = {
   KoRoute: KoRoute,
   LearningPathRoute: LearningPathRoute,
   MapRoute: MapRoute,
+  MrRoute: MrRoute,
   NewMuslimHubRoute: NewMuslimHubRoute,
   ObjectionsRoute: ObjectionsRoute,
   OldTestamentViolenceRoute: OldTestamentViolenceRoute,
   OrderStatusRoute: OrderStatusRoute,
   OsoulBooksRoute: OsoulBooksRoute,
+  PaRoute: PaRoute,
   PathsRoute: PathsRoute,
   PatienceRoute: PatienceRoute,
   PlaybookRoute: PlaybookRoute,
@@ -4717,7 +4799,9 @@ const rootRouteChildren: RootRouteChildren = {
   SteadfastRoute: SteadfastRoute,
   StoriesRoute: StoriesRoute,
   SwRoute: SwRoute,
+  TaRoute: TaRoute,
   TaharahRoute: TaharahRoute,
+  TeRoute: TeRoute,
   TellFamilyRoute: TellFamilyRoute,
   TermsRoute: TermsRoute,
   TerrorismIslamRoute: TerrorismIslamRoute,

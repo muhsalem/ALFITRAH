@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BadgeCheck, ShieldQuestion } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { getTrust } from "@/lib/content-trust";
 import { LINKABLE_PATHS, REFERENCE_KIND_LABEL, referencesForPath } from "@/lib/references";
 
@@ -67,6 +68,7 @@ function ReviewedReferencesPage() {
         <Section title="صفحات مراجَعة بشريًا وشرعيًا" items={reviewed} ok />
         <Section title="صفحات بانتظار المراجعة" items={pending} ok={false} />
       </main>
+      <SiteFooter lang="ar" />
     </div>
   );
 }

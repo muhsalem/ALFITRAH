@@ -9,3 +9,5 @@
 - For reviewed guidance, persist review evidence with the exact CMS text per language and validate it on save and display; reference associations alone never confer human or scholarly approval.
 - Treat legacy Latin-script Arabic URLs as aliases of the Arabic edition and use its published CMS content and review identity, so obsolete links cannot display divergent text or approval.
 - Reuse one editorial workbench for translation editing and dedicated review approval, so both screens save the same per-language CMS text and review evidence.
+- Keep publisher trust identity separate from review status, so a branded marker cannot imply human or scholarly approval.
+- Add language reading editions through the shared translation registry and page shell, so language menus and content stay aligned.

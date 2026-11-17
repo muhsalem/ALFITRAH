@@ -4,6 +4,9 @@ import { setLangPref, applyDocumentLang, isRtlLang } from "@/lib/lang-pref";
 import { LANGS, LANG_LIST, type LangContent } from "@/lib/translations";
 import { LocalizedQuranPlayer } from "@/components/site/LocalizedQuranPlayer";
 import heroBg from "@/assets/hero-bg.jpg";
+import { Logomark } from "./Logomark";
+import { FitrahTrustMark } from "./FitrahTrustMark";
+import { Button } from "@/components/ui/button";
 
 export function LanguageLanding({ code }: { code: keyof typeof LANGS }) {
   const c: LangContent = LANGS[code];
@@ -26,21 +29,20 @@ export function LanguageLanding({ code }: { code: keyof typeof LANGS }) {
       <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-background/70 border-b border-border/40">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2 shrink-0">
-            <span className="w-8 h-8 rounded-full bg-gold-gradient flex items-center justify-center text-primary font-display text-sm font-bold">
-              ن
-            </span>
+            <Logomark className="size-8" />
             <span className="font-display text-lg font-semibold text-primary tracking-widest">
-              AL-FURQAN
+              AL-FITRAH · <span className="font-arabic" lang="ar">الفطرة</span>
             </span>
           </Link>
 
           <div className="relative">
-            <button
+            <Button variant="ghost"
               onClick={() => setOpen((v) => !v)}
+              aria-label="Choose language" aria-expanded={open}
               className="text-xs font-display font-bold tracking-widest px-3 h-9 inline-flex items-center rounded-full border border-border/60 hover:border-gold/60 hover:text-gold transition"
             >
               🌐 {c.name}
-            </button>
+            </Button>
             {open && (
               <div className="absolute end-0 mt-2 w-56 max-h-[70vh] overflow-auto rounded-xl border border-border/60 bg-background/95 backdrop-blur-xl shadow-elegant py-2 z-50">
                 {LANG_LIST.map((l) => (
@@ -377,6 +379,8 @@ export function LanguageLanding({ code }: { code: keyof typeof LANGS }) {
 
       <footer className="bg-background border-t border-border/50 py-10 px-6">
         <div className="max-w-6xl mx-auto text-center">
+          <FitrahTrustMark lang={c.code} />
+          <p className="mt-6 font-arabic text-primary" lang="ar">الفطرة — Al-Fitrah</p>
           <p className="text-foreground/75 max-w-xl mx-auto leading-relaxed mb-3">
             {c.footer}
           </p>

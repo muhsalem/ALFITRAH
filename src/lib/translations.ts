@@ -4,6 +4,7 @@
 // misconceptions, pre-conversion fears, and after-Shahada next steps.
 
 import { EXTRA_LANGS } from "./translations-extra";
+import { WORLD_LANGS } from "./translations-world";
 
 export type QA = { q: string; a: string };
 export type Step = { t: string; b: string };
@@ -950,7 +951,7 @@ export const LANGS: Record<string, LangContent> = {
   },
 };
 
-Object.assign(LANGS, EXTRA_LANGS);
+Object.assign(LANGS, EXTRA_LANGS, WORLD_LANGS);
 
 export const LANG_LIST: { code: string; name: string; to: string }[] = [
   { code: "ar", name: "العربية", to: "/" },

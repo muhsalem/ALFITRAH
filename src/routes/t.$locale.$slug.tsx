@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { useCmsReferences } from "@/components/site/TrustBar";
 import { PageLanguageBar } from "@/components/site/PageLanguageBar";
+import { FitrahTrustMark } from "@/components/site/FitrahTrustMark";
 import { getPublishedCms } from "@/lib/cms.functions";
 import {
   TRANSLATABLE_PAGES,
@@ -125,6 +126,7 @@ function TranslatedPage() {
           ))}
         </div>
 
+        <div className="max-w-3xl mx-auto mt-10"><FitrahTrustMark lang={locale} /></div>
         {trust && (
           <section
             aria-label={locale === "ar" ? "إسناد المحتوى ومراجعته" : "Translation provenance"}

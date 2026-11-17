@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { TrustBar } from "@/components/site/TrustBar";
 
 export const Route = createFileRoute("/objections")({
   head: () => ({
@@ -38,8 +40,9 @@ const ITEMS: Item[] = [
 
 function ObjectionsPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground" dir="rtl">
+    <div className="min-h-screen bg-background text-foreground" dir="rtl">
       <SiteHeader lang="ar" />
+      <main id="main-content">
 
       <section className="pt-32 pb-14 px-6 text-center border-b border-border/50">
         <div className="text-xs tracking-[0.4em] font-display text-gold mb-4 uppercase">OBJECTIONS</div>
@@ -77,6 +80,9 @@ function ObjectionsPage() {
           </Link>
         </div>
       </section>
-    </main>
+      <div className="px-6 pb-16"><TrustBar path="/objections" /></div>
+      </main>
+      <SiteFooter lang="ar" />
+    </div>
   );
 }

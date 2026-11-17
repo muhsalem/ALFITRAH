@@ -4,7 +4,7 @@ import { langPath } from "@/lib/lang-pref";
 // stability; `ar` is the x-default (root) version of the site.
 export const SITE_LANGS = [
   "ar", "en", "es", "fr", "de", "pt", "ru", "hi", "zh", "ja",
-  "el", "tr", "id", "ur", "sw", "ko", "bn", "fa", "tl", "vi", "th", "it",
+  "el", "tr", "id", "ur", "sw", "ko", "bn", "fa", "tl", "vi", "th", "it", "pa", "mr", "te", "ta",
 ] as const;
 
 export type SiteLang = (typeof SITE_LANGS)[number];

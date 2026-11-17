@@ -1,5 +1,8 @@
 # Remaining dawah translations
 
+- [ ] Complete the objections and reviewed-references footers and add a second Al-Fitrah trust marker without changing review approval.
+- [ ] Add missing widely spoken world languages to the existing language experience with readable introductory content and honest review status.
+
 - [x] Improve fasting, Quran introduction, family disclosure and their Turkish, Indonesian and Urdu translations; verify all 19 public pages and pending review states. Extend exact-text review eligibility to these topics and objections; 18 focused tests pass.
 
 - [x] Replace visible Arabizi with full Arabic text and verify navigation, footer, trust badges and all 17 legacy links, including mobile layout.

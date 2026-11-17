@@ -15,6 +15,7 @@ import { getPublishedCms } from "@/lib/cms.functions";
 import { TRUST_UI } from "@/lib/core-page-translations-extra";
 import type { TranslationTrust } from "@/lib/page-translations";
 import { isReviewableGuidance } from "@/lib/guidance-review";
+import { FitrahTrustMark } from "./FitrahTrustMark";
 
 const TRUST_ACTION_UI: Record<string, {
   written: string; reviewed: string; cited: string; report: string; reviewers: string; corrections: string;
@@ -95,7 +96,7 @@ export function TrustBar({ path, lang = "ar", translationPending = false, review
 
   if (!t) {
     return (
-      <section
+      <><FitrahTrustMark lang={lang} /><section
         dir={isAr ? "rtl" : "ltr"}
         aria-label={lang === "az" ? AZ_TRUST.ariaPending : isAr ? "حالة مراجعة المحتوى" : "Content review status"}
         className={`max-w-3xl mx-auto mt-16 rounded-xl border border-border/70 bg-muted/30 p-4 text-xs text-muted-foreground ${font}`}
@@ -106,7 +107,7 @@ export function TrustBar({ path, lang = "ar", translationPending = false, review
             ? "بانتظار المراجعة البشرية والشرعية الموثّقة. هذه الصفحة لم تُسجَّل بعد في سجلّ المراجعة الشرعيّة؛ تعامل معها كمسوّدة تعريفيّة، لا فتوى."
             : "Documented human and scholarly review is pending. This page is not yet in the review registry; treat it as an informational draft, not a ruling."}
         </span>
-      </section>
+      </section></>
     );
   }
 
@@ -118,7 +119,7 @@ export function TrustBar({ path, lang = "ar", translationPending = false, review
   const note = reviewTrust ? null : isAr ? t.note : t.noteEn;
 
   return (
-    <section
+    <><FitrahTrustMark lang={lang} /><section
       dir={isAr ? "rtl" : "ltr"}
       aria-label={lang === "az" ? AZ_TRUST.aria : isAr ? "إسناد المحتوى ومراجعته" : "Content provenance and review"}
       className={`max-w-3xl mx-auto mt-16 rounded-xl border border-gold/30 bg-gold/5 p-5 ${font}`}
@@ -217,6 +218,6 @@ export function TrustBar({ path, lang = "ar", translationPending = false, review
            {actions.corrections}
         </Link>
       </div>
-    </section>
+    </section></>
   );
 }
