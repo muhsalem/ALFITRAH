@@ -5,6 +5,7 @@ import { langPath } from "@/lib/lang-pref";
 export const SITE_LANGS = [
   "ar", "en", "es", "fr", "de", "pt", "ru", "hi", "zh", "ja",
   "el", "tr", "id", "ur", "sw", "ko", "bn", "fa", "tl", "vi", "th", "it", "pa", "mr", "te", "ta",
+  "gu", "kn", "ml", "uk", "pl", "nl", "ha", "am",
 ] as const;
 
 export type SiteLang = (typeof SITE_LANGS)[number];

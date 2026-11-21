@@ -15,6 +15,7 @@ import { Route as AdvisoryBoardRouteImport } from './routes/advisory-board'
 import { Route as AgnosticRouteImport } from './routes/agnostic'
 import { Route as AiPolicyRouteImport } from './routes/ai-policy'
 import { Route as AkhlaqRouteImport } from './routes/akhlaq'
+import { Route as AmRouteImport } from './routes/am'
 import { Route as ApostasyFreedomRouteImport } from './routes/apostasy-freedom'
 import { Route as AskRouteImport } from './routes/ask'
 import { Route as AtheismResponseRouteImport } from './routes/atheism-response'
@@ -44,7 +45,9 @@ import { Route as FrRouteImport } from './routes/fr'
 import { Route as GhurbaRouteImport } from './routes/ghurba'
 import { Route as GiftSendRouteImport } from './routes/gift-send'
 import { Route as GlossaryRouteImport } from './routes/glossary'
+import { Route as GuRouteImport } from './routes/gu'
 import { Route as GuidanceSessionRouteImport } from './routes/guidance-session'
+import { Route as HaRouteImport } from './routes/ha'
 import { Route as HadithAuthorityRouteImport } from './routes/hadith-authority'
 import { Route as HereafterRouteImport } from './routes/hereafter'
 import { Route as HiRouteImport } from './routes/hi'
@@ -57,11 +60,14 @@ import { Route as JaRouteImport } from './routes/ja'
 import { Route as JihadRouteImport } from './routes/jihad'
 import { Route as JourneyRouteImport } from './routes/journey'
 import { Route as JudaismIslamRouteImport } from './routes/judaism-islam'
+import { Route as KnRouteImport } from './routes/kn'
 import { Route as KoRouteImport } from './routes/ko'
 import { Route as LearningPathRouteImport } from './routes/learning-path'
 import { Route as MapRouteImport } from './routes/map'
+import { Route as MlRouteImport } from './routes/ml'
 import { Route as MrRouteImport } from './routes/mr'
 import { Route as NewMuslimHubRouteImport } from './routes/new-muslim-hub'
+import { Route as NlRouteImport } from './routes/nl'
 import { Route as ObjectionsRouteImport } from './routes/objections'
 import { Route as OldTestamentViolenceRouteImport } from './routes/old-testament-violence'
 import { Route as OrderStatusRouteImport } from './routes/order-status'
@@ -69,6 +75,7 @@ import { Route as OsoulBooksRouteImport } from './routes/osoul-books'
 import { Route as PaRouteImport } from './routes/pa'
 import { Route as PathsRouteImport } from './routes/paths'
 import { Route as PatienceRouteImport } from './routes/patience'
+import { Route as PlRouteImport } from './routes/pl'
 import { Route as PlaybookRouteImport } from './routes/playbook'
 import { Route as PrayerRouteImport } from './routes/prayer'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -110,6 +117,7 @@ import { Route as TrRouteImport } from './routes/tr'
 import { Route as TransparencyRouteImport } from './routes/transparency'
 import { Route as TransparencyBoardRouteImport } from './routes/transparency-board'
 import { Route as TrustedSourcesRouteImport } from './routes/trusted-sources'
+import { Route as UkRouteImport } from './routes/uk'
 import { Route as UrRouteImport } from './routes/ur'
 import { Route as ViRouteImport } from './routes/vi'
 import { Route as WaqfRouteImport } from './routes/waqf'
@@ -264,6 +272,11 @@ const AkhlaqRoute = AkhlaqRouteImport.update({
   path: '/akhlaq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AmRoute = AmRouteImport.update({
+  id: '/am',
+  path: '/am',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApostasyFreedomRoute = ApostasyFreedomRouteImport.update({
   id: '/apostasy-freedom',
   path: '/apostasy-freedom',
@@ -409,9 +422,19 @@ const GlossaryRoute = GlossaryRouteImport.update({
   path: '/glossary',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuRoute = GuRouteImport.update({
+  id: '/gu',
+  path: '/gu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GuidanceSessionRoute = GuidanceSessionRouteImport.update({
   id: '/guidance-session',
   path: '/guidance-session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HaRoute = HaRouteImport.update({
+  id: '/ha',
+  path: '/ha',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HadithAuthorityRoute = HadithAuthorityRouteImport.update({
@@ -474,6 +497,11 @@ const JudaismIslamRoute = JudaismIslamRouteImport.update({
   path: '/judaism-islam',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KnRoute = KnRouteImport.update({
+  id: '/kn',
+  path: '/kn',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KoRoute = KoRouteImport.update({
   id: '/ko',
   path: '/ko',
@@ -489,6 +517,11 @@ const MapRoute = MapRouteImport.update({
   path: '/map',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MlRoute = MlRouteImport.update({
+  id: '/ml',
+  path: '/ml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MrRoute = MrRouteImport.update({
   id: '/mr',
   path: '/mr',
@@ -497,6 +530,11 @@ const MrRoute = MrRouteImport.update({
 const NewMuslimHubRoute = NewMuslimHubRouteImport.update({
   id: '/new-muslim-hub',
   path: '/new-muslim-hub',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NlRoute = NlRouteImport.update({
+  id: '/nl',
+  path: '/nl',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ObjectionsRoute = ObjectionsRouteImport.update({
@@ -532,6 +570,11 @@ const PathsRoute = PathsRouteImport.update({
 const PatienceRoute = PatienceRouteImport.update({
   id: '/patience',
   path: '/patience',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlRoute = PlRouteImport.update({
+  id: '/pl',
+  path: '/pl',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlaybookRoute = PlaybookRouteImport.update({
@@ -737,6 +780,11 @@ const TransparencyBoardRoute = TransparencyBoardRouteImport.update({
 const TrustedSourcesRoute = TrustedSourcesRouteImport.update({
   id: '/trusted-sources',
   path: '/trusted-sources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UkRoute = UkRouteImport.update({
+  id: '/uk',
+  path: '/uk',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UrRoute = UrRouteImport.update({
@@ -1362,6 +1410,7 @@ export interface FileRoutesByFullPath {
   '/agnostic': typeof AgnosticRoute
   '/ai-policy': typeof AiPolicyRoute
   '/akhlaq': typeof AkhlaqRoute
+  '/am': typeof AmRoute
   '/apostasy-freedom': typeof ApostasyFreedomRoute
   '/ask': typeof AskRoute
   '/atheism-response': typeof AtheismResponseRoute
@@ -1391,7 +1440,9 @@ export interface FileRoutesByFullPath {
   '/ghurba': typeof GhurbaRoute
   '/gift-send': typeof GiftSendRoute
   '/glossary': typeof GlossaryRouteWithChildren
+  '/gu': typeof GuRoute
   '/guidance-session': typeof GuidanceSessionRoute
+  '/ha': typeof HaRoute
   '/hadith-authority': typeof HadithAuthorityRoute
   '/hereafter': typeof HereafterRoute
   '/hi': typeof HiRouteWithChildren
@@ -1404,11 +1455,14 @@ export interface FileRoutesByFullPath {
   '/jihad': typeof JihadRoute
   '/journey': typeof JourneyRoute
   '/judaism-islam': typeof JudaismIslamRoute
+  '/kn': typeof KnRoute
   '/ko': typeof KoRoute
   '/learning-path': typeof LearningPathRoute
   '/map': typeof MapRoute
+  '/ml': typeof MlRoute
   '/mr': typeof MrRoute
   '/new-muslim-hub': typeof NewMuslimHubRoute
+  '/nl': typeof NlRoute
   '/objections': typeof ObjectionsRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
@@ -1416,6 +1470,7 @@ export interface FileRoutesByFullPath {
   '/pa': typeof PaRoute
   '/paths': typeof PathsRoute
   '/patience': typeof PatienceRoute
+  '/pl': typeof PlRoute
   '/playbook': typeof PlaybookRoute
   '/prayer': typeof PrayerRoute
   '/privacy': typeof PrivacyRoute
@@ -1457,6 +1512,7 @@ export interface FileRoutesByFullPath {
   '/transparency': typeof TransparencyRoute
   '/transparency-board': typeof TransparencyBoardRoute
   '/trusted-sources': typeof TrustedSourcesRoute
+  '/uk': typeof UkRoute
   '/ur': typeof UrRouteWithChildren
   '/vi': typeof ViRoute
   '/waqf': typeof WaqfRoute
@@ -1588,6 +1644,7 @@ export interface FileRoutesByTo {
   '/agnostic': typeof AgnosticRoute
   '/ai-policy': typeof AiPolicyRoute
   '/akhlaq': typeof AkhlaqRoute
+  '/am': typeof AmRoute
   '/apostasy-freedom': typeof ApostasyFreedomRoute
   '/ask': typeof AskRoute
   '/atheism-response': typeof AtheismResponseRoute
@@ -1613,7 +1670,9 @@ export interface FileRoutesByTo {
   '/ghurba': typeof GhurbaRoute
   '/gift-send': typeof GiftSendRoute
   '/glossary': typeof GlossaryRouteWithChildren
+  '/gu': typeof GuRoute
   '/guidance-session': typeof GuidanceSessionRoute
+  '/ha': typeof HaRoute
   '/hadith-authority': typeof HadithAuthorityRoute
   '/hereafter': typeof HereafterRoute
   '/hinduism-islam': typeof HinduismIslamRoute
@@ -1623,11 +1682,14 @@ export interface FileRoutesByTo {
   '/jihad': typeof JihadRoute
   '/journey': typeof JourneyRoute
   '/judaism-islam': typeof JudaismIslamRoute
+  '/kn': typeof KnRoute
   '/ko': typeof KoRoute
   '/learning-path': typeof LearningPathRoute
   '/map': typeof MapRoute
+  '/ml': typeof MlRoute
   '/mr': typeof MrRoute
   '/new-muslim-hub': typeof NewMuslimHubRoute
+  '/nl': typeof NlRoute
   '/objections': typeof ObjectionsRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
@@ -1635,6 +1697,7 @@ export interface FileRoutesByTo {
   '/pa': typeof PaRoute
   '/paths': typeof PathsRoute
   '/patience': typeof PatienceRoute
+  '/pl': typeof PlRoute
   '/playbook': typeof PlaybookRoute
   '/prayer': typeof PrayerRoute
   '/privacy': typeof PrivacyRoute
@@ -1673,6 +1736,7 @@ export interface FileRoutesByTo {
   '/transparency': typeof TransparencyRoute
   '/transparency-board': typeof TransparencyBoardRoute
   '/trusted-sources': typeof TrustedSourcesRoute
+  '/uk': typeof UkRoute
   '/vi': typeof ViRoute
   '/waqf': typeof WaqfRoute
   '/waqf-plans': typeof WaqfPlansRoute
@@ -1803,6 +1867,7 @@ export interface FileRoutesById {
   '/agnostic': typeof AgnosticRoute
   '/ai-policy': typeof AiPolicyRoute
   '/akhlaq': typeof AkhlaqRoute
+  '/am': typeof AmRoute
   '/apostasy-freedom': typeof ApostasyFreedomRoute
   '/ask': typeof AskRoute
   '/atheism-response': typeof AtheismResponseRoute
@@ -1832,7 +1897,9 @@ export interface FileRoutesById {
   '/ghurba': typeof GhurbaRoute
   '/gift-send': typeof GiftSendRoute
   '/glossary': typeof GlossaryRouteWithChildren
+  '/gu': typeof GuRoute
   '/guidance-session': typeof GuidanceSessionRoute
+  '/ha': typeof HaRoute
   '/hadith-authority': typeof HadithAuthorityRoute
   '/hereafter': typeof HereafterRoute
   '/hi': typeof HiRouteWithChildren
@@ -1845,11 +1912,14 @@ export interface FileRoutesById {
   '/jihad': typeof JihadRoute
   '/journey': typeof JourneyRoute
   '/judaism-islam': typeof JudaismIslamRoute
+  '/kn': typeof KnRoute
   '/ko': typeof KoRoute
   '/learning-path': typeof LearningPathRoute
   '/map': typeof MapRoute
+  '/ml': typeof MlRoute
   '/mr': typeof MrRoute
   '/new-muslim-hub': typeof NewMuslimHubRoute
+  '/nl': typeof NlRoute
   '/objections': typeof ObjectionsRoute
   '/old-testament-violence': typeof OldTestamentViolenceRoute
   '/order-status': typeof OrderStatusRoute
@@ -1857,6 +1927,7 @@ export interface FileRoutesById {
   '/pa': typeof PaRoute
   '/paths': typeof PathsRoute
   '/patience': typeof PatienceRoute
+  '/pl': typeof PlRoute
   '/playbook': typeof PlaybookRoute
   '/prayer': typeof PrayerRoute
   '/privacy': typeof PrivacyRoute
@@ -1898,6 +1969,7 @@ export interface FileRoutesById {
   '/transparency': typeof TransparencyRoute
   '/transparency-board': typeof TransparencyBoardRoute
   '/trusted-sources': typeof TrustedSourcesRoute
+  '/uk': typeof UkRoute
   '/ur': typeof UrRouteWithChildren
   '/vi': typeof ViRoute
   '/waqf': typeof WaqfRoute
@@ -2031,6 +2103,7 @@ export interface FileRouteTypes {
     | '/agnostic'
     | '/ai-policy'
     | '/akhlaq'
+    | '/am'
     | '/apostasy-freedom'
     | '/ask'
     | '/atheism-response'
@@ -2060,7 +2133,9 @@ export interface FileRouteTypes {
     | '/ghurba'
     | '/gift-send'
     | '/glossary'
+    | '/gu'
     | '/guidance-session'
+    | '/ha'
     | '/hadith-authority'
     | '/hereafter'
     | '/hi'
@@ -2073,11 +2148,14 @@ export interface FileRouteTypes {
     | '/jihad'
     | '/journey'
     | '/judaism-islam'
+    | '/kn'
     | '/ko'
     | '/learning-path'
     | '/map'
+    | '/ml'
     | '/mr'
     | '/new-muslim-hub'
+    | '/nl'
     | '/objections'
     | '/old-testament-violence'
     | '/order-status'
@@ -2085,6 +2163,7 @@ export interface FileRouteTypes {
     | '/pa'
     | '/paths'
     | '/patience'
+    | '/pl'
     | '/playbook'
     | '/prayer'
     | '/privacy'
@@ -2126,6 +2205,7 @@ export interface FileRouteTypes {
     | '/transparency'
     | '/transparency-board'
     | '/trusted-sources'
+    | '/uk'
     | '/ur'
     | '/vi'
     | '/waqf'
@@ -2257,6 +2337,7 @@ export interface FileRouteTypes {
     | '/agnostic'
     | '/ai-policy'
     | '/akhlaq'
+    | '/am'
     | '/apostasy-freedom'
     | '/ask'
     | '/atheism-response'
@@ -2282,7 +2363,9 @@ export interface FileRouteTypes {
     | '/ghurba'
     | '/gift-send'
     | '/glossary'
+    | '/gu'
     | '/guidance-session'
+    | '/ha'
     | '/hadith-authority'
     | '/hereafter'
     | '/hinduism-islam'
@@ -2292,11 +2375,14 @@ export interface FileRouteTypes {
     | '/jihad'
     | '/journey'
     | '/judaism-islam'
+    | '/kn'
     | '/ko'
     | '/learning-path'
     | '/map'
+    | '/ml'
     | '/mr'
     | '/new-muslim-hub'
+    | '/nl'
     | '/objections'
     | '/old-testament-violence'
     | '/order-status'
@@ -2304,6 +2390,7 @@ export interface FileRouteTypes {
     | '/pa'
     | '/paths'
     | '/patience'
+    | '/pl'
     | '/playbook'
     | '/prayer'
     | '/privacy'
@@ -2342,6 +2429,7 @@ export interface FileRouteTypes {
     | '/transparency'
     | '/transparency-board'
     | '/trusted-sources'
+    | '/uk'
     | '/vi'
     | '/waqf'
     | '/waqf-plans'
@@ -2471,6 +2559,7 @@ export interface FileRouteTypes {
     | '/agnostic'
     | '/ai-policy'
     | '/akhlaq'
+    | '/am'
     | '/apostasy-freedom'
     | '/ask'
     | '/atheism-response'
@@ -2500,7 +2589,9 @@ export interface FileRouteTypes {
     | '/ghurba'
     | '/gift-send'
     | '/glossary'
+    | '/gu'
     | '/guidance-session'
+    | '/ha'
     | '/hadith-authority'
     | '/hereafter'
     | '/hi'
@@ -2513,11 +2604,14 @@ export interface FileRouteTypes {
     | '/jihad'
     | '/journey'
     | '/judaism-islam'
+    | '/kn'
     | '/ko'
     | '/learning-path'
     | '/map'
+    | '/ml'
     | '/mr'
     | '/new-muslim-hub'
+    | '/nl'
     | '/objections'
     | '/old-testament-violence'
     | '/order-status'
@@ -2525,6 +2619,7 @@ export interface FileRouteTypes {
     | '/pa'
     | '/paths'
     | '/patience'
+    | '/pl'
     | '/playbook'
     | '/prayer'
     | '/privacy'
@@ -2566,6 +2661,7 @@ export interface FileRouteTypes {
     | '/transparency'
     | '/transparency-board'
     | '/trusted-sources'
+    | '/uk'
     | '/ur'
     | '/vi'
     | '/waqf'
@@ -2698,6 +2794,7 @@ export interface RootRouteChildren {
   AgnosticRoute: typeof AgnosticRoute
   AiPolicyRoute: typeof AiPolicyRoute
   AkhlaqRoute: typeof AkhlaqRoute
+  AmRoute: typeof AmRoute
   ApostasyFreedomRoute: typeof ApostasyFreedomRoute
   AskRoute: typeof AskRoute
   AtheismResponseRoute: typeof AtheismResponseRoute
@@ -2727,7 +2824,9 @@ export interface RootRouteChildren {
   GhurbaRoute: typeof GhurbaRoute
   GiftSendRoute: typeof GiftSendRoute
   GlossaryRoute: typeof GlossaryRouteWithChildren
+  GuRoute: typeof GuRoute
   GuidanceSessionRoute: typeof GuidanceSessionRoute
+  HaRoute: typeof HaRoute
   HadithAuthorityRoute: typeof HadithAuthorityRoute
   HereafterRoute: typeof HereafterRoute
   HiRoute: typeof HiRouteWithChildren
@@ -2740,11 +2839,14 @@ export interface RootRouteChildren {
   JihadRoute: typeof JihadRoute
   JourneyRoute: typeof JourneyRoute
   JudaismIslamRoute: typeof JudaismIslamRoute
+  KnRoute: typeof KnRoute
   KoRoute: typeof KoRoute
   LearningPathRoute: typeof LearningPathRoute
   MapRoute: typeof MapRoute
+  MlRoute: typeof MlRoute
   MrRoute: typeof MrRoute
   NewMuslimHubRoute: typeof NewMuslimHubRoute
+  NlRoute: typeof NlRoute
   ObjectionsRoute: typeof ObjectionsRoute
   OldTestamentViolenceRoute: typeof OldTestamentViolenceRoute
   OrderStatusRoute: typeof OrderStatusRoute
@@ -2752,6 +2854,7 @@ export interface RootRouteChildren {
   PaRoute: typeof PaRoute
   PathsRoute: typeof PathsRoute
   PatienceRoute: typeof PatienceRoute
+  PlRoute: typeof PlRoute
   PlaybookRoute: typeof PlaybookRoute
   PrayerRoute: typeof PrayerRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -2793,6 +2896,7 @@ export interface RootRouteChildren {
   TransparencyRoute: typeof TransparencyRoute
   TransparencyBoardRoute: typeof TransparencyBoardRoute
   TrustedSourcesRoute: typeof TrustedSourcesRoute
+  UkRoute: typeof UkRoute
   UrRoute: typeof UrRouteWithChildren
   ViRoute: typeof ViRoute
   WaqfRoute: typeof WaqfRoute
@@ -2865,6 +2969,13 @@ declare module '@tanstack/react-router' {
       path: '/akhlaq'
       fullPath: '/akhlaq'
       preLoaderRoute: typeof AkhlaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/am': {
+      id: '/am'
+      path: '/am'
+      fullPath: '/am'
+      preLoaderRoute: typeof AmRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/apostasy-freedom': {
@@ -3070,11 +3181,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GlossaryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gu': {
+      id: '/gu'
+      path: '/gu'
+      fullPath: '/gu'
+      preLoaderRoute: typeof GuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guidance-session': {
       id: '/guidance-session'
       path: '/guidance-session'
       fullPath: '/guidance-session'
       preLoaderRoute: typeof GuidanceSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ha': {
+      id: '/ha'
+      path: '/ha'
+      fullPath: '/ha'
+      preLoaderRoute: typeof HaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hadith-authority': {
@@ -3161,6 +3286,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JudaismIslamRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/kn': {
+      id: '/kn'
+      path: '/kn'
+      fullPath: '/kn'
+      preLoaderRoute: typeof KnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ko': {
       id: '/ko'
       path: '/ko'
@@ -3182,6 +3314,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MapRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ml': {
+      id: '/ml'
+      path: '/ml'
+      fullPath: '/ml'
+      preLoaderRoute: typeof MlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mr': {
       id: '/mr'
       path: '/mr'
@@ -3194,6 +3333,13 @@ declare module '@tanstack/react-router' {
       path: '/new-muslim-hub'
       fullPath: '/new-muslim-hub'
       preLoaderRoute: typeof NewMuslimHubRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nl': {
+      id: '/nl'
+      path: '/nl'
+      fullPath: '/nl'
+      preLoaderRoute: typeof NlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/objections': {
@@ -3243,6 +3389,13 @@ declare module '@tanstack/react-router' {
       path: '/patience'
       fullPath: '/patience'
       preLoaderRoute: typeof PatienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pl': {
+      id: '/pl'
+      path: '/pl'
+      fullPath: '/pl'
+      preLoaderRoute: typeof PlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/playbook': {
@@ -3530,6 +3683,13 @@ declare module '@tanstack/react-router' {
       path: '/trusted-sources'
       fullPath: '/trusted-sources'
       preLoaderRoute: typeof TrustedSourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uk': {
+      id: '/uk'
+      path: '/uk'
+      fullPath: '/uk'
+      preLoaderRoute: typeof UkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ur': {
@@ -4716,6 +4876,7 @@ const rootRouteChildren: RootRouteChildren = {
   AgnosticRoute: AgnosticRoute,
   AiPolicyRoute: AiPolicyRoute,
   AkhlaqRoute: AkhlaqRoute,
+  AmRoute: AmRoute,
   ApostasyFreedomRoute: ApostasyFreedomRoute,
   AskRoute: AskRoute,
   AtheismResponseRoute: AtheismResponseRoute,
@@ -4745,7 +4906,9 @@ const rootRouteChildren: RootRouteChildren = {
   GhurbaRoute: GhurbaRoute,
   GiftSendRoute: GiftSendRoute,
   GlossaryRoute: GlossaryRouteWithChildren,
+  GuRoute: GuRoute,
   GuidanceSessionRoute: GuidanceSessionRoute,
+  HaRoute: HaRoute,
   HadithAuthorityRoute: HadithAuthorityRoute,
   HereafterRoute: HereafterRoute,
   HiRoute: HiRouteWithChildren,
@@ -4758,11 +4921,14 @@ const rootRouteChildren: RootRouteChildren = {
   JihadRoute: JihadRoute,
   JourneyRoute: JourneyRoute,
   JudaismIslamRoute: JudaismIslamRoute,
+  KnRoute: KnRoute,
   KoRoute: KoRoute,
   LearningPathRoute: LearningPathRoute,
   MapRoute: MapRoute,
+  MlRoute: MlRoute,
   MrRoute: MrRoute,
   NewMuslimHubRoute: NewMuslimHubRoute,
+  NlRoute: NlRoute,
   ObjectionsRoute: ObjectionsRoute,
   OldTestamentViolenceRoute: OldTestamentViolenceRoute,
   OrderStatusRoute: OrderStatusRoute,
@@ -4770,6 +4936,7 @@ const rootRouteChildren: RootRouteChildren = {
   PaRoute: PaRoute,
   PathsRoute: PathsRoute,
   PatienceRoute: PatienceRoute,
+  PlRoute: PlRoute,
   PlaybookRoute: PlaybookRoute,
   PrayerRoute: PrayerRoute,
   PrivacyRoute: PrivacyRoute,
@@ -4811,6 +4978,7 @@ const rootRouteChildren: RootRouteChildren = {
   TransparencyRoute: TransparencyRoute,
   TransparencyBoardRoute: TransparencyBoardRoute,
   TrustedSourcesRoute: TrustedSourcesRoute,
+  UkRoute: UkRoute,
   UrRoute: UrRouteWithChildren,
   ViRoute: ViRoute,
   WaqfRoute: WaqfRoute,
