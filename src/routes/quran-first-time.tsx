@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { TrustBar } from "@/components/site/TrustBar";
+import { ReviewedTrustBar } from "@/components/site/ReviewedTrustBar";
 import { PageLanguageBar } from "@/components/site/PageLanguageBar";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ProgressChecklist } from "@/components/site/ProgressChecklist";
@@ -176,7 +176,7 @@ function QuranFirstTime() {
             <ArrowLeft className="w-4 h-4 text-gold mt-2 group-hover:-translate-x-1 transition-transform" />
           </Link>
         </div>
-        <TrustBar path="/quran-first-time" />
+        <ReviewedTrustBar slug="quran-first-time" />
         <PageLanguageBar path="/quran-first-time" />
       </section>
 

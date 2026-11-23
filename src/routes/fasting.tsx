@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { FiqhDisclaimer } from "@/components/site/FiqhDisclaimer";
-import { TrustBar } from "@/components/site/TrustBar";
+import { ReviewedTrustBar } from "@/components/site/ReviewedTrustBar";
 import { PageLanguageBar } from "@/components/site/PageLanguageBar";
 
 export const Route = createFileRoute("/fasting")({
@@ -113,7 +113,7 @@ function FastingPage() {
 
         <div className="max-w-3xl mx-auto mt-8">
           <FiqhDisclaimer />
-          <TrustBar path="/fasting" />
+          <ReviewedTrustBar slug="fasting" />
         </div>
         <PageLanguageBar path="/fasting" />
 

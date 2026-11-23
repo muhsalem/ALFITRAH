@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { TrustBar } from "@/components/site/TrustBar";
+import { ReviewedTrustBar } from "@/components/site/ReviewedTrustBar";
 import { PageLanguageBar } from "@/components/site/PageLanguageBar";
 import { SiteHeader } from "@/components/site/SiteHeader";
 
@@ -102,7 +102,7 @@ function TellFamilyPage() {
             <Link to="/contact" className="text-gold hover:underline">تواصل معنا ←</Link>
           </div>
         </div>
-        <TrustBar path="/tell-family" />
+        <ReviewedTrustBar slug="tell-family" />
         <PageLanguageBar path="/tell-family" />
       </section>
     </main>
