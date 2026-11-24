@@ -5,6 +5,7 @@
 // single HTML comment on the first line of the entry body. Readers strip it.
 
 import type { Certainty } from "./content-trust";
+import { WORLD_DAWAH_LOCALES } from "./world-dawah-translations";
 import type { HumanScholarlyReview } from "./guidance-review";
 
 export type TranslatablePage = {
@@ -46,6 +47,7 @@ export const TRANSLATION_LOCALES: { id: string; label: string; dir: "rtl" | "ltr
   { id: "hi", label: "हिन्दी", dir: "ltr" },
   { id: "ur", label: "اردو", dir: "rtl" },
   { id: "zh", label: "中文", dir: "ltr" },
+  ...WORLD_DAWAH_LOCALES,
 ];
 
 export type TranslationTrust = {

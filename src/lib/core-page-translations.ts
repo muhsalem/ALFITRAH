@@ -3,6 +3,7 @@ import { EXTRA_PAGE_TRANSLATIONS } from "./core-page-translations-extra";
 import { DAWAH_PAGE_TRANSLATIONS } from "./dawah-page-translations";
 import { PATIENCE_FASTING_TRANSLATIONS } from "./patience-fasting-translations";
 import { BATTLES_GHURBA_TRANSLATIONS } from "./battles-ghurba-translations";
+import { WORLD_DAWAH_TRANSLATIONS } from "./world-dawah-translations";
 import { ARABIC_GUIDANCE_TRANSLATIONS } from "./arabic-guidance-translations";
 
 export type CorePageTranslation = {
@@ -177,6 +178,7 @@ export function getCorePageTranslation(
     DAWAH_PAGE_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
     PATIENCE_FASTING_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
     BATTLES_GHURBA_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
+    WORLD_DAWAH_TRANSLATIONS.find((item) => item.slug === slug && item.locale === locale) ??
     null
   );
 }
