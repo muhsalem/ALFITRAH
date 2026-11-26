@@ -1,6 +1,6 @@
 import type { LangContent } from "./translations";
 
-type Edition = {
+export type Edition = {
   code: string; name: string; intro: string; godH: string; god: string;
   prophetH: string; prophet: string; whyH: string; why: string;
   questionsH: string; question: string; answer: string; fearsH: string; safety: string;
@@ -9,7 +9,7 @@ type Edition = {
   pillarsH: string; pillars: string[]; contact: string; review: string; footer: string;
 };
 
-function edition(e: Edition): LangContent {
+export function edition(e: Edition): LangContent {
   return {
     code: e.code, name: e.name, dir: "ltr", badge: "Al-Fitrah — الفطرة",
     title: e.shahadaH, subtitle: e.intro, intro: e.review,

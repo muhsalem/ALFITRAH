@@ -122,12 +122,14 @@ export const EXTRA_PAGE_TRANSLATIONS: ExtraPageTranslation[] = (Object.keys(DATA
 );
 
 /** Localised labels for the trust badge and dawah references (all 13 locales). */
-export const TRUST_UI: Record<string, {
+export type TrustUiLabels = {
   translated: string; reviewed: string; date: string; sources: string; certainty: string; original: string; refs: string;
   contentType: string; dawahGuidance: string;
   cert: Record<"agreed" | "disputed" | "informational", string>;
   kind: Record<"quran" | "hadith" | "book" | "fatwa" | "paper", string>;
-}> = {
+};
+
+export const TRUST_UI: Record<string, TrustUiLabels> = {
   ar: { contentType: "نوع المحتوى:", dawahGuidance: "تعريف وإرشاد دعوي", translated: "الترجمة:", reviewed: "المراجعة:", date: "آخر مراجعة:", sources: "المصادر الأساسية:", certainty: "درجة التوثيق:", original: "فتح الصفحة الأصلية", refs: "المراجع", cert: { agreed: "متّفق عليه", disputed: "فيه خلاف معتبر", informational: "تعريفيّ لا فتوى" }, kind: { quran: "القرآن وتفسيره", hadith: "السنّة وكتب الحديث", book: "كتاب علميّ", fatwa: "فتوى معتمدة", paper: "بحث محكَّم" } },
   en: { contentType: "Content type:", dawahGuidance: "Islamic introduction and guidance", translated: "Translated by:", reviewed: "Reviewed by:", date: "Last reviewed:", sources: "Primary sources:", certainty: "Certainty:", original: "Open the original page", refs: "References", cert: { agreed: "Agreed upon", disputed: "Scholarly difference", informational: "Informational, not a fatwa" }, kind: { quran: "Qur'an & tafsir", hadith: "Hadith collections", book: "Scholarly book", fatwa: "Verified fatwa", paper: "Peer-reviewed paper" } },
   fr: { contentType: "Type de contenu :", dawahGuidance: "Présentation et orientation islamiques", translated: "Traduction :", reviewed: "Révision :", date: "Dernière révision :", sources: "Sources principales :", certainty: "Niveau de certitude :", original: "Ouvrir la page d’origine", refs: "Références", cert: { agreed: "Consensuel", disputed: "Divergence savante", informational: "Informatif, pas une fatwa" }, kind: { quran: "Coran et exégèse", hadith: "Recueils de hadiths", book: "Ouvrage savant", fatwa: "Fatwa vérifiée", paper: "Article évalué" } },
