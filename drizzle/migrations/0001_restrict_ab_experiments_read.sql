@@ -1,0 +1,2 @@
+DROP POLICY IF EXISTS ab_experiments_read_authed ON public.ab_experiments;
+CREATE POLICY ab_experiments_read_admins ON public.ab_experiments FOR SELECT TO authenticated USING ((select public.has_role((select auth.uid()), 'admin')));

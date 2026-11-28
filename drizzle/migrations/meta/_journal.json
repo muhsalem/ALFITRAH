@@ -8,6 +8,13 @@
       "when": 1790838296016,
       "tag": "0000_cms_and_roles",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795852803381,
+      "tag": "0001_restrict_ab_experiments_read",
+      "breakpoints": true
     }
   ]
 }
