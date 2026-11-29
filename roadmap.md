@@ -1,5 +1,6 @@
 # Remaining dawah translations
 
+- [ ] Translate patience, fasting, battles and ghurba into Gujarati, Kannada, Malayalam, Ukrainian, Polish, Dutch, Hausa and Amharic; connect the shared resolver and verify all 32 pending-review editions.
 - [ ] Add outreach editions and the three core dawah pages for Burmese, Khmer, Lao, Nepali, Sinhala, Mongolian, Czech and Hungarian; connect navigation, metadata and pending-review labels, then verify representative pages.
 - [ ] Extend outreach translations to further low-Muslim-population language communities in future reviewed batches; no claim that every world language is covered.
 - [x] Complete the objections and reviewed-references footers and add a second Al-Fitrah trust marker without changing review approval.

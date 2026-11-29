@@ -28,6 +28,8 @@ const PENDING: Record<Locale, string> = {
   am: "ይህ ትርጉም በAI እገዛ የተዘጋጀ ሲሆን በሰነድ የተረጋገጠ የሰው እና የሸሪዓ ምሁር ግምገማ ይጠብቃል። ምንጮችን መጥቀስ ማጽደቅ አይደለም።",
 };
 
+export { PENDING as WORLD_DAWAH_PENDING };
+
 const DATA: Record<Locale, Record<Slug, Row>> = {
   gu: {
     "quran-first-time": { title: "પહેલી વાર કુરાન", summary: "કુરાનને સમજવાની શાંત શરૂઆત: અર્થ-અનુવાદ પસંદ કરો અને આયતો સંદર્ભમાં વાંચો.", body: `ક્યાંથી શરૂ કરવું?
