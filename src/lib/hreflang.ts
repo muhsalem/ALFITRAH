@@ -6,6 +6,7 @@ export const SITE_LANGS = [
   "ar", "en", "es", "fr", "de", "pt", "ru", "hi", "zh", "ja",
   "el", "tr", "id", "ur", "sw", "ko", "bn", "fa", "tl", "vi", "th", "it", "pa", "mr", "te", "ta",
   "gu", "kn", "ml", "uk", "pl", "nl", "ha", "am",
+  "my", "km", "lo", "ne", "si", "mn", "cs", "hu", "sk", "ro", "qu", "gn",
 ] as const;
 
 export type SiteLang = (typeof SITE_LANGS)[number];

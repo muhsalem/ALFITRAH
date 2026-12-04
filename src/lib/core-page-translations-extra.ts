@@ -1,3 +1,4 @@
+import { OUTREACH_TRUST_UI } from "./outreach-dawah-translations";
 // Translations of the six core pages into the remaining nine programme
 // languages. Same editorial standard as core-page-translations.ts: faithful,
 // concise, informational — never a fatwa.
@@ -145,3 +146,5 @@ export const TRUST_UI: Record<string, TrustUiLabels> = {
   zh: { contentType: "内容类型：", dawahGuidance: "伊斯兰介绍与引导", translated: "翻译：", reviewed: "审阅：", date: "最近审阅：", sources: "主要出处：", certainty: "可信程度：", original: "打开原始页面", refs: "参考文献", cert: { agreed: "公认一致", disputed: "学者有不同观点", informational: "介绍性内容，非教令" }, kind: { quran: "古兰经与经注", hadith: "圣训集", book: "学术著作", fatwa: "经核实的教令", paper: "同行评审论文" } },
   ja: { contentType: "コンテンツの種類：", dawahGuidance: "イスラームの紹介と案内", translated: "翻訳：", reviewed: "監修：", date: "最終確認：", sources: "主な典拠：", certainty: "確度：", original: "原文ページを開く", refs: "参考文献", cert: { agreed: "学者間で合意", disputed: "有効な学説の相違", informational: "案内情報であり、法的見解ではありません" }, kind: { quran: "クルアーンと注釈", hadith: "ハディース集", book: "学術書", fatwa: "確認済みの法的見解", paper: "査読論文" } },
 };
+
+Object.assign(TRUST_UI, OUTREACH_TRUST_UI);

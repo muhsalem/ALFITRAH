@@ -18,7 +18,7 @@ export const OUTREACH_DAWAH_LOCALES: { id: OutreachLocale; label: string; dir: "
   { id: "hu", label: "Magyar", dir: "ltr" },
 ];
 
-const PENDING: Record<OutreachLocale, string> = {
+export const OUTREACH_PENDING: Record<OutreachLocale, string> = {
   my: "ဤဘာသာပြန်ကို AI အကူအညီဖြင့် ပြင်ဆင်ထားပြီး လူသားနှင့် အရည်အချင်းရှိသောဘာသာရေးပညာရှင်တို့၏ မှတ်တမ်းတင်ပြန်လည်စစ်ဆေးမှုကို စောင့်ဆိုင်းနေပါသည်။ ရင်းမြစ်များကို ဖော်ပြထားခြင်းသည် ဤဘာသာပြန်ကို အတည်ပြုခြင်း မဟုတ်ပါ။",
   km: "ការបកប្រែនេះត្រូវបានរៀបចំដោយជំនួយ AI ហើយកំពុងរង់ចាំការពិនិត្យឡើងវិញដោយមនុស្ស និងអ្នកប្រាជ្ញសាសនាដែលមានសមត្ថភាព ជាមួយភស្តុតាង។ ការផ្តល់ប្រភពមិនមែនជាការអនុម័តការបកប្រែទេ។",
   lo: "ຄຳແປນີ້ຈັດທຳດ້ວຍຄວາມຊ່ວຍເຫຼືອຂອງ AI ແລະ ຍັງລໍຖ້າການກວດສອບທີ່ມີເອກະສານໂດຍມະນຸດ ແລະ ນັກວິຊາການສາສະໜາທີ່ມີຄຸນສົມບັດ. ການລະບຸແຫຼ່ງອ້າງອີງບໍ່ແມ່ນການອະນຸມັດຄຳແປ.",
@@ -411,7 +411,7 @@ A vallásban nincs kényszer (2:256). Konkrét kérdésben kérdezzen meg egy sz
 export const OUTREACH_DAWAH_TRANSLATIONS = Object.entries(DATA).flatMap(([locale, pages]) =>
   Object.entries(pages).map(([slug, text]) => ({
     slug, locale, ...text,
-    reviewNote: PENDING[locale as OutreachLocale],
+    reviewNote: OUTREACH_PENDING[locale as OutreachLocale],
     trust: { translator: "", reviewer: "", reviewedAt: "", certainty: "informational", sources: 0 } satisfies TranslationTrust,
   })),
 );

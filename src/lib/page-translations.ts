@@ -6,6 +6,7 @@
 
 import type { Certainty } from "./content-trust";
 import { WORLD_DAWAH_LOCALES } from "./world-dawah-translations";
+import { OUTREACH_DAWAH_LOCALES } from "./outreach-dawah-translations";
 import type { HumanScholarlyReview } from "./guidance-review";
 
 export type TranslatablePage = {
@@ -48,6 +49,7 @@ export const TRANSLATION_LOCALES: { id: string; label: string; dir: "rtl" | "ltr
   { id: "ur", label: "اردو", dir: "rtl" },
   { id: "zh", label: "中文", dir: "ltr" },
   ...WORLD_DAWAH_LOCALES,
+  ...OUTREACH_DAWAH_LOCALES,
 ];
 
 export type TranslationTrust = {
