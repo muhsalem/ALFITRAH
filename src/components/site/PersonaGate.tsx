@@ -49,8 +49,6 @@ export function PersonaProvider({
       const saved = localStorage.getItem(STORAGE_KEY) as Persona | null;
       if (saved) {
         setPersonaState(saved);
-      } else {
-        setGateOpen(true);
       }
     } catch {
       // ignore

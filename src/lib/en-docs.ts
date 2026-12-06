@@ -45,7 +45,7 @@ export const EN_DOCS: Record<string, EnDoc> = {
       {
         heading: "Who reviews the content",
         body: [
-          "Articles are written by trained da'wah practitioners and reviewed by scholars on our advisory board before publication. Each page shows its review status in the trust bar at the bottom.",
+          "Content includes AI-assisted drafts. Approval is shown only after documented human and scholarly review of the exact published text, with reviewer names, qualification and date. External scholars and organizations are resources, not claimed supervisors or partners.",
           "If you find a mistake, our corrections policy commits us to reviewing every report and publishing a fix or an explanation.",
         ],
       },

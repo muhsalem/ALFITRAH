@@ -29,7 +29,7 @@ type LinkStatus =
 
 type Lang = "ar" | "en";
 
-type SourceType = "global" | "partner" | "official" | "curriculum";
+type SourceType = "global" | "external" | "official" | "curriculum";
 
 type Source = {
   name: { ar: string; en: string };
@@ -47,14 +47,14 @@ const SOURCES: Source[] = [
     name: { ar: "IslamHouse — دار الإسلام", en: "IslamHouse" },
     url: "https://islamhouse.com/",
     desc: {
-      ar: "أكبر مكتبة دعويّة موثوقة في العالم — كتب، صوتيّات، فيديو، ومقالات بأكثر من 100 لغة. كلّ محتوى مراجَع علميًّا.",
-      en: "The world's largest trusted dawah library — books, audio, video, and articles in 100+ languages, scholar-reviewed.",
+      ar: "مكتبة رقمية متعددة اللغات تضم كتبًا وصوتيات ومقاطع ومقالات؛ تحقق من مؤلف ومراجعة كل مادة في مصدرها.",
+      en: "A multilingual digital library of books, audio, videos and articles. Check the authorship and review information of each resource at its source.",
     },
     tag: { ar: "مكتبة عالميّة", en: "Global library" },
     type: "global",
     summary: {
-      ar: "منصّة تشرف عليها هيئات علميّة سعوديّة؛ تُوفّر آلاف الموادّ المُدقّقة بأكثر من 100 لغة، مع ترجمات معاني القرآن والسيرة والفقه المُيسّر.",
-      en: "Overseen by Saudi scholarly bodies; thousands of vetted resources in 100+ languages, including Qur'an translations, seerah, and simplified fiqh.",
+      ar: "تضم مواد للتعرّف على الإسلام وترجمات لمعاني القرآن والسيرة والفقه؛ حالة مراجعة كل مادة تُتحقق من ناشرها.",
+      en: "Offers introductory resources, Quran meaning translations, seerah and fiqh. Verify each resource’s review status with its publisher.",
     },
     scope: {
       ar: [
@@ -74,14 +74,14 @@ const SOURCES: Source[] = [
     },
   },
   {
-    name: { ar: "منصّة الفطرة — Byenah", en: "Byenah — Al-Fitrah (Kuwait)" },
+    name: { ar: "Byenah — منصة خارجية", en: "Byenah — external platform" },
     url: "https://byenah.com/ar",
     desc: {
       ar: "منصّة تعريفٍ بالإسلام تابعة للجنة التعريف بالإسلام في الكويت — محتوى تفاعليّ حديث بلغاتٍ متعدّدة.",
       en: "Introduction-to-Islam platform by the Committee for the Introduction of Islam (Kuwait) — modern multilingual content.",
     },
-    tag: { ar: "شريك موثوق", en: "Trusted partner" },
-    type: "partner",
+    tag: { ar: "مصدر خارجي", en: "External resource" },
+    type: "external",
     summary: {
       ar: "منصّة معاصرة تُقدّم الإسلام بأسلوب قصصيّ تفاعليّ لغير المسلمين، مع مسارات موجّهة لكلّ خلفيّة دينيّة.",
       en: "A modern platform introducing Islam through interactive storytelling, with tailored tracks for each religious background.",
@@ -99,8 +99,8 @@ const SOURCES: Source[] = [
       ],
     },
     citation: {
-      ar: "Byenah.com — منصّة الفطرة، لجنة التعريف بالإسلام، الكويت.",
-      en: "Byenah.com — Al-Fitrah platform, Committee for the Introduction of Islam, Kuwait.",
+      ar: "Byenah.com — منصة خارجية للتعريف بالإسلام؛ لا توجد هنا شراكة موثّقة.",
+      en: "Byenah.com — external Islamic introduction platform; no documented partnership is claimed here.",
     },
   },
   {
@@ -167,7 +167,7 @@ const SOURCES: Source[] = [
 
 const TAG_STYLES: Record<SourceType, string> = {
   global: "bg-gold/10 text-gold border-gold/25",
-  partner: "bg-emerald/10 text-emerald border-emerald/25",
+  external: "bg-emerald/10 text-emerald border-emerald/25",
   official: "bg-primary/10 text-primary border-primary/20",
   curriculum: "bg-accent/40 text-primary border-border",
 };
@@ -175,8 +175,8 @@ const TAG_STYLES: Record<SourceType, string> = {
 const T = {
   ar: {
     eyebrow: "مصادر موثوقة",
-    title: "شركاؤنا في الدعوة",
-    lead: "لا نعمل وحدنا — نُحيلك إلى أعرق المؤسّسات الدعويّة الموثوقة لتجد كلّ ما تحتاج بلغتك.",
+    title: "مصادر خارجية للتعرّف على الإسلام",
+    lead: "روابط للاستفادة والبحث؛ إدراج جهة لا يعني شراكة معها أو إشرافها على الفطرة أو اعتمادها لمحتوانا.",
     internal: "محتوى داخليّ",
     external: "رابط خارجيّ",
     summary: "ملخّص المصدر",
@@ -196,8 +196,8 @@ const T = {
   },
   en: {
     eyebrow: "TRUSTED SOURCES",
-    title: "Our dawah partners",
-    lead: "We don't work alone. We point you to the most trusted dawah institutions so you find everything you need in your language.",
+    title: "External resources about Islam",
+    lead: "Resources for further reading. Listing an organization does not imply a partnership, supervision of Al-Fitrah, or approval of our content.",
     internal: "Internal page",
     external: "External link",
     summary: "Source summary",

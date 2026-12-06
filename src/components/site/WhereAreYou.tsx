@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 // «أين أنت الآن؟» — the single entry point that replaces guesswork with a
 // self-declared state. Each state maps to an existing path on the platform,
 // so nothing here duplicates the hubs; it only routes to them.
-const STATES = [
+const ALL_STATES = [
   {
     to: "/explore",
     emoji: "🌱",
@@ -55,6 +55,8 @@ const STATES = [
   },
 ];
 
+const STATES = ALL_STATES.filter((state) => ["/explore", "/questions", "/new-muslim-hub"].includes(state.to));
+
 export function WhereAreYou() {
   return (
     <section
@@ -81,7 +83,7 @@ export function WhereAreYou() {
             <li key={s.to}>
               <Link
                 to={s.to}
-                className="group h-full flex flex-col rounded-2xl border border-border/60 bg-card p-6 hover:border-gold/60 hover:shadow-elegant transition-all duration-500"
+                className="group h-full flex flex-col rounded-lg border border-border/60 bg-card p-6 hover:border-gold/60 hover:shadow-elegant transition-all duration-500"
               >
                 <span className="text-3xl mb-3" aria-hidden="true">
                   {s.emoji}

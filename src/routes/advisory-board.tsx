@@ -1,16 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { GraduationCap, BookOpen, Globe } from "lucide-react";
 
 export const Route = createFileRoute("/advisory-board")({
   head: () => ({
     meta: [
-      { title: "المجلس الاستشاريّ — العلماء المعتمدون | الفطرة" },
+      { title: "مصادر علمية ومنهج المراجعة | الفطرة" },
       { name: "description", content: "قائمة الدعاة والعلماء الذين نستأنس بآرائهم ونحيل إلى دروسهم في «الفطرة» — منهج أهل السنّة والجماعة." },
-      { property: "og:title", content: "المجلس الاستشاريّ | الفطرة" },
-      { property: "og:description", content: "نستند إلى علماء موثوقين — لا آراء فرديّة." },
+      { property: "og:title", content: "المصادر العلمية | الفطرة" },
+      { property: "og:description", content: "روابط مصادر علمية خارجية لا تعني إشراف أصحابها على المنصة أو اعتمادهم لمحتواها." },
       { property: "og:url", content: "/advisory-board" },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [
       { rel: "canonical", href: "/advisory-board" },
@@ -51,7 +53,7 @@ const SCHOLARS: Scholar[] = [
     nameAr: "الشيخ ذاكر نايك — حفظه الله",
     nameEn: "Dr. Zakir Naik",
     role: "طبيب هنديّ داعية، مؤسّس Peace TV، متخصّص في المناظرات الدينيّة المقارنة.",
-    bio: "أسلم على يديه آلاف من مختلف الديانات (الهندوسيّة، النصرانيّة، البوذيّة).",
+    bio: "له محاضرات ومناظرات في مقارنة الأديان؛ تُفحص كل دعوى بمصادرها الأصلية.",
     link: "https://www.zakirnaik.com",
     langs: "en · ur · hi",
   },
@@ -86,7 +88,7 @@ const REFERENCES = [
   { nameAr: "IslamQA — الشيخ محمد المنجّد", desc: "فتاوى موثّقة بمنهج أهل السنّة.", link: "https://islamqa.info" },
   { nameAr: "لجنة التعريف بالإسلام — الكويت (EDC)", desc: "أعرق لجان التعريف بالإسلام في العالم.", link: "https://www.edc.org.kw" },
   { nameAr: "دار الإفتاء المصريّة", desc: "مرجع فتوى معتمد.", link: "https://www.dar-alifta.org" },
-  { nameAr: "منصّة الفطرة الكويتيّة (Byenah.com)", desc: "شركاؤنا في التعريف بالإسلام.", link: "https://byenah.com" },
+  { nameAr: "Byenah.com — منصة خارجية", desc: "مصدر خارجي؛ لا ندّعي شراكة موثّقة.", link: "https://byenah.com" },
 ];
 
 function AdvisoryBoardPage() {
@@ -96,19 +98,19 @@ function AdvisoryBoardPage() {
       <main className="pt-28 pb-24 px-6">
         <section className="max-w-3xl mx-auto text-center mb-16">
           <div className="text-[10px] tracking-[0.4em] text-gold font-display uppercase mb-4">
-            ADVISORY BOARD
+            SCHOLARLY RESOURCES
           </div>
           <h1 className="font-arabic text-4xl md:text-6xl font-bold text-primary mb-6 text-balance leading-tight">
-            المجلس الاستشاريّ
+            مصادر علمية ومنهج المراجعة
           </h1>
           <p className="font-arabic text-lg text-foreground/75 leading-loose">
-            «الفطرة» لا تصدر فتاوى ولا تجتهد. نستند إلى كلام أهل العلم من علماء أهل السنّة والجماعة المعاصرين، ونحيل الباحث إلى دروسهم ومراجعهم مباشرةً.
+            «الفطرة» لا تصدر فتاوى. الأسماء أدناه مصادر خارجية للاستفادة، وليست أعضاء مجلس استشاري قائم، ولا ندّعي إشرافهم على المنصة أو مراجعتهم لنصوصها. لا يظهر الاعتماد إلا بعد توثيق مراجعة بشرية وشرعية للنص المنشور نفسه، بأسماء المراجعين والمؤهل والتاريخ.
           </p>
           <div className="mx-auto mt-8 h-px w-24 bg-gold-gradient" />
         </section>
 
         <section className="max-w-5xl mx-auto mb-20">
-          <h2 className="font-arabic text-2xl md:text-3xl font-bold text-primary mb-8 text-center">دعاة وعلماء نستأنس برأيهم</h2>
+          <h2 className="font-arabic text-2xl md:text-3xl font-bold text-primary mb-8 text-center">دعاة وعلماء للقراءة والاستفادة</h2>
           <div className="grid gap-4 md:grid-cols-2">
             {SCHOLARS.map((s) => (
               <article key={s.nameEn} className="rounded-2xl border border-border/60 bg-card p-6 shadow-elegant hover:border-gold/40 transition">
@@ -162,10 +164,11 @@ function AdvisoryBoardPage() {
           </div>
 
           <p className="mt-10 text-center text-xs text-foreground/50 font-arabic max-w-lg mx-auto">
-            هذه القائمة اجتهاد فريق العمل، ولا تعني تبنّي كلّ ما ذكره كلّ عالم — بل إحالة إلى مصادر موثوقة يفيد منها الباحث.
+            هذه قائمة قراءة، لا دليل علاقة رسمية أو شراكة أو اعتماد للمحتوى. يُرجع إلى حالة المراجعة المعروضة في كل صفحة.
           </p>
         </section>
       </main>
+      <SiteFooter lang="ar" />
     </div>
   );
 }

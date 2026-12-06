@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { landingHeadLinks } from "@/lib/hreflang";
 import { createFileRoute } from "@tanstack/react-router";
 import heroBg from "@/assets/hero-bayyinah.jpg";
@@ -20,7 +21,6 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import {
   PersonaProvider,
   PersonaOnly,
-  PersonaSwitcher,
 } from "@/components/site/PersonaGate";
 import { Link } from "@tanstack/react-router";
 
@@ -91,44 +91,41 @@ function Index() {
     <PersonaProvider lang="ar">
       <main id="main-content" tabIndex={-1} className="min-h-screen bg-background text-foreground">
         <SiteHeader lang="ar" />
-        <PersonaSwitcher lang="ar" />
 
         {/* HERO */}
-        <section id="top" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <section id="top" className="relative min-h-[calc(100svh-8rem)] py-24 flex items-center justify-center overflow-hidden">
           <img src={heroBg} alt="" width={1920} height={1080} className="absolute inset-0 w-full h-full object-cover" />
           <div className="absolute inset-0 bg-hero opacity-90" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
 
-          <div className="relative z-10 max-w-4xl mx-auto px-6 text-center pt-20">
+          <div className="relative z-10 max-w-4xl mx-auto px-6 text-center pt-8">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/30 bg-primary/30 backdrop-blur-sm mb-8 animate-fade-up">
               <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
               <span className="text-xs tracking-[0.3em] text-gold font-display uppercase">A Journey of Light</span>
             </div>
 
-            <h1 className="font-arabic text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.15] mb-6 text-balance animate-fade-up" style={{ animationDelay: "0.1s" }}>
-              ابحث عن <span className="bg-gold-gradient bg-clip-text text-transparent">الحقيقة</span>
+            <h1 className="font-arabic text-5xl md:text-7xl lg:text-8xl font-bold text-hero-foreground leading-[1.15] mb-6 text-balance animate-fade-up" style={{ animationDelay: "0.1s" }}>
+              الفطرة
               <br />
-              <span className="text-3xl md:text-5xl lg:text-6xl font-normal text-white/90">قبل أن تحكم</span>
+              <span className="text-3xl md:text-5xl lg:text-6xl font-normal text-hero-foreground">تعرّف على الإسلام</span>
             </h1>
 
-            <p className="text-base md:text-lg text-white/75 max-w-2xl mx-auto mb-4 leading-relaxed font-arabic animate-fade-up" style={{ animationDelay: "0.2s" }}>
+            <p className="text-base md:text-lg text-hero-foreground max-w-2xl mx-auto mb-4 leading-relaxed font-arabic animate-fade-up" style={{ animationDelay: "0.2s" }}>
               رحلة هادئة، صادقة، بلا ضغط — لاكتشاف ما هو الإسلام حقًا.
             </p>
-            <p className="text-sm text-white/55 max-w-xl mx-auto mb-10 tracking-wide animate-fade-up" style={{ animationDelay: "0.3s" }} dir="ltr">
+            <p className="text-sm text-hero-foreground/90 max-w-xl mx-auto mb-10 tracking-wide animate-fade-up" style={{ animationDelay: "0.3s" }} dir="ltr">
               A calm, honest invitation to discover Islam — no pressure, just truth.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 animate-fade-up" style={{ animationDelay: "0.4s" }}>
-              <a href="#paths" className="px-7 py-3.5 rounded-full bg-gold-gradient text-primary font-semibold hover:shadow-glow transition-all hover:scale-[1.02]">
-                اختر مسارك
-              </a>
-              <a href="#shahada" className="px-7 py-3.5 rounded-full border border-white/30 text-white hover:bg-white/10 transition backdrop-blur-sm">
-                أنا مستعد للشهادة
-              </a>
-            </div>
+            <nav aria-label="ابدأ من هنا" className="flex flex-wrap items-center justify-center gap-3">
+              <Button asChild className="h-auto min-h-12 px-6 py-3 bg-gold-gradient text-gold-foreground"><Link to="/explore">أتعرف على الإسلام</Link></Button>
+              <Button asChild variant="outline" className="h-auto min-h-12 px-6 py-3 bg-background/90 text-foreground"><Link to="/questions">لدي سؤال</Link></Button>
+              <Button asChild variant="outline" className="h-auto min-h-12 px-6 py-3 bg-background/90 text-foreground"><Link to="/new-muslim-hub">أسلمت حديثًا</Link></Button>
+            </nav>
+            <a href="#shahada" className="inline-block mt-5 text-hero-foreground underline underline-offset-4">أنا مستعد للشهادة</a>
           </div>
 
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/40 text-xs tracking-[0.4em] animate-float font-display">
+          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-hero-foreground/80 text-xs tracking-[0.4em] animate-float font-display">
             SCROLL ↓
           </div>
         </section>
@@ -200,7 +197,7 @@ function Index() {
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div className="space-y-6 font-arabic text-lg leading-loose text-white/90">
                 <p><span className="text-gold font-bold">رجلٌ من مكة</span>، عاش قبل ١٤٠٠ سنة. عرفه قومُه قبل النبوّة بـ<span className="text-gold">«الصادق الأمين»</span> — حتى أعداؤه.</p>
-                <p>لم يكتب، ولم يقرأ. ومع ذلك جاء بكتابٍ تحدّى به أبلغَ العرب، وأخبرَ عن أمورٍ علميةٍ لم تُعرَف إلا في القرن العشرين.</p>
+                <p>يصف القرآن النبي ﷺ بأنه أُمّي، ويذكر أنه لم يكن يتلو كتابًا قبله ولا يخطّه بيمينه. ويدعو القرآن إلى التأمل في الخلق؛ أما ربط آياته بنظريات علمية بعينها فهو تفسير يحتاج إلى تدقيق، وليس برهانًا تجريبيًا قاطعًا. <a href="https://quran.com/29/48" target="_blank" rel="noopener noreferrer" className="text-gold underline">العنكبوت: ٤٨</a> · <Link to="/science-quran" className="text-gold underline">القرآن والعلم</Link></p>
                 <p>لم يطلب مالًا، ولم يدّعِ ألوهية. قال فقط: <span className="text-gold">«إنّما أنا عبدٌ، فقولوا: عبدُ الله ورسوله»</span>.</p>
                 <p>خاتمُ الأنبياء، يُكمل رسالة موسى وعيسى — رسالة التوحيد.</p>
               </div>
@@ -232,9 +229,9 @@ function Index() {
               { ar: "معنىً للحياة", en: "Meaning of life", body: "يجيب على أعمق سؤال: لماذا أنا هنا؟ خُلقتَ لعبادة الله وحده، ولتعيشَ حياةً كريمة بهدف." },
               { ar: "علاقةٌ مباشرة بالله", en: "Direct relationship with God", body: "بلا كاهن، ولا اعتراف، ولا وسيط. أنت وربّك مباشرة، في أيّ لحظة." },
               { ar: "عدالةٌ مطلقة", en: "Absolute justice", body: "لا أحد يُظلَم. كلّ ذرّة خيرٍ تُحصى، وكلّ ظلمٍ يُحاسَب — في الدنيا أو الآخرة." },
-              { ar: "سلامٌ داخلي", en: "Inner peace", body: "الإسلام من «السَّلام». التسليم لله الواحد يُريح القلبَ من عبوديّة المال والشهوة والخوف." },
+              { ar: "سلامٌ داخلي", en: "Inner peace", body: "الإسلام هو الاستسلام لله بالتوحيد؛ وقد يجد المؤمن في عبادته طمأنينة، دون وعد بزوال كل ضيق أو حاجة إلى دعم نفسي." },
               { ar: "نظامُ حياةٍ كامل", en: "A complete way of life", body: "ليس مجرّد طقوس. هو أخلاق، ومعاملات، وأسرة، واقتصاد، وعلاقة بالطبيعة." },
-              { ar: "كتابٌ محفوظ", en: "An unaltered scripture", body: "القرآن لم يُغيَّر حرفٌ واحدٌ منه منذ ١٤ قرنًا — نفس النصّ في كلّ مصحفٍ في الأرض." },
+              { ar: "كتابٌ محفوظ", en: "An unaltered scripture", body: "يؤمن المسلمون بحفظ القرآن، وقد نُقل بالكتابة والحفظ. وتوجد قراءات معتبرة، مثل حفص وورش، تختلف في بعض أوجه القراءة؛ فلا يصح اختزال الحفظ في تطابق كل طبعة حرفيًا." },
             ].map((c, i) => (
               <div key={c.en} className="group flex gap-5 p-7 rounded-2xl bg-card border border-border/60 hover:border-emerald/50 hover:shadow-elegant transition-all">
                 <div className="shrink-0 w-12 h-12 rounded-xl bg-emerald-gradient flex items-center justify-center text-emerald-foreground font-display font-bold">
@@ -249,6 +246,8 @@ function Index() {
             ))}
           </div>
         </Section>
+
+        <p className="max-w-3xl mx-auto px-6 pb-8 font-arabic text-sm text-muted-foreground leading-loose">مصادر للتوسع في حفظ القرآن والقراءات: <a href="https://quran.com/15/9" target="_blank" rel="noopener noreferrer" className="text-gold underline">الحجر: ٩</a> · <a href="https://sunnah.com/bukhari:4992" target="_blank" rel="noopener noreferrer" className="text-gold underline">حديث اختلاف القراءة (البخاري: ٤٩٩٢)</a>. ذكر المصدر لا يعني اعتماد صياغة الصفحة.</p>
 
         {/* SHAHADA */}
         <section id="shahada" className="relative py-28 md:py-40 px-6 bg-hero text-white overflow-hidden">

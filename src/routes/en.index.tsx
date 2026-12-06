@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+import { TrustStrip } from "@/components/site/TrustStrip";
 import { landingHeadLinks } from "@/lib/hreflang";
 import { createFileRoute } from "@tanstack/react-router";
 import heroBg from "@/assets/hero-bg.jpg";
@@ -43,12 +45,13 @@ export const Route = createFileRoute("/en/")({
       },
       { property: "og:title", content: "Al-Fitrah — Discover Islam" },
       { property: "og:description", content: "Who is Allah? Who is Muhammad ﷺ? Why Islam?" },
-      { property: "og:image", content: heroBg },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:locale", content: "en_US" },
       { property: "og:url", content: "/en" },
       { name: "twitter:title", content: "Al-Fitrah — Discover Islam" },
       { name: "twitter:description", content: "A peaceful invitation to discover Islam." },
-      { name: "twitter:image", content: heroBg },
+
     ],
     links: landingHeadLinks("en"),
   }),
@@ -73,7 +76,7 @@ function EnglishPage() {
       <SiteHeader lang="en" />
 
       {/* HERO */}
-      <section id="top" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section id="top" className="relative min-h-[calc(100svh-8rem)] py-24 flex items-center justify-center overflow-hidden">
         <img
           src={heroBg}
           alt="A serene night sky over an arabesque-patterned horizon"
@@ -84,33 +87,33 @@ function EnglishPage() {
         <div className="absolute inset-0 bg-hero opacity-90" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
 
-        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center pt-20">
+        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center pt-8">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/30 bg-primary/30 backdrop-blur-sm mb-8 animate-fade-up">
             <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
             <span className="text-xs tracking-[0.3em] text-gold font-display uppercase">A Journey of Light</span>
           </div>
 
-          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.15] mb-6 text-balance animate-fade-up">
-            Seek the <span className="bg-gold-gradient bg-clip-text text-transparent">Truth</span>
+          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-hero-foreground leading-[1.15] mb-6 text-balance animate-fade-up">
+            Al-Fitrah
             <br />
-            <span className="text-3xl md:text-5xl font-normal text-white/90">before you judge.</span>
+            <span className="text-3xl md:text-5xl font-normal text-hero-foreground">Discover Islam</span>
           </h1>
 
-          <p className="text-base md:text-lg text-white/75 max-w-2xl mx-auto mb-10 leading-relaxed">
+          <p className="text-base md:text-lg text-hero-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
             A calm, honest invitation to discover what Islam really is — who is Allah, who is
             Muhammad ﷺ, and why this message matters. No pressure. Just truth.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <a href="#allah" className="px-7 py-3.5 rounded-full bg-gold-gradient text-primary font-semibold hover:shadow-glow transition">
-              Begin the journey
-            </a>
-            <a href="#shahada" className="px-7 py-3.5 rounded-full border border-white/30 text-white hover:bg-white/10 transition backdrop-blur-sm">
-              I'm ready
-            </a>
-          </div>
+          <nav aria-label="Start here" className="flex flex-wrap items-center justify-center gap-3">
+            <Button asChild className="h-auto min-h-12 px-6 py-3 bg-gold-gradient text-gold-foreground"><Link to="/en/islam-10">Discover Islam</Link></Button>
+            <Button asChild variant="outline" className="h-auto min-h-12 px-6 py-3 bg-background/90 text-foreground"><Link to="/en/faq-non-muslims">I have a question</Link></Button>
+            <Button asChild variant="outline" className="h-auto min-h-12 px-6 py-3 bg-background/90 text-foreground"><a href="#new-muslim-basics">I'm a new Muslim</a></Button>
+          </nav>
+          <a href="#shahada" className="inline-block mt-5 text-hero-foreground underline underline-offset-4">I'm ready for the Shahada</a>
         </div>
       </section>
+
+      <TrustStrip lang="en" />
 
       {/* FIRST IMPRESSION — convert quote + Al-Fatiha listener */}
       <FirstImpression lang="en" />
@@ -146,7 +149,7 @@ function EnglishPage() {
             </p>
             <p>
               He could neither read nor write. Yet he brought a Book that challenged the most eloquent
-              poets of his age and described scientific realities not understood until the 20th century.
+              speakers of his age. The Qur’an invites reflection on creation; connecting its verses to particular scientific theories requires careful interpretation, not a claim of decisive experimental proof. <a href="https://quran.com/29/48" target="_blank" rel="noopener noreferrer" className="text-gold underline">Qur’an 29:48</a>.
             </p>
             <p>
               He asked for no wealth and claimed no divinity. He said only:{" "}
@@ -172,9 +175,9 @@ function EnglishPage() {
               { t: "A Meaning for Life", b: "It answers the deepest question: Why am I here? You were created to worship the One God and live a life of dignity and purpose." },
               { t: "Direct Relationship with God", b: "No priest, no confession, no intermediary. You and your Lord — directly, anytime, anywhere." },
               { t: "Absolute Justice", b: "No one is wronged. Every atom of good is counted, every wrong is accounted for — in this life or the next." },
-              { t: "Inner Peace", b: "Islam comes from 'salām' — peace. Surrendering to the One frees the heart from the slavery of money, lust, and fear." },
+              { t: "Inner Peace", b: "Islam means submission to God. Worship can bring reassurance, without a promise that every distress will disappear or that psychological support is unnecessary." },
               { t: "A Complete Way of Life", b: "Not just rituals. Ethics, family, economy, society, and a respectful relationship with nature." },
-              { t: "An Unaltered Scripture", b: "Not one letter of the Qur'an has changed in 14 centuries. The same text in every copy on Earth." },
+              { t: "An Unaltered Scripture", b: "Muslims believe the Qur’an is preserved through writing and memorization. Recognized readings, including Hafs and Warsh, differ in some readings; preservation should not be reduced to every printed copy being letter-for-letter identical." },
             ].map((c, i) => (
               <div key={c.t} className="group flex gap-5 p-7 rounded-2xl bg-card border border-border/60 hover:border-emerald/50 hover:shadow-elegant transition-all">
                 <div className="shrink-0 w-12 h-12 rounded-xl bg-emerald-gradient flex items-center justify-center text-emerald-foreground font-display font-bold">
@@ -190,6 +193,8 @@ function EnglishPage() {
         </div>
       </section>
 
+      <p className="max-w-3xl mx-auto px-6 pb-8 text-sm text-muted-foreground leading-relaxed">Further sources: <a href="https://quran.com/15/9" target="_blank" rel="noopener noreferrer" className="text-gold underline">Qur’an 15:9</a> · <a href="https://sunnah.com/bukhari:4992" target="_blank" rel="noopener noreferrer" className="text-gold underline">Reported differences in recitation (Bukhari 4992)</a>. Citations do not certify this page’s wording.</p>
+
       {/* DOUBTS */}
       <section id="doubts" className="py-24 md:py-32 px-6 bg-secondary/40">
         <div className="max-w-4xl mx-auto">
@@ -201,7 +206,7 @@ function EnglishPage() {
           <div className="space-y-4">
             {[
               { q: "Was Islam spread by the sword?", a: "‘There is no compulsion in religion’ (Qur'an 2:256). Indonesia — the largest Muslim country in the world — and Malaysia embraced Islam through trade and character, not armies." },
-              { q: "Does Islam oppress women?", a: "Islam granted women the right to inheritance, work, and property 1,400 years ago — when Europe was still debating whether women had souls. Cultural injustices in some societies are not from the religion itself." },
+              { q: "Does Islam oppress women?", a: "Islam recognizes women’s property rights, inheritance and consent to marriage. Legal details need their context and qualified interpretation; cultural injustices must not be justified by invoking religion." },
               { q: "What is the difference between Islam and Muslims?", a: "Judge Islam by its sources (Qur'an and authentic Sunnah), not by every act of its followers. Muslims are human and make mistakes. Islam is the complete message; Muslims are not." },
               { q: "Terrorism and Islam?", a: "‘Whoever kills a soul... it is as if he killed all of mankind’ (Qur'an 5:32). Killing one innocent soul equals killing all humanity in God's scale." },
             ].map((d) => (
@@ -249,7 +254,7 @@ function EnglishPage() {
           <p className="text-white/85 leading-relaxed mb-10 max-w-2xl mx-auto">
             If you say this with a sincere heart, you become a Muslim. All previous sins are forgiven —
             you start a new page, as clean as the day you were born. (Recommended: take a full bath —
-            ghusl — before pronouncing it, if you can.)
+            ghusl — after embracing Islam; do not postpone the Shahada for it.)
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
@@ -270,7 +275,7 @@ function EnglishPage() {
       <JesusInIslam lang="en" />
       <QuranPlayer lang="en" />
       <HadithSection lang="en" />
-      <AfterShahada lang="en" />
+      <div id="new-muslim-basics"><AfterShahada lang="en" /></div>
       <NextSteps lang="en" />
       <BeginnerSchedule lang="en" />
       <PillarsOfFaith lang="en" />
@@ -283,7 +288,7 @@ function EnglishPage() {
       <NewMuslimDownloads lang="en" />
 
 
-      <DeviantSects lang="en" />
+
       <LiveDawah lang="en" />
       <DawahChat lang="en" />
       <FiqhDisclaimer lang="en" />

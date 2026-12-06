@@ -14,7 +14,7 @@ import {
 import { getPublishedCms } from "@/lib/cms.functions";
 import { TRUST_UI } from "@/lib/core-page-translations-extra";
 import type { TranslationTrust } from "@/lib/page-translations";
-import { isReviewableGuidance } from "@/lib/guidance-review";
+import { pendingReviewNotice } from "@/lib/review-notice";
 import { FitrahTrustMark } from "./FitrahTrustMark";
 
 const TRUST_ACTION_UI: Record<string, {
@@ -113,9 +113,9 @@ export function TrustBar({ path, lang = "ar", translationPending = false, review
 
   const c = CERTAINTY_LABEL[t.certainty];
   const author = lang === "az" && /AI-assisted/i.test(t.authorEn ?? "") ? "نص بمساعدة الذكاء الاصطناعي" : isAr ? t.author : t.authorEn;
-  const requiresReview = isReviewableGuidance(canonicalPath.slice(1)) && !reviewTrust;
-  const reviewer = translationPending || requiresReview ? null : reviewTrust?.reviewer || (isAr ? t.reviewer : t.reviewerEn);
-  const reviewDate = requiresReview ? null : reviewTrust?.reviewedAt || t.lastReview;
+  const requiresReview = !reviewTrust;
+  const reviewer = translationPending || requiresReview ? null : reviewTrust?.reviewer;
+  const reviewDate = requiresReview ? null : reviewTrust?.reviewedAt;
   const note = reviewTrust ? null : isAr ? t.note : t.noteEn;
 
   return (
@@ -152,14 +152,14 @@ export function TrustBar({ path, lang = "ar", translationPending = false, review
       {reviewTrust?.review && <p className="mt-3 text-xs text-emerald">مراجَع بشريًا وشرعيًا · المراجع البشري: {reviewTrust.review.humanReviewer} · مؤهل المراجع الشرعي: {reviewTrust.review.scholarlyQualification}</p>}
 
       <p className="mt-3 text-xs text-foreground/75 leading-relaxed">
-        <span className="inline-block rounded-full border border-emerald/40 bg-emerald/10 px-2 py-0.5 text-emerald">
+        <span className="inline-block rounded-full border border-border bg-muted/30 px-2 py-0.5 text-foreground">
            {labels.certainty} {labels.cert[t.certainty]}
         </span>{" "}
         <span className="text-muted-foreground">{lang === "az" ? AZ_TRUST.hint[t.certainty] ?? c.hintEn : isAr ? c.hint : c.hintEn}</span>
       </p>
 
       {translationPending && <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{lang === "az" ? "المراجعة الشرعيّة لهذه الترجمة لم تتم بعد؛ المصادر والتوثيق يخصّان النص الأصلي." : lang === "tr" ? "Bu çevirinin ayrıca ilmî incelemesi yapılmadı; kaynaklar ve kayıt asıl metne aittir." : lang === "id" ? "Terjemahan ini belum ditinjau secara keilmuan; sumber dan catatan peninjauan berlaku untuk teks asli." : "اس ترجمے کا الگ علمی جائزہ ابھی نہیں ہوا؛ مآخذ اور توثیق اصل متن سے متعلق ہیں۔"}</p>}
-      {requiresReview && <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{isAr ? "بانتظار المراجعة البشرية والشرعية الموثّقة؛ تحسين الصياغة وإيراد المصادر لا يعنيان اعتماد النص." : "Documented human and scholarly review is pending; wording improvements and citations do not constitute approval."}</p>}
+      {requiresReview && <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{pendingReviewNotice(lang)}</p>}
       {note && <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{note}</p>}
 
       {refs.length > 0 && (
@@ -194,7 +194,7 @@ export function TrustBar({ path, lang = "ar", translationPending = false, review
                 {lang !== "ar" && lang !== "az" && (() => {
                   const az = referenceTextForLocale(r, "az");
                   return az.title !== referenceText.title ? (
-                    <span lang="ar-Latn" dir="ltr" className="block text-[11px] text-muted-foreground">Arabizi: {az.title} — {az.author}</span>
+                    <span lang="ar" dir="rtl" className="block text-[11px] text-muted-foreground">{referenceTextForLocale(r, "ar").title} — {referenceTextForLocale(r, "ar").author}</span>
                   ) : null;
                 })()}
                </li>;

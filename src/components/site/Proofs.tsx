@@ -13,7 +13,7 @@ const PROOF_CITATIONS: CitationProps[][] = [
     { type: "quran", surahNumber: 30, surahAr: "الروم", surahEn: "Ar-Rum", ayah: "2-4" },
     { type: "quran", surahNumber: 15, surahAr: "الحجر", surahEn: "Al-Hijr", ayah: "9" },
   ],
-  [],
+  [{ type: "hadith", collection: "bukhari", number: "4992" }],
   [
     { type: "quran", surahNumber: 2, surahAr: "البقرة", surahEn: "Al-Baqarah", ayah: "23" },
   ],
@@ -23,25 +23,25 @@ const CONTENT = {
   ar: {
     eyebrow: "البراهين",
     title: "لماذا القرآن ليس كلامَ بشر؟",
-    intro: "ثلاثة براهين يستطيع أيُّ عاقلٍ أن يتحقّق منها بنفسه — بلا إيمانٍ مسبق.",
+    intro: "أوجه استدلال وتأمل في القرآن؛ تُفحص في سياقها، ولا تُختزل في دعاوى علمية قطعية أو أرقام غير موثّقة.",
     cards: [
       {
         tag: "🔬",
-        title: "إعجازٌ علميّ",
-        body: "وصف القرآنُ مراحلَ الجنين، توسّعَ الكون، البرزخَ بين البحرَين، وأصلَ الكون من «دخان» — قبل ١٤٠٠ سنة، حين كانوا يظنّون الأرضَ مسطّحة. كيف عرف رجلٌ أُمّيٌّ في صحراء؟",
+        title: "التأمل في الخلق",
+        body: "يدعو القرآن إلى التأمل في الخلق. بعض ربط الآيات باكتشافات حديثة محل نقاش تفسيري وعلمي؛ لا تُقدّم هذه القراءات بوصفها برهانًا تجريبيًا قاطعًا أو بديلًا عن التفسير والسياق.",
         ref: "النجم 45–46 · الذاريات 47 · الرحمن 19–20 · فصلت 11",
       },
       {
         tag: "🔮",
         title: "نبوءاتٌ تحقّقت",
-        body: "تنبّأ بانتصار الروم بعد هزيمتهم خلال «بضع سنين» (3–9) — وحدث. وأخبر أنّ القرآن سيُحفظ من التحريف — ولا يزال نصًّا واحدًا في كلّ مصحفٍ على الأرض منذ ١٤ قرنًا.",
+        body: "تذكر سورة الروم الغلبة بعد الهزيمة في بضع سنين، وتذكر سورة الحجر حفظ القرآن. تقييم التفاصيل التاريخية يحتاج مصادر محددة؛ وحفظ القرآن لا ينفي القراءات المعتبرة واختلاف بعض أوجه الأداء.",
         ref: "الروم 2–4 · الحجر 9",
       },
       {
         tag: "📜",
         title: "حفظٌ مذهل",
-        body: "أكثر من ١٠ ملايين مسلم يحفظون القرآن كاملًا غيبًا اليوم — بنفس الحروف، بنفس الترتيب. أيّ كتابٍ آخر في التاريخ نال هذا الحفظ؟",
-        ref: "إحصاءات معاصرة",
+        body: "انتقل القرآن بالحفظ والكتابة عبر الأجيال، وتوجد قراءات معتبرة، مثل حفص وورش. لا نذكر عددًا عالميًا للحفّاظ دون إحصاء موثّق.",
+        ref: "الحفظ والنقل والقراءات",
       },
       {
         tag: "🧠",
@@ -56,25 +56,25 @@ const CONTENT = {
   en: {
     eyebrow: "THE EVIDENCE",
     title: "Why the Qur'an is not a human book",
-    intro: "Three proofs any honest mind can verify — no prior faith required.",
+    intro: "Approaches to reflection and evidence, examined in context rather than reduced to definitive scientific claims or unsourced statistics.",
     cards: [
       {
         tag: "🔬",
-        title: "Scientific signs",
-        body: "The Qur'an described embryo stages, the expanding universe, a barrier between two seas, and the universe originating from 'smoke' — 1,400 years ago, when people thought the Earth was flat. How did an unlettered man in the desert know?",
+        title: "Reflection on creation",
+        body: "The Quran invites reflection on creation. Linking its verses to modern discoveries involves debated interpretation and scientific assessment, not decisive experimental proof or a substitute for context and tafsir.",
         ref: "Najm 45–46 · Dhariyat 47 · Rahman 19–20 · Fussilat 11",
       },
       {
         tag: "🔮",
         title: "Prophecies fulfilled",
-        body: "It foretold the Romans' victory within 'a few years' (3–9) after their defeat — and it happened. It also declared the Qur'an would be preserved unchanged — and it is, identical in every copy on Earth for 14 centuries.",
+        body: "Surah al-Rum describes victory after defeat within a few years; Surah al-Hijr speaks of preservation. Historical details require specific sources. Preservation does not exclude recognized readings and differences in recitation.",
         ref: "Rum 2–4 · Hijr 9",
       },
       {
         tag: "📜",
         title: "Unmatched preservation",
-        body: "Over 10 million Muslims memorize the entire Qur'an by heart today — same letters, same order. What other book in history has reached this?",
-        ref: "Contemporary statistics",
+        body: "The Quran has been transmitted through memorization and writing across generations, with recognized readings such as Hafs and Warsh. No worldwide number of memorizers is claimed without documented statistics.",
+        ref: "Memorization, transmission and readings",
       },
       {
         tag: "🧠",

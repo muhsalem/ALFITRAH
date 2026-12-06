@@ -11,9 +11,9 @@ type Story = {
 
 const STORIES: Story[] = [
   {
-    name: "Yusuf Estes",
+    name: "Yusuf (fictional character)",
     from: "USA — former Christian preacher",
-    age: "Converted 1991",
+    age: "Illustrative example",
     initial: "Y",
     quoteAr:
       "كنتُ قسًّا أُبشّر بالمسيح، ثم اكتشفت أن عيسى نفسه دعا إلى عبادة الله وحده. أسلمتُ، فوجدتُ السلام الذي بحثتُ عنه طوال حياتي.",
@@ -69,15 +69,15 @@ export function Stories({ lang = "ar" }: { lang?: Lang }) {
       <div className="max-w-6xl mx-auto">
         <div className="mb-14 text-center">
           <div className="inline-block text-xs tracking-[0.4em] font-display text-gold mb-4 uppercase">
-            Real Journeys
+            FICTIONAL ILLUSTRATIONS
           </div>
           <h2 className="font-arabic text-4xl md:text-6xl font-bold text-primary mb-3 text-balance">
-            {isAr ? "قصصٌ حقيقية لمن سبقوك" : "Real Stories of Those Who Came Before You"}
+            {isAr ? "قصص تخيّلية للتوضيح" : "Fictional stories for illustration"}
           </h2>
           <p className="text-sm md:text-base text-muted-foreground tracking-wide" dir="ltr">
             {isAr
-              ? "ملايين حول العالم وجدوا في الإسلام إجابات لم يجدوها في غيره."
-              : "Millions worldwide found in Islam answers they couldn't find elsewhere."}
+              ? "شخصيات وأحداث تخيّلية؛ ليست شهادات حقيقية ولا وعودًا بتجربة مماثلة."
+              : "Fictional characters and events, not real testimonials or promises of the same experience."}
           </p>
           <div className="mx-auto mt-6 h-px w-24 bg-gold-gradient" />
         </div>
@@ -109,7 +109,7 @@ export function Stories({ lang = "ar" }: { lang?: Lang }) {
         </div>
 
         <p className="text-center text-xs text-muted-foreground mt-10 max-w-2xl mx-auto" dir="ltr">
-          Stories are representative of common conversion experiences shared publicly by new Muslims worldwide.
+          These stories and quotations are fictional, not attributed to real people.
         </p>
       </div>
     </section>

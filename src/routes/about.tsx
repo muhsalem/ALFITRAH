@@ -20,14 +20,14 @@ export const Route = createFileRoute("/about")({
       { property: "og:url", content: "/about" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "ar_AR" },
-      { property: "og:image", content: "/og-image-ar.jpg" },
+
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "الفطرة — من نحن" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "من نحن — الفطرة" },
       { name: "twitter:description", content: "منصّة دعويّة عالميّة هادئة، تُعرّف بالإسلام بأسلوب علميّ موثّق." },
-      { name: "twitter:image", content: "/og-image-ar.jpg" },
+
     ],
     links: [{ rel: "canonical", href: "/about" }],
     scripts: [
@@ -147,11 +147,11 @@ function AboutPage() {
               </li>
               <li className="flex gap-3">
                 <span className="text-gold shrink-0">◆</span>
-                <span>نتبنّى منهج أهل السنّة والجماعة الوسطيّ، ونرفض غلوّ الفرق المنحرفة (تفصيل في صفحة <a href="/#sects" className="text-gold underline">تحذير</a>).</span>
+                <span>نستند إلى القرآن والسنّة ونبيّن الخلاف المعتبر، ونبدأ مع المسلم الجديد بأصول الإيمان والعبادة دون تشتيته بالتصنيفات والجدالات.</span>
               </li>
               <li className="flex gap-3">
                 <span className="text-gold shrink-0">◆</span>
-                <span>في الشبهات الحديثة نعتمد على المؤسّسات الدعويّة الكبرى — <a href="/trusted-sources" className="text-gold underline">شركاؤنا الموثوقون</a>.</span>
+                <span>في الشبهات الحديثة نحيل إلى مواد المؤسّسات الدعويّة — <a href="/trusted-sources" className="text-gold underline">مصادر خارجية</a>.</span>
               </li>
               <li className="flex gap-3">
                 <span className="text-gold shrink-0">◆</span>
@@ -160,7 +160,7 @@ function AboutPage() {
             </ul>
             <div className="mt-8 p-5 rounded-2xl bg-muted/40 border border-border/50">
               <p className="font-arabic text-sm text-foreground/70 leading-loose">
-                <span className="font-bold text-primary">ملاحظة صريحة:</span> «الفطرة» ليست جهةً إفتائيّة رسميّة. نحن منصّة تعريف وتيسير. في المسائل الشرعيّة الحسّاسة، استشر عالمًا موثوقًا في بلدك أو راسل <a href="/contact" className="text-gold underline">فريقنا</a> لنُحيلك.
+                <span className="font-bold text-primary">ملاحظة صريحة:</span> «الفطرة» ليست جهةً إفتائيّة رسميّة. موادها وترجماتها لا تُعدّ مراجَعة بشريًا وشرعيًا إلا مع دليل للنص المنشور يظهر معه اسم المراجع ومؤهله وتاريخه. ذكر جهة خارجية لا يعني شراكة أو إشرافًا منها. نحن منصّة تعريف وتيسير. في المسائل الشرعيّة الحسّاسة، استشر عالمًا موثوقًا في بلدك أو راسل <a href="/contact" className="text-gold underline">فريقنا</a> لنُحيلك.
               </p>
             </div>
           </div>

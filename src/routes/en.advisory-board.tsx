@@ -1,16 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { GraduationCap, BookOpen, Globe } from "lucide-react";
 
 export const Route = createFileRoute("/en/advisory-board")({
   head: () => ({
     meta: [
-      { title: "Advisory Board — Trusted Scholars | Al-Fitrah" },
+      { title: "Scholarly resources and review policy | Al-Fitrah" },
       { name: "description", content: "The scholars and callers whose teachings inform Al-Fitrah — following the methodology of Ahl al-Sunnah wa'l-Jama'ah." },
-      { property: "og:title", content: "Advisory Board | Al-Fitrah" },
-      { property: "og:description", content: "Grounded in trusted scholarship — never personal opinion." },
+      { property: "og:title", content: "Scholarly resources | Al-Fitrah" },
+      { property: "og:description", content: "External scholarly resources are not supervisors or reviewers of Al-Fitrah." },
       { property: "og:url", content: "/en/advisory-board" },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [
       { rel: "canonical", href: "/en/advisory-board" },
@@ -47,7 +49,7 @@ const SCHOLARS: Scholar[] = [
   {
     name: "Dr. Zakir Naik",
     role: "Indian physician-caller, founder of Peace TV, known for comparative religion debates.",
-    bio: "Thousands from Hindu, Christian and Buddhist backgrounds have embraced Islam through his work.",
+    bio: "Known for talks and debates on comparative religion; evaluate each claim using its original sources.",
     link: "https://www.zakirnaik.com",
     langs: "en · ur · hi",
   },
@@ -79,7 +81,7 @@ const REFERENCES = [
   { name: "IslamQA — Shaykh Muhammad al-Munajjid", desc: "Documented fatwas on the methodology of Ahl al-Sunnah.", link: "https://islamqa.info" },
   { name: "Kuwait Islamic Presentation Committee (EDC)", desc: "One of the oldest da'wah committees in the world.", link: "https://www.edc.org.kw" },
   { name: "Dar al-Ifta of Egypt", desc: "A recognized reference for fatwa.", link: "https://www.dar-alifta.org" },
-  { name: "Byenah.com (Kuwait)", desc: "Our partners in presenting Islam.", link: "https://byenah.com" },
+  { name: "Byenah.com (Kuwait)", desc: "External resource; no documented partnership is claimed.", link: "https://byenah.com" },
 ];
 
 function AdvisoryBoardPage() {
@@ -89,19 +91,19 @@ function AdvisoryBoardPage() {
       <main className="pt-28 pb-24 px-6">
         <section className="max-w-3xl mx-auto text-center mb-16">
           <div className="text-[10px] tracking-[0.4em] text-gold font-display uppercase mb-4">
-            ADVISORY BOARD
+            SCHOLARLY RESOURCES
           </div>
           <h1 className="font-display text-4xl md:text-6xl font-bold text-primary mb-6 text-balance leading-tight">
-            Advisory Board
+            Scholarly resources
           </h1>
           <p className="text-lg text-foreground/75 leading-loose">
-            Al-Fitrah does not issue fatwas or engage in independent ijtihad. We draw on the works of contemporary scholars of Ahl al-Sunnah wa'l-Jama'ah, and refer the seeker directly to their lessons and sources.
+            Al-Fitrah does not issue fatwas. The people listed below are external resources, not members of an established advisory board, and are not claimed to supervise or approve our content. Approval is shown only after documented human and scholarly review of the exact published text.
           </p>
           <div className="mx-auto mt-8 h-px w-24 bg-gold-gradient" />
         </section>
 
         <section className="max-w-5xl mx-auto mb-20">
-          <h2 className="font-display text-2xl md:text-3xl font-bold text-primary mb-8 text-center">Scholars and callers we rely on</h2>
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-primary mb-8 text-center">Scholars and callers for further reading</h2>
           <div className="grid gap-4 md:grid-cols-2">
             {SCHOLARS.map((s) => (
               <article key={s.name} className="rounded-2xl border border-border/60 bg-card p-6 shadow-elegant hover:border-gold/40 transition">
@@ -152,10 +154,11 @@ function AdvisoryBoardPage() {
           </div>
 
           <p className="mt-10 text-center text-xs text-foreground/50 max-w-lg mx-auto">
-            This list reflects the team's judgment and does not imply endorsement of every statement by every listed scholar — it is a referral to trusted sources for the seeker.
+            This is a reading directory, not evidence of affiliation, partnership or review approval. Consult the review status on each page.
           </p>
         </section>
       </main>
+      <SiteFooter lang="en" />
     </div>
   );
 }

@@ -17,7 +17,8 @@ import { CERTAINTY_LABEL } from "@/lib/content-trust";
 import { getCorePageTranslation } from "@/lib/core-page-translations";
 import { TRUST_UI } from "@/lib/core-page-translations-extra";
 import { referenceTextForLocale, referencesForPath } from "@/lib/references";
-import { hasCompletedReview, isReviewableGuidance } from "@/lib/guidance-review";
+import { pendingReviewNotice } from "@/lib/review-notice";
+import { hasCompletedReview } from "@/lib/guidance-review";
 
 export const Route = createFileRoute("/t/$locale/$slug")({
   beforeLoad: ({ params }) => {
@@ -85,9 +86,8 @@ function TranslatedPage() {
   const paragraphs = text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
   const labels = TRUST_UI[locale] ?? TRUST_UI.en;
   if (!labels) return null;
-  const reviewable = isReviewableGuidance(slug);
-  const approved = reviewable && !!entry && hasCompletedReview(trust, entry.title, entry.summary, text);
-  const reviewNote = reviewable && !approved ? fallback?.reviewNote : !entry ? fallback?.reviewNote : null;
+  const approved = !!entry && hasCompletedReview(trust, entry.title, entry.summary, text);
+  const reviewNote = !approved ? pendingReviewNotice(locale, fallback?.reviewNote) : null;
   const refs = [...referencesForPath(page.path), ...cmsRefs];
 
   return (
@@ -106,6 +106,8 @@ function TranslatedPage() {
             <p className="mt-4 text-base text-foreground/75 leading-loose">{summary}</p>
           )}
         </header>
+
+        {reviewNote && <p role="status" className="max-w-3xl mx-auto mb-6 border-s-2 border-gold ps-4 text-sm text-foreground leading-relaxed">{reviewNote}</p>}
 
         <div className="max-w-3xl mx-auto space-y-4">
           {isLoading && !fallback && <p className="text-center text-muted-foreground text-sm">…</p>}
@@ -139,13 +141,13 @@ function TranslatedPage() {
                   <span>{labels.translated} {trust.translator}</span>
                 </li>
               )}
-              {trust.reviewer && (!reviewable || approved) && (
+              {trust.reviewer && approved && (
                 <li className="inline-flex items-center gap-1.5">
                   <BadgeCheck className="w-3.5 h-3.5 text-emerald" aria-hidden="true" />
                   <span>{labels.reviewed} {trust.reviewer}</span>
                 </li>
               )}
-              {trust.reviewedAt && (!reviewable || approved) && (
+              {trust.reviewedAt && approved && (
                 <li className="inline-flex items-center gap-1.5">
                   <CalendarDays className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
                   <span>{labels.date} <span dir="ltr">{trust.reviewedAt}</span></span>
@@ -160,7 +162,7 @@ function TranslatedPage() {
             </ul>
             {approved && trust.review && <p className="mt-3 text-emerald">{locale === "tr" ? "İnsan ve ilmî inceleme tamamlandı" : locale === "id" ? "Peninjauan manusia dan keilmuan selesai" : locale === "ur" ? "انسانی اور شرعی جائزہ مکمل" : "مراجَع بشريًا وشرعيًا"} · {trust.review.humanReviewer} · {trust.review.scholarlyQualification}</p>}
             <p className="mt-3">
-              <span className="inline-block rounded-full border border-emerald/40 bg-emerald/10 px-2 py-0.5 text-emerald">
+              <span className="inline-block rounded-full border border-border bg-muted/30 px-2 py-0.5 text-foreground">
                 {labels.certainty} {labels.cert[trust.certainty]}
               </span>{" "}
               {(locale === "ar" || locale === "en") && (

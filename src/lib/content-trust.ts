@@ -44,16 +44,14 @@ export const CERTAINTY_LABEL: Record<Certainty, { ar: string; en: string; hint: 
 
 const TEAM = "فريق تحرير الفطرة";
 const TEAM_EN = "Al-Fitrah editorial team";
-const BOARD = "المجلس الاستشاريّ الشرعيّ";
-const BOARD_EN = "Al-Fitrah scholarly advisory board";
 
 function rec(p: Partial<TrustRecord> & { sources: number; certainty: Certainty }): TrustRecord {
   return {
     author: TEAM,
     authorEn: TEAM_EN,
-    reviewer: BOARD,
-    reviewerEn: BOARD_EN,
-    lastReview: "2026-08",
+    reviewer: null,
+    reviewerEn: null,
+    lastReview: null,
     ...p,
   };
 }
@@ -90,13 +88,13 @@ export const TRUST_REGISTRY: Record<string, TrustRecord> = {
   "/agnostic": rec({ sources: 3, certainty: "informational" }),
   "/seeking-meaning": rec({ sources: 3, certainty: "informational" }),
   "/playbook": rec({ sources: 4, certainty: "informational" }),
-  "/ai-policy": rec({ sources: 0, certainty: "informational", reviewer: BOARD, reviewerEn: BOARD_EN }),
+  "/ai-policy": rec({ sources: 0, certainty: "informational" }),
   "/safeguarding": rec({ sources: 0, certainty: "informational" }),
   "/en/why-bayyinah": rec({ sources: 0, certainty: "informational", note: "صفحة تعريفيّة بتموضع المنصّة وسياساتها، لا محتوى شرعيًّا.", noteEn: "Editorial positioning page, not religious content." }),
   "/questions": rec({ sources: 6, certainty: "disputed", note: "عرضٌ للشبهات والأجوبة؛ بعض المسائل فيها خلافٌ معتبر بين أهل العلم.", noteEn: "Objections and answers; some issues carry valid scholarly differences." }),
   "/faq-non-muslims": rec({ sources: 8, certainty: "informational", note: "أجوبة تعريفيّة موجزة لغير المسلمين مع مصادرها.", noteEn: "Concise introductory answers for non-Muslims, with sources." }),
   "/return-to-allah": rec({ sources: 5, certainty: "agreed" }),
-  "/paths": rec({ sources: 0, certainty: "informational", note: "خريطة مسارات تنقلك إلى الصفحات المُراجَعة، وليست محتوى شرعيًّا مستقلًّا.", noteEn: "A navigation map into reviewed pages, not standalone religious content." }),
+  "/paths": rec({ sources: 0, certainty: "informational", note: "خريطة مسارات تنقلك إلى صفحات المحتوى مع بيان حالة مراجعتها، وليست محتوى شرعيًّا مستقلًّا.", noteEn: "A navigation map into content pages with their review status, not standalone religious content." }),
   "/companions": rec({ sources: 0, certainty: "informational", note: "خدمة مرافقة بشريّة تخضع لسياسة الحماية؛ لا تُقدَّم فيها فتاوى.", noteEn: "Human companionship service under our safeguarding policy; no fatwas are issued." }),
   "/why-bayyinah": rec({ sources: 0, certainty: "informational", note: "صفحة تعريفيّة بتموضع المنصّة وسياساتها، لا محتوى شرعيًّا.", noteEn: "Editorial positioning page, not religious content." }),
 };

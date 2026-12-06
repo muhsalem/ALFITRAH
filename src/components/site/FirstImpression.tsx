@@ -108,7 +108,7 @@ export function FirstImpression({ lang = "ar" }: { lang?: "ar" | "en" }) {
     <article className="relative rounded-3xl border border-gold/30 bg-card p-8 md:p-10 shadow-elegant overflow-hidden">
       <div className="absolute top-4 end-6 text-6xl text-gold/15 font-display leading-none" dir="ltr">“</div>
       <div className="text-[11px] tracking-[0.35em] font-display text-gold mb-5 uppercase">
-        {isAr ? "شهادات من أسلموا" : "Voices of the converted"}
+        {isAr ? "عبارات تخيّلية للتوضيح — ليست شهادات موثّقة" : "Fictional illustrations — not verified testimonials"}
       </div>
       <div key={idx} className="animate-fade-in min-h-[8.5rem]">
         <p

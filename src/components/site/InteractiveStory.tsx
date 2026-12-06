@@ -20,15 +20,15 @@ type Background = {
 
 const STORY: Record<Lang, { title: string; subtitle: string; name: string; slides: Slide[]; followUpTitle: string; backgrounds: Background[]; replay: string; next: string; prev: string; pause: string; play: string }> = {
   ar: {
-    title: "قصّة حقيقيّة — 30 ثانية",
-    subtitle: "رحلة «سارة» من التساؤل إلى الشهادة",
-    name: "سارة · 27 سنة · لندن",
+    title: "قصة تخيّلية للتوضيح — ٣٠ ثانية",
+    subtitle: "رحلة «سارة» التخيّلية من التساؤل إلى الشهادة",
+    name: "سارة · شخصية تخيّلية، لا شهادة موثّقة",
     slides: [
       { time: "اليوم 0", headline: "سؤال واحد لم يتركني", body: "«لماذا أنا هنا؟ ما الهدف من كلّ هذا؟» لم يجبني أحد بصدق." , accent: "من الفراغ…" },
       { time: "اليوم 3", headline: "فتحتُ القرآن أوّل مرّة", body: "قرأت سورة الرّحمن مترجمة. توقّفت عند: «فبأيّ آلاء ربّكما تكذّبان»." , accent: "شيء ما تحرّك…" },
-      { time: "اليوم 12", headline: "تحدّثت مع داعية عبر الفطرة", body: "طرحتُ كلّ شبهاتي — الحجاب، المرأة، العنف. أجاب بهدوء، بلا ضغط." , accent: "بدأت الصورة تتّضح…" },
+      { time: "اليوم 12", headline: "تحدّثت مع شخص مطّلع على الإسلام", body: "طرحتُ كلّ شبهاتي — الحجاب، المرأة، العنف. أجاب بهدوء، بلا ضغط." , accent: "بدأت الصورة تتّضح…" },
       { time: "اليوم 21", headline: "نطقتُ الشهادتين", body: "«أشهد أن لا إله إلّا الله، وأشهد أنّ محمّدًا رسول الله». بكيت — لكنّه بكاء الرّاحة." , accent: "وُلدتُ من جديد." },
-      { time: "اليوم 40", headline: "الآن — أنا بيت أهدأ", body: "أصلّي، أقرأ، ولديّ أخوات جدد. الطريق طويل، لكنّي لستُ وحدي." , accent: "هذه دعوتك أنت." },
+      { time: "اليوم 40", headline: "الآن — أشعر بهدوء أكبر", body: "أصلّي، أقرأ، ولديّ أخوات جدد. الطريق طويل، لكنّي لستُ وحدي." , accent: "هذه دعوتك أنت." },
     ],
     followUpTitle: "قصّة سارة قد تشبه قصّتك. من أنت الآن؟",
     backgrounds: [
@@ -45,15 +45,15 @@ const STORY: Record<Lang, { title: string; subtitle: string; name: string; slide
     play: "تشغيل",
   },
   en: {
-    title: "A real story — in 30 seconds",
-    subtitle: "Sarah's journey from questioning to peace",
-    name: "Sarah · 27 · London",
+    title: "A fictional illustration — in 30 seconds",
+    subtitle: "Sarah's fictional journey from questioning to peace",
+    name: "Sarah · fictional character, not a verified testimonial",
     slides: [
       { time: "Day 0", headline: "One question wouldn't leave me", body: "'Why am I here? What's the point?' No one answered honestly.", accent: "From the void…" },
       { time: "Day 3", headline: "I opened the Qur'an for the first time", body: "I read Surah Ar-Rahman. I stopped at: 'Which of your Lord's favors will you deny?'", accent: "Something shifted…" },
-      { time: "Day 12", headline: "I spoke to a mentor on Al-Fitrah", body: "I asked every doubt — hijab, women, violence. He answered calmly, no pressure.", accent: "The picture cleared…" },
+      { time: "Day 12", headline: "I spoke to someone knowledgeable about Islam", body: "I asked every doubt — hijab, women, violence. He answered calmly, no pressure.", accent: "The picture cleared…" },
       { time: "Day 21", headline: "I took the Shahada", body: "'I bear witness there is no god but Allah, and Muhammad is His messenger.' I cried — tears of relief.", accent: "I was born again." },
-      { time: "Day 40", headline: "Now — I'm a quieter home", body: "I pray, I read, I have new sisters. The road is long — but I'm not alone.", accent: "This is your invitation." },
+      { time: "Day 40", headline: "Now — I feel calmer", body: "I pray, I read, I have new sisters. The road is long — but I'm not alone.", accent: "This is your invitation." },
     ],
     followUpTitle: "Sarah's story may look like yours. Who are you right now?",
     backgrounds: [

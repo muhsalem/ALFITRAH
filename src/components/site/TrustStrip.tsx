@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { BadgeCheck, BookOpen, CalendarDays, ShieldCheck } from "lucide-react";
+import { ShieldQuestion, BookOpen, CalendarDays, ShieldCheck } from "lucide-react";
 
 /**
  * شريط ثقة مختصر للصفحة الرئيسيّة: من يراجع المحتوى، متى، وبأي مصادر.
@@ -9,19 +9,19 @@ export function TrustStrip({ lang = "ar" }: { lang?: "ar" | "en" }) {
   const isAr = lang === "ar";
   const items = [
     {
-      icon: BadgeCheck,
-      ar: "مراجَع من المجلس الاستشاريّ الشرعيّ",
-      en: "Reviewed by our scholarly advisory board",
+      icon: ShieldQuestion,
+      ar: "الاعتماد فقط بعد مراجعة بشرية وشرعية موثّقة",
+      en: "Approval requires documented human and scholarly review",
     },
     {
       icon: BookOpen,
-      ar: "كلّ صفحة بمصادرها من القرآن والسنّة",
-      en: "Every page cites Qur'an and Sunnah sources",
+      ar: "المصادر المذكورة لا تعني اعتماد النص",
+      en: "Citations do not mean a page is approved",
     },
     {
       icon: CalendarDays,
-      ar: "تاريخ آخر مراجعة ظاهر على كلّ صفحة",
-      en: "Last review date shown on every page",
+      ar: "اسم المراجع ومؤهله وتاريخه عند اكتمال الاعتماد",
+      en: "Reviewer, qualification and date shown for completed approvals",
     },
     {
       icon: ShieldCheck,
@@ -51,10 +51,10 @@ export function TrustStrip({ lang = "ar" }: { lang?: "ar" | "en" }) {
       </div>
       <div className="max-w-6xl mx-auto mt-4 text-center">
         <Link
-          to="/why-bayyinah"
+          to="/reviewed-references"
           className={`text-xs text-muted-foreground hover:text-gold transition ${isAr ? "font-arabic" : ""}`}
         >
-          {isAr ? "كيف نراجع المحتوى؟ اقرأ منهجنا" : "How we review content — read our method"}
+          {isAr ? "اطّلع على المصادر وحالة مراجعة الصفحات" : "See sources and page review status"}
         </Link>
       </div>
     </section>

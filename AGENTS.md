@@ -11,3 +11,5 @@
 - Reuse one editorial workbench for translation editing and dedicated review approval, so both screens save the same per-language CMS text and review evidence.
 - Keep publisher trust identity separate from review status, so a branded marker cannot imply human or scholarly approval.
 - Add language reading editions through the shared translation registry and page shell, so language menus and content stay aligned.
+- Derive public approval lists from published exact-text review evidence using the shared review validator, never bundled reviewer names or reference associations, so directory counts match the reading pages.
+- Keep first-visit entry paths visible without automatically opening the persona dialog, so visitors can begin reading without an interruption.

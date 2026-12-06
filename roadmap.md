@@ -1,5 +1,13 @@
 # Remaining dawah translations
 
+## Platform audit priorities
+- [ ] Unify public review status using documented exact-text evidence; remove inherited approval claims.
+- [ ] Label unsourced stories as fictional and external organizations as resources, not partners or supervisors.
+- [ ] Qualify Quran preservation/science claims and provide direct supporting references.
+- [ ] Simplify the first visit to three clear entry paths without an automatic persona modal.
+- [ ] Prioritize language quality with an honest review notice; actual native-speaker/scholarly review awaits qualified reviewers and evidence.
+- [ ] Run focused tests and check the affected public pages on desktop and mobile.
+
 - [x] Translate patience, fasting, battles and ghurba into Gujarati, Kannada, Malayalam, Ukrainian, Polish, Dutch, Hausa and Amharic; all 32 public editions, pending-review notices and language switching verified; 43 focused tests pass.
 - [x] Add outreach editions and the three core dawah pages for Burmese, Khmer, Lao, Nepali, Sinhala, Mongolian, Czech and Hungarian; connect navigation, metadata and pending-review labels, then verify representative pages.
 - [ ] Extend outreach translations to further low-Muslim-population language communities in future reviewed batches; no claim that every world language is covered.
