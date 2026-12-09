@@ -23,6 +23,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AzRouteImport } from './routes/az'
 import { Route as BattlesRouteImport } from './routes/battles'
 import { Route as BnRouteImport } from './routes/bn'
+import { Route as BooksRouteImport } from './routes/books'
 import { Route as BuddhismIslamRouteImport } from './routes/buddhism-islam'
 import { Route as BuddyMatchRouteImport } from './routes/buddy-match'
 import { Route as CompanionsRouteImport } from './routes/companions'
@@ -322,6 +323,11 @@ const BattlesRoute = BattlesRouteImport.update({
 const BnRoute = BnRouteImport.update({
   id: '/bn',
   path: '/bn',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BooksRoute = BooksRouteImport.update({
+  id: '/books',
+  path: '/books',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuddhismIslamRoute = BuddhismIslamRouteImport.update({
@@ -1490,6 +1496,7 @@ export interface FileRoutesByFullPath {
   '/az': typeof AzRouteWithChildren
   '/battles': typeof BattlesRoute
   '/bn': typeof BnRoute
+  '/books': typeof BooksRoute
   '/buddhism-islam': typeof BuddhismIslamRoute
   '/buddy-match': typeof BuddyMatchRoute
   '/companions': typeof CompanionsRoute
@@ -1736,6 +1743,7 @@ export interface FileRoutesByTo {
   '/az': typeof AzRouteWithChildren
   '/battles': typeof BattlesRoute
   '/bn': typeof BnRoute
+  '/books': typeof BooksRoute
   '/buddhism-islam': typeof BuddhismIslamRoute
   '/buddy-match': typeof BuddyMatchRoute
   '/companions': typeof CompanionsRoute
@@ -1971,6 +1979,7 @@ export interface FileRoutesById {
   '/az': typeof AzRouteWithChildren
   '/battles': typeof BattlesRoute
   '/bn': typeof BnRoute
+  '/books': typeof BooksRoute
   '/buddhism-islam': typeof BuddhismIslamRoute
   '/buddy-match': typeof BuddyMatchRoute
   '/companions': typeof CompanionsRoute
@@ -2219,6 +2228,7 @@ export interface FileRouteTypes {
     | '/az'
     | '/battles'
     | '/bn'
+    | '/books'
     | '/buddhism-islam'
     | '/buddy-match'
     | '/companions'
@@ -2465,6 +2475,7 @@ export interface FileRouteTypes {
     | '/az'
     | '/battles'
     | '/bn'
+    | '/books'
     | '/buddhism-islam'
     | '/buddy-match'
     | '/companions'
@@ -2699,6 +2710,7 @@ export interface FileRouteTypes {
     | '/az'
     | '/battles'
     | '/bn'
+    | '/books'
     | '/buddhism-islam'
     | '/buddy-match'
     | '/companions'
@@ -2946,6 +2958,7 @@ export interface RootRouteChildren {
   AzRoute: typeof AzRouteWithChildren
   BattlesRoute: typeof BattlesRoute
   BnRoute: typeof BnRoute
+  BooksRoute: typeof BooksRoute
   BuddhismIslamRoute: typeof BuddhismIslamRoute
   BuddyMatchRoute: typeof BuddyMatchRoute
   CompanionsRoute: typeof CompanionsRoute
@@ -3181,6 +3194,13 @@ declare module '@tanstack/react-router' {
       path: '/bn'
       fullPath: '/bn'
       preLoaderRoute: typeof BnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/books': {
+      id: '/books'
+      path: '/books'
+      fullPath: '/books'
+      preLoaderRoute: typeof BooksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/buddhism-islam': {
@@ -5124,6 +5144,7 @@ const rootRouteChildren: RootRouteChildren = {
   AzRoute: AzRouteWithChildren,
   BattlesRoute: BattlesRoute,
   BnRoute: BnRoute,
+  BooksRoute: BooksRoute,
   BuddhismIslamRoute: BuddhismIslamRoute,
   BuddyMatchRoute: BuddyMatchRoute,
   CompanionsRoute: CompanionsRoute,

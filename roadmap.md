@@ -1,5 +1,8 @@
 # Remaining dawah translations
 
+## Books library
+- [ ] Add a Books tab with original short books about Islam, knowing Allah for Muslims and non-Muslims, and the Prophet Muhammad ﷺ; include sourced chapters and honest pending-review labels.
+
 ## Platform audit priorities
 - [x] Unify public review status using documented exact-text evidence; remove inherited approval claims.
 - [x] Label unsourced stories as fictional and external organizations as resources, not partners or supervisors.
