@@ -13,7 +13,15 @@ const PROOF_CITATIONS: CitationProps[][] = [
     { type: "quran", surahNumber: 30, surahAr: "الروم", surahEn: "Ar-Rum", ayah: "2-4" },
     { type: "quran", surahNumber: 15, surahAr: "الحجر", surahEn: "Al-Hijr", ayah: "9" },
   ],
-  [{ type: "hadith", collection: "bukhari", number: "4992" }],
+  [{
+    type: "hadith",
+    collectionAr: "صحيح البخاري",
+    collectionEn: "Sahih al-Bukhari",
+    number: "4992",
+    gradeAr: "صحيح",
+    gradeEn: "Sahih (authentic)",
+    url: "https://sunnah.com/bukhari:4992",
+  }],
   [
     { type: "quran", surahNumber: 2, surahAr: "البقرة", surahEn: "Al-Baqarah", ayah: "23" },
   ],
