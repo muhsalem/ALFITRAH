@@ -105,6 +105,7 @@ export const NAV_GROUPS: Record<NavLang, NavGroup[]> = {
       id: "resources",
       title: "الموارد والمجتمع",
       items: [
+        { href: "/books", label: "الكتب" },
         { href: "/resources", label: "المصادر الموثّقة" },
         { href: "/glossary", label: "المعجم الإسلاميّ" },
         { href: "/osoul-books", label: "مكتبة أصول" },
@@ -221,6 +222,7 @@ export const NAV_GROUPS: Record<NavLang, NavGroup[]> = {
       id: "resources",
       title: "Resources & Community",
       items: [
+        { href: "/books", label: "Books (Arabic)" },
         { href: "/resources", label: "Resources" },
         { href: "/en/why-bayyinah", label: "Why Al-Fitrah?" },
         { href: "/trusted-sources", label: "External Resources" },
@@ -256,6 +258,7 @@ export const PRIMARY_NAV: Record<NavLang, NavItem[]> = {
     { href: "/explore", label: "استكشِف" },
     { href: "/learning-path", label: "مسار التعلّم" },
     { href: "/questions", label: "أسئلة وشُبهات" },
+    { href: "/books", label: "الكتب" },
     { href: "/new-muslim-hub", label: "المسلم الجديد" },
     { href: "/donate", label: "ادعم" },
   ],
@@ -263,6 +266,7 @@ export const PRIMARY_NAV: Record<NavLang, NavItem[]> = {
     { href: "/explore", label: "Explore" },
     { href: "/learning-path", label: "Learning Path" },
     { href: "/questions", label: "Questions" },
+    { href: "/books", label: "Books" },
     { href: "/new-muslim-hub", label: "New Muslim" },
     { href: "/donate", label: "Support" },
   ],

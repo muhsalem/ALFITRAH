@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BOOKS, getBook } from "./books";
+import { BOOKS, getBook } from "@/lib/books";
 
 
 describe("Al-Fitrah books", () => {

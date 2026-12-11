@@ -61,6 +61,7 @@ export const SITE_INDEX: SiteEntry[] = [
   { href: "/contact", title: "تواصل معنا", desc: "أرسل سؤالك أو ملاحظتك.", keywords: "contact تواصل اتصال", group: "الدعم البشريّ" },
   { href: "/reflect", title: "بوّابة التأمّل", desc: "جلسات تأمّل قصيرة.", keywords: "reflect تأمل جلسات", group: "الموارد والمجتمع" },
   { href: "/resources", title: "المصادر الموثّقة", desc: "كتب وروابط معتمدة.", keywords: "resources مصادر مراجع", group: "الموارد والمجتمع" },
+  { href: "/books", title: "الكتب", desc: "كتب الفطرة عن الإسلام ومعرفة الله والرسول ﷺ.", keywords: "books كتب كتاب الله الرسول محمد الاسلام مكتبة", group: "الموارد والمجتمع" },
   { href: "/osoul-books", title: "مكتبة أصول", desc: "كتب منهجيّة حسب المستوى.", keywords: "osoul كتب مكتبة اصول", group: "الموارد والمجتمع" },
   { href: "/why-bayyinah", title: "لماذا الفطرة؟", desc: "تموضع المنصّة ومقارنتها بمنصّات التعريف بالإسلام.", keywords: "why bayyinah تموضع مقارنة تميز", group: "الموارد والمجتمع" },
   { href: "/trusted-sources", title: "مصادر خارجية", desc: "جهات موصى بها.", keywords: "trusted شركاء جهات", group: "الموارد والمجتمع" },

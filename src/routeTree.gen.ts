@@ -156,6 +156,7 @@ import { Route as AzAtheismResponseRouteImport } from './routes/az.atheism-respo
 import { Route as AzJihadRouteImport } from './routes/az.jihad'
 import { Route as AzScienceQuranRouteImport } from './routes/az.science-quran'
 import { Route as AzWomenInIslamRouteImport } from './routes/az.women-in-islam'
+import { Route as BooksBookIdRouteImport } from './routes/books_.$bookId'
 import { Route as DeIndexRouteImport } from './routes/de.index'
 import { Route as DeAtheismResponseRouteImport } from './routes/de.atheism-response'
 import { Route as DeJihadRouteImport } from './routes/de.jihad'
@@ -990,6 +991,11 @@ const AzWomenInIslamRoute = AzWomenInIslamRouteImport.update({
   path: '/women-in-islam',
   getParentRoute: () => AzRoute,
 } as any)
+const BooksBookIdRoute = BooksBookIdRouteImport.update({
+  id: '/books_/$bookId',
+  path: '/books/$bookId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DeIndexRoute = DeIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -1629,6 +1635,7 @@ export interface FileRoutesByFullPath {
   '/az/jihad': typeof AzJihadRoute
   '/az/science-quran': typeof AzScienceQuranRoute
   '/az/women-in-islam': typeof AzWomenInIslamRoute
+  '/books/$bookId': typeof BooksBookIdRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
   '/de/jihad': typeof DeJihadRoute
   '/de/science-quran': typeof DeScienceQuranRoute
@@ -1864,6 +1871,7 @@ export interface FileRoutesByTo {
   '/az/jihad': typeof AzJihadRoute
   '/az/science-quran': typeof AzScienceQuranRoute
   '/az/women-in-islam': typeof AzWomenInIslamRoute
+  '/books/$bookId': typeof BooksBookIdRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
   '/de/jihad': typeof DeJihadRoute
   '/de/science-quran': typeof DeScienceQuranRoute
@@ -2112,6 +2120,7 @@ export interface FileRoutesById {
   '/az/jihad': typeof AzJihadRoute
   '/az/science-quran': typeof AzScienceQuranRoute
   '/az/women-in-islam': typeof AzWomenInIslamRoute
+  '/books_/$bookId': typeof BooksBookIdRoute
   '/de/atheism-response': typeof DeAtheismResponseRoute
   '/de/jihad': typeof DeJihadRoute
   '/de/science-quran': typeof DeScienceQuranRoute
@@ -2361,6 +2370,7 @@ export interface FileRouteTypes {
     | '/az/jihad'
     | '/az/science-quran'
     | '/az/women-in-islam'
+    | '/books/$bookId'
     | '/de/atheism-response'
     | '/de/jihad'
     | '/de/science-quran'
@@ -2596,6 +2606,7 @@ export interface FileRouteTypes {
     | '/az/jihad'
     | '/az/science-quran'
     | '/az/women-in-islam'
+    | '/books/$bookId'
     | '/de/atheism-response'
     | '/de/jihad'
     | '/de/science-quran'
@@ -2843,6 +2854,7 @@ export interface FileRouteTypes {
     | '/az/jihad'
     | '/az/science-quran'
     | '/az/women-in-islam'
+    | '/books_/$bookId'
     | '/de/atheism-response'
     | '/de/jihad'
     | '/de/science-quran'
@@ -3087,6 +3099,7 @@ export interface RootRouteChildren {
   AdminTranslationsRoute: typeof AdminTranslationsRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiSendDailyEmailsRoute: typeof ApiSendDailyEmailsRoute
+  BooksBookIdRoute: typeof BooksBookIdRoute
   GiftTokenRoute: typeof GiftTokenRoute
   NewMuslimManageRoute: typeof NewMuslimManageRoute
   NewMuslimPlanRoute: typeof NewMuslimPlanRoute
@@ -4126,6 +4139,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/az/women-in-islam'
       preLoaderRoute: typeof AzWomenInIslamRouteImport
       parentRoute: typeof AzRoute
+    }
+    '/books_/$bookId': {
+      id: '/books_/$bookId'
+      path: '/books/$bookId'
+      fullPath: '/books/$bookId'
+      preLoaderRoute: typeof BooksBookIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/de/': {
       id: '/de/'
@@ -5273,6 +5293,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminTranslationsRoute: AdminTranslationsRoute,
   ApiChatRoute: ApiChatRoute,
   ApiSendDailyEmailsRoute: ApiSendDailyEmailsRoute,
+  BooksBookIdRoute: BooksBookIdRoute,
   GiftTokenRoute: GiftTokenRoute,
   NewMuslimManageRoute: NewMuslimManageRoute,
   NewMuslimPlanRoute: NewMuslimPlanRoute,
