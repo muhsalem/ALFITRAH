@@ -1,7 +1,7 @@
 # Remaining dawah translations
 
 ## Books library
-- [ ] Add a Books tab with original short books about Islam, knowing Allah for Muslims and non-Muslims, and the Prophet Muhammad ﷺ; include sourced chapters and honest pending-review labels.
+- [x] Add a Books tab with three original short books about Islam, knowing Allah for Muslims and non-Muslims, and the Prophet Muhammad ﷺ; six sourced chapters per book, per-book pending provenance, menu/search/footer links and navigation verified at 1280, 889 and 390 pixels; all 65 tests pass. Actual human/scholarly review remains pending qualified evidence.
 
 ## Platform audit priorities
 - [x] Unify public review status using documented exact-text evidence; remove inherited approval claims.

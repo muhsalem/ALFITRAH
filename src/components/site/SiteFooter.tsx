@@ -1,4 +1,5 @@
 import { Logomark } from "@/components/site/Logomark";
+import { Link } from "@tanstack/react-router";
 import { NAV_GROUPS, FOOTER_GROUP_IDS, type NavLang } from "@/lib/site-nav";
 
 /**
@@ -58,6 +59,10 @@ export function SiteFooter({ lang = "ar" }: { lang?: NavLang }) {
             {isAr ? "صُنع بمحبة ورحمة، ورجاء هداية قلب · صدقة جارية · متاح للمشاركة" : "Made with love, mercy, and the sincere hope it guides one heart · Sadaqah Jāriyah · Free to share"}
           </p>
           <nav className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs">
+            <Link to="/books" className={`${font} text-muted-foreground hover:text-gold transition`}>
+              {isAr ? "الكتب" : "Books (Arabic)"}
+            </Link>
+            <span className="text-border">•</span>
             <a href="/map" className={`${font} text-muted-foreground hover:text-gold transition`}>
               {isAr ? "خريطة الموقع" : "Site map"}
             </a>

@@ -1,6 +1,7 @@
 // Content provenance & review registry (Trust System).
 // Every public content page should have an entry here. Missing entries render
 // an explicit "under review" state instead of pretending the page is vetted.
+import { BOOKS } from "@/lib/books";
 
 export type Certainty = "agreed" | "disputed" | "informational";
 
@@ -61,7 +62,20 @@ export const TRUST_REGISTRY: Record<string, TrustRecord> = {
   "/patience": rec({ author: "نص بمساعدة الذكاء الاصطناعي", authorEn: "AI-assisted text", reviewer: null, reviewerEn: null, lastReview: null, sources: 4, certainty: "informational", note: "المراجعة البشرية والشرعية لم تتم بعد؛ ذكر المصادر ليس اعتمادًا للنص.", noteEn: "Human and scholarly review is pending; cited sources do not certify this text." }),
   "/battles": rec({ author: "نص بمساعدة الذكاء الاصطناعي", authorEn: "AI-assisted text", reviewer: null, reviewerEn: null, lastReview: null, sources: 6, certainty: "informational", note: "المراجعة البشرية والشرعية لم تتم بعد؛ ذكر المصادر ليس اعتمادًا للنص.", noteEn: "Human and scholarly review is pending; cited sources do not certify this text." }),
   "/ghurba": rec({ author: "نص بمساعدة الذكاء الاصطناعي", authorEn: "AI-assisted text", reviewer: null, reviewerEn: null, lastReview: null, sources: 4, certainty: "informational", note: "المراجعة البشرية والشرعية لم تتم بعد؛ ذكر المصادر ليس اعتمادًا للنص.", noteEn: "Human and scholarly review is pending; cited sources do not certify this text." }),
-  "/books": rec({ author: "نص بمساعدة الذكاء الاصطناعي", authorEn: "AI-assisted text", sources: 12, certainty: "informational", note: "المراجعة البشرية والشرعية لم تتم بعد؛ ذكر المصادر ليس اعتمادًا للنص.", noteEn: "Human and scholarly review is pending; cited sources do not certify this text." }),
+  "/books": rec({ sources: 0, certainty: "informational" }),
+  ...Object.fromEntries(BOOKS.map((book) => [
+    `/books/${book.id}`,
+    rec({
+      author: "نص بمساعدة الذكاء الاصطناعي",
+      authorEn: "AI-assisted text",
+      sources: new Set(book.chapters.flatMap((chapter) => chapter.citations.map((citation) =>
+        citation.type === "quran" ? `quran:${citation.surahNumber}:${citation.ayah}` : `hadith:${citation.collectionEn}:${citation.number}`,
+      ))).size,
+      certainty: "informational",
+      note: "المراجعة البشرية والشرعية لم تتم بعد؛ ذكر المصادر ليس اعتمادًا للنص.",
+      noteEn: "Human and scholarly review is pending; cited sources do not certify this text.",
+    }),
+  ])),
   "/prayer": rec({ sources: 6, certainty: "agreed" }),
   "/taharah": rec({ sources: 5, certainty: "agreed" }),
   "/zakat": rec({ sources: 5, certainty: "disputed", note: "تفاصيل النِّصاب والأصناف تختلف بين المذاهب.", noteEn: "Nisab details and categories differ between schools." }),

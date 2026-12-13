@@ -22,6 +22,7 @@ export const Route = createFileRoute("/books_/$bookId")({
         { property: "og:title", content: b.title },
         { property: "og:description", content: b.description },
         { property: "og:type", content: "book" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: `/books/${b.id}` }],
     };
@@ -62,7 +63,7 @@ function BookReader() {
             </p>
           </header>
 
-          <nav aria-label="فهرس الكتاب" className="mb-12 rounded-2xl border border-border/60 bg-card p-5">
+          <nav aria-label="فهرس الكتاب" className="mb-12 rounded-lg border border-border/60 bg-card p-5">
             <h2 className="font-bold text-primary mb-3">الفهرس</h2>
             <ol className="space-y-1.5 list-decimal pr-5 marker:text-gold text-sm">
               {book.chapters.map((c) => (
@@ -79,7 +80,7 @@ function BookReader() {
                 {c.paragraphs.map((p, j) => (
                   <p key={j} className="text-lg text-foreground/85 leading-loose mb-4">{p}</p>
                 ))}
-                <p className="rounded-xl border-r-4 border-gold bg-gold/5 px-4 py-3 text-foreground/80 leading-loose">
+                <p className="border-r-4 border-gold bg-gold/5 px-4 py-3 text-foreground/80 leading-loose">
                   <span className="font-bold text-gold">تأمّل: </span>{c.reflection}
                 </p>
                 <CitationRow items={c.citations} lang="ar" />
@@ -88,19 +89,19 @@ function BookReader() {
           </div>
 
           <div className="mt-16 grid gap-3 sm:grid-cols-2">
-            <a href={book.related.href} className="rounded-2xl border border-border/60 bg-card p-5 hover:border-gold/60 transition">
+            <Link to={book.related.href} className="rounded-lg border border-border/60 bg-card p-5 hover:border-gold/60 transition">
               <span className="text-xs text-muted-foreground">تابع القراءة</span>
               <span className="block font-bold text-primary mt-1">{book.related.label}</span>
-            </a>
+            </Link>
             {others.map((o) => (
-              <Link key={o.id} to="/books/$bookId" params={{ bookId: o.id }} className="rounded-2xl border border-border/60 bg-card p-5 hover:border-gold/60 transition">
+              <Link key={o.id} to="/books/$bookId" params={{ bookId: o.id }} className="rounded-lg border border-border/60 bg-card p-5 hover:border-gold/60 transition">
                 <span className="text-xs text-muted-foreground">كتاب آخر</span>
                 <span className="flex items-center justify-between font-bold text-primary mt-1">{o.title}<ArrowLeft className="w-4 h-4 text-gold" /></span>
               </Link>
             ))}
           </div>
         </article>
-        <TrustBar path="/books" lang="ar" />
+        <TrustBar path={`/books/${book.id}`} lang="ar" />
       </main>
       <SiteFooter lang="ar" />
     </div>
