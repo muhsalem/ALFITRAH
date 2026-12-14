@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { TrustBar } from "@/components/site/TrustBar";
+import { ShareBar } from "@/components/site/ShareBar";
 import type { TranslationTrust } from "@/lib/page-translations";
 
 export type DocSection = {
@@ -71,6 +72,8 @@ export function DocPage({
         </div>
 
         {footer && <div className="max-w-3xl mx-auto mt-12">{footer}</div>}
+
+        <ShareBar title={title} lang={lang} />
 
         <TrustBar path={path} lang={lang} reviewTrust={reviewTrust} />
       </main>

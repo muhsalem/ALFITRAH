@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, ShieldQuestion } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { TrustBar } from "@/components/site/TrustBar";
+import { ShareBar } from "@/components/site/ShareBar";
 import { CitationRow } from "@/components/site/Citation";
 import { BOOKS, getBook } from "@/lib/books";
 
@@ -101,6 +102,7 @@ function BookReader() {
             ))}
           </div>
         </article>
+        <ShareBar title={book.title} />
         <TrustBar path={`/books/${book.id}`} lang="ar" />
       </main>
       <SiteFooter lang="ar" />
