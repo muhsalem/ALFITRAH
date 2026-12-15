@@ -13,4 +13,4 @@
 - Add language reading editions through the shared translation registry and page shell, so language menus and content stay aligned.
 - Derive public approval lists from published exact-text review evidence using the shared review validator, never bundled reviewer names or reference associations, so directory counts match the reading pages.
 - Keep first-visit entry paths visible without automatically opening the persona dialog, so visitors can begin reading without an interruption.
-- Keep original book chapters in a shared browser-safe catalog, with independent reader routes and per-book pending provenance; this keeps navigation, source counts and reading content aligned without conferring approval.
+- Keep original book chapters in a shared browser-safe catalog, with independent reader routes and per-book pending provenance; this keeps navigation, source counts and reading content aligned without conferring approval.- Keep the list of focus languages in one browser-safe constant and have every language menu split on it, so unreviewed draft editions stay reachable but folded away consistently.

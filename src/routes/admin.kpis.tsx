@@ -93,6 +93,8 @@ function KpisPage() {
           </button>
         </div>
 
+        <Link to="/admin/messages" className="inline-flex items-center gap-2 mb-6 text-sm text-gold hover:underline"><Mail className="w-4 h-4" /> اقرأ رسائل الزوّار</Link>
+
         {error && <div className="mb-6 p-4 rounded-xl border border-destructive/40 bg-destructive/10 text-destructive text-sm">{error}</div>}
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">

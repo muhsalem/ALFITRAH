@@ -48,3 +48,7 @@
 - [x] Show localized references and honest pending-review trust badges; preserve published CMS priority.
 - [x] Verify all twelve translations and language switching in the browser.
 - [x] Battles & ghurba pages in ar/az/tr/id/ur linked to language bar, trust badge, sources; references admin auto-links by title (human/scholarly review still pending)
+
+- [x] Fold unreviewed draft languages under a "drafts awaiting review" group in the language menu and page language bar.
+- [x] Add an admin-only inbox for contact form messages.
+- [ ] Add a direct WhatsApp/email contact button. Blocked: waiting for a number or address a da'i actually answers.

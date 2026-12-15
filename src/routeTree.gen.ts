@@ -146,6 +146,7 @@ import { Route as AdminCmsRouteImport } from './routes/admin.cms'
 import { Route as AdminContentReviewRouteImport } from './routes/admin.content-review'
 import { Route as AdminExperimentsRouteImport } from './routes/admin.experiments'
 import { Route as AdminKpisRouteImport } from './routes/admin.kpis'
+import { Route as AdminMessagesRouteImport } from './routes/admin.messages'
 import { Route as AdminNotifyTemplatesRouteImport } from './routes/admin.notify-templates'
 import { Route as AdminReferencesRouteImport } from './routes/admin.references'
 import { Route as AdminReviewsRouteImport } from './routes/admin.reviews'
@@ -941,6 +942,11 @@ const AdminKpisRoute = AdminKpisRouteImport.update({
   path: '/admin/kpis',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminMessagesRoute = AdminMessagesRouteImport.update({
+  id: '/admin/messages',
+  path: '/admin/messages',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminNotifyTemplatesRoute = AdminNotifyTemplatesRouteImport.update({
   id: '/admin/notify-templates',
   path: '/admin/notify-templates',
@@ -1625,6 +1631,7 @@ export interface FileRoutesByFullPath {
   '/admin/content-review': typeof AdminContentReviewRoute
   '/admin/experiments': typeof AdminExperimentsRoute
   '/admin/kpis': typeof AdminKpisRoute
+  '/admin/messages': typeof AdminMessagesRoute
   '/admin/notify-templates': typeof AdminNotifyTemplatesRoute
   '/admin/references': typeof AdminReferencesRoute
   '/admin/reviews': typeof AdminReviewsRoute
@@ -1861,6 +1868,7 @@ export interface FileRoutesByTo {
   '/admin/content-review': typeof AdminContentReviewRoute
   '/admin/experiments': typeof AdminExperimentsRoute
   '/admin/kpis': typeof AdminKpisRoute
+  '/admin/messages': typeof AdminMessagesRoute
   '/admin/notify-templates': typeof AdminNotifyTemplatesRoute
   '/admin/references': typeof AdminReferencesRoute
   '/admin/reviews': typeof AdminReviewsRoute
@@ -2110,6 +2118,7 @@ export interface FileRoutesById {
   '/admin/content-review': typeof AdminContentReviewRoute
   '/admin/experiments': typeof AdminExperimentsRoute
   '/admin/kpis': typeof AdminKpisRoute
+  '/admin/messages': typeof AdminMessagesRoute
   '/admin/notify-templates': typeof AdminNotifyTemplatesRoute
   '/admin/references': typeof AdminReferencesRoute
   '/admin/reviews': typeof AdminReviewsRoute
@@ -2360,6 +2369,7 @@ export interface FileRouteTypes {
     | '/admin/content-review'
     | '/admin/experiments'
     | '/admin/kpis'
+    | '/admin/messages'
     | '/admin/notify-templates'
     | '/admin/references'
     | '/admin/reviews'
@@ -2596,6 +2606,7 @@ export interface FileRouteTypes {
     | '/admin/content-review'
     | '/admin/experiments'
     | '/admin/kpis'
+    | '/admin/messages'
     | '/admin/notify-templates'
     | '/admin/references'
     | '/admin/reviews'
@@ -2844,6 +2855,7 @@ export interface FileRouteTypes {
     | '/admin/content-review'
     | '/admin/experiments'
     | '/admin/kpis'
+    | '/admin/messages'
     | '/admin/notify-templates'
     | '/admin/references'
     | '/admin/reviews'
@@ -3093,6 +3105,7 @@ export interface RootRouteChildren {
   AdminContentReviewRoute: typeof AdminContentReviewRoute
   AdminExperimentsRoute: typeof AdminExperimentsRoute
   AdminKpisRoute: typeof AdminKpisRoute
+  AdminMessagesRoute: typeof AdminMessagesRoute
   AdminNotifyTemplatesRoute: typeof AdminNotifyTemplatesRoute
   AdminReferencesRoute: typeof AdminReferencesRoute
   AdminReviewsRoute: typeof AdminReviewsRoute
@@ -4068,6 +4081,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/kpis'
       fullPath: '/admin/kpis'
       preLoaderRoute: typeof AdminKpisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/messages': {
+      id: '/admin/messages'
+      path: '/admin/messages'
+      fullPath: '/admin/messages'
+      preLoaderRoute: typeof AdminMessagesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/notify-templates': {
@@ -5287,6 +5307,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminContentReviewRoute: AdminContentReviewRoute,
   AdminExperimentsRoute: AdminExperimentsRoute,
   AdminKpisRoute: AdminKpisRoute,
+  AdminMessagesRoute: AdminMessagesRoute,
   AdminNotifyTemplatesRoute: AdminNotifyTemplatesRoute,
   AdminReferencesRoute: AdminReferencesRoute,
   AdminReviewsRoute: AdminReviewsRoute,

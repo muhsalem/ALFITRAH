@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/sheet";
 import { Logomark } from "@/components/site/Logomark";
 import { SiteSearch } from "@/components/site/SiteSearch";
-import { setLangPref, applyDocumentLang } from "@/lib/lang-pref";
+import { setLangPref, applyDocumentLang, splitByFocus } from "@/lib/lang-pref";
 import { NAV_GROUPS, PRIMARY_NAV } from "@/lib/site-nav";
 import { LANG_LIST } from "@/lib/translations";
 import { Button } from "@/components/ui/button";
@@ -45,7 +45,24 @@ function ThemeToggle() {
 // Navigation remains bilingual; the menu also opens localized reading editions.
 function LanguageMenu({ current }: { current: Lang }) {
   const [open, setOpen] = useState(false);
-  const options = LANG_LIST;
+  const [showDrafts, setShowDrafts] = useState(false);
+  const { focus, drafts } = splitByFocus(LANG_LIST, (l) => l.code);
+  const isAr = current === "ar";
+  const item = (l: (typeof LANG_LIST)[number]) => (
+    <a
+      key={l.code}
+      href={l.to}
+      onClick={() => {
+        setLangPref(l.code);
+        setOpen(false);
+      }}
+      className={`block px-4 py-2 text-sm hover:bg-accent hover:text-gold transition ${
+        l.code === current ? "text-gold" : ""
+      }`}
+    >
+      {l.name}
+    </a>
+  );
   return (
     <div className="relative">
       <Button variant="ghost" size="icon"
@@ -57,22 +74,19 @@ function LanguageMenu({ current }: { current: Lang }) {
         <Globe className="w-4 h-4" />
       </Button>
       {open && (
-        <div className="absolute end-0 mt-2 w-56 max-h-[70vh] overflow-y-auto rounded-lg border border-border/60 bg-background/95 backdrop-blur-xl shadow-elegant py-2 z-50">
-          {options.map((l) => (
-            <a
-              key={l.code}
-              href={l.to}
-              onClick={() => {
-                setLangPref(l.code);
-                setOpen(false);
-              }}
-              className={`block px-4 py-2 text-sm hover:bg-accent hover:text-gold transition ${
-                l.code === current ? "text-gold" : ""
-              }`}
-            >
-              {l.name}
-            </a>
-          ))}
+        <div className="absolute end-0 mt-2 w-60 max-h-[70vh] overflow-y-auto rounded-lg border border-border/60 bg-background/95 backdrop-blur-xl shadow-elegant py-2 z-50">
+          {focus.map(item)}
+          <button
+            type="button"
+            onClick={() => setShowDrafts((v) => !v)}
+            aria-expanded={showDrafts}
+            className={`w-full text-start px-4 py-2 mt-1 border-t border-border/60 text-xs text-muted-foreground hover:text-gold transition ${isAr ? "font-arabic" : ""}`}
+          >
+            {isAr
+              ? `لغات أخرى (${drafts.length}) — مسودات بانتظار المراجعة`
+              : `More languages (${drafts.length}) — drafts awaiting review`}
+          </button>
+          {showDrafts && drafts.map(item)}
         </div>
       )}
     </div>

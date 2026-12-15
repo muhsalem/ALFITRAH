@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Languages } from "lucide-react";
 import { TRANSLATABLE_PAGES, TRANSLATION_LOCALES } from "@/lib/page-translations";
+import { splitByFocus } from "@/lib/lang-pref";
 
 /** Map a live route to its translation slug, e.g. /en/about -> about. */
 export function slugForPath(path: string): string | null {
@@ -19,6 +20,23 @@ export function PageLanguageBar({ path, lang = "ar" }: { path: string; lang?: "a
   const page = TRANSLATABLE_PAGES.find((p) => p.slug === slug);
   if (!page) return null;
 
+  const { focus, drafts } = splitByFocus(TRANSLATION_LOCALES, (l) => l.id);
+  const chips = (list: typeof TRANSLATION_LOCALES) => (
+    <ul className="flex flex-wrap gap-2 list-none p-0 m-0">
+      {list.map((l) => (
+        <li key={l.id}>
+          <Link
+            to="/t/$locale/$slug"
+            params={{ locale: l.id, slug }}
+            className="inline-block rounded-full border border-border px-3 py-1 text-xs hover:border-gold hover:text-gold transition"
+          >
+            {l.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
     <nav
       dir={isAr ? "rtl" : "ltr"}
@@ -29,19 +47,15 @@ export function PageLanguageBar({ path, lang = "ar" }: { path: string; lang?: "a
         <Languages className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
         {isAr ? `اقرأ «${page.titleAr}» بلغتك` : `Read “${page.titleEn}” in your language`}
       </p>
-      <ul className="flex flex-wrap gap-2 list-none p-0 m-0">
-        {TRANSLATION_LOCALES.map((l) => (
-          <li key={l.id}>
-            <Link
-              to="/t/$locale/$slug"
-              params={{ locale: l.id, slug }}
-              className="inline-block rounded-full border border-border px-3 py-1 text-xs hover:border-gold hover:text-gold transition"
-            >
-              {l.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {chips(focus)}
+      <details className="mt-3">
+        <summary className="cursor-pointer text-xs text-muted-foreground hover:text-gold transition">
+          {isAr
+            ? `لغات أخرى (${drafts.length}) — مسودات بانتظار المراجعة`
+            : `More languages (${drafts.length}) — drafts awaiting review`}
+        </summary>
+        <div className="mt-3">{chips(drafts)}</div>
+      </details>
     </nav>
   );
 }

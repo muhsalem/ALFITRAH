@@ -54,3 +54,20 @@ export function applyDocumentLang(code: string): void {
   document.documentElement.setAttribute("lang", code);
   document.documentElement.setAttribute("dir", dir);
 }
+
+/**
+ * Languages the site puts first. Every other edition is an unreviewed draft,
+ * so menus keep it reachable but folded away under a "drafts" group.
+ */
+export const FOCUS_LANGS: readonly string[] = ["ar", "en", "fr", "es", "id", "ur"];
+
+export function isFocusLang(code: string): boolean {
+  return FOCUS_LANGS.includes(code);
+}
+
+/** Splits a language list into focus languages (in focus order) and drafts. */
+export function splitByFocus<T>(items: readonly T[], codeOf: (item: T) => string): { focus: T[]; drafts: T[] } {
+  const focus = FOCUS_LANGS.flatMap((code) => items.filter((i) => codeOf(i) === code));
+  const drafts = items.filter((i) => !isFocusLang(codeOf(i)));
+  return { focus, drafts };
+}
