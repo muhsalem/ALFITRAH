@@ -127,6 +127,22 @@ function AboutPage() {
           </div>
         </section>
 
+        <section className="max-w-3xl mx-auto mb-20 text-center" aria-labelledby="about-owner">
+          <div className="text-[10px] tracking-[0.4em] text-gold font-display uppercase mb-4">
+            مَن وراء «الفطرة»؟
+          </div>
+          <h2 id="about-owner" className="font-arabic text-2xl md:text-3xl font-bold text-primary mb-6">
+            وقفٌ لله تعالى
+          </h2>
+          <p className="font-arabic text-lg text-foreground/80 leading-loose">
+            «الفطرة» وقفٌ لله، أراد صاحبه أن يكون مجهولًا عند الناس، معلومًا عند الله.
+            لذلك لا نذكر اسمه، ولا ننسب المنصّة إلى جهةٍ أو مؤسّسة.
+          </p>
+          <p className="font-arabic text-sm text-foreground/65 leading-loose mt-4">
+            إخفاء الاسم لا يُغني عن التوثيق: كلّ صفحة تُبيّن مصادرها وحالة مراجعتها، لتحكم على المحتوى بدليله لا باسم صاحبه.
+          </p>
+        </section>
+
         {/* Editorial standards & sources — trust builder */}
         <section className="max-w-4xl mx-auto mb-20">
           <div className="rounded-3xl border border-gold/25 bg-card p-8 md:p-12">

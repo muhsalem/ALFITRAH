@@ -43,6 +43,13 @@ export const EN_DOCS: Record<string, EnDoc> = {
         ],
       },
       {
+        heading: "Who is behind Al-Fitrah",
+        body: [
+          "Al-Fitrah is a waqf — an endowment given for the sake of God. Its founder chose to remain unknown to people and known to God, so we do not publish a name or attribute the platform to any organization.",
+          "Anonymity does not replace accountability: every page shows its sources and its review status, so you can judge the content by its evidence rather than by a name.",
+        ],
+      },
+      {
         heading: "Who reviews the content",
         body: [
           "Content includes AI-assisted drafts. Approval is shown only after documented human and scholarly review of the exact published text, with reviewer names, qualification and date. External scholars and organizations are resources, not claimed supervisors or partners.",
