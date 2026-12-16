@@ -52,3 +52,7 @@
 - [x] Fold unreviewed draft languages under a "drafts awaiting review" group in the language menu and page language bar.
 - [x] Add an admin-only inbox for contact form messages.
 - [ ] Add a direct WhatsApp/email contact button. Blocked: waiting for a number or address a da'i actually answers.
+
+- [x] Show the owner-selected twelve priority languages in both menus; keep others folded without deleting editions.
+- [x] Verify contact submission persists and anonymous visitors cannot open the inbox.
+- [ ] Verify inbox reading with an actual admin session. Blocked: no admin session available.

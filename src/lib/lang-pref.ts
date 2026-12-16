@@ -59,7 +59,7 @@ export function applyDocumentLang(code: string): void {
  * Languages the site puts first. Every other edition is an unreviewed draft,
  * so menus keep it reachable but folded away under a "drafts" group.
  */
-export const FOCUS_LANGS: readonly string[] = ["ar", "en", "fr", "es", "id", "ur"];
+export const FOCUS_LANGS: readonly string[] = ["ar", "en", "fr", "es", "id", "ur", "pt", "de", "ru", "tr", "hi", "zh"];
 
 export function isFocusLang(code: string): boolean {
   return FOCUS_LANGS.includes(code);

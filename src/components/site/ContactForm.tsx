@@ -86,18 +86,20 @@ export function ContactForm({ lang = "ar" }: { lang?: Lang }) {
           <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
           <div>
-            <label className="block text-sm font-semibold text-foreground/80 mb-2">{L.name}</label>
+            <label htmlFor={`contact-${lang}-name`} className="block text-sm font-semibold text-foreground/80 mb-2">{L.name}</label>
             <input
               required
+              id={`contact-${lang}-name`}
               name="name"
               maxLength={100}
               className="w-full rounded-xl border border-border bg-background px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/60 transition"
             />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-foreground/80 mb-2">{L.email}</label>
+            <label htmlFor={`contact-${lang}-email`} className="block text-sm font-semibold text-foreground/80 mb-2">{L.email}</label>
             <input
               type="email"
+              id={`contact-${lang}-email`}
               name="email"
               maxLength={255}
               dir="ltr"
@@ -105,9 +107,10 @@ export function ContactForm({ lang = "ar" }: { lang?: Lang }) {
             />
           </div>
           <div>
-            <label className="block text-sm font-semibold text-foreground/80 mb-2">{L.message}</label>
+            <label htmlFor={`contact-${lang}-message`} className="block text-sm font-semibold text-foreground/80 mb-2">{L.message}</label>
             <textarea
               required
+              id={`contact-${lang}-message`}
               name="message"
               rows={5}
               maxLength={2000}
