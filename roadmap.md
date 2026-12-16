@@ -55,4 +55,5 @@
 
 - [x] Show the owner-selected twelve priority languages in both menus; keep others folded without deleting editions.
 - [x] Verify contact submission persists and anonymous visitors cannot open the inbox.
+- [x] Email the project owner for each new stored visitor message; verified a stored test submission and a real `sent: true` owner notification, then removed only the test row. All 69 tests pass.
 - [ ] Verify inbox reading with an actual admin session. Blocked: no admin session available.
