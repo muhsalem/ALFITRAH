@@ -1,13 +1,14 @@
 import { useRef, useState } from "react";
 import { Play, Pause, BookOpen, Headphones, ExternalLink } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { ReciterPicker } from "@/components/site/ReciterPicker";
+import { QURAN_RECITERS, quranAudioUrl, type QuranReciter } from "@/lib/quran-reciters";
 import { FavoriteVerseButton } from "@/components/site/FavoriteVerseButton";
 
 type Track = {
   id: string;
   arName: string;
   enName: string;
-  src: string;
   arabic: string;
   translation: string;
   ref: string;
@@ -20,7 +21,6 @@ const TRACKS: Track[] = [
     surah: 1,
     arName: "سورة الفاتحة",
     enName: "Al-Fātiḥa · The Opening",
-    src: "https://server8.mp3quran.net/afs/001.mp3",
     ref: "1 · 7 آيات",
     arabic:
       "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
@@ -32,7 +32,6 @@ const TRACKS: Track[] = [
     surah: 112,
     arName: "سورة الإخلاص",
     enName: "Al-Ikhlāṣ · Pure Sincerity",
-    src: "https://server8.mp3quran.net/afs/112.mp3",
     ref: "112 · 4 آيات",
     arabic:
       "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
@@ -44,7 +43,6 @@ const TRACKS: Track[] = [
     surah: 113,
     arName: "سورة الفلق",
     enName: "Al-Falaq · The Daybreak",
-    src: "https://server8.mp3quran.net/afs/113.mp3",
     ref: "113 · 5 آيات",
     arabic:
       "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
@@ -56,7 +54,6 @@ const TRACKS: Track[] = [
     surah: 114,
     arName: "سورة الناس",
     enName: "An-Nās · Mankind",
-    src: "https://server8.mp3quran.net/afs/114.mp3",
     ref: "114 · 6 آيات",
     arabic:
       "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
@@ -68,7 +65,6 @@ const TRACKS: Track[] = [
     surah: 108,
     arName: "سورة الكوثر",
     enName: "Al-Kawthar · Abundance",
-    src: "https://server8.mp3quran.net/afs/108.mp3",
     ref: "108 · 3 آيات",
     arabic:
       "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ",
@@ -80,7 +76,6 @@ const TRACKS: Track[] = [
     surah: 103,
     arName: "سورة العصر",
     enName: "Al-ʿAsr · The Time",
-    src: "https://server8.mp3quran.net/afs/103.mp3",
     ref: "103 · 3 آيات",
     arabic:
       "وَالْعَصْرِ ۝ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ",
@@ -92,6 +87,8 @@ const TRACKS: Track[] = [
 export function QuranPlayer({ lang = "ar" }: { lang?: "ar" | "en" }) {
   const [active, setActive] = useState<string | null>(null);
   const [mode, setMode] = useState<"listen" | "read">("listen");
+  const [reciter, setReciter] = useState<QuranReciter>(QURAN_RECITERS[0]);
+  const [audioError, setAudioError] = useState(false);
   const audios = useRef<Record<string, HTMLAudioElement | null>>({});
 
   function toggle(t: Track) {
@@ -107,16 +104,19 @@ export function QuranPlayer({ lang = "ar" }: { lang?: "ar" | "en" }) {
       el.pause();
       setActive(null);
     } else {
-      el.play();
-      setActive(t.id);
+      setAudioError(false);
+      el.play().then(() => setActive(t.id)).catch(() => {
+        setActive(null);
+        setAudioError(true);
+      });
     }
   }
 
   const title = lang === "ar" ? "كلامُ الله — اسمع واقرأ" : "The Word of God — Listen & Read";
   const sub =
     lang === "ar"
-      ? "بصوت الشيخ مشاري العفاسي · مع النصّ العربي وترجمة المعاني"
-      : "Recited by Sh. Mishary Al-Afasy · with Arabic text and English meaning";
+      ? `بصوت الشيخ ${reciter.arName} · مع النصّ العربي وترجمة المعاني`
+      : `Recited by Sh. ${reciter.enName} · with Arabic text and English meaning`;
 
   return (
     <section id="listen" className="py-24 md:py-28 px-6 bg-secondary/40">
@@ -137,6 +137,16 @@ export function QuranPlayer({ lang = "ar" }: { lang?: "ar" | "en" }) {
           </p>
           <div className="mx-auto mt-6 h-px w-24 bg-gold-gradient" />
         </div>
+
+        <ReciterPicker lang={lang} value={reciter.id} onChange={(next) => {
+          Object.values(audios.current).forEach((audio) => {
+            if (audio) { audio.pause(); audio.currentTime = 0; }
+          });
+          setActive(null);
+          setAudioError(false);
+          setReciter(next);
+        }} />
+        {audioError && <p role="alert" className="text-center text-sm text-destructive mb-4">{lang === "ar" ? "تعذّر تشغيل التلاوة. حاول مجددًا أو اختر القارئ الآخر." : "Unable to play. Try again or choose the other reciter."}</p>}
 
         {/* Mode tabs */}
         <div className="flex justify-center mb-8">
@@ -228,7 +238,8 @@ export function QuranPlayer({ lang = "ar" }: { lang?: "ar" | "en" }) {
                   ref={(el) => {
                     audios.current[t.id] = el;
                   }}
-                  src={t.src}
+                  src={quranAudioUrl(reciter, t.surah)}
+                  onError={() => { setActive(null); setAudioError(true); }}
                   onEnded={() => setActive(null)}
                   preload="none"
                 />

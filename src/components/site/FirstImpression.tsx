@@ -8,6 +8,9 @@ import {
   type AbVariant,
 } from "@/lib/ab-client";
 
+import { ReciterPicker } from "@/components/site/ReciterPicker";
+import { QURAN_RECITERS, quranAudioUrl, type QuranReciter } from "@/lib/quran-reciters";
+
 type Quote = { name: string; from: string; text: string };
 
 const QUOTES_AR: Quote[] = [
@@ -44,13 +47,12 @@ const FATIHA_EN = [
   "the path of those You have blessed, not of those who earned Your anger, nor of those who went astray.",
 ];
 
-// Public reciter (Mishary Al-Afasy — Surah Al-Fatiha)
-const FATIHA_AUDIO = "https://server8.mp3quran.net/afs/001.mp3";
 
 export function FirstImpression({ lang = "ar" }: { lang?: "ar" | "en" }) {
   const isAr = lang === "ar";
   const quotes = isAr ? QUOTES_AR : QUOTES_EN;
   const [idx, setIdx] = useState(0);
+  const [reciter, setReciter] = useState<QuranReciter>(QURAN_RECITERS[0]);
   const [playing, setPlaying] = useState(false);
   const [variant, setVariant] = useState<AbVariant>("A");
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -159,6 +161,11 @@ export function FirstImpression({ lang = "ar" }: { lang?: "ar" | "en" }) {
             : "Seven verses. Recited in every prayer. Listen with your heart, not just your ears."}
         </p>
 
+        <ReciterPicker lang={lang} value={reciter.id} onChange={(next) => {
+          if (audioRef.current) { audioRef.current.pause(); audioRef.current.currentTime = 0; }
+          setPlaying(false);
+          setReciter(next);
+        }} />
         <button
           onClick={toggle}
           className="group inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gold-gradient text-primary font-semibold hover:scale-[1.02] transition-transform"
@@ -172,12 +179,12 @@ export function FirstImpression({ lang = "ar" }: { lang?: "ar" | "en" }) {
           </span>
           {playing
             ? isAr ? "إيقاف" : "Pause"
-            : isAr ? "استمع الآن (مشاري العفاسي)" : "Listen now (Mishary Al-Afasy)"}
+            : isAr ? `استمع الآن (${reciter.arName})` : `Listen now (${reciter.enName})`}
         </button>
 
         <audio
           ref={audioRef}
-          src={FATIHA_AUDIO}
+          src={quranAudioUrl(reciter, 1)}
           preload="none"
           onEnded={() => {
             setPlaying(false);
