@@ -24,6 +24,7 @@ export type Database = {
           variant: string
           visitor_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event: string
@@ -59,6 +60,7 @@ export type Database = {
           variants: string[]
           weights: number[]
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -97,6 +99,7 @@ export type Database = {
           template: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -122,6 +125,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -157,6 +161,7 @@ export type Database = {
           timezone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           age_range?: string | null
           country?: string | null
@@ -206,6 +211,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           body?: string
           created_at?: string
@@ -245,6 +251,7 @@ export type Database = {
           message: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -278,6 +285,7 @@ export type Database = {
           status_note: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -318,6 +326,7 @@ export type Database = {
           note: string | null
           path: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor?: string
@@ -352,6 +361,7 @@ export type Database = {
           success: boolean
           to_masked: string | null
         }
+        ComputedFields: never
         Insert: {
           channel: string
           created_at?: string
@@ -404,6 +414,7 @@ export type Database = {
           whatsapp_opt_in_at: string | null
           whatsapp_opt_in_source: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -468,6 +479,7 @@ export type Database = {
           unsubscribe_token: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_day?: number
@@ -516,6 +528,7 @@ export type Database = {
           token: string
           visit_count: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -567,6 +580,7 @@ export type Database = {
           status_note: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           country?: string | null
@@ -612,6 +626,7 @@ export type Database = {
           step_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           id?: string
@@ -636,6 +651,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           channel: string
@@ -660,7 +676,7 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          issues: Json
+          issues: NonNullable<Json>
           lang: string
           path: string
           reviewed_at: string | null
@@ -671,10 +687,11 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          issues?: Json
+          issues?: NonNullable<Json>
           lang: string
           path: string
           reviewed_at?: string | null
@@ -688,7 +705,7 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
-          issues?: Json
+          issues?: NonNullable<Json>
           lang?: string
           path?: string
           reviewed_at?: string | null
@@ -707,6 +724,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]

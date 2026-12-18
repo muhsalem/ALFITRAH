@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { GLOSSARY_TERMS } from "@/lib/glossary-terms";
+import { SITE_LANGS, DEEP_HREFLANGS, topicAlternates } from "@/lib/hreflang";
+import { BOOKS } from "@/lib/books";
 
 // Multilingual sitemap with hreflang alternates.
 // Languages that have dedicated landing pages under /<lang>.
-const LANGS = ["ar", "en", "es", "fr", "de", "pt", "ru", "hi", "zh", "ja", "el", "tr", "id", "ur", "sw", "ko", "bn", "fa", "tl", "vi", "th", "it"] as const;
+const LANGS = SITE_LANGS;
 type Lang = (typeof LANGS)[number];
 
 // Topics translated across languages (deep-content).
@@ -41,6 +43,11 @@ const EN_TOPICS = [
 const AR_ROUTES = [
   "/",
   "/explore",
+  "/patience",
+  "/battles",
+  "/ghurba",
+  "/books",
+  ...BOOKS.map((book) => `/books/${book.id}`),
   "/questions",
   "/ask",
   "/objections",
@@ -172,18 +179,13 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         // Deep topics — ar + en + 12 languages
         for (const topic of DEEP_TOPICS) {
-          const alts = [
-            { lang: "ar", href: `${origin}/${topic}` },
-            { lang: "en", href: `${origin}/en/${topic}` },
-            ...(["es", "fr", "de", "pt", "ru", "hi", "zh", "ja", "az", "tr", "id", "ur"] as const).map((l) => ({
-              lang: l,
-              href: `${origin}/${l}/${topic}`,
-            })),
-            { lang: "x-default", href: `${origin}/${topic}` },
-          ];
+          const alts = topicAlternates(topic, DEEP_HREFLANGS).map((link) => ({
+            lang: link.hreflang,
+            href: `${origin}${link.href}`,
+          }));
           entries.push({ loc: `${origin}/${topic}`, priority: "0.8", alternates: alts });
           entries.push({ loc: `${origin}/en/${topic}`, priority: "0.8", alternates: alts });
-          for (const l of ["es", "fr", "de", "pt", "ru", "hi", "zh", "ja", "az", "tr", "id", "ur"] as const) {
+          for (const l of DEEP_HREFLANGS.filter((lang) => lang !== "ar" && lang !== "en")) {
             entries.push({
               loc: `${origin}/${l}/${topic}`,
               priority: "0.7",
@@ -210,7 +212,7 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${entries
+${Array.from(new Map(entries.map((entry) => [entry.loc, entry])).values())
   .map((u) => {
     const alts = (u.alternates ?? [])
       .map(

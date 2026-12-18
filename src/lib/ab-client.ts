@@ -176,6 +176,12 @@ function buildDefaultMeta(): Record<string, string> {
   };
 }
 
+function admitsTracking(experiment: string): boolean {
+  if (!hasConsent()) return false;
+  void primeActiveExperiments();
+  return !isExperimentDisabled(experiment);
+}
+
 export function trackAb(
   experiment: string,
   variant: AbVariant,
@@ -183,11 +189,7 @@ export function trackAb(
   meta?: Record<string, unknown>,
 ) {
   // Consent gate: skip all network tracking unless the user opted in.
-  if (!hasConsent()) return;
-  // Experiment kill-switch: prime cache once, then drop events for
-  // experiments the admin has paused or scheduled out-of-window.
-  void primeActiveExperiments();
-  if (isExperimentDisabled(experiment)) return;
+  if (!admitsTracking(experiment)) return;
   try {
     const enriched = { ...buildDefaultMeta(), ...(meta ?? {}) };
     void logAbEvent({
@@ -212,6 +214,7 @@ export function trackAbOnce(
   meta?: Record<string, unknown>,
 ) {
   const s = safeStorage();
+  if (!admitsTracking(experiment)) return;
   const key = IMPRESSION_ONCE_PREFIX + experiment + ":" + event;
   if (s) {
     if (s.getItem(key)) return;

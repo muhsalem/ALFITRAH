@@ -52,6 +52,7 @@ export function FirstImpression({ lang = "ar" }: { lang?: "ar" | "en" }) {
   const isAr = lang === "ar";
   const quotes = isAr ? QUOTES_AR : QUOTES_EN;
   const [idx, setIdx] = useState(0);
+  const [rotating, setRotating] = useState(false);
   const [reciter, setReciter] = useState<QuranReciter>(QURAN_RECITERS[0]);
   const [playing, setPlaying] = useState(false);
   const [variant, setVariant] = useState<AbVariant>("A");
@@ -65,9 +66,14 @@ export function FirstImpression({ lang = "ar" }: { lang?: "ar" | "en" }) {
   }, [lang]);
 
   useEffect(() => {
+    setRotating(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  useEffect(() => {
+    if (!rotating) return;
     const t = setInterval(() => setIdx((i) => (i + 1) % quotes.length), 5500);
     return () => clearInterval(t);
-  }, [quotes.length]);
+  }, [quotes.length, rotating]);
 
   const toggle = () => {
     const a = audioRef.current;
@@ -88,6 +94,7 @@ export function FirstImpression({ lang = "ar" }: { lang?: "ar" | "en" }) {
   };
 
   const onQuoteDot = (i: number) => {
+    setRotating(false);
     setIdx(i);
     trackAb(FIRST_IMPRESSION_EXPERIMENT, variant, "quote_click", { i });
   };
@@ -130,6 +137,9 @@ export function FirstImpression({ lang = "ar" }: { lang?: "ar" | "en" }) {
           </div>
         </div>
       </div>
+      <button type="button" onClick={() => setRotating((value) => !value)} className="mt-4 text-sm underline text-muted-foreground">
+        {isAr ? (rotating ? "إيقاف تبديل العبارات" : "تشغيل تبديل العبارات") : (rotating ? "Pause illustrations" : "Play illustrations")}
+      </button>
       <div className="mt-6 flex gap-1.5">
         {quotes.map((_, i) => (
           <button
