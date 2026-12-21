@@ -1,5 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { requireAdmin } from "./admin-guard";
+import { META_KEY_PATTERN } from "./security-helpers";
 
 const EXPERIMENT = "first_impression_v1";
 const ALLOWED_VARIANTS = ["A", "B"] as const;
@@ -16,7 +18,7 @@ const ALLOWED_EVENTS = [
 ] as const;
 
 const logSchema = z.object({
-  visitorId: z.string().trim().min(6).max(64),
+  visitorId: z.string().trim().regex(/^[A-Za-z0-9_-]{6,64}$/),
   experiment: z.string().trim().max(64).default(EXPERIMENT),
   variant: z.enum(ALLOWED_VARIANTS),
   event: z.enum(ALLOWED_EVENTS),
@@ -45,7 +47,7 @@ export const logAbEvent = createServerFn({ method: "POST" })
   });
 
 const metaFiltersSchema = z
-  .record(z.string().max(32), z.array(z.string().max(64)).max(50))
+  .record(z.string().regex(META_KEY_PATTERN), z.array(z.string().max(64)).max(50))
   .optional();
 
 const statsSchema = z.object({
@@ -97,6 +99,7 @@ export type AbStats = {
 };
 
 export const getAbStats = createServerFn({ method: "GET" })
+  .middleware([requireAdmin])
   .inputValidator((data: unknown) => statsSchema.parse(data))
   .handler(async ({ data }): Promise<AbStats> => {
     const { supabaseAdmin } = await import(
@@ -268,6 +271,7 @@ function isoWeekKey(d: Date): string {
 }
 
 export const getConversionSeries = createServerFn({ method: "GET" })
+  .middleware([requireAdmin])
   .inputValidator((data: unknown) => seriesSchema.parse(data))
   .handler(async ({ data }): Promise<ConversionSeries> => {
     const { supabaseAdmin } = await import(
@@ -374,7 +378,7 @@ const facetsSchema = z.object({
   experiment: z.string().trim().max(64),
   from: z.string().datetime().optional(),
   to: z.string().datetime().optional(),
-  keys: z.array(z.string().max(32)).max(10).optional().default([
+  keys: z.array(z.string().regex(META_KEY_PATTERN)).max(10).optional().default([
     "device",
     "channel",
     "tz",
@@ -387,6 +391,7 @@ export type MetaFacetValue = { value: string; count: number };
 export type MetaFacets = Record<string, MetaFacetValue[]>;
 
 export const getMetaFacets = createServerFn({ method: "GET" })
+  .middleware([requireAdmin])
   .inputValidator((data: unknown) => facetsSchema.parse(data))
   .handler(async ({ data }): Promise<MetaFacets> => {
     const { supabaseAdmin } = await import(

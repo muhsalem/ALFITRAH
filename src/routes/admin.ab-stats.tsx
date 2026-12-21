@@ -1,3 +1,4 @@
+import { csvCell } from "@/lib/security-helpers";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -46,8 +47,7 @@ const EVENT_LABELS: Record<string, string> = {
 const eventLabel = (e: string) => EVENT_LABELS[e] ?? e;
 
 function csvEscape(v: string | number): string {
-  const s = String(v);
-  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  return csvCell(v);
 }
 
 function slugify(v: string): string {

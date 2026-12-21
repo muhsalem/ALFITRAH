@@ -519,6 +519,7 @@ export type Database = {
           journey_path: string
           lang: string
           last_visited_at: string | null
+          manage_token: string
           message: string
           opened_at: string | null
           recipient_email: string | null
@@ -535,6 +536,7 @@ export type Database = {
           journey_path?: string
           lang?: string
           last_visited_at?: string | null
+          manage_token?: string
           message: string
           opened_at?: string | null
           recipient_email?: string | null
@@ -550,6 +552,7 @@ export type Database = {
           journey_path?: string
           lang?: string
           last_visited_at?: string | null
+          manage_token?: string
           message?: string
           opened_at?: string | null
           recipient_email?: string | null

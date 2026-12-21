@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
 import { createLovableAiGatewayProvider } from "@/lib/ai-gateway.server";
 import { selectRagContext } from "@/lib/rag-knowledge";
+import { z } from "zod";
 
 const SYSTEM_PROMPT = `You are "Al-Fitrah" — a calm, kind, knowledgeable Islamic da'wah companion answering sincere questions from non-Muslims, new Muslims, and seekers of truth.
 
@@ -33,24 +34,67 @@ Rules:
 
 If the question is hostile or trolling: respond with calm, brief truth and a beautiful du'a. Never insult.`;
 
+// The chat is open to visitors, so every request is bounded before it reaches the paid model.
+const MAX_MESSAGES = 24;
+const MAX_TEXT = 4000;
+const MAX_TOTAL = 24000;
+
+const ChatBody = z.object({
+  messages: z
+    .array(
+      z.object({
+        id: z.string().max(100).optional(),
+        role: z.enum(["user", "assistant"]),
+        parts: z.array(z.object({ type: z.string().max(40), text: z.string().optional() }).passthrough()).max(40),
+      }),
+    )
+    .min(1)
+    .max(MAX_MESSAGES),
+});
+
+/** Keeps plain text only and enforces the size limits; null when the request is not acceptable. */
+function cleanMessages(raw: unknown): UIMessage[] | null {
+  const parsed = ChatBody.safeParse(raw);
+  if (!parsed.success) return null;
+  let total = 0;
+  const out: UIMessage[] = [];
+  for (const [i, m] of parsed.data.messages.entries()) {
+    const text = m.parts
+      .filter((p) => p.type === "text" && typeof p.text === "string")
+      .map((p) => p.text ?? "")
+      .join("\n")
+      .trim();
+    if (!text) continue;
+    if (text.length > MAX_TEXT) return null;
+    total += text.length;
+    out.push({ id: m.id ?? `m${i}`, role: m.role, parts: [{ type: "text", text }] });
+  }
+  if (total > MAX_TOTAL || out.at(-1)?.role !== "user") return null;
+  return out;
+}
+
 export const Route = createFileRoute("/api/chat")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const body = (await request.json()) as { messages?: unknown };
-        if (!Array.isArray(body.messages)) {
-          return new Response("Messages required", { status: 400 });
+        let body: unknown;
+        try {
+          body = await request.json();
+        } catch {
+          return new Response("Invalid request", { status: 400 });
         }
-        const key = process.env.LOVABLE_API_KEY;
-        if (!key) return new Response("Missing LOVABLE_API_KEY", { status: 500 });
+        const msgs = cleanMessages(body);
+        if (!msgs) return new Response("Invalid or too long conversation", { status: 400 });
+
+        const key = process.env["LOVABLE_API_KEY"];
+        if (!key) return new Response("Chat is unavailable", { status: 503 });
 
         const gateway = createLovableAiGatewayProvider(key);
-        const model = gateway("google/gemini-2.5-flash");
+        const model = gateway("google/gemini-3.8-flash");
 
-        const msgs = body.messages as UIMessage[];
-        const lastUser = [...msgs].reverse().find((m) => m.role === "user");
-        const lastText = lastUser?.parts
-          ?.map((p) => (p.type === "text" ? p.text : ""))
+        const lastText = msgs
+          .at(-1)
+          ?.parts.map((p) => (p.type === "text" ? p.text : ""))
           .join(" ") ?? "";
         const grounding = selectRagContext(lastText);
 

@@ -168,7 +168,7 @@ function DonationStatusPage() {
         title: "حالة تبرّعك",
         subtitle: "أدخل رقم الإيصال الذي وصلك بعد التبرّع لمتابعة حالته والخطوات التالية.",
         refLabel: "رقم الإيصال",
-        emailLabel: "البريد الإلكتروني (اختياري للتحقّق)",
+        emailLabel: "البريد الإلكتروني الذي تبرّعت به (مطلوب إن سجّلته)",
         submit: "تتبّع الحالة",
         notFound: "لم نعثر على تبرّع بهذا الرقم. تأكّد من الرقم أو من البريد الإلكتروني المرتبط به.",
         network: "تعذّر الاتصال، حاول مرة أخرى.",
@@ -205,7 +205,7 @@ function DonationStatusPage() {
         title: "Your donation status",
         subtitle: "Enter the receipt number you got after donating to track its status and the next steps.",
         refLabel: "Receipt number",
-        emailLabel: "Email (optional, for verification)",
+        emailLabel: "The email you donated with (required if you gave one)",
         submit: "Track status",
         notFound: "We couldn't find a donation with that number. Double-check the receipt or the linked email.",
         network: "Connection failed, please try again.",
@@ -252,7 +252,7 @@ function DonationStatusPage() {
           setStatusChanged(true);
           setTimeout(() => setStatusChanged(false), 4000);
           // Fire-and-forget SMS/WhatsApp notification (server-side idempotent)
-          notify({ data: { receipt_number: refValue.trim() } }).catch(() => {});
+          notify({ data: { receipt_number: refValue.trim(), email: emailValue.trim() } }).catch(() => {});
         }
         return res;
       });
@@ -1216,7 +1216,7 @@ function ChannelToggles({
     setDlg({ channel, enable });
     if (enable) {
       setPreviewLoading(true);
-      previewFn({ data: { receipt_number: receipt, channel, status: "pending", lang } })
+      previewFn({ data: { receipt_number: receipt, email: email.trim(), channel, status: "pending", lang } })
         .then((res) => {
           if (res?.ok) setPreview({ body: res.body, source: res.source });
           else setPreviewError(t.previewFailed);

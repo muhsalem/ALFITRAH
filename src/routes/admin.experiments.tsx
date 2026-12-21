@@ -1,3 +1,4 @@
+import { csvCell } from "@/lib/security-helpers";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -630,12 +631,12 @@ function AssignmentsDebugPanel({ rows }: { rows: Experiment[] }) {
     for (const r of data) {
       lines.push(
         [
-          r.visitor_id,
-          r.variant,
-          r.assigned_at,
-          r.last_seen,
-          String(r.event_count),
-          `"${JSON.stringify(r.events).replace(/"/g, '""')}"`,
+          csvCell(r.visitor_id),
+          csvCell(r.variant),
+          csvCell(r.assigned_at),
+          csvCell(r.last_seen),
+          csvCell(r.event_count),
+          csvCell(JSON.stringify(r.events)),
         ].join(","),
       );
     }
@@ -811,11 +812,7 @@ function AssignmentsDebugPanel({ rows }: { rows: Experiment[] }) {
 }
 
 function toCsv(rows: Array<Record<string, unknown>>, headers: string[]): string {
-  const esc = (v: unknown) => {
-    if (v == null) return "";
-    const s = String(v);
-    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  };
+  const esc = csvCell;
   const head = headers.join(",");
   const body = rows.map((r) => headers.map((h) => esc(r[h])).join(",")).join("\n");
   return head + "\n" + body;

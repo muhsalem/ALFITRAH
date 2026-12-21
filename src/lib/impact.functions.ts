@@ -91,7 +91,8 @@ export const getImpactStats = createServerFn({ method: "GET" }).handler(async ()
     supportersChangePct: pctChange(last30.length, prev30.length),
     spending,
     goals,
-    lastDonationAt: lastDonationAt ? new Date(lastDonationAt).toISOString() : null,
+    // Day precision only: the public page must not reveal the moment a donor gave.
+    lastDonationAt: lastDonationAt ? `${new Date(lastDonationAt).toISOString().slice(0, 10)}T00:00:00.000Z` : null,
     updatedAt: new Date().toISOString(),
   };
 });

@@ -1,18 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
-import { generateText, Output, NoObjectGeneratedError } from "ai";
 import { z } from "zod";
-import { createLovableAiGatewayProvider } from "./ai-gateway.server";
+import { checkDonorEmail } from "./security-helpers";
 
 const InputSchema = z.object({
   receipt_number: z.string().trim().min(4).max(120),
   email: z.string().trim().max(255).optional().or(z.literal("")),
-});
-
-const OutputSchema = z.object({
-  arabic: z.string(),
-  english: z.string(),
-  subject_ar: z.string(),
-  subject_en: z.string(),
 });
 
 // Rough USD normalization — matches ImpactPreview.
@@ -25,22 +17,6 @@ function estimateUsd(amount: number, currency: string): number {
   };
   return Math.round(amount * (rates[currency?.toUpperCase()] ?? 1));
 }
-
-const SYSTEM_AR = `أنت مساعد إداري في منصة «الفطرة» الدعوية. مهمتك: كتابة مسودّة موجزة ومحترمة لتقرير أثر مبدئي يُرسل للمتبرّع بعد تخصيص تبرّعه لمشروع.
-- افتح بحمد الله ثم دعاء قصير للمتبرّع.
-- اذكر رقم الإيصال والمبلغ ونوع التبرّع.
-- اذكر الأرقام التقديرية للأثر كما وردت في المدخلات، مع التنبيه بلطف على أنها مبدئية وأن التقرير النهائي سيتبع بالصور والمصادر.
-- الأسلوب: عربية فصحى سهلة، دافئ، غير مبالغ فيه، بلا شعارات تسويقية.
-- لا تخترع مشاريع أو أسماء أو أرقامًا غير موجودة في المدخلات.
-- الطول: 120–180 كلمة تقريبًا.`;
-
-const SYSTEM_EN = `You are an admin assistant for Al-Fitrah da'wah platform. Task: write a short, respectful preliminary impact report to email the donor after their gift is allocated.
-- Open with thanks and a brief prayer for the donor.
-- Mention the receipt number, amount, and donation type.
-- State the estimated impact figures from the input, gently noting these are initial and a full report with photos and sources will follow.
-- Tone: warm, restrained, no marketing hype.
-- Do not invent project names or figures not in the input.
-- Length: ~120–180 words.`;
 
 export const generateImpactDraft = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => InputSchema.parse(d))
@@ -55,13 +31,9 @@ export const generateImpactDraft = createServerFn({ method: "POST" })
 
     if (error || !row) return { ok: false as const, reason: "not_found" as const };
 
-    // Email verification when donation has an email on file
-    const emailOnFile = (row.donor_email as string | null) ?? null;
-    if (emailOnFile) {
-      const provided = (data.email ?? "").trim().toLowerCase();
-      if (!provided || provided !== emailOnFile.toLowerCase()) {
-        return { ok: false as const, reason: "email_mismatch" as const };
-      }
+    // Only the donor, proven by the email saved with the donation, sees the draft.
+    if (checkDonorEmail(row.donor_email as string | null, data.email) !== "verified") {
+      return { ok: false as const, reason: "email_mismatch" as const };
     }
 
     const status = row.status as string;
@@ -80,21 +52,7 @@ export const generateImpactDraft = createServerFn({ method: "POST" })
       peopleReached: Math.max(Math.floor(usdApprox / 6) * 3, Math.round(usdApprox * 2)),
     };
 
-    const factsBlock = JSON.stringify({
-      receipt_number: row.receipt_number,
-      donor_name: row.donor_name || (row.lang === "ar" ? "المتبرّع الكريم" : "Dear donor"),
-      amount, currency,
-      donation_type: row.donation_type,
-      purpose: row.purpose ?? null,
-      donated_at: row.created_at,
-      estimates: metrics,
-      note_ar: "الأرقام أعلاه أوّلية مبنية على متوسّط تكلفة الوحدة لكل مشروع. التقرير النهائي سيصلك بالصور والمصادر بإذن الله.",
-      note_en: "The figures above are initial estimates based on average unit cost per project. A full report with photos and sources will follow, insha'Allah.",
-    }, null, 2);
-
-    const key = process.env.LOVABLE_API_KEY;
-
-    // Deterministic fallback (used when AI unavailable): still returns a full, sendable draft.
+    // The draft is built from fixed wording: a public page must not spend the paid AI allowance.
     const fallback = () => {
       const donor = (row.donor_name as string) || "المتبرّع الكريم";
       const donorEn = (row.donor_name as string) || "Dear donor";
@@ -113,28 +71,5 @@ export const generateImpactDraft = createServerFn({ method: "POST" })
       };
     };
 
-    if (!key) return fallback();
-
-    try {
-      const gateway = createLovableAiGatewayProvider(key);
-      const model = gateway("google/gemini-2.5-flash");
-      const { output } = await generateText({
-        model,
-        system: `${SYSTEM_AR}\n\n---\n\n${SYSTEM_EN}\n\nReturn both an Arabic draft (arabic) and an English draft (english), each with a short subject line. Ground every number strictly in the JSON facts below.`,
-        prompt: `Donation facts:\n${factsBlock}`,
-        output: Output.object({ schema: OutputSchema }),
-      });
-      return {
-        ok: true as const,
-        arabic: output.arabic,
-        english: output.english,
-        subject_ar: output.subject_ar,
-        subject_en: output.subject_en,
-        source: "ai" as const,
-        metrics,
-      };
-    } catch (e) {
-      if (NoObjectGeneratedError.isInstance(e)) return fallback();
-      return fallback();
-    }
+    return fallback();
   });

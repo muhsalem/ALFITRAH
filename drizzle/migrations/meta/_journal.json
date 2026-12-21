@@ -22,6 +22,13 @@
       "when": 1797580430502,
       "tag": "0002_harden_role_access_and_policy_evaluation",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797885542244,
+      "tag": "0003_harden_role_check_and_gift_manage_token",
+      "breakpoints": true
     }
   ]
 }

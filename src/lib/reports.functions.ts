@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireAdmin } from "./admin-guard";
 import { z } from "zod";
 
 const ReportSchema = z.object({
@@ -44,7 +44,7 @@ export const submitContentReport = createServerFn({ method: "POST" })
   });
 
 export const listContentReports = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireAdmin])
   .handler(async () => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const [reports, audit] = await Promise.all([
@@ -64,7 +64,7 @@ const StatusSchema = z.object({
 });
 
 export const updateReportStatus = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireAdmin])
   .inputValidator((d: unknown) => StatusSchema.parse(d))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

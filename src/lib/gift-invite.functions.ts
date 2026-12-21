@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { maskEmail, randomToken } from "./security-helpers";
 
 const ALLOWED_PATHS = [
   "/journey",
@@ -25,16 +26,15 @@ const createSchema = z.object({
 
 const tokenSchema = z.object({ token: z.string().trim().min(8).max(80) });
 
+// The share link is the only key to the invitation, so it must be unguessable.
 function makeToken() {
-  const t = Date.now().toString(36);
-  const r = Math.random().toString(36).slice(2, 10);
-  return `${t}${r}`;
+  return randomToken(16);
 }
 
 export const createGiftInvite = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => createSchema.parse(data))
   .handler(async ({ data }) => {
-    if (data.website) return { ok: true, token: "BOT", skipped: true };
+    if (data.website) return { ok: true, token: "BOT", manage_token: "BOT", skipped: true };
     {
       const { verifyTurnstile } = await import("./turnstile.server");
       if (!(await verifyTurnstile(data.turnstileToken)))
@@ -43,7 +43,7 @@ export const createGiftInvite = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const path = ALLOWED_PATHS.includes(data.journey_path) ? data.journey_path : "/journey";
     const token = makeToken();
-    const { error } = await supabaseAdmin.from("gift_invites").insert({
+    const { data: created, error } = await supabaseAdmin.from("gift_invites").insert({
       token,
       sender_name: data.sender_name,
       sender_email: data.sender_email || null,
@@ -52,12 +52,13 @@ export const createGiftInvite = createServerFn({ method: "POST" })
       message: data.message,
       journey_path: path,
       lang: data.lang,
-    });
-    if (error) {
+    }).select("manage_token").single();
+    if (error || !created) {
       console.error("[gift-invite] insert failed", error);
       throw new Error("Failed to create invite");
     }
-    return { ok: true, token };
+    // The sender alone receives the private tracking code; the recipient's link cannot open the tracker.
+    return { ok: true, token, manage_token: created.manage_token };
   });
 
 export const openGiftInvite = createServerFn({ method: "POST" })
@@ -92,9 +93,13 @@ export const getGiftInviteStatus = createServerFn({ method: "POST" })
       .select(
         "token,sender_name,recipient_name,recipient_email,message,journey_path,lang,opened_at,last_visited_at,visit_count,created_at",
       )
-      .eq("token", data.token)
+      .eq("manage_token", data.token)
       .maybeSingle();
     if (error) throw new Error("Lookup failed");
     if (!row) return { ok: false as const, found: false as const };
-    return { ok: true as const, found: true as const, invite: row };
+    return {
+      ok: true as const,
+      found: true as const,
+      invite: { ...row, recipient_email: maskEmail(row.recipient_email) },
+    };
   });

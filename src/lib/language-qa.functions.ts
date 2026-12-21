@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireEditor } from "./admin-guard";
 import { generateText, Output, NoObjectGeneratedError } from "ai";
 import { createLovableAiGatewayProvider } from "./ai-gateway.server";
 import { glossaryPrompt, QA_LANGS } from "./glossary";
@@ -45,7 +45,7 @@ const RunSchema = z.object({
 });
 
 export const runLanguageQa = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireEditor])
   .inputValidator((d: unknown) => RunSchema.parse(d))
   .handler(async ({ data }) => {
     const key = process.env.LOVABLE_API_KEY;
@@ -109,7 +109,7 @@ export const runLanguageQa = createServerFn({ method: "POST" })
   });
 
 export const listLanguageReviews = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireEditor])
   .handler(async () => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data, error } = await supabaseAdmin
@@ -129,7 +129,7 @@ const HumanSchema = z.object({
 });
 
 export const recordHumanReview = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireEditor])
   .inputValidator((d: unknown) => HumanSchema.parse(d))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

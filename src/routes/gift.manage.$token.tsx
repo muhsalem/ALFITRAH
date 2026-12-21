@@ -18,6 +18,7 @@ export const Route = createFileRoute("/gift/manage/$token")({
 });
 
 type Invite = {
+  token: string;
   sender_name: string;
   recipient_name: string | null;
   recipient_email: string | null;
@@ -53,7 +54,8 @@ function GiftManagePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
 
-  const url = typeof window !== "undefined" ? `${window.location.origin}/gift/${token}` : "";
+  const url =
+    typeof window !== "undefined" && invite ? `${window.location.origin}/gift/${invite.token}` : "";
 
   if (loading && !invite) {
     return (

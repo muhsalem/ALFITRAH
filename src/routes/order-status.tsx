@@ -117,7 +117,7 @@ function OrderStatusPage() {
           </div>
           <div>
             <label className="text-sm font-arabic font-semibold text-primary mb-1 block">
-              البريد الإلكتروني <span className="text-muted-foreground text-xs">(اختياري)</span>
+              البريد الإلكتروني <span className="text-muted-foreground text-xs">(مطلوب إن سجّلته مع الطلب)</span>
             </label>
             <input
               value={email}

@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { checkDonorEmail, maskName, randomCode } from "./security-helpers";
 
 const submitSchema = z.object({
   request_type: z.enum(["gift_box", "dawah_flash"]),
@@ -22,9 +23,8 @@ const lookupSchema = z.object({
 });
 
 function makeRef(prefix: string) {
-  const t = Date.now().toString(36).toUpperCase();
-  const r = Math.random().toString(36).slice(2, 6).toUpperCase();
-  return `${prefix}-${t}-${r}`;
+  // The request number is what the requester uses to follow the order, so it must be unguessable.
+  return `${prefix}-${randomCode(6)}-${randomCode(6)}`;
 }
 
 export const submitGiftRequest = createServerFn({ method: "POST" })
@@ -61,7 +61,7 @@ export const lookupGiftRequest = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => lookupSchema.parse(data))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    let q = supabaseAdmin
+    const q = supabaseAdmin
       .from("gift_requests")
       .select("reference_number,request_type,status,status_note,name,email,country,language,created_at,updated_at")
       .eq("reference_number", data.reference_number)
@@ -72,10 +72,11 @@ export const lookupGiftRequest = createServerFn({ method: "POST" })
       throw new Error("Lookup failed");
     }
     if (!row) return { ok: false as const, found: false as const };
-    // light privacy guard: if email is on record, require it to match
-    if (row.email && data.email && row.email.toLowerCase() !== data.email.toLowerCase()) {
-      return { ok: false as const, found: false as const };
-    }
+    // A request saved with an email opens only for a caller who gives that email.
+    // One saved without an email shows its progress only, with personal details hidden.
+    const check = checkDonorEmail(row.email, data.email);
+    if (check === "mismatch") return { ok: false as const, found: false as const };
+    const verified = check === "verified";
     return {
       ok: true as const,
       found: true as const,
@@ -84,9 +85,9 @@ export const lookupGiftRequest = createServerFn({ method: "POST" })
         request_type: row.request_type as "gift_box" | "dawah_flash",
         status: row.status as "received" | "preparing" | "shipped" | "delivered" | "cancelled",
         status_note: row.status_note,
-        name: row.name,
-        country: row.country,
-        language: row.language,
+        name: verified ? row.name : maskName(row.name),
+        country: verified ? row.country : null,
+        language: verified ? row.language : null,
         created_at: row.created_at,
         updated_at: row.updated_at,
       },

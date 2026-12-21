@@ -170,28 +170,17 @@ export const getImpactReport = createServerFn({ method: "GET" })
 
 /** List of periods that actually contain data, newest first. */
 export const listReportPeriods = createServerFn({ method: "GET" }).handler(async () => {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const db = supabaseAdmin as any;
-  const { data } = await db
-    .from("donations")
-    .select("created_at")
-    .order("created_at", { ascending: false })
-    .limit(5000);
-
-  const months = new Set<string>();
-  const years = new Set<string>();
+  // The selectable periods are the last 24 months, whatever was donated in them,
+  // so this list says nothing about when individual donors gave.
   const now = new Date();
-  months.add(`${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`);
-  years.add(String(now.getUTCFullYear()));
-  for (const r of data ?? []) {
-    const d = new Date((r as any).created_at);
-    months.add(`${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`);
+  const months: string[] = [];
+  const years = new Set<string>();
+  for (let i = 0; i < 24; i++) {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
+    months.push(`${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`);
     years.add(String(d.getUTCFullYear()));
   }
-  return {
-    months: Array.from(months).sort().reverse(),
-    years: Array.from(years).sort().reverse(),
-  };
+  return { months, years: Array.from(years).sort().reverse() };
 });
 
 /** Live public transparency board: totals, realized payments, remaining per plan. */

@@ -1,6 +1,6 @@
 // Server-only helper to send HTML emails via Resend API using standard fetch.
 // - Enforces required environment variable RESEND_API_KEY.
-// - Falls back to logging if the key is not set (quiet dev mode).
+// - Reports the email as not sent when the key is not set.
 
 export interface SendEmailOpts {
   to: string;
@@ -14,13 +14,9 @@ export async function sendEmail(opts: SendEmailOpts): Promise<{ success: boolean
   const from = opts.from || process.env.EMAIL_FROM || "Al-Fitrah <noreply@al-bayyinah.org>";
 
   if (!apiKey) {
-    console.log("[email] RESEND_API_KEY is not configured. Would send email:", {
-      from,
-      to: opts.to,
-      subject: opts.subject,
-      htmlPreview: opts.html.slice(0, 300) + (opts.html.length > 300 ? "..." : ""),
-    });
-    return { success: true, id: "mock_id_" + Date.now().toString(36) };
+    // Nothing is sent, so report it as not sent, and keep recipients out of the logs.
+    console.log("[email] RESEND_API_KEY is not configured; email not sent");
+    return { success: false, error: "email_not_configured" };
   }
 
   try {
@@ -45,7 +41,7 @@ export async function sendEmail(opts: SendEmailOpts): Promise<{ success: boolean
     }
 
     const data = (await res.json()) as { id?: string };
-    console.log("[email] Email sent successfully via Resend", { to: opts.to, id: data.id });
+    console.log("[email] Email sent successfully via Resend", { id: data.id });
     return { success: true, id: data.id };
   } catch (e) {
     console.error("[email] Failed to send email", e);

@@ -1,5 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { requireAdmin } from "./admin-guard";
+import { checkDonorEmail, maskEmail, randomCode } from "./security-helpers";
 
 const phoneSchema = z
   .string()
@@ -27,10 +29,9 @@ const schema = z.object({
   turnstileToken: z.string().optional(),
 });
 
+// The receipt number is what a donor uses to follow a donation, so it must be unguessable.
 function makeReceipt() {
-  const t = Date.now().toString(36).toUpperCase();
-  const r = Math.random().toString(36).slice(2, 6).toUpperCase();
-  return `AL-FITRAH-${t}-${r}`;
+  return `AL-FITRAH-${randomCode(16)}`;
 }
 
 export const submitDonation = createServerFn({ method: "POST" })
@@ -77,7 +78,7 @@ export const submitDonation = createServerFn({ method: "POST" })
       throw new Error("Failed to record donation");
     }
 
-    console.log("[donation] pledge recorded", { receipt_number, email: data.email, channel, stages });
+    console.log("[donation] pledge recorded", { channel, stages });
 
     // Fire-and-forget initial notification — only if donor opted in to "pending"
     if (phone && channel !== "none" && stages.includes("pending")) {
@@ -110,6 +111,7 @@ export const submitDonation = createServerFn({ method: "POST" })
 // (only fires when the new status differs from last_notified_status).
 const notifySchema = z.object({
   receipt_number: z.string().trim().min(4).max(120),
+  email: z.string().trim().max(255).optional().or(z.literal("")),
 });
 
 export const notifyDonationStatus = createServerFn({ method: "POST" })
@@ -118,11 +120,16 @@ export const notifyDonationStatus = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row, error } = await supabaseAdmin
       .from("donations")
-      .select("receipt_number, donor_phone, notify_channel, notify_stages, status, lang, last_notified_status, whatsapp_opt_in_at")
+      .select("receipt_number, donor_email, donor_phone, notify_channel, notify_stages, status, lang, last_notified_status, whatsapp_opt_in_at")
       .eq("receipt_number", data.receipt_number.trim())
       .maybeSingle();
 
     if (error || !row) return { ok: false as const, reason: "not_found" };
+    // A donation saved with an email only notifies for a caller who knows that email.
+    // The phone itself can only be set at donation time or by a verified donor.
+    if (checkDonorEmail(row.donor_email as string | null, data.email) === "mismatch") {
+      return { ok: false as const, reason: "not_found" };
+    }
     if (!row.donor_phone || row.notify_channel === "none") return { ok: false as const, reason: "no_channel" };
     if (row.last_notified_status === row.status) return { ok: true as const, skipped: "same_status" };
 
@@ -159,7 +166,8 @@ export const notifyDonationStatus = createServerFn({ method: "POST" })
   });
 
 // Manage donor notification preferences (change phone / channel, or unsubscribe).
-// Verified by receipt_number + email match when the donation has an email on file.
+// Verified by receipt number plus the email saved with the donation; a donation
+// saved without an email cannot be changed from the public page.
 const managePrefsSchema = z.object({
   receipt_number: z.string().trim().min(4).max(120),
   email: z.string().trim().max(255).optional().or(z.literal("")),
@@ -184,13 +192,8 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
 
     if (error || !row) return { ok: false as const, reason: "not_found" as const };
 
-    // If donation has an email on file, require matching email for verification.
-    const emailOnFile = (row.donor_email as string | null) ?? null;
-    if (emailOnFile) {
-      const provided = (data.email ?? "").trim().toLowerCase();
-      if (!provided || provided !== emailOnFile.toLowerCase()) {
-        return { ok: false as const, reason: "email_mismatch" as const };
-      }
+    if (checkDonorEmail(row.donor_email as string | null, data.email) !== "verified") {
+      return { ok: false as const, reason: "email_mismatch" as const };
     }
 
     if (data.action === "unsubscribe") {
@@ -292,13 +295,10 @@ export const toggleDonationChannel = createServerFn({ method: "POST" })
       .maybeSingle();
     if (error || !row) return { ok: false as const, reason: "not_found" as const };
 
-    const emailOnFile = (row.donor_email as string | null) ?? null;
-    if (emailOnFile) {
-      const provided = (data.email ?? "").trim().toLowerCase();
-      if (!provided || provided !== emailOnFile.toLowerCase()) {
-        return { ok: false as const, reason: "email_mismatch" as const };
-      }
+    if (checkDonorEmail(row.donor_email as string | null, data.email) !== "verified") {
+      return { ok: false as const, reason: "email_mismatch" as const };
     }
+    const emailOnFile = row.donor_email as string;
 
     const nowIso = new Date().toISOString();
     const patch: Record<string, unknown> = {};
@@ -309,7 +309,7 @@ export const toggleDonationChannel = createServerFn({ method: "POST" })
         return { ok: false as const, reason: "no_email_on_file" as const };
       }
       patch.notify_email_enabled = data.enable;
-      toMasked = emailOnFile;
+      toMasked = maskEmail(emailOnFile);
     } else if (data.channel === "sms" || data.channel === "whatsapp") {
       if (data.enable) {
         // Need a phone: either provided now, or already on file.
@@ -375,7 +375,7 @@ export const toggleDonationChannel = createServerFn({ method: "POST" })
   });
 
 // List SMS/WhatsApp notification attempts for a donation.
-// Verified with receipt_number, and email match when the donation has an email on file.
+// Verified with receipt number plus the email saved with the donation.
 const logsSchema = z.object({
   receipt_number: z.string().trim().min(4).max(120),
   email: z.string().trim().max(255).optional().or(z.literal("")),
@@ -406,12 +406,8 @@ export const listDonationNotificationLogs = createServerFn({ method: "POST" })
       .maybeSingle();
     if (error || !row) return { ok: false as const, reason: "not_found" as const };
 
-    const emailOnFile = (row.donor_email as string | null) ?? null;
-    if (emailOnFile) {
-      const provided = (data.email ?? "").trim().toLowerCase();
-      if (!provided || provided !== emailOnFile.toLowerCase()) {
-        return { ok: false as const, reason: "email_mismatch" as const };
-      }
+    if (checkDonorEmail(row.donor_email as string | null, data.email) !== "verified") {
+      return { ok: false as const, reason: "email_mismatch" as const };
     }
 
     const { data: logs, error: logErr } = await supabaseAdmin
@@ -438,7 +434,9 @@ export type NotifyTemplateRow = {
   updated_at: string;
 };
 
-export const listNotifyTemplates = createServerFn({ method: "GET" }).handler(async () => {
+export const listNotifyTemplates = createServerFn({ method: "GET" })
+  .middleware([requireAdmin])
+  .handler(async () => {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data, error } = await supabaseAdmin
     .from("notify_templates")
@@ -455,6 +453,7 @@ const saveTplSchema = z.object({
 });
 
 export const saveNotifyTemplate = createServerFn({ method: "POST" })
+  .middleware([requireAdmin])
   .inputValidator((data: unknown) => saveTplSchema.parse(data))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -470,6 +469,7 @@ export const saveNotifyTemplate = createServerFn({ method: "POST" })
 
 const delTplSchema = z.object({ channel: CHANNEL, status: STATUS, lang: LANG });
 export const resetNotifyTemplate = createServerFn({ method: "POST" })
+  .middleware([requireAdmin])
   .inputValidator((data: unknown) => delTplSchema.parse(data))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -486,6 +486,7 @@ const PREVIEW_CHANNEL = z.enum(["sms", "whatsapp", "email"]);
 const PREVIEW_STAGE = z.enum(["pending", "confirmed", "allocated", "impact_reported"]);
 const previewSchema = z.object({
   receipt_number: z.string().trim().min(3).max(80),
+  email: z.string().trim().max(255).optional().or(z.literal("")),
   channel: PREVIEW_CHANNEL,
   status: PREVIEW_STAGE.default("pending"),
   lang: z.enum(["ar", "en"]).default("ar"),
@@ -515,12 +516,22 @@ export const previewChannelMessage = createServerFn({ method: "POST" })
     let body: string;
     let source: "template" | "default" = "default";
     if (data.channel === "sms" || data.channel === "whatsapp") {
+      // The saved template is shown only to the verified donor; everyone else gets the built-in wording.
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const { data: row } = await supabaseAdmin
-        .from("notify_templates")
-        .select("body")
-        .eq("channel", data.channel).eq("status", data.status).eq("lang", data.lang)
+      const { data: donation } = await supabaseAdmin
+        .from("donations")
+        .select("donor_email")
+        .eq("receipt_number", data.receipt_number)
         .maybeSingle();
+      const verified =
+        !!donation && checkDonorEmail(donation.donor_email as string | null, data.email) === "verified";
+      const { data: row } = verified
+        ? await supabaseAdmin
+            .from("notify_templates")
+            .select("body")
+            .eq("channel", data.channel).eq("status", data.status).eq("lang", data.lang)
+            .maybeSingle()
+        : { data: null };
       const tpl = (row?.body as string | undefined) ?? null;
       if (tpl) {
         source = "template";

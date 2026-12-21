@@ -21,28 +21,17 @@ export const subscribeFollowUp = createServerFn({ method: "POST" })
     { const { verifyTurnstile } = await import("./turnstile.server"); if (!(await verifyTurnstile(data.turnstileToken))) throw new Error("Verification failed. Please retry."); }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const email = data.email.toLowerCase();
-    // upsert by email: if exists, reactivate; else insert.
+    // One subscription per address.
     const { data: existing } = await supabaseAdmin
       .from("follow_up_subscribers")
-      .select("id,status,unsubscribe_token")
-      .ilike("email", email)
+      .select("id")
+      .eq("email", email)
       .maybeSingle();
 
-    if (existing) {
-      const { error } = await supabaseAdmin
-        .from("follow_up_subscribers")
-        .update({
-          status: "active",
-          name: data.name || null,
-          lang: data.lang,
-        })
-        .eq("id", existing.id);
-      if (error) {
-        console.error("[follow-up] reactivate failed", error);
-        throw new Error("Failed to subscribe");
-      }
-      return { ok: true, resumed: true as const, token: existing.unsubscribe_token };
-    }
+    // Typing someone's address proves nothing, so an existing subscription is left
+    // untouched and its private management link is never handed out here. The
+    // subscriber changes it from the link inside their own emails.
+    if (existing) return { ok: true, resumed: true as const };
 
     const { data: inserted, error } = await supabaseAdmin
       .from("follow_up_subscribers")
@@ -59,7 +48,7 @@ export const subscribeFollowUp = createServerFn({ method: "POST" })
       console.error("[follow-up] insert failed", error);
       throw new Error("Failed to subscribe");
     }
-    console.log("[follow-up] new subscriber", { email, lang: data.lang });
+    console.log("[follow-up] new subscriber", { lang: data.lang });
     return { ok: true, created: true as const, token: inserted.unsubscribe_token };
   });
 
@@ -73,7 +62,7 @@ export const manageFollowUp = createServerFn({ method: "POST" })
       .from("follow_up_subscribers")
       .update({ status: nextStatus })
       .eq("unsubscribe_token", data.token)
-      .select("email,status,current_day,lang")
+      .select("status,current_day,lang")
       .maybeSingle();
     if (error) {
       console.error("[follow-up] manage failed", error);

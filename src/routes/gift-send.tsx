@@ -49,7 +49,7 @@ function GiftSendPage() {
   });
   const [tsToken, setTsToken] = useState<string | undefined>();
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<{ token: string; url: string } | null>(null);
+  const [result, setResult] = useState<{ token: string; manageToken: string; url: string } | null>(null);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -61,9 +61,9 @@ function GiftSendPage() {
     setLoading(true);
     try {
       const res = await submit({ data: { ...form, lang, turnstileToken: tsToken } });
-      if (!res.ok || !res.token) throw new Error("Failed");
+      if (!res.ok || !res.token || !res.manage_token) throw new Error("Failed");
       const origin = typeof window !== "undefined" ? window.location.origin : "";
-      setResult({ token: res.token, url: `${origin}/gift/${res.token}` });
+      setResult({ token: res.token, manageToken: res.manage_token, url: `${origin}/gift/${res.token}` });
     } catch (err) {
       setError(isAr ? "تعذّر إنشاء الرابط. حاول مجددًا." : "Could not create the invite. Try again.");
     } finally {
@@ -258,7 +258,7 @@ function GiftSendPage() {
             <div className="pt-2 border-t border-border/60">
               <Link
                 to="/gift/manage/$token"
-                params={{ token: result.token }}
+                params={{ token: result.manageToken }}
                 className="text-sm text-gold hover:underline"
               >
                 {isAr ? "افتح لوحة تتبّع التقدم ←" : "Open the tracking dashboard →"}

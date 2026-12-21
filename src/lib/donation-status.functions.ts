@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { checkDonorEmail, maskName } from "./security-helpers";
 
 const schema = z.object({
   receipt_number: z.string().trim().min(4).max(120),
@@ -30,10 +31,12 @@ export const lookupDonation = createServerFn({ method: "POST" })
     }
     if (!row) return { found: false as const };
 
-    // Optional email match for privacy
-    if (data.email && row.donor_email && row.donor_email.toLowerCase() !== data.email.trim().toLowerCase()) {
-      return { found: false as const };
-    }
+    // A donation saved with an email opens only for a caller who gives that email.
+    // One saved without an email opens with the receipt number alone, with the
+    // donor's personal details hidden.
+    const check = checkDonorEmail(row.donor_email as string | null, data.email);
+    if (check === "mismatch") return { found: false as const };
+    const verified = check === "verified";
 
     const phone = (row.donor_phone as string | null) ?? null;
     const maskedPhone = phone
@@ -55,12 +58,13 @@ export const lookupDonation = createServerFn({ method: "POST" })
       found: true as const,
       donation: {
         receipt_number: row.receipt_number as string,
-        donor_name: row.donor_name as string,
+        verified,
+        donor_name: verified ? (row.donor_name as string) : maskName(row.donor_name as string | null),
         donor_email_on_file: !!row.donor_email,
         amount: Number(row.amount),
         currency: row.currency as string,
         donation_type: row.donation_type as string,
-        purpose: (row.purpose as string | null) ?? null,
+        purpose: verified ? ((row.purpose as string | null) ?? null) : null,
         status: (row.status as DonationStatus) ?? "pending",
         lang: (row.lang as "ar" | "en") ?? "ar",
         receipt_sent_at: (row.receipt_sent_at as string | null) ?? null,
@@ -69,7 +73,7 @@ export const lookupDonation = createServerFn({ method: "POST" })
         notify_stages: ((row.notify_stages as string[] | null) ?? [
           "pending", "confirmed", "allocated", "impact_reported",
         ]) as Array<"pending" | "confirmed" | "allocated" | "impact_reported">,
-        phone_masked: maskedPhone,
+        phone_masked: verified ? maskedPhone : null,
         email_masked: maskedEmail,
         notify_sms_enabled: !!row.notify_sms_enabled,
         notify_whatsapp_enabled: !!row.notify_whatsapp_enabled,

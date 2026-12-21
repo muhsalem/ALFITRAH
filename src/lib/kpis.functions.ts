@@ -1,12 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireAdmin } from "./admin-guard";
 
 // Aggregate-only KPIs for the internal dashboard. No PII returned.
-// Requires an authenticated caller; further gating is done on the client
-// route (admin-only URL). Uses supabaseAdmin because most public tables
+// Requires a signed-in administrator. Uses supabaseAdmin because most public tables
 // are deny-all RLS for privacy.
 export const getKpiSummary = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireAdmin])
   .handler(async () => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 

@@ -2,18 +2,22 @@ import { createFileRoute } from "@tanstack/react-router";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { FOLLOW_UP_PLAN } from "@/lib/follow-up-plan";
 import { sendEmail } from "@/lib/email.server";
+import { escapeHtml } from "@/lib/security-helpers";
 
 export const Route = createFileRoute("/api/send-daily-emails")({
   server: {
     handlers: {
       POST: async ({ request }) => {
         // 1. Authorization check using secret token
-        const cronSecret = process.env.CRON_SECRET;
-        if (cronSecret) {
-          const authHeader = request.headers.get("authorization");
-          if (!authHeader || authHeader !== `Bearer ${cronSecret}`) {
-            return new Response("Unauthorized", { status: 401 });
-          }
+        // Closed by default: without a configured secret nobody can start a send.
+        const cronSecret = process.env["CRON_SECRET"];
+        if (!cronSecret) {
+          console.error("[cron] CRON_SECRET is not configured; refusing to send");
+          return new Response("Not configured", { status: 503 });
+        }
+        const authHeader = request.headers.get("authorization");
+        if (!authHeader || authHeader !== `Bearer ${cronSecret}`) {
+          return new Response("Unauthorized", { status: 401 });
         }
 
         const now = new Date();
@@ -48,13 +52,14 @@ export const Route = createFileRoute("/api/send-daily-emails")({
               .from("follow_up_subscribers")
               .update({ status: "completed", updated_at: nowIso })
               .eq("id", sub.id);
-            results.push({ email: sub.email, status: "completed" });
+            results.push({ id: sub.id, status: "completed" });
             continue;
           }
 
           const lang = (sub.lang === "en" ? "en" : "ar") as "ar" | "en";
           const details = lesson[lang];
-          const name = sub.name || (lang === "ar" ? "أخي الكريم / أختي الكريمة" : "Dear Brother / Sister");
+          // The name is typed by the visitor, so it is escaped before it enters the email markup.
+          const name = escapeHtml(sub.name || (lang === "ar" ? "أخي الكريم / أختي الكريمة" : "Dear Brother / Sister"));
 
           // Unsubscribe and pause links
           const unsubscribeUrl = `https://al-bayyinah.org/new-muslim/manage?token=${encodeURIComponent(sub.unsubscribe_token)}&action=unsubscribe`;
@@ -147,10 +152,10 @@ export const Route = createFileRoute("/api/send-daily-emails")({
               .update(updates)
               .eq("id", sub.id);
 
-            results.push({ email: sub.email, status: "sent", day });
+            results.push({ id: sub.id, status: "sent", day });
           } else {
-            console.error(`[cron] failed to email subscriber ${sub.email}`, emailRes.error);
-            results.push({ email: sub.email, status: "failed", error: emailRes.error });
+            console.error(`[cron] failed to email subscriber ${sub.id}`, emailRes.error);
+            results.push({ id: sub.id, status: "failed", error: emailRes.error });
           }
         }
 
