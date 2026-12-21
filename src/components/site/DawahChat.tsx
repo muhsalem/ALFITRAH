@@ -1,14 +1,31 @@
 import { useState, useRef, useEffect } from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
+import { Link } from "@tanstack/react-router";
+import { supabase } from "@/integrations/supabase/client";
 
-const transport = new DefaultChatTransport({ api: "/api/chat" });
+// The assistant answers signed-in people only, so each request carries the session.
+const transport = new DefaultChatTransport({
+  api: "/api/chat",
+  headers: async (): Promise<Record<string, string>> => {
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
+    return token ? { Authorization: `Bearer ${token}` } : {};
+  },
+});
 
 export function DawahChat({ lang }: { lang: "ar" | "en" }) {
   const isAr = lang === "ar";
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
+  const [signedIn, setSignedIn] = useState(false);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => setSignedIn(!!data.session));
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => setSignedIn(!!session));
+    return () => sub.subscription.unsubscribe();
+  }, []);
 
   const initial: UIMessage[] = [
     {
@@ -100,7 +117,23 @@ export function DawahChat({ lang }: { lang: "ar" | "en" }) {
               <div ref={endRef} />
             </div>
 
-            {messages.length <= 1 && (
+            {!signedIn && (
+              <div className={`p-5 border-t border-border bg-card text-center space-y-3 ${isAr ? "font-arabic" : ""}`}>
+                <p className="text-sm text-foreground/80">
+                  {isAr
+                    ? "سجّل دخولك مجانًا لتسأل المساعد. القراءة وكل صفحات الموقع متاحة دون حساب."
+                    : "Sign in for free to ask the assistant. Reading and every page of the site stay open without an account."}
+                </p>
+                <Link
+                  to="/auth"
+                  className="inline-block px-5 py-2.5 rounded-full bg-gold-gradient text-primary font-semibold"
+                >
+                  {isAr ? "تسجيل الدخول" : "Sign in"}
+                </Link>
+              </div>
+            )}
+
+            {signedIn && messages.length <= 1 && (
               <div className="px-5 pb-2 flex flex-wrap gap-2">
                 {suggestions.map((s) => (
                   <button
@@ -114,6 +147,7 @@ export function DawahChat({ lang }: { lang: "ar" | "en" }) {
               </div>
             )}
 
+            {signedIn && (
             <form onSubmit={onSubmit} className="p-4 border-t border-border bg-card flex gap-2">
               <input
                 value={input}
@@ -130,6 +164,7 @@ export function DawahChat({ lang }: { lang: "ar" | "en" }) {
                 {busy ? (isAr ? "…" : "…") : (isAr ? "إرسال" : "Send")}
               </button>
             </form>
+            )}
             <p className="text-[10px] text-muted-foreground text-center pb-2 px-4">
               {isAr ? "هذا مساعد ذكي — للقضايا المصيرية راجع عالمًا موثوقًا." : "AI assistant — for critical matters consult a qualified scholar."}
             </p>

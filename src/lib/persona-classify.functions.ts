@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { getRequestHeader } from "@tanstack/react-start/server";
 import { generateText, Output, NoObjectGeneratedError } from "ai";
 import { z } from "zod";
 import { createLovableAiGatewayProvider } from "./ai-gateway.server";
@@ -45,7 +46,12 @@ function fallback(text: string): { persona: Persona; reason: string; confidence:
 export const classifyVisitor = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => InputSchema.parse(d))
   .handler(async ({ data }) => {
-    const key = process.env.LOVABLE_API_KEY;
+    // Visitors get the built-in keyword match; the paid model runs for signed-in people only.
+    const { userIdFromAuthHeader } = await import("./session.server");
+    const userId = await userIdFromAuthHeader(getRequestHeader("authorization"));
+    if (!userId) return fallback(data.text);
+
+    const key = process.env["LOVABLE_API_KEY"];
     if (!key) return fallback(data.text);
 
     const gateway = createLovableAiGatewayProvider(key);

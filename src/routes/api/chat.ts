@@ -34,7 +34,7 @@ Rules:
 
 If the question is hostile or trolling: respond with calm, brief truth and a beautiful du'a. Never insult.`;
 
-// The chat is open to visitors, so every request is bounded before it reaches the paid model.
+// Every request is bounded before it reaches the paid model.
 const MAX_MESSAGES = 24;
 const MAX_TEXT = 4000;
 const MAX_TOTAL = 24000;
@@ -77,6 +77,11 @@ export const Route = createFileRoute("/api/chat")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        // The paid assistant answers signed-in people only.
+        const { userIdFromAuthHeader } = await import("@/lib/session.server");
+        const userId = await userIdFromAuthHeader(request.headers.get("authorization"));
+        if (!userId) return new Response("Sign in to use the assistant", { status: 401 });
+
         let body: unknown;
         try {
           body = await request.json();
