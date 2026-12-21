@@ -168,7 +168,7 @@ export const getImpactReport = createServerFn({ method: "GET" })
     };
   });
 
-/** List of periods that actually contain data, newest first. */
+/** Selectable report periods, newest first. */
 export const listReportPeriods = createServerFn({ method: "GET" }).handler(async () => {
   // The selectable periods are the last 24 months, whatever was donated in them,
   // so this list says nothing about when individual donors gave.
