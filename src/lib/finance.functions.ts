@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { ledgerExists } from "./ledger";
 
 /**
  * Public financial reporting + transparency aggregates.
@@ -44,7 +45,7 @@ type Row = {
 
 const num = (v: unknown) => Number(v ?? 0) || 0;
 
-/** Monthly / annual impact report for each destination. */
+/** Monthly / annual impact report for each destination; null when nothing is recorded for the period. */
 export const getImpactReport = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => reportSchema.parse(d))
   .handler(async ({ data }) => {
@@ -71,8 +72,10 @@ export const getImpactReport = createServerFn({ method: "GET" })
         .eq("period_type", data.period_type)
         .eq("period_key", data.period_key),
     ]);
+    if (!ledgerExists([donRes, payRes, docRes])) return null;
 
     const donations = ((donRes.data ?? []) as Row[]).filter((d) => d.status !== "cancelled");
+    if (!donations.length && !payRes.data?.length && !docRes.data?.length) return null;
     const payments = (payRes.data ?? []) as unknown as Array<{
       receipt_number: string;
       amount: number | string | null;
@@ -183,7 +186,7 @@ export const listReportPeriods = createServerFn({ method: "GET" }).handler(async
   return { months, years: Array.from(years).sort().reverse() };
 });
 
-/** Live public transparency board: totals, realized payments, remaining per plan. */
+/** Public transparency board: totals, realized payments, remaining per plan; null when nothing is recorded. */
 export const getTransparencyBoard = createServerFn({ method: "GET" }).handler(async () => {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const db = supabaseAdmin as any;
@@ -205,6 +208,7 @@ export const getTransparencyBoard = createServerFn({ method: "GET" }).handler(as
       .order("created_at", { ascending: false })
       .limit(50),
   ]);
+  if (!ledgerExists([donRes, payRes, evtRes])) return null;
 
   const donations = ((donRes.data ?? []) as Row[]).filter((d) => d.status !== "cancelled");
   const payments = (payRes.data ?? []) as unknown as Array<{
@@ -213,6 +217,8 @@ export const getTransparencyBoard = createServerFn({ method: "GET" }).handler(as
     status: string;
     occurred_at: string;
   }>;
+
+  if (donations.length === 0) return null;
 
   const collectedBy = new Map<string, number>();
   for (const p of payments) {

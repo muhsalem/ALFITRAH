@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { FiguresNotice } from "@/components/site/FiguresNotice";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, Landmark, Sprout, ShieldCheck, FileDown } from "lucide-react";
 import { getTransparencyBoard } from "@/lib/finance.functions";
@@ -8,16 +9,16 @@ import { getTransparencyBoard } from "@/lib/finance.functions";
 export const Route = createFileRoute("/transparency-board")({
   head: () => ({
     meta: [
-      { title: "لوحة الشفافيّة الحيّة — التبرّعات والدفعات المتحقّقة | الفطرة" },
+      { title: "لوحة الشفافيّة — التبرّعات والدفعات المسجّلة | الفطرة" },
       {
         name: "description",
         content:
-          "لوحة عامّة تُظهر إجمالي التبرّعات والدفعات المتحقّقة والمبلغ المتبقّي لكلّ خطّة وقف أو صدقة جارية، مع تحديثٍ دوريّ تلقائيّ.",
+          "صفحة تُنشر فيها التبرّعات والدفعات المسجّلة لكلّ خطّة وقف أو صدقة جارية عند توفّرها.",
       },
-      { property: "og:title", content: "لوحة الشفافيّة الحيّة | الفطرة" },
+      { property: "og:title", content: "لوحة الشفافيّة | الفطرة" },
       {
         property: "og:description",
-        content: "إجمالي التبرّعات والدفعات المتحقّقة والمتبقّي لكلّ خطّة — بتحديثٍ دوريّ.",
+        content: "التبرّعات والدفعات المسجّلة لكلّ خطّة عند توفّرها.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/transparency-board" },
@@ -48,12 +49,20 @@ const STATUS_AR: Record<string, string> = {
 function BoardPage() {
   const [board, setBoard] = useState<Board | null>(null);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   const load = useCallback(() => {
     setLoading(true);
     getTransparencyBoard()
-      .then(setBoard)
-      .catch(() => undefined)
+      .then((b) => {
+        setBoard(b);
+        setFailed(false);
+      })
+      .catch((e) => {
+        console.error(e);
+        setBoard(null);
+        setFailed(true);
+      })
       .finally(() => setLoading(false));
   }, []);
 
@@ -69,13 +78,12 @@ function BoardPage() {
       <main className="pt-28 pb-24 px-6">
         <section className="max-w-6xl mx-auto">
           <div className="text-[10px] tracking-[0.4em] text-gold font-display uppercase mb-3">
-            LIVE TRANSPARENCY BOARD
+            TRANSPARENCY BOARD
           </div>
           <h1 className="font-display text-3xl md:text-4xl mb-3">لوحة الشفافيّة العامّة</h1>
           <p className="text-muted-foreground max-w-3xl leading-relaxed mb-6">
-            تعرض هذه اللوحة إجمالي ما تُعُهِّد به، وما تحقّق فعليًّا من دفعات موثّقة عبر إشعارات
-            مزوّد الدفع، والمبلغ المتبقّي لكلّ خطّة. تُحدَّث الأرقام تلقائيًّا كلّ دقيقة، ولا تُعرض
-            أيّ بياناتٍ شخصيّة للمتبرّعين.
+            هنا تُنشر التعهّدات والدفعات المستلمة والمبلغ المتبقّي لكلّ خطّة عندما تُسجَّل، دون أيّ
+            بياناتٍ شخصيّة للمتبرّعين.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 mb-10">
@@ -201,6 +209,8 @@ function BoardPage() {
               </div>
             </>
           )}
+
+          {!loading && !board && <FiguresNotice failed={failed} />}
 
           {loading && !board && <p className="text-sm text-muted-foreground">جارٍ التحميل…</p>}
         </section>

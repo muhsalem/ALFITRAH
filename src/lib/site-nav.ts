@@ -130,7 +130,7 @@ const ALL_NAV_GROUPS: Record<NavLang, NavGroup[]> = {
         { href: "/waqf-plans", label: "مخطّط دفع الوقف" },
         { href: "/impact", label: "مؤشّرات الأثر" },
         { href: "/transparency", label: "الشفافيّة" },
-        { href: "/transparency-board", label: "لوحة الشفافيّة الحيّة" },
+        { href: "/transparency-board", label: "لوحة الشفافيّة" },
         { href: "/reports", label: "تقارير الأثر (PDF)" },
       ],
     },
