@@ -749,6 +749,13 @@ function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
 }
 
+/** A donation saved without an email has nothing to verify its owner against. */
+function cannotVerifyMsg(isAr: boolean) {
+  return isAr
+    ? "لا يوجد بريد محفوظ مع هذا التبرّع، فلا يمكننا التحقّق من هويتك هنا. لتغيير الإشعارات أو إيقافها راسلنا من صفحة الاتصال."
+    : "This donation has no email on file, so we can't verify you here. To change or stop notifications, write to us from the contact page.";
+}
+
 /** States only what the record says. Outcomes are published with their documents, never estimated from the amount. */
 function ImpactNote({ isAr, arFont }: { isAr: boolean; arFont: string }) {
   return (
@@ -996,6 +1003,8 @@ function ChannelToggles({
         const txt =
           reason === "email_mismatch"
             ? t.errEmail
+            : reason === "verification_unavailable"
+            ? cannotVerifyMsg(isAr)
             : reason === "phone_required"
               ? t.errPhone
               : reason === "no_email_on_file"
@@ -1373,6 +1382,8 @@ function NotificationPrefs({
         const txt =
           reason === "email_mismatch"
             ? t.errEmail
+            : reason === "verification_unavailable"
+            ? cannotVerifyMsg(isAr)
             : reason === "whatsapp_opt_in_required"
               ? (isAr
                   ? "يتطلب واتساب موافقة صريحة قبل التفعيل."

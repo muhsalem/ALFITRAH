@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { abMetaSchema } from "./ab-meta";
 import { requireAdmin } from "./admin-guard";
 import { META_KEY_PATTERN } from "./security-helpers";
 
@@ -22,7 +23,7 @@ const logSchema = z.object({
   experiment: z.string().trim().max(64).default(EXPERIMENT),
   variant: z.enum(ALLOWED_VARIANTS),
   event: z.enum(ALLOWED_EVENTS),
-  meta: z.record(z.string(), z.any()).optional(),
+  meta: abMetaSchema.optional(),
 });
 
 export const logAbEvent = createServerFn({ method: "POST" })
