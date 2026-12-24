@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { FUNDRAISING_PAUSED } from "@/lib/fundraising";
 import { PiggyBank, Heart, Users, FileText, ShieldCheck } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
@@ -46,10 +47,15 @@ function TransparencyPage() {
             كلّ ريالٍ يصلنا أمانة. نُبيّن لك بوضوح أوجه صرف التبرّعات، ونعِدك بتقريرٍ ربع سنويٍّ مفصّل — لأنّ الأمانة في الدعوة كالأمانة في الفتوى.
           </p>
           <div className="mx-auto mt-8 h-px w-24 bg-gold-gradient" />
+          {FUNDRAISING_PAUSED && (
+            <p role="note" className="mt-8 rounded-2xl border border-gold/40 bg-gold/5 p-4 text-sm text-foreground/85 leading-loose font-arabic">
+              التبرّع متوقّف حاليًّا، ولا نستقبل أيّ مبالغ. النسب أدناه خطّةٌ معلنة للتوزيع، وليست مبالغ صُرفت.
+            </p>
+          )}
         </section>
 
         <section className="max-w-3xl mx-auto mb-16">
-          <h2 className="font-arabic text-2xl md:text-3xl font-bold text-primary mb-8 text-center">أوجه صرف التبرّعات</h2>
+          <h2 className="font-arabic text-2xl md:text-3xl font-bold text-primary mb-8 text-center">الخطّة المعلنة لصرف التبرّعات</h2>
           <div className="space-y-3">
             {ALLOCATIONS.map((a) => {
               const Icon = a.icon;
@@ -88,7 +94,7 @@ function TransparencyPage() {
               <li>• أيّ فائض يُحوَّل إلى وقفٍ دائم.</li>
             </ul>
             <p className="font-arabic text-sm text-foreground/60 italic">
-              ملاحظة: نحن مبادرة دعويّة مستقلّة في مرحلة التأسيس، ولسنا مؤسّسة خيريّة مرخّصة. التبرّعات تُصرَف مباشرةً على البنود المذكورة.
+              ملاحظة: نحن مبادرة دعويّة مستقلّة في مرحلة التأسيس، ولسنا مؤسّسة خيريّة مرخّصة.
             </p>
           </div>
         </section>
@@ -99,13 +105,15 @@ function TransparencyPage() {
             لن نستخدم تبرّعاتك في دعاياتٍ سياسيّة، ولن نحوّلها لأيّ جهة خارج نطاق الرسالة الدعويّة المذكورة. لك الحقّ في طلب تفاصيل صرف تبرّعك في أيّ وقت.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link
-              to="/donate"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-gradient text-primary font-semibold hover:shadow-glow transition"
-            >
-              <Heart className="w-4 h-4" />
-              تبرّع الآن
-            </Link>
+            {!FUNDRAISING_PAUSED && (
+              <Link
+                to="/donate"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-gradient text-primary font-semibold hover:shadow-glow transition"
+              >
+                <Heart className="w-4 h-4" />
+                تبرّع الآن
+              </Link>
+            )}
             <Link
               to="/transparency-board"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gold/40 text-gold hover:bg-gold/10 font-semibold transition"

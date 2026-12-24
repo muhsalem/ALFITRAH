@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { FUNDRAISING_PAUSED, isFundraisingPath } from "@/lib/fundraising";
 import { GLOSSARY_TERMS } from "@/lib/glossary-terms";
 import { SITE_LANGS, DEEP_HREFLANGS, topicAlternates } from "@/lib/hreflang";
 import { BOOKS } from "@/lib/books";
@@ -173,6 +174,7 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         // Arabic-only routes
         for (const p of AR_ROUTES) {
+          if (FUNDRAISING_PAUSED && isFundraisingPath(p)) continue;
           if (p === "/") continue;
           entries.push({ loc: `${origin}${p}`, priority: "0.7" });
         }

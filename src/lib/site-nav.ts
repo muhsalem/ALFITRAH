@@ -2,6 +2,8 @@
 // Used by the header menu, the footer, and the /map page so that every
 // surface stays consistent and ordered.
 
+import { withoutPausedLinks } from "./fundraising";
+
 export type NavItem = { href: string; label: string; desc?: string };
 export type NavGroup = { id: string; title: string; items: NavItem[] };
 
@@ -9,7 +11,7 @@ export type NavLang = "ar" | "en";
 
 // Hash targets live on the home page, so they are always prefixed with "/"
 // to keep them working from any route.
-export const NAV_GROUPS: Record<NavLang, NavGroup[]> = {
+const ALL_NAV_GROUPS: Record<NavLang, NavGroup[]> = {
   ar: [
     {
       id: "start",
@@ -252,8 +254,16 @@ export const NAV_GROUPS: Record<NavLang, NavGroup[]> = {
   ],
 };
 
+const openGroups = (groups: NavGroup[]): NavGroup[] =>
+  groups.map((g) => ({ ...g, items: withoutPausedLinks(g.items) }));
+
+export const NAV_GROUPS: Record<NavLang, NavGroup[]> = {
+  ar: openGroups(ALL_NAV_GROUPS.ar),
+  en: openGroups(ALL_NAV_GROUPS.en),
+};
+
 // Items shown inline in the desktop header (kept short on purpose).
-export const PRIMARY_NAV: Record<NavLang, NavItem[]> = {
+const ALL_PRIMARY_NAV: Record<NavLang, NavItem[]> = {
   ar: [
     { href: "/explore", label: "استكشِف" },
     { href: "/learning-path", label: "مسار التعلّم" },
@@ -270,6 +280,11 @@ export const PRIMARY_NAV: Record<NavLang, NavItem[]> = {
     { href: "/new-muslim-hub", label: "New Muslim" },
     { href: "/donate", label: "Support" },
   ],
+};
+
+export const PRIMARY_NAV: Record<NavLang, NavItem[]> = {
+  ar: withoutPausedLinks(ALL_PRIMARY_NAV.ar),
+  en: withoutPausedLinks(ALL_PRIMARY_NAV.en),
 };
 
 // Compact footer columns (subset of the full IA, in a stable order).

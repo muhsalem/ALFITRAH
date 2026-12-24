@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { FUNDRAISING_PAUSED } from "@/lib/fundraising";
 import { PiggyBank, Heart, Users, FileText, ShieldCheck } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
@@ -46,10 +47,15 @@ function TransparencyPage() {
             Every dollar that reaches us is a trust. We show you clearly how donations are spent and commit to a detailed quarterly report — because integrity in da'wah is like integrity in fatwa.
           </p>
           <div className="mx-auto mt-8 h-px w-24 bg-gold-gradient" />
+          {FUNDRAISING_PAUSED && (
+            <p role="note" className="mt-8 rounded-2xl border border-gold/40 bg-gold/5 p-4 text-sm text-foreground/85 leading-loose">
+              Donations are paused and we are not accepting any money. The percentages below are a planned allocation, not amounts already spent.
+            </p>
+          )}
         </section>
 
         <section className="max-w-3xl mx-auto mb-16">
-          <h2 className="font-display text-2xl md:text-3xl font-bold text-primary mb-8 text-center">How donations are allocated</h2>
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-primary mb-8 text-center">Planned allocation of donations</h2>
           <div className="space-y-3">
             {ALLOCATIONS.map((a) => {
               const Icon = a.icon;
@@ -88,7 +94,7 @@ function TransparencyPage() {
               <li>• Any surplus transferred to a permanent endowment.</li>
             </ul>
             <p className="text-sm text-foreground/60 italic">
-              Note: we are an independent da'wah initiative in a founding phase, not a licensed charity. Donations are spent directly on the items above.
+              Note: we are an independent da'wah initiative in a founding phase, not a licensed charity.
             </p>
           </div>
         </section>
@@ -99,13 +105,15 @@ function TransparencyPage() {
             We will not use your donations for political campaigns, and we will not divert them outside the da'wah mission described here. You have the right to request the details of your donation at any time.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link
-              to="/donate"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-gradient text-primary font-semibold hover:shadow-glow transition"
-            >
-              <Heart className="w-4 h-4" />
-              Donate now
-            </Link>
+            {!FUNDRAISING_PAUSED && (
+              <Link
+                to="/donate"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-gradient text-primary font-semibold hover:shadow-glow transition"
+              >
+                <Heart className="w-4 h-4" />
+                Donate now
+              </Link>
+            )}
             <Link
               to="/contact"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gold/40 text-gold hover:bg-gold/10 font-semibold transition"

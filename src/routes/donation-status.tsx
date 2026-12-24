@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { lookupDonation, type DonationStatus } from "@/lib/donation-status.functions";
 import { notifyDonationStatus, manageDonationNotifications, listDonationNotificationLogs, toggleDonationChannel, previewChannelMessage, type DonationNotificationLog } from "@/lib/donation.functions";
-import { generateImpactDraft } from "@/lib/impact-draft.functions";
+import { FUNDRAISING_PAUSED } from "@/lib/fundraising";
 import { toE164, phoneErrorMessage, phoneExample, phoneHint } from "@/lib/phone";
 import { validateEmail, emailErrorMessage, emailHint } from "@/lib/email";
 import {
@@ -587,7 +587,7 @@ function DonationStatusPage() {
             </div>
 
             {(donation.status === "allocated" || donation.status === "impact_reported") && (
-              <ImpactPreview donation={donation} isAr={isAr} arFont={arFont} email={email} />
+              <ImpactNote isAr={isAr} arFont={arFont} />
             )}
 
 
@@ -640,13 +640,15 @@ function DonationStatusPage() {
                 <span className={arFont}>{pdfLoading ? t.pdfBuilding : t.downloadPdf}</span>
               </button>
 
-              <Link
-                to="/donate"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gold-gradient text-white text-sm font-semibold hover:shadow-glow"
-              >
-                <span className={arFont}>{t.makeAnother}</span>
-                <ArrowRight className={`w-4 h-4 ${isAr ? "rotate-180" : ""}`} />
-              </Link>
+              {!FUNDRAISING_PAUSED && (
+                <Link
+                  to="/donate"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gold-gradient text-white text-sm font-semibold hover:shadow-glow"
+                >
+                  <span className={arFont}>{t.makeAnother}</span>
+                  <ArrowRight className={`w-4 h-4 ${isAr ? "rotate-180" : ""}`} />
+                </Link>
+              )}
               <Link
                 to="/"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-border hover:border-gold text-sm font-semibold"
@@ -747,290 +749,28 @@ function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
 }
 
-function ImpactPreview({
-  donation,
-  isAr,
-  arFont,
-  email,
-}: {
-  donation: { amount: number; currency: string; donation_type: string; purpose?: string | null; receipt_number: string };
-  isAr: boolean;
-  arFont: string;
-  email: string;
-}) {
-  // Deterministic estimates from amount (approximate unit costs in USD-equivalent).
-  // These are conservative averages published on /impact and /transparency.
-  const usdApprox = estimateUsd(donation.amount, donation.currency);
-  const mushafs = Math.max(1, Math.floor(usdApprox / 6)); // ~$6 per printed & shipped mushaf
-  const translations = Math.max(0, Math.floor(usdApprox / 25)); // ~$25 per translated booklet batch
-  const newMuslimKits = Math.max(0, Math.floor(usdApprox / 40)); // ~$40 per welcome kit
-  const peopleReached = Math.max(mushafs * 3, Math.round(usdApprox * 2)); // reading circles + digital reach
-
-  const t = isAr
-    ? {
-        badge: "تقرير الأثر — معاينة",
-        title: "ثمرة تبرّعك ظهرت — إليك أبرز النتائج",
-        summary:
-          "خُصِّص تبرّعك ونُفِّذ ضمن مشاريع الفطرة للوقف والصدقة الجارية. الأرقام أدناه ملخّص أوّلي مبني على متوسّط تكلفة كل مشروع، وسيصلك التقرير الكامل بالتفاصيل والصور والمصادر.",
-        mushafs: "مصحف مطبوع ومُوصَل",
-        translations: "دفعة ترجمة/كتيّب دعوي",
-        kits: "هدية مسلم جديد",
-        reached: "شخص وصلته الدعوة (تقديري)",
-        note: "هذه معاينة سريعة قبل فتح التقرير الكامل. الأرقام النهائية قد تختلف قليلًا بحسب موقع التنفيذ وسعر الصرف وقت الصرف الفعلي.",
-        openFull: "افتح تقرير الأثر الكامل",
-        share: "شارك أثر تبرّعك",
-        continuous: "أجرها مستمر بإذن الله — كلما قُرِئ منها آية أو انتفع بها إنسان، وصل الأجر إليك.",
-      }
-    : {
-        badge: "Impact report — preview",
-        title: "Your donation has borne fruit — here are the highlights",
-        summary:
-          "Your donation was allocated and delivered through Al-Fitrah's Waqf and Sadaqah Jariyah projects. The figures below are an initial summary based on average project unit costs; the full report will follow with detail, photos, and sources.",
-        mushafs: "Qur'ans printed & delivered",
-        translations: "Translation / da'wah booklet batches",
-        kits: "New-Muslim welcome kits",
-        reached: "People reached (est.)",
-        note: "This is a quick preview before opening the full report. Final numbers may vary slightly depending on delivery location and the exchange rate at time of disbursement.",
-        openFull: "Open the full impact report",
-        share: "Share your donation impact",
-        continuous:
-          "The reward continues, insha'Allah — whenever a verse is recited or a person benefits, your share of the reward reaches you.",
-      };
-
-  const items: { icon: React.ComponentType<{ className?: string }>; value: number; label: string; hidden?: boolean }[] = [
-    { icon: BookOpen, value: mushafs, label: t.mushafs },
-    { icon: Globe2, value: translations, label: t.translations, hidden: translations === 0 },
-    { icon: HeartHandshake, value: newMuslimKits, label: t.kits, hidden: newMuslimKits === 0 },
-    { icon: Users, value: peopleReached, label: t.reached },
-  ];
-  const shown = items.filter((i) => !i.hidden);
-
-  const shareText = isAr
-    ? `تبرّعت عبر منصة الفطرة، وبفضل الله كان الأثر: ${mushafs} مصحف ${translations ? `و ${translations} دفعة ترجمة ` : ""}ووصلت الدعوة لنحو ${peopleReached.toLocaleString("ar")} شخص. #صدقة_جارية`
-    : `I donated through Al-Fitrah — impact so far: ${mushafs} Qur'ans printed${translations ? `, ${translations} translation batches` : ""}, reaching ~${peopleReached.toLocaleString("en-US")} people. #SadaqahJariyah`;
-  const shareHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
-
+/** States only what the record says. Outcomes are published with their documents, never estimated from the amount. */
+function ImpactNote({ isAr, arFont }: { isAr: boolean; arFont: string }) {
   return (
-    <div className="bg-card rounded-2xl border-2 border-gold/60 shadow-glow p-6 md:p-8 relative overflow-hidden">
-      <div className="absolute -top-10 -end-10 w-40 h-40 rounded-full bg-gold/10 blur-3xl" aria-hidden="true" />
-      <div className="flex items-center gap-2 mb-3">
-        <span className={`inline-flex items-center gap-1 text-[11px] uppercase tracking-widest bg-gold text-white px-2.5 py-1 rounded-full ${arFont}`}>
-          <BarChart3 className="w-3.5 h-3.5" aria-hidden="true" />
-          {t.badge}
-        </span>
-      </div>
-      <h2 className={`text-xl md:text-2xl font-bold text-primary mb-3 ${arFont}`}>{t.title}</h2>
-      <p className={`text-sm text-foreground/80 leading-relaxed mb-6 ${arFont}`}>{t.summary}</p>
-
-      <div className={`grid gap-3 ${shown.length === 4 ? "sm:grid-cols-4" : shown.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-        {shown.map((it) => {
-          const Icon = it.icon;
-          return (
-            <div key={it.label} className="rounded-xl border border-gold/30 bg-gold/5 p-4 text-center">
-              <Icon className="w-6 h-6 text-gold mx-auto mb-2" aria-hidden="true" />
-              <div className="text-2xl font-extrabold text-primary tabular-nums" dir="ltr">
-                {it.value.toLocaleString(isAr ? "ar" : "en-US")}
-              </div>
-              <div className={`text-[12px] text-foreground/70 mt-1 ${arFont}`}>{it.label}</div>
-            </div>
-          );
-        })}
-      </div>
-
-      <p className={`text-[12px] text-muted-foreground mt-5 leading-relaxed ${arFont}`}>{t.note}</p>
-
-      <div className={`mt-4 rounded-lg bg-gold/5 border border-gold/30 px-4 py-3 text-sm text-foreground/85 ${arFont}`}>
-        ✨ {t.continuous}
-      </div>
-
-      <div className="mt-5 flex flex-wrap gap-3">
-        <Link
-          to="/impact"
-          search={{ ref: donation.receipt_number }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gold-gradient text-white text-sm font-bold hover:shadow-glow"
-        >
-          <BarChart3 className="w-4 h-4" />
-          <span className={arFont}>{t.openFull}</span>
-        </Link>
-        <ImpactDraftButton receipt={donation.receipt_number} email={email} isAr={isAr} arFont={arFont} />
-        <a
-          href={shareHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-gold text-gold hover:bg-gold/10 text-sm font-semibold"
-        >
-          <HeartHandshake className="w-4 h-4" />
-          <span className={arFont}>{t.share}</span>
-        </a>
-      </div>
+    <div className="bg-card rounded-2xl border border-gold/40 p-6 md:p-8">
+      <h2 className={`text-xl font-bold text-primary mb-2 ${arFont}`}>
+        {isAr ? "أثر تبرّعك" : "Your donation's impact"}
+      </h2>
+      <p className={`text-sm text-foreground/80 leading-relaxed mb-5 ${arFont}`}>
+        {isAr
+          ? "سُجِّل تبرّعك على أنّه خُصِّص لمشروع. لا نقدّر الأثر من قيمة المبلغ؛ ما تحقّق فعلًا يُنشر بمستنداته في صفحة التقارير."
+          : "Your donation is recorded as allocated to a project. We do not estimate impact from the amount; what was actually achieved is published with its documents on the reports page."}
+      </p>
+      <Link
+        to="/reports"
+        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-gold text-gold hover:bg-gold/10 text-sm font-semibold"
+      >
+        <BarChart3 className="w-4 h-4" />
+        <span className={arFont}>{isAr ? "التقارير والمستندات" : "Reports and documents"}</span>
+      </Link>
     </div>
   );
 }
-
-function ImpactDraftButton({
-  receipt, email, isAr, arFont,
-}: { receipt: string; email: string; isAr: boolean; arFont: string }) {
-  const gen = useServerFn(generateImpactDraft);
-  const [open, setOpen] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [err, setErr] = useState<string | null>(null);
-  const [draft, setDraft] = useState<null | {
-    arabic: string; english: string; subject_ar: string; subject_en: string;
-  }>(null);
-  const [copied, setCopied] = useState<"ar" | "en" | null>(null);
-
-  const t = isAr
-    ? { btn: "توليد مسودّة تقرير أثر", modal: "مسودّة تقرير الأثر المبدئي",
-        hint: "مسودّة جاهزة للإرسال — راجعها قبل الإرسال، وسنُلحق بها التقرير الكامل لاحقًا.",
-        ar: "النسخة العربية", en: "English version", subject: "عنوان الرسالة",
-        copy: "نسخ", copied: "تم النسخ", download: "تنزيل .txt", mailto: "أرسل بالبريد",
-        close: "إغلاق", loading: "جارٍ التوليد…",
-        emailErr: "أدخل بريد المتبرّع أعلاه للتحقق قبل توليد المسودّة.",
-        stageErr: "المسودّة تُتاح بعد تخصيص التبرّع (مرحلة \"مُوجّه\").",
-        genericErr: "تعذّر توليد المسودّة، حاول مرة أخرى." }
-    : { btn: "Generate impact-report draft", modal: "Preliminary impact-report draft",
-        hint: "A ready-to-send draft — review before sending; the full report will follow.",
-        ar: "Arabic version", en: "English version", subject: "Subject",
-        copy: "Copy", copied: "Copied", download: "Download .txt", mailto: "Send by email",
-        close: "Close", loading: "Generating…",
-        emailErr: "Enter the donor's email above to verify before generating the draft.",
-        stageErr: "Draft is available once the donation is allocated.",
-        genericErr: "Could not generate the draft. Please try again." };
-
-  const run = async () => {
-    setLoading(true); setErr(null); setDraft(null);
-    try {
-      const r = await gen({ data: { receipt_number: receipt, email: email || "" } });
-      if (r.ok) {
-        setDraft({ arabic: r.arabic, english: r.english, subject_ar: r.subject_ar, subject_en: r.subject_en });
-        setOpen(true);
-      } else if (r.reason === "email_mismatch") setErr(t.emailErr);
-      else if (r.reason === "stage_not_ready") setErr(t.stageErr);
-      else setErr(t.genericErr);
-    } catch {
-      setErr(t.genericErr);
-    } finally { setLoading(false); }
-  };
-
-  const copy = async (which: "ar" | "en") => {
-    if (!draft) return;
-    const text = which === "ar" ? `${draft.subject_ar}\n\n${draft.arabic}` : `${draft.subject_en}\n\n${draft.english}`;
-    try { await navigator.clipboard.writeText(text); setCopied(which); setTimeout(() => setCopied(null), 1600); } catch { /* noop */ }
-  };
-  const download = (which: "ar" | "en") => {
-    if (!draft) return;
-    const text = which === "ar" ? `${draft.subject_ar}\n\n${draft.arabic}` : `${draft.subject_en}\n\n${draft.english}`;
-    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = `impact-draft-${receipt}-${which}.txt`; a.click();
-    URL.revokeObjectURL(url);
-  };
-  const mailto = (which: "ar" | "en") => {
-    if (!draft) return;
-    const subject = which === "ar" ? draft.subject_ar : draft.subject_en;
-    const body = which === "ar" ? draft.arabic : draft.english;
-    window.location.href = `mailto:${encodeURIComponent(email || "")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  };
-
-  return (
-    <>
-      <button
-        type="button"
-        onClick={run}
-        disabled={loading}
-        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-primary/60 bg-primary/5 text-primary hover:bg-primary/10 text-sm font-semibold disabled:opacity-60"
-      >
-        {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-4 h-4" />}
-        <span className={arFont}>{loading ? t.loading : t.btn}</span>
-      </button>
-      {err && (
-        <div className={`w-full text-xs text-red-600 ${arFont}`}>{err}</div>
-      )}
-
-      {open && draft && (
-        <div
-          className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setOpen(false)}
-          role="dialog"
-          aria-modal="true"
-        >
-          <div
-            className="bg-card rounded-2xl border border-gold/50 shadow-glow w-full max-w-3xl max-h-[90vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="sticky top-0 bg-card border-b border-border p-4 flex items-center justify-between">
-              <h3 className={`text-base md:text-lg font-bold text-primary ${arFont}`}>{t.modal}</h3>
-              <button onClick={() => setOpen(false)} className="text-muted-foreground hover:text-foreground p-1" aria-label={t.close}>
-                <XCircle className="w-5 h-5" />
-              </button>
-            </div>
-            <div className="p-4 md:p-6 space-y-6">
-              <p className={`text-xs text-muted-foreground ${arFont}`}>{t.hint}</p>
-
-              {/* Arabic */}
-              <div className="rounded-xl border border-gold/30 bg-gold/5 p-4" dir="rtl">
-                <div className={`text-[11px] uppercase tracking-widest text-gold mb-2 ${arFont}`}>{t.ar}</div>
-                <div className={`text-xs text-muted-foreground mb-1 ${arFont}`}>{t.subject}</div>
-                <div className={`text-sm font-semibold text-primary mb-3 ${arFont}`}>{draft.subject_ar}</div>
-                <pre className={`whitespace-pre-wrap text-sm leading-relaxed text-foreground/90 ${arFont}`}>{draft.arabic}</pre>
-                <div className="flex flex-wrap gap-2 mt-4">
-                  <button onClick={() => copy("ar")} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary text-primary-foreground text-xs font-semibold">
-                    <Copy className="w-3.5 h-3.5" /> <span className={arFont}>{copied === "ar" ? t.copied : t.copy}</span>
-                  </button>
-                  <button onClick={() => download("ar")} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold text-gold text-xs font-semibold hover:bg-gold/10">
-                    <Download className="w-3.5 h-3.5" /> <span className={arFont}>{t.download}</span>
-                  </button>
-                  {email && (
-                    <button onClick={() => mailto("ar")} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-primary/40 text-primary text-xs font-semibold hover:bg-primary/5">
-                      <Mail className="w-3.5 h-3.5" /> <span className={arFont}>{t.mailto}</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {/* English */}
-              <div className="rounded-xl border border-primary/30 bg-primary/5 p-4" dir="ltr">
-                <div className="text-[11px] uppercase tracking-widest text-primary mb-2">{t.en}</div>
-                <div className="text-xs text-muted-foreground mb-1">{t.subject}</div>
-                <div className="text-sm font-semibold text-primary mb-3">{draft.subject_en}</div>
-                <pre className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">{draft.english}</pre>
-                <div className="flex flex-wrap gap-2 mt-4">
-                  <button onClick={() => copy("en")} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary text-primary-foreground text-xs font-semibold">
-                    <Copy className="w-3.5 h-3.5" /> {copied === "en" ? t.copied : t.copy}
-                  </button>
-                  <button onClick={() => download("en")} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold text-gold text-xs font-semibold hover:bg-gold/10">
-                    <Download className="w-3.5 h-3.5" /> {t.download}
-                  </button>
-                  {email && (
-                    <button onClick={() => mailto("en")} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-primary/40 text-primary text-xs font-semibold hover:bg-primary/5">
-                      <Mail className="w-3.5 h-3.5" /> {t.mailto}
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-    </>
-  );
-}
-
-// Rough conversion to USD for impact estimation only. Not for accounting.
-function estimateUsd(amount: number, currency: string): number {
-  const rates: Record<string, number> = {
-    USD: 1, EUR: 1.08, GBP: 1.27, AED: 0.27, SAR: 0.27, EGP: 0.02, TRY: 0.03,
-    KWD: 3.25, QAR: 0.27, BHD: 2.65, OMR: 2.6, JOD: 1.41, MAD: 0.1, DZD: 0.0075,
-    TND: 0.32, IDR: 0.000063, MYR: 0.21, PKR: 0.0036, INR: 0.012, CAD: 0.73,
-    AUD: 0.66, CHF: 1.12, SEK: 0.095, NOK: 0.093, DKK: 0.145, JPY: 0.0067,
-    CNY: 0.14, ZAR: 0.055, NGN: 0.00065, BRL: 0.2, MXN: 0.055, RUB: 0.011,
-  };
-  const rate = rates[currency.toUpperCase()] ?? 1;
-  return amount * rate;
-}
-
-
 
 type NotifyStage = "pending" | "confirmed" | "allocated" | "impact_reported";
 

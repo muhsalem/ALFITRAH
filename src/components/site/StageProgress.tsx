@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { withoutPausedLinks } from "@/lib/fundraising";
 import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 
@@ -57,7 +58,7 @@ export const STAGES: Stage[] = [
     next: [
       { ar: "دليل الداعية", en: "Dawah playbook", href: "/playbook" },
       { ar: "أهدِ صندوق المسلم الجديد", en: "Gift a New Muslim box", href: "/gift-send" },
-      { ar: "وقف وصدقة جارية", en: "Waqf & ongoing charity", href: "/waqf" },
+      ...withoutPausedLinks([{ ar: "وقف وصدقة جارية", en: "Waqf & ongoing charity", href: "/waqf" }]),
     ],
   },
 ];

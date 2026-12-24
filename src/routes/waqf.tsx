@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { FundraisingPaused } from "@/components/site/FundraisingPaused";
+import { FUNDRAISING_PAUSED, pausedHead } from "@/lib/fundraising";
 import { RecurringWaqfForm } from "@/components/site/RecurringWaqfForm";
 import { Landmark, Infinity as InfinityIcon, ShieldCheck, Sprout, HandHeart, FileText } from "lucide-react";
 
 export const Route = createFileRoute("/waqf")({
-  head: () => ({
+  head: () => FUNDRAISING_PAUSED ? pausedHead("/waqf") : ({
     meta: [
       { title: "الوقف الرقميّ — صدقة جارية تعيش بعدك | الفطرة" },
       { name: "description", content: "شارك في وقف «الفطرة» الرقميّ: أهداف واضحة، آليّة صرف معلنة، وتحديثات دوريّة — مع نموذج تبرّع متكرّر شهريّ أو سنويّ." },
@@ -96,6 +98,10 @@ const LEVELS = [
 ];
 
 function WaqfPage() {
+  return FUNDRAISING_PAUSED ? <FundraisingPaused /> : <OpenWaqfPage />;
+}
+
+function OpenWaqfPage() {
   return (
     <div dir="rtl" className="min-h-screen bg-background">
       <SiteHeader lang="ar" />

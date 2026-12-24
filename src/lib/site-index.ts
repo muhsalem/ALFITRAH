@@ -1,4 +1,6 @@
 // Static searchable index of the main pages on the site (Arabic-first).
+import { withoutPausedLinks } from "./fundraising";
+
 export type SiteEntry = {
   href: string;
   title: string;
@@ -7,7 +9,7 @@ export type SiteEntry = {
   group: string;
 };
 
-export const SITE_INDEX: SiteEntry[] = [
+export const SITE_INDEX: SiteEntry[] = withoutPausedLinks<SiteEntry>([
   { href: "/", title: "الصفحة الرئيسيّة", desc: "مدخل الفطرة — لماذا الإسلام؟", keywords: "home رئيسية الفطرة islam", group: "ابدأ من هنا" },
   { href: "/explore", title: "استكشِف", desc: "جولة هادئة في الإسلام بلا ضغط.", keywords: "explore استكشاف تعرف", group: "ابدأ من هنا" },
   { href: "/learning-path", title: "مسار تعلّم تفاعليّ", desc: "خطوات قراءة مقترحة حسب فئتك.", keywords: "path مسار تعلم خطة روتين learning", group: "ابدأ من هنا" },
@@ -69,7 +71,7 @@ export const SITE_INDEX: SiteEntry[] = [
   { href: "/donate", title: "تبرّع", desc: "ادعم الدعوة بصدقةٍ جارية.", keywords: "donate تبرع صدقة", group: "ادعم" },
   { href: "/waqf", title: "الوقف الرقميّ", desc: "وقفٌ يستمرّ أجره.", keywords: "waqf وقف", group: "ادعم" },
   { href: "/waqf-plans", title: "مخطّط دفع الوقف", desc: "دفعة واحدة أو شهريّ أو تقسيط.", keywords: "waqf plans تقسيط شهري خطة دفع", group: "ادعم" },
-  { href: "/impact", title: "مؤشّرات الأثر", desc: "أرقام حيّة عن الأثر.", keywords: "impact اثر ارقام", group: "ادعم" },
+  { href: "/impact", title: "مؤشّرات الأثر", desc: "أعداد مسجّلة بلا تقديرات.", keywords: "impact اثر ارقام", group: "ادعم" },
   { href: "/transparency-board", title: "لوحة الشفافيّة الحيّة", desc: "إجمالي التبرّعات والدفعات المتحقّقة والمتبقّي لكلّ خطّة.", keywords: "transparency board لوحة شفافية دفعات متبقي live", group: "ادعم" },
   { href: "/reports", title: "تقارير أثر التبرّعات", desc: "تقارير شهريّة وسنويّة PDF لكلّ وجهة مع المصادر والمستندات.", keywords: "reports تقارير شهري سنوي pdf أثر مستندات", group: "ادعم" },
   { href: "/transparency", title: "الشفافيّة", desc: "أين تذهب التبرّعات.", keywords: "transparency شفافية تقارير", group: "ادعم" },
@@ -82,7 +84,7 @@ export const SITE_INDEX: SiteEntry[] = [
   { href: "/en/prayer", title: "How to pray (EN)", desc: "Wudu and salah step by step — English.", keywords: "prayer salah wudu english صلاة انجليزي", group: "بعد الشهادة" },
   { href: "/en/quran-first-time", title: "Qur'an for the first time (EN)", desc: "Where to start reading — English.", keywords: "quran english قرآن انجليزي", group: "ابدأ من هنا" },
   { href: "/en/tell-family", title: "Telling your family (EN)", desc: "Disclosing your conversion with care — English.", keywords: "family english عائلة انجليزي", group: "بعد الشهادة" },
-];
+]);
 
 function norm(s: string) {
   return s
@@ -296,7 +298,7 @@ export const CONCEPT_TREE: ConceptNode[] = [
     children: [
       { ar: "دليل الداعية", href: "/playbook" },
       { ar: "أهدِ صندوق المسلم الجديد", href: "/gift-send" },
-      { ar: "وقف وصدقة جارية", href: "/waqf" },
+      ...withoutPausedLinks([{ ar: "وقف وصدقة جارية", href: "/waqf" }]),
     ],
   },
 ];

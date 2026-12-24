@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireAdmin } from "./admin-guard";
+import { assertFundraisingOpen } from "./fundraising";
 import { checkDonorEmail, maskEmail, randomCode } from "./security-helpers";
 
 const phoneSchema = z
@@ -37,6 +38,7 @@ function makeReceipt() {
 export const submitDonation = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => schema.parse(data))
   .handler(async ({ data }) => {
+    assertFundraisingOpen();
     if (data.website) return { ok: true, receipt_number: "BOT", skipped: true };
     { const { verifyTurnstile } = await import("./turnstile.server"); if (!(await verifyTurnstile(data.turnstileToken))) throw new Error("Verification failed. Please retry."); }
 

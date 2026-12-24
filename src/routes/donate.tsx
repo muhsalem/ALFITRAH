@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { FundraisingPaused } from "@/components/site/FundraisingPaused";
+import { FUNDRAISING_PAUSED, pausedHead } from "@/lib/fundraising";
 import { submitDonation } from "@/lib/donation.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,7 +15,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { toE164, phoneErrorMessage, phoneExample, phoneHint } from "@/lib/phone";
 
 export const Route = createFileRoute("/donate")({
-  head: () => ({
+  head: () => FUNDRAISING_PAUSED ? pausedHead("/donate") : ({
     meta: [
       { title: "تبرّع وقف وصدقة جارية — الفطرة | Donate Waqf & Sadaqah Jariyah" },
       { name: "description", content: "ساهم في دعم الدعوة إلى الإسلام عبر وقف دائم أو صدقة جارية. إيصال فوري وتأكيد بالبريد الإلكتروني." },
@@ -612,6 +614,10 @@ const T = {
 } as const;
 
 function DonatePage() {
+  return FUNDRAISING_PAUSED ? <FundraisingPaused /> : <OpenDonatePage />;
+}
+
+function OpenDonatePage() {
   const submit = useServerFn(submitDonation);
   const [lang, setLangState] = useState<Lang>("ar");
 

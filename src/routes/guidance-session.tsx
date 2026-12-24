@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Button } from "@/components/ui/button";
+import { AdultAgeField } from "@/components/site/AdultAgeField";
 import { submitBuddyRequest } from "@/lib/buddy.functions";
 import { CalendarClock, Check, ShieldCheck } from "lucide-react";
 
@@ -85,6 +86,7 @@ function GuidanceSessionPage() {
           email: String(fd.get("email") ?? ""),
           lang: String(fd.get("lang") ?? "ar"),
           country: String(fd.get("country") ?? ""),
+          age_range: String(fd.get("age_range") ?? ""),
           timezone: String(fd.get("timezone") ?? ""),
           notes: notes.slice(0, 1000),
           website: String(fd.get("website") ?? ""),
@@ -231,6 +233,8 @@ function GuidanceSessionPage() {
                 <input name="country" maxLength={80} className={fieldClass} />
               </div>
             </div>
+
+            <AdultAgeField lang="ar" />
 
             <div>
               <label className="block text-sm font-semibold text-foreground/80 mb-2">محور الجلسة</label>

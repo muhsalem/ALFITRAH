@@ -59,7 +59,7 @@ export const EN_DOCS: Record<string, EnDoc> = {
       {
         heading: "How we are funded",
         body: [
-          "Entirely by donations and endowment (waqf) contributions. We publish live totals and periodic reports so donors can see exactly where support goes.",
+          "Al-Fitrah is an independent initiative, not a licensed charity. Donations are paused, and will not open until a licensed organisation receives them.",
         ],
       },
     ],

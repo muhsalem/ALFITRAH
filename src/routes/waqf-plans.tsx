@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { FundraisingPaused } from "@/components/site/FundraisingPaused";
+import { FUNDRAISING_PAUSED, pausedHead } from "@/lib/fundraising";
 import { submitDonation } from "@/lib/donation.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,7 +13,7 @@ import { toast } from "sonner";
 import { CalendarClock, Repeat, Coins, Infinity as InfinityIcon, CheckCircle2, Landmark } from "lucide-react";
 
 export const Route = createFileRoute("/waqf-plans")({
-  head: () => ({
+  head: () => FUNDRAISING_PAUSED ? pausedHead("/waqf-plans") : ({
     meta: [
       { title: "مخطّط دفع الوقف — تبرّع شهريّ أو بالتقسيط | الفطرة" },
       {
@@ -78,6 +80,10 @@ function fmt(n: number, symbol: string) {
 }
 
 function WaqfPlansPage() {
+  return FUNDRAISING_PAUSED ? <FundraisingPaused /> : <OpenWaqfPlansPage />;
+}
+
+function OpenWaqfPlansPage() {
   const donate = useServerFn(submitDonation);
 
   const [cadence, setCadence] = useState<Cadence>("monthly");
