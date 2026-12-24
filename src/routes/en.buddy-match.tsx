@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { AdultAgeField } from "@/components/site/AdultAgeField";
 import { submitBuddyRequest } from "@/lib/buddy.functions";
 import { UserPlus, Check } from "lucide-react";
 
@@ -42,7 +43,7 @@ function BuddyMatchPage() {
           lang: String(fd.get("lang") ?? "en"),
           country: String(fd.get("country") ?? ""),
           gender: (String(fd.get("gender") ?? "") || undefined) as any,
-          age_range: (String(fd.get("age_range") ?? "") || undefined) as any,
+          age_range: String(fd.get("age_range") ?? ""),
           timezone: String(fd.get("timezone") ?? ""),
           notes: String(fd.get("notes") ?? ""),
           website: String(fd.get("website") ?? ""),
@@ -126,28 +127,17 @@ function BuddyMatchPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-semibold text-foreground/80 mb-2">Gender</label>
-                <select name="gender" defaultValue="" className="w-full rounded-xl border border-border bg-background px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/60">
-                  <option value="">Select</option>
-                  <option value="male">Male</option>
-                  <option value="female">Female</option>
-                  <option value="prefer_not">Prefer not to say</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-foreground/80 mb-2">Age range</label>
-                <select name="age_range" defaultValue="" className="w-full rounded-xl border border-border bg-background px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/60">
-                  <option value="">Select</option>
-                  <option value="under_18">Under 18</option>
-                  <option value="18_25">18 – 25</option>
-                  <option value="26_35">26 – 35</option>
-                  <option value="36_50">36 – 50</option>
-                  <option value="50_plus">50+</option>
-                </select>
-              </div>
+            <div>
+              <label className="block text-sm font-semibold text-foreground/80 mb-2">Gender</label>
+              <select name="gender" defaultValue="" className="w-full rounded-xl border border-border bg-background px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/60">
+                <option value="">Select</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="prefer_not">Prefer not to say</option>
+              </select>
             </div>
+
+            <AdultAgeField lang="en" />
 
             <div>
               <label className="block text-sm font-semibold text-foreground/80 mb-2">Timezone (optional)</label>

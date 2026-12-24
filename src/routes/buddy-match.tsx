@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { AdultAgeField } from "@/components/site/AdultAgeField";
 import { submitBuddyRequest } from "@/lib/buddy.functions";
 import { UserPlus, Check } from "lucide-react";
 
@@ -42,7 +43,7 @@ function BuddyMatchPage() {
           lang: String(fd.get("lang") ?? "ar"),
           country: String(fd.get("country") ?? ""),
           gender: (String(fd.get("gender") ?? "") || undefined) as any,
-          age_range: (String(fd.get("age_range") ?? "") || undefined) as any,
+          age_range: String(fd.get("age_range") ?? ""),
           timezone: String(fd.get("timezone") ?? ""),
           notes: String(fd.get("notes") ?? ""),
           website: String(fd.get("website") ?? ""),
@@ -126,28 +127,17 @@ function BuddyMatchPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-semibold text-foreground/80 mb-2 font-arabic">الجنس</label>
-                <select name="gender" defaultValue="" className="w-full rounded-xl border border-border bg-background px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/60">
-                  <option value="">اختر</option>
-                  <option value="male">ذكر</option>
-                  <option value="female">أنثى</option>
-                  <option value="prefer_not">أفضّل عدم القول</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-foreground/80 mb-2 font-arabic">الفئة العمريّة</label>
-                <select name="age_range" defaultValue="" className="w-full rounded-xl border border-border bg-background px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/60">
-                  <option value="">اختر</option>
-                  <option value="under_18">أقلّ من 18</option>
-                  <option value="18_25">18 – 25</option>
-                  <option value="26_35">26 – 35</option>
-                  <option value="36_50">36 – 50</option>
-                  <option value="50_plus">50+</option>
-                </select>
-              </div>
+            <div>
+              <label className="block text-sm font-semibold text-foreground/80 mb-2 font-arabic">الجنس</label>
+              <select name="gender" defaultValue="" className="w-full rounded-xl border border-border bg-background px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold/60">
+                <option value="">اختر</option>
+                <option value="male">ذكر</option>
+                <option value="female">أنثى</option>
+                <option value="prefer_not">أفضّل عدم القول</option>
+              </select>
             </div>
+
+            <AdultAgeField lang="ar" />
 
             <div>
               <label className="block text-sm font-semibold text-foreground/80 mb-2 font-arabic">المنطقة الزمنيّة (اختياري)</label>

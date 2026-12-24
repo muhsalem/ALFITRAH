@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { withoutPausedLinks } from "@/lib/fundraising";
 import { TrustBar } from "@/components/site/TrustBar";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { StageProgress } from "@/components/site/StageProgress";
@@ -219,7 +220,7 @@ const PATHS: PathStage[] = [
       { ar: "دليل الداعية", en: "Dawah playbook", fr: "Guide du prêcheur", az: "Dalil el-da3ya", href: "/playbook" },
       { ar: "أهدِ صندوق المسلم الجديد", en: "Gift a New Muslim box", fr: "Offrir un coffret", az: "Ehdi sondo2 el-muslim el-gedid", href: "/gift-send" },
       { ar: "كن مرافقًا", en: "Become a companion", fr: "Devenir accompagnant", az: "Kon mrafe2", href: "/buddy-match" },
-      { ar: "وقف وصدقة جارية", en: "Waqf & ongoing charity", fr: "Waqf et aumône continue", az: "Wa2f w sada2a garya", href: "/waqf" },
+      ...withoutPausedLinks([{ ar: "وقف وصدقة جارية", en: "Waqf & ongoing charity", fr: "Waqf et aumône continue", az: "Wa2f w sada2a garya", href: "/waqf" }]),
       { ar: "الموارد", en: "Resources", fr: "Ressources", az: "El-mawared", href: "/resources" },
     ],
   },

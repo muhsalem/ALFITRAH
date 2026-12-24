@@ -9,8 +9,8 @@ import {
 } from "@/lib/companions-i18n";
 
 /**
- * لوحة المرافقة البشريّة: تربط سؤال الزائر بشخص حقيقيّ مسجّل،
- * بأيّ من اثنتي عشرة لغة، مع شارة ثقة لكلّ مرافق.
+ * لوحة المرافقة البشريّة بأيّ من اثنتي عشرة لغة.
+ * تعرض المرافقين الموثّقين إن وُجدوا، وإلّا صرّحت بأنّ الأسماء لم تُنشر بعد.
  */
 export function CompanionPanel({
   lang = "ar",
@@ -47,6 +47,13 @@ export function CompanionPanel({
             </div>
           )}
         </div>
+
+        {people.length === 0 && (
+          <p className="max-w-2xl mx-auto rounded-2xl border border-border/60 bg-card/70 p-5 text-center text-sm text-foreground/80 leading-relaxed">
+            {tc("none", locale)}
+            <span className="mt-2 block text-xs text-muted-foreground">{tc("noFatwa", locale)}</span>
+          </p>
+        )}
 
         <div className="grid sm:grid-cols-2 gap-4">
           {people.map((c) => (
@@ -129,7 +136,7 @@ export function CompanionPanel({
           >
             {tc("book", locale)}
           </Link>
-          {compact && (
+          {compact && people.length > 0 && (
             <Link
               to="/companions"
               className="inline-flex items-center gap-2 rounded-full border border-border/60 px-6 py-3 text-sm text-muted-foreground hover:text-gold transition"
