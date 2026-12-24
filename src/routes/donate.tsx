@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { Languages } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { escapeHtml } from "@/lib/security-helpers";
 import { toE164, phoneErrorMessage, phoneExample, phoneHint } from "@/lib/phone";
 
 export const Route = createFileRoute("/donate")({
@@ -739,7 +740,9 @@ function OpenDonatePage() {
         <span style="color:${gold};font-weight:600;">bayyinah.org</span>
       </div>
     `;
-    function row(kAr: string, kEn: string, v: string, mono = false) {
+    function row(kAr: string, kEn: string, raw: string, mono = false) {
+      // The donor typed some of these values, and the result goes into innerHTML.
+      const v = escapeHtml(raw);
       return `<div style="${rowStyle}">
         <div style="${labelAr}" dir="rtl">${kAr}</div>
         <div style="${valStyle}${mono ? "font-family:'Courier New',monospace;" : ""}" dir="ltr">${v}</div>

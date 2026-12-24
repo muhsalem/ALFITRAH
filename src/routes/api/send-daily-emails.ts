@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { timingSafeEqual } from "crypto";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { FOLLOW_UP_PLAN } from "@/lib/follow-up-plan";
 import { sendEmail } from "@/lib/email.server";
@@ -15,8 +16,9 @@ export const Route = createFileRoute("/api/send-daily-emails")({
           console.error("[cron] CRON_SECRET is not configured; refusing to send");
           return new Response("Not configured", { status: 503 });
         }
-        const authHeader = request.headers.get("authorization");
-        if (!authHeader || authHeader !== `Bearer ${cronSecret}`) {
+        const given = Buffer.from(request.headers.get("authorization") ?? "");
+        const expected = Buffer.from(`Bearer ${cronSecret}`);
+        if (given.length !== expected.length || !timingSafeEqual(given, expected)) {
           return new Response("Unauthorized", { status: 401 });
         }
 

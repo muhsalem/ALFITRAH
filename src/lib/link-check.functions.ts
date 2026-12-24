@@ -29,6 +29,8 @@ async function probe(url: string, signal: AbortSignal): Promise<Response> {
 export const checkLink = createServerFn({ method: "POST" })
   .inputValidator((data) => inputSchema.parse(data))
   .handler(async ({ data }) => {
+    const { enforceRateLimit } = await import("./rate-limit.server");
+    await enforceRateLimit("link-check", 30, 60_000);
     if (!isCheckableUrl(data.url)) {
       return { ok: false, status: 0, finalUrl: data.url, error: "not_allowed" };
     }

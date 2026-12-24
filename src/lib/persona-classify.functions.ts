@@ -50,6 +50,8 @@ export const classifyVisitor = createServerFn({ method: "POST" })
     const { userIdFromAuthHeader } = await import("./session.server");
     const userId = await userIdFromAuthHeader(getRequestHeader("authorization"));
     if (!userId) return fallback(data.text);
+    const { rateLimit } = await import("./rate-limit.server");
+    if (!rateLimit(`persona:${userId}`, 20, 10 * 60_000)) return fallback(data.text);
 
     const key = process.env["LOVABLE_API_KEY"];
     if (!key) return fallback(data.text);

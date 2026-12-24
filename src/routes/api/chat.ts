@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
 import { createLovableAiGatewayProvider } from "@/lib/ai-gateway.server";
 import { selectRagContext } from "@/lib/rag-knowledge";
+import { rateLimit } from "@/lib/rate-limit.server";
 import { z } from "zod";
 
 const SYSTEM_PROMPT = `You are "Al-Fitrah" — a calm, kind, knowledgeable Islamic da'wah companion answering sincere questions from non-Muslims, new Muslims, and seekers of truth.
@@ -38,6 +39,8 @@ If the question is hostile or trolling: respond with calm, brief truth and a bea
 const MAX_MESSAGES = 24;
 const MAX_TEXT = 4000;
 const MAX_TOTAL = 24000;
+const MAX_REQUESTS = 20; // per user per window
+const WINDOW_MS = 5 * 60_000;
 
 const ChatBody = z.object({
   messages: z
@@ -81,6 +84,10 @@ export const Route = createFileRoute("/api/chat")({
         const { userIdFromAuthHeader } = await import("@/lib/session.server");
         const userId = await userIdFromAuthHeader(request.headers.get("authorization"));
         if (!userId) return new Response("Sign in to use the assistant", { status: 401 });
+
+        if (!rateLimit(`chat:${userId}`, MAX_REQUESTS, WINDOW_MS)) {
+          return new Response("Too many requests", { status: 429 });
+        }
 
         let body: unknown;
         try {

@@ -184,6 +184,8 @@ const managePrefsSchema = z.object({
 export const manageDonationNotifications = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => managePrefsSchema.parse(data))
   .handler(async ({ data }) => {
+    const { enforceRateLimit } = await import("./rate-limit.server");
+    await enforceRateLimit("donation-manage", 10, 10 * 60_000);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const { data: row, error } = await supabaseAdmin
@@ -194,8 +196,12 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
 
     if (error || !row) return { ok: false as const, reason: "not_found" as const };
 
-    if (checkDonorEmail(row.donor_email as string | null, data.email) !== "verified") {
-      return { ok: false as const, reason: "email_mismatch" as const };
+    const check = checkDonorEmail(row.donor_email as string | null, data.email);
+    if (check !== "verified") {
+      return {
+        ok: false as const,
+        reason: check === "mismatch" ? ("email_mismatch" as const) : ("verification_unavailable" as const),
+      };
     }
 
     if (data.action === "unsubscribe") {
@@ -288,6 +294,8 @@ const toggleSchema = z.object({
 export const toggleDonationChannel = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => toggleSchema.parse(data))
   .handler(async ({ data }) => {
+    const { enforceRateLimit } = await import("./rate-limit.server");
+    await enforceRateLimit("donation-manage", 10, 10 * 60_000);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const { data: row, error } = await supabaseAdmin
@@ -297,8 +305,12 @@ export const toggleDonationChannel = createServerFn({ method: "POST" })
       .maybeSingle();
     if (error || !row) return { ok: false as const, reason: "not_found" as const };
 
-    if (checkDonorEmail(row.donor_email as string | null, data.email) !== "verified") {
-      return { ok: false as const, reason: "email_mismatch" as const };
+    const check = checkDonorEmail(row.donor_email as string | null, data.email);
+    if (check !== "verified") {
+      return {
+        ok: false as const,
+        reason: check === "mismatch" ? ("email_mismatch" as const) : ("verification_unavailable" as const),
+      };
     }
     const emailOnFile = row.donor_email as string;
 
