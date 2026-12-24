@@ -43,7 +43,7 @@ export const Route = createFileRoute("/waqf")({
               name: "كيف تُصرف التبرّعات وكيف أتحقّق من ذلك؟",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "تُصرف وفق نسب معلنة على التقنية والترجمة والهدايا والمراجعة الشرعيّة، وتُنشر الأرقام المتحقّقة في لوحة الشفافيّة الحيّة وتقارير شهريّة وسنويّة قابلة للتحميل.",
+                text: "تُصرف وفق نسب معلنة على التقنية والترجمة والهدايا والمراجعة الشرعيّة، وتُنشر الأرقام المتحقّقة في لوحة الشفافيّة وتقارير شهريّة وسنويّة قابلة للتحميل.",
               },
             },
             {
@@ -168,7 +168,7 @@ function OpenWaqfPage() {
         <section className="max-w-5xl mx-auto mb-20">
           <h2 className="text-2xl md:text-3xl font-bold text-primary text-center mb-3">أهداف الوقف المعلنة</h2>
           <p className="text-center text-sm text-foreground/70 mb-10">
-            أهداف تشغيليّة سنويّة نُعلنها مسبقًا، ونُحدّث نسبة تحقّقها في لوحة الشفافيّة الحيّة.
+            أهداف تشغيليّة سنويّة نُعلنها مسبقًا، ونُحدّث نسبة تحقّقها في لوحة الشفافيّة.
           </p>
           <div className="grid md:grid-cols-3 gap-5">
             {GOALS.map((g) => (
@@ -219,7 +219,7 @@ function OpenWaqfPage() {
             ))}
           </ol>
           <div className="text-center mt-6 flex flex-wrap gap-4 justify-center text-sm">
-            <Link to="/transparency-board" className="text-gold hover:underline">لوحة الشفافيّة الحيّة</Link>
+            <Link to="/transparency-board" className="text-gold hover:underline">لوحة الشفافيّة</Link>
             <Link to="/reports" className="text-gold hover:underline">التقارير الشهريّة والسنويّة</Link>
             <Link to="/donation-status" className="text-gold hover:underline">تتبّع حالة تبرّعك</Link>
           </div>

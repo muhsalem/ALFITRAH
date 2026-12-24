@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { FiguresNotice } from "@/components/site/FiguresNotice";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { FileDown, RefreshCw, FileText, ExternalLink, Landmark, Sprout } from "lucide-react";
@@ -42,6 +43,7 @@ function ReportsPage() {
   const [periodKey, setPeriodKey] = useState<string>("");
   const [report, setReport] = useState<Report | null>(null);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
   const [pdfLoading, setPdfLoading] = useState(false);
 
   useEffect(() => {
@@ -50,7 +52,11 @@ function ReportsPage() {
         setPeriods(p);
         setPeriodKey(p.months[0] ?? "");
       })
-      .catch(() => setPeriods({ months: [], years: [] }));
+      .catch((e) => {
+        console.error(e);
+        setFailed(true);
+        setLoading(false);
+      });
   }, []);
 
   const options = periodType === "monthly" ? periods.months : periods.years;
@@ -64,8 +70,15 @@ function ReportsPage() {
     if (!periodKey) return;
     setLoading(true);
     getImpactReport({ data: { period_type: periodType, period_key: periodKey } })
-      .then(setReport)
-      .catch(() => toast.error("تعذّر تحميل التقرير"))
+      .then((r) => {
+        setReport(r);
+        setFailed(false);
+      })
+      .catch((e) => {
+        console.error(e);
+        setReport(null);
+        setFailed(true);
+      })
       .finally(() => setLoading(false));
   }, [periodType, periodKey]);
 
@@ -139,8 +152,8 @@ function ReportsPage() {
           </h1>
           <p className="text-muted-foreground max-w-3xl leading-relaxed mb-8">
             كلّ تقريرٍ يلخّص ما تعهّد به المتبرّعون وما تحقّق فعليًّا لكلّ وجهة (وقف دائم / صدقة
-            جارية)، مع بيان مصادر البيانات وروابط المستندات الداعمة. الأرقام تُحدَّث تلقائيًّا من
-            سجلّ الدفعات الموثّق عبر إشعارات مزوّد الدفع.
+            جارية)، مع بيان مصادر البيانات وروابط المستندات الداعمة، ولا يُنشر إلّا لفترةٍ لها بيانات
+            مسجّلة.
           </p>
 
           {/* Controls */}
@@ -184,7 +197,7 @@ function ReportsPage() {
               to="/transparency-board"
               className="text-sm text-gold hover:underline ms-auto inline-flex items-center gap-1"
             >
-              لوحة الشفافيّة الحيّة <ExternalLink className="w-3.5 h-3.5" />
+              لوحة الشفافيّة <ExternalLink className="w-3.5 h-3.5" />
             </Link>
           </div>
 
@@ -250,8 +263,7 @@ function ReportsPage() {
               <h3 className="font-display text-xl mb-3">المستندات الداعمة</h3>
               {report.documents.length === 0 ? (
                 <p className="text-sm text-muted-foreground mb-8">
-                  لم تُنشر بعدُ مستنداتٌ لهذه الفترة. تُرفع كشوف الحساب والفواتير وإيصالات الصرف عند
-                  اعتماد التقرير من لجنة المراجعة.
+                  لم تُنشر بعدُ مستنداتٌ لهذه الفترة.
                 </p>
               ) : (
                 <ul className="space-y-2 mb-8">
@@ -299,6 +311,8 @@ function ReportsPage() {
             </>
           )}
 
+          {!loading && !report && <FiguresNotice failed={failed} period={periodLabel} />}
+
           {loading && !report && (
             <p className="text-sm text-muted-foreground">جارٍ تحميل التقرير…</p>
           )}
@@ -308,7 +322,7 @@ function ReportsPage() {
   );
 }
 
-function buildReportNode(r: Report, periodLabel: string, periodType: "monthly" | "annual") {
+function buildReportNode(r: NonNullable<Report>, periodLabel: string, periodType: "monthly" | "annual") {
   const el = document.createElement("div");
   el.style.cssText =
     "position:fixed;left:-10000px;top:0;width:820px;padding:40px;background:#ffffff;color:#111;font-family:'Segoe UI',Tahoma,Arial,sans-serif;direction:rtl;";

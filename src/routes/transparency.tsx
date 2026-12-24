@@ -118,7 +118,7 @@ function TransparencyPage() {
               to="/transparency-board"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gold/40 text-gold hover:bg-gold/10 font-semibold transition"
             >
-              لوحة الشفافيّة الحيّة
+              لوحة الشفافيّة
             </Link>
             <Link
               to="/reports"
