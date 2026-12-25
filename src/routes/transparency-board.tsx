@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { FulfilmentBars, MoneyList } from "@/components/site/MoneyList";
 import { FiguresNotice } from "@/components/site/FiguresNotice";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, Landmark, Sprout, ShieldCheck, FileDown } from "lucide-react";
@@ -30,8 +31,6 @@ export const Route = createFileRoute("/transparency-board")({
 });
 
 type Board = Awaited<ReturnType<typeof getTransparencyBoard>>;
-
-const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 const CADENCE_AR: Record<string, string> = {
   one_time: "دفعة واحدة",
@@ -108,15 +107,15 @@ function BoardPage() {
             <>
               <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
                 {[
-                  { label: "إجمالي التعهّدات", value: money(board.totals.pledged) },
-                  { label: "الدفعات المتحقّقة", value: money(board.totals.collected) },
-                  { label: "المبلغ المتبقّي", value: money(board.totals.remaining) },
+                  { label: "إجمالي التعهّدات", value: <MoneyList totals={board.totals.amounts} figure="pledged" /> },
+                  { label: "الدفعات المتحقّقة", value: <MoneyList totals={board.totals.amounts} figure="collected" /> },
+                  { label: "المبلغ المتبقّي", value: <MoneyList totals={board.totals.amounts} figure="remaining" /> },
                   { label: "عدد الخطط", value: String(board.totals.plansCount) },
                   { label: "دفعات متعثّرة", value: String(board.totals.failedCount) },
                 ].map((s) => (
                   <div key={s.label} className="p-4 rounded-xl border border-border bg-card/40">
                     <div className="text-xs text-muted-foreground mb-1">{s.label}</div>
-                    <div className="font-display text-2xl text-gold">{s.value}</div>
+                    <div className="font-display text-xl text-gold">{s.value}</div>
                   </div>
                 ))}
               </div>
@@ -124,7 +123,6 @@ function BoardPage() {
               <div className="grid md:grid-cols-2 gap-5 mb-12">
                 {board.byDestination.map((d) => {
                   const Icon = d.key === "waqf" ? Landmark : Sprout;
-                  const pct = d.pledged > 0 ? Math.round((d.collected / d.pledged) * 100) : 0;
                   return (
                     <div key={d.key} className="p-6 rounded-2xl border border-border bg-card/40">
                       <div className="flex items-center gap-2 mb-4">
@@ -134,22 +132,19 @@ function BoardPage() {
                           {d.plansCount} خطّة
                         </span>
                       </div>
-                      <div className="h-2 rounded-full bg-muted overflow-hidden mb-2">
-                        <div className="h-full bg-gold" style={{ width: `${pct}%` }} />
-                      </div>
-                      <div className="text-xs text-muted-foreground mb-4">تحقّق {pct}%</div>
+                      <FulfilmentBars totals={d.amounts} />
                       <div className="grid grid-cols-3 gap-2 text-sm">
                         <div>
                           <div className="text-xs text-muted-foreground">تعهّدات</div>
-                          <div>{money(d.pledged)}</div>
+                          <div><MoneyList totals={d.amounts} figure="pledged" /></div>
                         </div>
                         <div>
                           <div className="text-xs text-muted-foreground">متحقّق</div>
-                          <div className="text-emerald">{money(d.collected)}</div>
+                          <div className="text-emerald"><MoneyList totals={d.amounts} figure="collected" /></div>
                         </div>
                         <div>
                           <div className="text-xs text-muted-foreground">متبقٍّ</div>
-                          <div>{money(d.remaining)}</div>
+                          <div><MoneyList totals={d.amounts} figure="remaining" /></div>
                         </div>
                       </div>
                     </div>
@@ -189,9 +184,9 @@ function BoardPage() {
                           {CADENCE_AR[p.cadence] ?? p.cadence}
                           {p.installments && p.installments > 1 ? ` (${p.installments})` : ""}
                         </td>
-                        <td className="p-3">{money(p.pledged)}</td>
-                        <td className="p-3 text-emerald">{money(p.collected)}</td>
-                        <td className="p-3">{money(p.remaining)}</td>
+                        <td className="p-3"><MoneyList totals={p.amounts} figure="pledged" /></td>
+                        <td className="p-3 text-emerald"><MoneyList totals={p.amounts} figure="collected" /></td>
+                        <td className="p-3"><MoneyList totals={p.amounts} figure="remaining" /></td>
                         <td className="p-3">{STATUS_AR[p.status] ?? p.status}</td>
                       </tr>
                     ))}

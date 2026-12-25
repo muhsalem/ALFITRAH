@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createHmac, timingSafeEqual } from "crypto";
 import { z } from "zod";
+import { currencyCode } from "@/lib/finance-totals";
 
 /**
  * Payment provider webhook.
@@ -126,7 +127,7 @@ export const Route = createFileRoute("/api/public/payment-webhook")({
           provider,
           provider_event_id: `${provider}:${parsed.event_id}`,
           amount: parsed.amount,
-          currency: parsed.currency || donation.currency || "USD",
+          currency: currencyCode(parsed.currency || donation.currency),
           status,
           installment_no: parsed.installment_no ?? null,
           failure_reason: status === "failed" ? parsed.failure_reason ?? null : null,
@@ -136,10 +137,12 @@ export const Route = createFileRoute("/api/public/payment-webhook")({
         // Recompute realized total for this donation
         const { data: pays } = await db
           .from("donation_payments")
-          .select("amount, status")
+          .select("amount, currency, status")
           .eq("receipt_number", donation.receipt_number);
+        // 100 EGP does not settle a pledge of 100 USD.
+        const pledgeCurrency = currencyCode(donation.currency);
         const collected = (pays ?? [])
-          .filter((p: any) => p.status === "succeeded")
+          .filter((p: any) => p.status === "succeeded" && currencyCode(p.currency) === pledgeCurrency)
           .reduce((s: number, p: any) => s + (Number(p.amount) || 0), 0);
         const pledged = Number(donation.plan_total_amount ?? donation.amount) || 0;
 
