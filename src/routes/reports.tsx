@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { FulfilmentBars, MoneyList } from "@/components/site/MoneyList";
 import { FiguresNotice } from "@/components/site/FiguresNotice";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { FileDown, RefreshCw, FileText, ExternalLink, Landmark, Sprout } from "lucide-react";
+import { formatMoney, type CurrencyTotals } from "@/lib/finance-totals";
 import { getImpactReport, listReportPeriods } from "@/lib/finance.functions";
 
 export const Route = createFileRoute("/reports")({
@@ -32,7 +34,10 @@ export const Route = createFileRoute("/reports")({
 
 type Report = Awaited<ReturnType<typeof getImpactReport>>;
 
-const money = (n: number) => `$${n.toLocaleString("en-US")}`;
+const moneyText = (
+  totals: readonly CurrencyTotals[],
+  figure: "pledged" | "collected" | "remaining" | "failed" | "refunded",
+) => totals.map((t) => formatMoney(t[figure], t.currency)).join("<br/>") || "—";
 
 function ReportsPage() {
   const [periodType, setPeriodType] = useState<"monthly" | "annual">("monthly");
@@ -206,16 +211,16 @@ function ReportsPage() {
               <h2 className="font-display text-2xl mb-4">{periodLabel}</h2>
 
               {/* Totals */}
-              <div className="grid sm:grid-cols-4 gap-4 mb-10">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
                 {[
-                  { label: "إجمالي التعهّدات", value: money(report.totals.pledgedUSD) },
-                  { label: "المتحقّق فعليًّا", value: money(report.totals.collectedUSD) },
-                  { label: "المتبقّي", value: money(report.totals.remainingUSD) },
+                  { label: "إجمالي التعهّدات", value: <MoneyList totals={report.totals.amounts} figure="pledged" /> },
+                  { label: "المتحقّق فعليًّا", value: <MoneyList totals={report.totals.amounts} figure="collected" /> },
+                  { label: "المتبقّي", value: <MoneyList totals={report.totals.amounts} figure="remaining" /> },
                   { label: "عدد التعهّدات", value: String(report.totals.pledgesCount) },
                 ].map((s) => (
                   <div key={s.label} className="p-4 rounded-xl border border-border bg-card/40">
                     <div className="text-xs text-muted-foreground mb-1">{s.label}</div>
-                    <div className="font-display text-2xl text-gold">{s.value}</div>
+                    <div className="font-display text-xl text-gold">{s.value}</div>
                   </div>
                 ))}
               </div>
@@ -231,26 +236,18 @@ function ReportsPage() {
                         <h3 className="font-display text-xl">{d.labelAr}</h3>
                         <span className="text-xs text-muted-foreground ms-auto">{d.labelEn}</span>
                       </div>
-                      <div className="h-2 rounded-full bg-muted overflow-hidden mb-2">
-                        <div
-                          className="h-full bg-gold transition-all"
-                          style={{ width: `${d.fulfilmentPct}%` }}
-                        />
-                      </div>
-                      <div className="text-xs text-muted-foreground mb-4">
-                        نسبة التحقّق {d.fulfilmentPct}%
-                      </div>
+                      <FulfilmentBars totals={d.amounts} />
                       <dl className="grid grid-cols-2 gap-y-2 text-sm">
                         <dt className="text-muted-foreground">تعهّدات</dt>
-                        <dd>{money(d.pledgedUSD)}</dd>
+                        <dd><MoneyList totals={d.amounts} figure="pledged" /></dd>
                         <dt className="text-muted-foreground">متحقّق</dt>
-                        <dd className="text-emerald">{money(d.collectedUSD)}</dd>
+                        <dd className="text-emerald"><MoneyList totals={d.amounts} figure="collected" /></dd>
                         <dt className="text-muted-foreground">متبقٍّ</dt>
-                        <dd>{money(d.remainingUSD)}</dd>
+                        <dd><MoneyList totals={d.amounts} figure="remaining" /></dd>
                         <dt className="text-muted-foreground">دفعات متعثّرة</dt>
-                        <dd>{money(d.failedUSD)}</dd>
+                        <dd><MoneyList totals={d.amounts} figure="failed" /></dd>
                         <dt className="text-muted-foreground">مستردّ</dt>
-                        <dd>{money(d.refundedUSD)}</dd>
+                        <dd><MoneyList totals={d.amounts} figure="refunded" /></dd>
                         <dt className="text-muted-foreground">خطط متكرّرة</dt>
                         <dd>{d.recurringCount}</dd>
                       </dl>
@@ -334,11 +331,11 @@ function buildReportNode(r: NonNullable<Report>, periodLabel: string, periodType
       <div style="color:#666;font-size:13px">${periodType === "annual" ? "تقرير سنويّ" : "تقرير شهريّ"} · ${periodLabel}</div>
     </div>
     <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:20px">
-      ${row("إجمالي التعهّدات", money(r.totals.pledgedUSD))}
-      ${row("المتحقّق فعليًّا", money(r.totals.collectedUSD))}
-      ${row("المتبقّي", money(r.totals.remainingUSD))}
-      ${row("دفعات متعثّرة", money(r.totals.failedUSD))}
-      ${row("مبالغ مستردّة", money(r.totals.refundedUSD))}
+      ${row("إجمالي التعهّدات", moneyText(r.totals.amounts, "pledged"))}
+      ${row("المتحقّق فعليًّا", moneyText(r.totals.amounts, "collected"))}
+      ${row("المتبقّي", moneyText(r.totals.amounts, "remaining"))}
+      ${row("دفعات متعثّرة", moneyText(r.totals.amounts, "failed"))}
+      ${row("مبالغ مستردّة", moneyText(r.totals.amounts, "refunded"))}
       ${row("عدد التعهّدات", String(r.totals.pledgesCount))}
     </table>
     ${r.destinations
@@ -347,10 +344,16 @@ function buildReportNode(r: NonNullable<Report>, periodLabel: string, periodType
       <div style="margin-bottom:16px">
         <div style="font-size:16px;font-weight:700;margin-bottom:6px">${d.labelAr} (${d.labelEn})</div>
         <table style="width:100%;border-collapse:collapse;font-size:13px">
-          ${row("تعهّدات", money(d.pledgedUSD))}
-          ${row("متحقّق", money(d.collectedUSD))}
-          ${row("متبقٍّ", money(d.remainingUSD))}
-          ${row("نسبة التحقّق", `${d.fulfilmentPct}%`)}
+          ${row("تعهّدات", moneyText(d.amounts, "pledged"))}
+          ${row("متحقّق", moneyText(d.amounts, "collected"))}
+          ${row("متبقٍّ", moneyText(d.amounts, "remaining"))}
+          ${row(
+            "نسبة التحقّق",
+            d.amounts
+              .filter((t) => t.pledged > 0)
+              .map((t) => `${t.currency}\u00a0${t.fulfilmentPct}%`)
+              .join("<br/>") || "—",
+          )}
           ${row("عدد الدفعات المسجّلة", String(d.paymentsCount))}
           ${row("خطط متكرّرة", String(d.recurringCount))}
         </table>

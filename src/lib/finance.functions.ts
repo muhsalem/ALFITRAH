@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { totalsByCurrency, type Payment } from "./finance-totals";
 import { ledgerExists } from "./ledger";
 
 /**
@@ -43,8 +44,6 @@ type Row = {
   plan_total_amount?: number | string | null;
 };
 
-const num = (v: unknown) => Number(v ?? 0) || 0;
-
 /** Monthly / annual impact report for each destination; null when nothing is recorded for the period. */
 export const getImpactReport = createServerFn({ method: "GET" })
   .inputValidator((d: unknown) => reportSchema.parse(d))
@@ -63,7 +62,7 @@ export const getImpactReport = createServerFn({ method: "GET" })
         .lt("created_at", to.toISOString()),
       db
         .from("donation_payments")
-        .select("receipt_number, amount, status, occurred_at, provider, installment_no")
+        .select("receipt_number, amount, currency, status, occurred_at, provider, installment_no")
         .gte("occurred_at", from.toISOString())
         .lt("occurred_at", to.toISOString()),
       db
@@ -76,28 +75,14 @@ export const getImpactReport = createServerFn({ method: "GET" })
 
     const donations = ((donRes.data ?? []) as Row[]).filter((d) => d.status !== "cancelled");
     if (!donations.length && !payRes.data?.length && !docRes.data?.length) return null;
-    const payments = (payRes.data ?? []) as unknown as Array<{
-      receipt_number: string;
-      amount: number | string | null;
-      status: string;
-    }>;
+    const payments = (payRes.data ?? []) as unknown as Payment[];
     const byReceipt = new Map(donations.map((d) => [d.receipt_number, d]));
 
     const destinations = DESTINATIONS.map((dest) => {
       const rows = donations.filter((d) => d.donation_type === dest);
-      const pledgedUSD = rows.reduce((s, d) => s + num(d.plan_total_amount ?? d.amount), 0);
       const destPayments = payments.filter(
         (p) => byReceipt.get(p.receipt_number)?.donation_type === dest,
       );
-      const collectedUSD = destPayments
-        .filter((p) => p.status === "succeeded")
-        .reduce((s, p) => s + num(p.amount), 0);
-      const failedUSD = destPayments
-        .filter((p) => p.status === "failed")
-        .reduce((s, p) => s + num(p.amount), 0);
-      const refundedUSD = destPayments
-        .filter((p) => p.status === "refunded")
-        .reduce((s, p) => s + num(p.amount), 0);
       const recurring = rows.filter((d) => d.plan_cadence && d.plan_cadence !== "one_time").length;
 
       return {
@@ -106,13 +91,7 @@ export const getImpactReport = createServerFn({ method: "GET" })
         labelEn: DESTINATION_LABELS[dest].en,
         pledgesCount: rows.length,
         recurringCount: recurring,
-        pledgedUSD: Math.round(pledgedUSD),
-        collectedUSD: Math.round(collectedUSD),
-        failedUSD: Math.round(failedUSD),
-        refundedUSD: Math.round(refundedUSD),
-        remainingUSD: Math.max(0, Math.round(pledgedUSD - collectedUSD)),
-        fulfilmentPct:
-          pledgedUSD > 0 ? Math.min(100, Math.round((collectedUSD / pledgedUSD) * 100)) : 0,
+        amounts: totalsByCurrency(rows, destPayments),
         paymentsCount: destPayments.length,
       };
     });
@@ -126,24 +105,10 @@ export const getImpactReport = createServerFn({ method: "GET" })
       publishedAt: d.published_at as string,
     }));
 
-    const totals = destinations.reduce(
-      (acc, d) => ({
-        pledgedUSD: acc.pledgedUSD + d.pledgedUSD,
-        collectedUSD: acc.collectedUSD + d.collectedUSD,
-        remainingUSD: acc.remainingUSD + d.remainingUSD,
-        failedUSD: acc.failedUSD + d.failedUSD,
-        refundedUSD: acc.refundedUSD + d.refundedUSD,
-        pledgesCount: acc.pledgesCount + d.pledgesCount,
-      }),
-      {
-        pledgedUSD: 0,
-        collectedUSD: 0,
-        remainingUSD: 0,
-        failedUSD: 0,
-        refundedUSD: 0,
-        pledgesCount: 0,
-      },
-    );
+    const totals = {
+      amounts: totalsByCurrency(donations, payments),
+      pledgesCount: donations.length,
+    };
 
     return {
       periodType: data.period_type,
@@ -200,7 +165,7 @@ export const getTransparencyBoard = createServerFn({ method: "GET" }).handler(as
       .limit(10000),
     db
       .from("donation_payments")
-      .select("receipt_number, amount, status, occurred_at")
+      .select("receipt_number, amount, currency, status, occurred_at")
       .limit(10000),
     db
       .from("payment_webhook_events")
@@ -211,35 +176,21 @@ export const getTransparencyBoard = createServerFn({ method: "GET" }).handler(as
   if (!ledgerExists([donRes, payRes, evtRes])) return null;
 
   const donations = ((donRes.data ?? []) as Row[]).filter((d) => d.status !== "cancelled");
-  const payments = (payRes.data ?? []) as unknown as Array<{
-    receipt_number: string;
-    amount: number | string | null;
-    status: string;
-    occurred_at: string;
-  }>;
+  const payments = (payRes.data ?? []) as unknown as Array<Payment & { occurred_at: string }>;
 
   if (donations.length === 0) return null;
 
-  const collectedBy = new Map<string, number>();
-  for (const p of payments) {
-    if (p.status !== "succeeded") continue;
-    collectedBy.set(p.receipt_number, (collectedBy.get(p.receipt_number) ?? 0) + num(p.amount));
-  }
+  const amountsOf = (rows: Row[]) => totalsByCurrency(rows, payments, { countPaidStatus: true });
 
   const plans = donations
     .map((d) => {
-      const pledged = num(d.plan_total_amount ?? d.amount);
-      const collected = collectedBy.get(d.receipt_number) ?? (d.status === "paid" ? pledged : 0);
       const cadence = d.plan_cadence ?? "one_time";
       return {
         receiptMasked: maskReceipt(d.receipt_number),
         destination: (d.donation_type ?? "waqf") as string,
         cadence,
         installments: d.plan_installments ?? (cadence === "one_time" ? 1 : null),
-        currency: d.currency ?? "USD",
-        pledged: Math.round(pledged),
-        collected: Math.round(Math.min(collected, pledged)),
-        remaining: Math.max(0, Math.round(pledged - collected)),
+        amounts: amountsOf([d]),
         status: d.status ?? "pending",
         createdAt: d.created_at,
       };
@@ -249,18 +200,11 @@ export const getTransparencyBoard = createServerFn({ method: "GET" }).handler(as
 
   const byDestination = DESTINATIONS.map((dest) => {
     const rows = donations.filter((d) => d.donation_type === dest);
-    const pledged = rows.reduce((s, d) => s + num(d.plan_total_amount ?? d.amount), 0);
-    const collected = rows.reduce((s, d) => {
-      const c = collectedBy.get(d.receipt_number) ?? (d.status === "paid" ? num(d.amount) : 0);
-      return s + Math.min(c, num(d.plan_total_amount ?? d.amount));
-    }, 0);
     return {
       key: dest,
       labelAr: DESTINATION_LABELS[dest].ar,
       labelEn: DESTINATION_LABELS[dest].en,
-      pledged: Math.round(pledged),
-      collected: Math.round(collected),
-      remaining: Math.max(0, Math.round(pledged - collected)),
+      amounts: amountsOf(rows),
       plansCount: rows.length,
     };
   });
@@ -275,9 +219,7 @@ export const getTransparencyBoard = createServerFn({ method: "GET" }).handler(as
     byDestination,
     plans,
     totals: {
-      pledged: byDestination.reduce((s, d) => s + d.pledged, 0),
-      collected: byDestination.reduce((s, d) => s + d.collected, 0),
-      remaining: byDestination.reduce((s, d) => s + d.remaining, 0),
+      amounts: amountsOf(donations),
       plansCount: donations.length,
       paymentsCount: payments.length,
       failedCount,
