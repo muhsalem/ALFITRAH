@@ -267,7 +267,8 @@ function DonationStatusPage() {
   }
 
   useEffect(() => {
-    if (search.ref && !result) run(search.ref, search.email ?? "");
+    // Reference-only links prefill the form instead of failing an unverified lookup.
+    if (search.ref && search.email?.trim() && !result) run(search.ref, search.email);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -419,6 +420,14 @@ function DonationStatusPage() {
             <span className={arFont}>{t.submit}</span>
           </button>
         </form>
+
+        {search.ref && !result && !loading && !error && (
+          <p role="status" className={`mb-8 text-center text-sm text-muted-foreground ${arFont}`}>
+            {isAr
+              ? "رقم الإيصال جاهز. أدخل البريد الذي سجّلته ثم اضغط «تتبّع الحالة». إن لم تسجّل بريدًا، اتركه فارغًا واضغط الزر."
+              : "Your receipt number is ready. Enter the email you gave, then select Track status. If you did not give an email, leave it blank and select the button."}
+          </p>
+        )}
 
         {error === "not_found" && (
           <div role="alert" className={`bg-destructive/10 border border-destructive/30 text-destructive rounded-xl p-4 text-center ${arFont}`}>
@@ -976,10 +985,12 @@ function ChannelToggles({
   async function confirmDialog() {
     if (!dlg) return;
     if (dlg.enable) {
-      const r = validateEmail(verifyEmail);
-      if (!r.ok) {
-        setVerifyEmailError(emailErrorMessage(r.code, lang));
-        return;
+      if (emailOnFile) {
+        const r = validateEmail(verifyEmail);
+        if (!r.ok) {
+          setVerifyEmailError(emailErrorMessage(r.code, lang));
+          return;
+        }
       }
       if (dlg.channel === "whatsapp" && !waConsent) {
         setMsg({ kind: "err", text: t.needWaOptIn });
@@ -1112,7 +1123,7 @@ function ChannelToggles({
             <AlertDialogTitle className={arFont}>{dlgTitle}</AlertDialogTitle>
             <AlertDialogDescription className={arFont}>{dlgDesc}</AlertDialogDescription>
           </AlertDialogHeader>
-          {dlg?.enable && (
+          {dlg?.enable && emailOnFile && (
             <div className="space-y-2">
               <label className={`text-xs font-semibold text-primary block ${arFont}`} htmlFor="ct-verify-email">
                 {isAr ? "بريدك الإلكتروني (للتحقّق قبل التفعيل)" : "Your email (verify before enabling)"}
@@ -1190,7 +1201,7 @@ function ChannelToggles({
             <AlertDialogAction
               disabled={
                 busy !== null ||
-                (dlg?.enable === true && (!!verifyEmailError || !verifyEmail.trim() || (dlg.channel === "whatsapp" && !waConsent)))
+                (dlg?.enable === true && ((emailOnFile && (!!verifyEmailError || !verifyEmail.trim())) || (dlg.channel === "whatsapp" && !waConsent)))
               }
               onClick={(e) => { e.preventDefault(); void confirmDialog(); }}
               className={
@@ -1259,7 +1270,7 @@ function NotificationPrefs({
   const [waOptIn, setWaOptIn] = useState(false);
   const [unsubOpen, setUnsubOpen] = useState(false);
 
-  const enabled = channel !== "none" && !!phoneMasked;
+  const enabled = channel !== "none";
 
   const t = isAr
     ? {
@@ -1422,7 +1433,7 @@ function NotificationPrefs({
           <p className={`text-sm text-foreground/70 mt-1 ${arFont}`}>
             {enabled ? (
               <>
-                {t.subOn} <span dir="ltr" className="font-mono text-primary">{phoneMasked}</span>{" "}
+                {t.subOn} <span dir="ltr" className="font-mono text-primary">{phoneMasked ?? (isAr ? "الرقم المسجّل" : "the phone on file")}</span>{" "}
                 {t.via}{" "}
                 <span className="font-semibold text-primary">
                   {channel === "sms" ? t.sms : t.wa}

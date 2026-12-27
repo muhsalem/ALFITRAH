@@ -1,5 +1,9 @@
 # Current open work
 
+## Requested Project monitoring fixes
+- [ ] Tracking links: prefill the number and prompt for the saved email; verify both pages.
+- [ ] No-email donations: restore notification management and logs; test channel controls and unsubscribe.
+
 ## Security and audit recommendations
 - [x] Update vulnerable production packages; recheck after updates.
 - [x] Restrict anonymous role checks, optimize user policies, and remove a duplicate deny policy without widening access.

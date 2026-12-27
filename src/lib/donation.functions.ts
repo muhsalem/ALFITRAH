@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireAdmin } from "./admin-guard";
 import { assertFundraisingOpen } from "./fundraising";
-import { checkDonorEmail, maskEmail, randomCode } from "./security-helpers";
+import { canAccessDonationWithReceipt, checkDonorEmail, maskEmail, randomCode } from "./security-helpers";
 
 const phoneSchema = z
   .string()
@@ -169,7 +169,7 @@ export const notifyDonationStatus = createServerFn({ method: "POST" })
 
 // Manage donor notification preferences (change phone / channel, or unsubscribe).
 // Verified by receipt number plus the email saved with the donation; a donation
-// saved without an email cannot be changed from the public page.
+// saved without an email uses its exact receipt for notification management.
 const managePrefsSchema = z.object({
   receipt_number: z.string().trim().min(4).max(120),
   email: z.string().trim().max(255).optional().or(z.literal("")),
@@ -196,12 +196,8 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
 
     if (error || !row) return { ok: false as const, reason: "not_found" as const };
 
-    const check = checkDonorEmail(row.donor_email as string | null, data.email);
-    if (check !== "verified") {
-      return {
-        ok: false as const,
-        reason: check === "mismatch" ? ("email_mismatch" as const) : ("verification_unavailable" as const),
-      };
+    if (!canAccessDonationWithReceipt(row.donor_email as string | null, data.email)) {
+      return { ok: false as const, reason: "email_mismatch" as const };
     }
 
     if (data.action === "unsubscribe") {
@@ -209,6 +205,9 @@ export const manageDonationNotifications = createServerFn({ method: "POST" })
         .from("donations")
         .update({
           notify_channel: "none",
+          notify_sms_enabled: false,
+          notify_whatsapp_enabled: false,
+          notify_email_enabled: false,
           donor_phone: null,
           notify_stages: [],
           last_notified_status: null,
@@ -305,12 +304,8 @@ export const toggleDonationChannel = createServerFn({ method: "POST" })
       .maybeSingle();
     if (error || !row) return { ok: false as const, reason: "not_found" as const };
 
-    const check = checkDonorEmail(row.donor_email as string | null, data.email);
-    if (check !== "verified") {
-      return {
-        ok: false as const,
-        reason: check === "mismatch" ? ("email_mismatch" as const) : ("verification_unavailable" as const),
-      };
+    if (!canAccessDonationWithReceipt(row.donor_email as string | null, data.email)) {
+      return { ok: false as const, reason: "email_mismatch" as const };
     }
     const emailOnFile = row.donor_email as string;
 
@@ -420,7 +415,7 @@ export const listDonationNotificationLogs = createServerFn({ method: "POST" })
       .maybeSingle();
     if (error || !row) return { ok: false as const, reason: "not_found" as const };
 
-    if (checkDonorEmail(row.donor_email as string | null, data.email) !== "verified") {
+    if (!canAccessDonationWithReceipt(row.donor_email as string | null, data.email)) {
       return { ok: false as const, reason: "email_mismatch" as const };
     }
 

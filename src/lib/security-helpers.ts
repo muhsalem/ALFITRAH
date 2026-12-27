@@ -16,6 +16,14 @@ export function checkDonorEmail(
   return given !== "" && given === saved ? "verified" : "mismatch";
 }
 
+/** Exact receipt access requires the saved email when one exists. */
+export function canAccessDonationWithReceipt(
+  onFile: string | null | undefined,
+  provided: string | null | undefined,
+): boolean {
+  return checkDonorEmail(onFile, provided) !== "mismatch";
+}
+
 export function maskName(name: string | null | undefined): string {
   const first = Array.from((name ?? "").trim())[0];
   return first ? `${first}•••` : "•••";

@@ -1,5 +1,5 @@
 import { createFileRoute, useSearch } from "@tanstack/react-router";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -64,13 +64,7 @@ function OrderStatusPage() {
     }
   }
 
-  // Auto-lookup if ref present in URL
-  useEffect(() => {
-    if (search.ref && !result) {
-      run(search.ref, "");
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // Reference-only links prefill the form; the visitor supplies any saved email.
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -103,10 +97,11 @@ function OrderStatusPage() {
           className="bg-card rounded-2xl border border-gold/30 p-6 md:p-8 space-y-3 mb-8"
         >
           <div>
-            <label className="text-sm font-arabic font-semibold text-primary mb-1 block">
+            <label htmlFor="order-ref" className="text-sm font-arabic font-semibold text-primary mb-1 block">
               رقم الطلب <span className="text-muted-foreground text-xs" dir="ltr">(Reference)</span>
             </label>
             <input
+              id="order-ref"
               required
               value={ref}
               onChange={(e) => setRef(e.target.value.toUpperCase())}
@@ -116,10 +111,11 @@ function OrderStatusPage() {
             />
           </div>
           <div>
-            <label className="text-sm font-arabic font-semibold text-primary mb-1 block">
+            <label htmlFor="order-email" className="text-sm font-arabic font-semibold text-primary mb-1 block">
               البريد الإلكتروني <span className="text-muted-foreground text-xs">(مطلوب إن سجّلته مع الطلب)</span>
             </label>
             <input
+              id="order-email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               type="email"
@@ -137,6 +133,12 @@ function OrderStatusPage() {
             <span className="font-arabic">تتبّع الحالة</span>
           </button>
         </form>
+
+        {search.ref && !result && !loading && !error && (
+          <p role="status" className="mb-8 text-center text-sm text-muted-foreground font-arabic">
+            رقم الطلب جاهز. أدخل البريد الذي سجّلته ثم اضغط «تتبّع الحالة». إن لم تسجّل بريدًا، اتركه فارغًا واضغط الزر.
+          </p>
+        )}
 
         {error === "not_found" && (
           <div className="bg-destructive/10 border border-destructive/30 text-destructive rounded-xl p-4 text-center font-arabic">

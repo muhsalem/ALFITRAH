@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   checkDonorEmail,
+  canAccessDonationWithReceipt,
   csvCell,
   escapeHtml,
   isCheckableUrl,
@@ -19,6 +20,18 @@ describe("donor verification", () => {
   it("never verifies a donation saved without an email", () => {
     expect(checkDonorEmail(null, "anyone@example.com")).toBe("no_email_on_file");
     expect(checkDonorEmail("", "")).toBe("no_email_on_file");
+  });
+});
+
+describe("receipt-based notification access", () => {
+  it("allows management without an email only when none was saved", () => {
+    expect(canAccessDonationWithReceipt(null, "")).toBe(true);
+    expect(canAccessDonationWithReceipt("  ", undefined)).toBe(true);
+    expect(canAccessDonationWithReceipt("donor@example.com", "")).toBe(false);
+  });
+  it("rejects a different email and accepts only the saved email", () => {
+    expect(canAccessDonationWithReceipt("donor@example.com", "other@example.com")).toBe(false);
+    expect(canAccessDonationWithReceipt("donor@example.com", " DONOR@example.com ")).toBe(true);
   });
 });
 
