@@ -39,6 +39,8 @@
 }
 
 :root {
+  --brand-navy: #14213D;
+  --brand-turquoise: #2BA6B0;
   --hero-foreground: oklch(0.98 0.005 80);
   --radius: 0.75rem;
   --background: oklch(1 0 0);
@@ -50,19 +52,20 @@
   --popover-foreground: oklch(0.22 0.05 260);
 
   /* Navy #14213D */
-  --primary: oklch(0.24 0.06 264);
+  --primary: var(--brand-navy);
   --primary-foreground: oklch(0.98 0.01 80);
 
   --secondary: oklch(0.96 0.01 260);
-  --secondary-foreground: oklch(0.24 0.06 264);
+  --secondary-foreground: var(--brand-navy);
   --muted: oklch(0.96 0.01 260);
   --muted-foreground: oklch(0.5 0.03 260);
-  --accent: oklch(0.95 0.02 90);
-  --accent-foreground: oklch(0.24 0.06 264);
+  --accent: color-mix(in srgb, var(--brand-turquoise) 12%, white);
+  --accent-foreground: var(--brand-navy);
 
   /* Turquoise Al-Fitrah — قبة فيروزية: distinctive, calming, deeply Islamic (Samarkand/Isfahan domes) */
-  --gold: oklch(0.66 0.12 195);
-  --gold-foreground: oklch(0.15 0.04 220);
+  /* Retain the legacy gold token so every existing component uses the new identity. */
+  --gold: var(--brand-turquoise);
+  --gold-foreground: var(--brand-navy);
 
   /* Emerald #2E8B57 */
   --emerald: oklch(0.55 0.13 155);
@@ -72,13 +75,13 @@
   --destructive-foreground: oklch(0.99 0 0);
   --border: oklch(0.9 0.01 260);
   --input: oklch(0.92 0.01 260);
-  --ring: oklch(0.66 0.12 195);
+  --ring: var(--brand-turquoise);
 
-  --gradient-hero: radial-gradient(ellipse at top, oklch(0.32 0.07 264) 0%, oklch(0.18 0.05 264) 60%, oklch(0.14 0.04 264) 100%);
-  --gradient-gold: linear-gradient(135deg, oklch(0.74 0.13 190), oklch(0.55 0.14 205));
+  --gradient-hero: radial-gradient(ellipse at top, color-mix(in srgb, var(--brand-navy) 82%, var(--brand-turquoise)) 0%, var(--brand-navy) 60%, color-mix(in srgb, var(--brand-navy) 80%, black) 100%);
+  --gradient-gold: linear-gradient(135deg, var(--brand-turquoise), color-mix(in srgb, var(--brand-turquoise) 70%, var(--brand-navy)));
   --gradient-emerald: linear-gradient(135deg, oklch(0.6 0.14 155), oklch(0.45 0.12 155));
-  --shadow-glow: 0 20px 60px -20px oklch(0.66 0.14 195 / 0.5);
-  --shadow-elegant: 0 30px 80px -30px oklch(0.24 0.06 264 / 0.5);
+  --shadow-glow: 0 20px 60px -20px color-mix(in srgb, var(--brand-turquoise) 50%, transparent);
+  --shadow-elegant: 0 30px 80px -30px color-mix(in srgb, var(--brand-navy) 50%, transparent);
 }
 
 .dark {
@@ -90,27 +93,27 @@
   --popover: oklch(0.21 0.04 264);
   --popover-foreground: oklch(0.95 0.01 80);
 
-  --primary: oklch(0.92 0.06 85);
-  --primary-foreground: oklch(0.18 0.04 264);
+  --primary: #F5FBFC;
+  --primary-foreground: var(--brand-navy);
 
   --secondary: oklch(0.24 0.04 264);
   --secondary-foreground: oklch(0.95 0.01 80);
   --muted: oklch(0.24 0.04 264);
   --muted-foreground: oklch(0.7 0.02 260);
-  --accent: oklch(0.28 0.05 264);
+  --accent: color-mix(in srgb, var(--brand-turquoise) 18%, var(--brand-navy));
   --accent-foreground: oklch(0.95 0.01 80);
 
-  --gold: oklch(0.74 0.13 195);
-  --gold-foreground: oklch(0.14 0.04 220);
+  --gold: var(--brand-turquoise);
+  --gold-foreground: var(--brand-navy);
 
   --emerald: oklch(0.65 0.14 155);
   --emerald-foreground: oklch(0.12 0.04 155);
 
   --border: oklch(0.3 0.03 264);
   --input: oklch(0.3 0.03 264);
-  --ring: oklch(0.74 0.13 195);
+  --ring: var(--brand-turquoise);
 
-  --gradient-hero: radial-gradient(ellipse at top, oklch(0.28 0.06 264) 0%, oklch(0.14 0.04 264) 60%, oklch(0.1 0.03 264) 100%);
+  --gradient-hero: radial-gradient(ellipse at top, var(--brand-navy) 0%, color-mix(in srgb, var(--brand-navy) 80%, black) 60%, color-mix(in srgb, var(--brand-navy) 65%, black) 100%);
   --shadow-elegant: 0 30px 80px -30px oklch(0.05 0.02 264 / 0.7);
 }
 
@@ -153,7 +156,7 @@
 
 @utility arabesque {
   background-image:
-    radial-gradient(circle at 20% 20%, oklch(0.66 0.14 195 / 0.10) 0, transparent 40%),
+    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--brand-turquoise) 10%, transparent) 0, transparent 40%),
     radial-gradient(circle at 80% 60%, oklch(0.55 0.13 155 / 0.08) 0, transparent 40%);
 }
 
@@ -162,7 +165,7 @@
   100% { background-position: 200% 0; }
 }
 @utility animate-shimmer {
-  background: linear-gradient(90deg, transparent, oklch(0.66 0.14 195 / 0.35), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand-turquoise) 35%, transparent), transparent);
   background-size: 200% 100%;
   animation: shimmer 3s linear infinite;
 }

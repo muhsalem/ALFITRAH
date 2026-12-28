@@ -1,8 +1,12 @@
 # Current open work
 
 ## Requested Project monitoring fixes
-- [ ] Tracking links: prefill the number and prompt for the saved email; verify both pages.
-- [ ] No-email donations: restore notification management and logs; test channel controls and unsubscribe.
+- [x] Tracking links: prefill the number and prompt for the saved email; verified both pages.
+- [x] No-email donations: restored notification management and logs; unit tests and isolated browser withdrawal checks passed.
+
+## Global visual identity
+- [ ] Apply Navy (#14213D) and Samarkand Turquoise (#2BA6B0) across the shared theme and identity.
+- [ ] Replace the favicon with the supplied light-compass vector and verify navigation and appearance.
 
 ## Security and audit recommendations
 - [x] Update vulnerable production packages; recheck after updates.

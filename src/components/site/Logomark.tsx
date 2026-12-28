@@ -1,8 +1,4 @@
-/**
- * Al-Fitrah signature logomark.
- * Eight-point Islamic star (Rub el Hizb ٨) enclosing the Arabic letter ف —
- * echoing the domes of Samarkand while remaining unmistakably ours.
- */
+/** Al-Fitrah light-compass mark, matching the browser and home-screen icons. */
 export function Logomark({
   className = "w-8 h-8",
   title = "الفطرة — Al-Fitrah",
@@ -17,47 +13,14 @@ export function Logomark({
       role="img"
       aria-label={title}
       xmlns="http://www.w3.org/2000/svg"
+      fill="none"
     >
-      <defs>
-        <linearGradient id="bay-gold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="oklch(0.78 0.13 195)" />
-          <stop offset="100%" stopColor="oklch(0.55 0.14 205)" />
-        </linearGradient>
-      </defs>
-      {/* Rub el Hizb — two overlapping squares rotated 45° */}
-      <g fill="url(#bay-gold)">
-        <rect x="12" y="12" width="40" height="40" rx="3" />
-        <rect
-          x="12"
-          y="12"
-          width="40"
-          height="40"
-          rx="3"
-          transform="rotate(45 32 32)"
-        />
-      </g>
-      {/* Inner disc */}
-      <circle cx="32" cy="32" r="14" fill="oklch(0.14 0.04 220)" />
-      <circle
-        cx="32"
-        cy="32"
-        r="14"
-        fill="none"
-        stroke="url(#bay-gold)"
-        strokeWidth="1.2"
-      />
-      {/* Arabic ف (Fa) — the brand monogram */}
-      <text
-        x="32"
-        y="40"
-        textAnchor="middle"
-        fontFamily="Amiri, 'Noto Naskh Arabic', serif"
-        fontSize="22"
-        fontWeight="700"
-        fill="url(#bay-gold)"
-      >
-        ف
-      </text>
+      <rect width="64" height="64" rx="16" fill="var(--brand-navy)" />
+      <path d="M32 8C37.5 16.5 39 22 32 27C25 22 26.5 16.5 32 8Z" fill="var(--brand-turquoise)" />
+      <path d="M32 56C26.5 47.5 25 42 32 37C39 42 37.5 47.5 32 56Z" fill="var(--brand-turquoise)" />
+      <path d="M8 32C16.5 26.5 22 25 27 32C22 39 16.5 37.5 8 32Z" fill="var(--brand-turquoise)" />
+      <path d="M56 32C47.5 37.5 42 39 37 32C42 25 47.5 26.5 56 32Z" fill="var(--brand-turquoise)" />
+      <path d="M32 22L36.5 27.5L42 32L36.5 36.5L32 42L27.5 36.5L22 32L27.5 27.5L32 22Z" fill="#FFFFFF" />
     </svg>
   );
 }
