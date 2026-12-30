@@ -71,7 +71,7 @@ export const getImpactReport = createServerFn({ method: "GET" })
         .eq("period_type", data.period_type)
         .eq("period_key", data.period_key),
     ]);
-    if (!ledgerExists([donRes, payRes, docRes])) return null;
+    ledgerExists([donRes, payRes, docRes]);
 
     const donations = ((donRes.data ?? []) as Row[]).filter((d) => d.status !== "cancelled");
     if (!donations.length && !payRes.data?.length && !docRes.data?.length) return null;
@@ -173,7 +173,7 @@ export const getTransparencyBoard = createServerFn({ method: "GET" }).handler(as
       .order("created_at", { ascending: false })
       .limit(50),
   ]);
-  if (!ledgerExists([donRes, payRes, evtRes])) return null;
+  ledgerExists([donRes, payRes, evtRes]);
 
   const donations = ((donRes.data ?? []) as Row[]).filter((d) => d.status !== "cancelled");
   const payments = (payRes.data ?? []) as unknown as Array<Payment & { occurred_at: string }>;

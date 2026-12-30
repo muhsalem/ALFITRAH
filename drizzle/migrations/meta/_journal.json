@@ -29,6 +29,13 @@
       "when": 1797885542244,
       "tag": "0003_harden_role_check_and_gift_manage_token",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798654001738,
+      "tag": "0004_add_donation_payment_ledger",
+      "breakpoints": true
     }
   ]
 }

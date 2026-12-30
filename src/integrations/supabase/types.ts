@@ -390,6 +390,60 @@ export type Database = {
         }
         Relationships: []
       }
+      donation_payments: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          donation_id: string
+          failure_reason: string | null
+          id: string
+          installment_no: number | null
+          occurred_at: string
+          provider: string
+          provider_event_id: string
+          receipt_number: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          currency?: string
+          donation_id: string
+          failure_reason?: string | null
+          id?: string
+          installment_no?: number | null
+          occurred_at?: string
+          provider: string
+          provider_event_id: string
+          receipt_number: string
+          status: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          donation_id?: string
+          failure_reason?: string | null
+          id?: string
+          installment_no?: number | null
+          occurred_at?: string
+          provider?: string
+          provider_event_id?: string
+          receipt_number?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "donation_payments_donation_id_fkey"
+            columns: ["donation_id"]
+            isOneToOne: false
+            referencedRelation: "donations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       donations: {
         Row: {
           amount: number
@@ -399,6 +453,7 @@ export type Database = {
           donor_email: string | null
           donor_name: string
           donor_phone: string | null
+          failure_reason: string | null
           id: string
           lang: string
           last_notified_status: string | null
@@ -407,6 +462,12 @@ export type Database = {
           notify_sms_enabled: boolean
           notify_stages: string[]
           notify_whatsapp_enabled: boolean
+          paid_at: string | null
+          payment_provider: string | null
+          payment_reference: string | null
+          plan_cadence: string
+          plan_installments: number | null
+          plan_total_amount: number | null
           purpose: string | null
           receipt_number: string
           receipt_sent_at: string | null
@@ -423,6 +484,7 @@ export type Database = {
           donor_email?: string | null
           donor_name: string
           donor_phone?: string | null
+          failure_reason?: string | null
           id?: string
           lang?: string
           last_notified_status?: string | null
@@ -431,6 +493,12 @@ export type Database = {
           notify_sms_enabled?: boolean
           notify_stages?: string[]
           notify_whatsapp_enabled?: boolean
+          paid_at?: string | null
+          payment_provider?: string | null
+          payment_reference?: string | null
+          plan_cadence?: string
+          plan_installments?: number | null
+          plan_total_amount?: number | null
           purpose?: string | null
           receipt_number: string
           receipt_sent_at?: string | null
@@ -446,6 +514,7 @@ export type Database = {
           donor_email?: string | null
           donor_name?: string
           donor_phone?: string | null
+          failure_reason?: string | null
           id?: string
           lang?: string
           last_notified_status?: string | null
@@ -454,6 +523,12 @@ export type Database = {
           notify_sms_enabled?: boolean
           notify_stages?: string[]
           notify_whatsapp_enabled?: boolean
+          paid_at?: string | null
+          payment_provider?: string | null
+          payment_reference?: string | null
+          plan_cadence?: string
+          plan_installments?: number | null
+          plan_total_amount?: number | null
           purpose?: string | null
           receipt_number?: string
           receipt_sent_at?: string | null
@@ -622,6 +697,46 @@ export type Database = {
         }
         Relationships: []
       }
+      impact_documents: {
+        Row: {
+          created_at: string
+          destination: string
+          id: string
+          note: string | null
+          period_key: string
+          period_type: string
+          published_at: string
+          source: string | null
+          title: string
+          url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          destination: string
+          id?: string
+          note?: string | null
+          period_key: string
+          period_type: string
+          published_at?: string
+          source?: string | null
+          title: string
+          url?: string | null
+        }
+        Update: {
+          created_at?: string
+          destination?: string
+          id?: string
+          note?: string | null
+          period_key?: string
+          period_type?: string
+          published_at?: string
+          source?: string | null
+          title?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
       journey_progress: {
         Row: {
           completed_at: string
@@ -672,6 +787,46 @@ export type Database = {
           lang?: string
           status?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      payment_webhook_events: {
+        Row: {
+          created_at: string
+          error: string | null
+          event_id: string | null
+          event_type: string
+          id: string
+          payload: Json | null
+          processed: boolean
+          provider: string
+          receipt_number: string | null
+          signature_valid: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          error?: string | null
+          event_id?: string | null
+          event_type: string
+          id?: string
+          payload?: Json | null
+          processed?: boolean
+          provider: string
+          receipt_number?: string | null
+          signature_valid?: boolean
+        }
+        Update: {
+          created_at?: string
+          error?: string | null
+          event_id?: string | null
+          event_type?: string
+          id?: string
+          payload?: Json | null
+          processed?: boolean
+          provider?: string
+          receipt_number?: string | null
+          signature_valid?: boolean
         }
         Relationships: []
       }

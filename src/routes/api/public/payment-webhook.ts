@@ -106,11 +106,21 @@ export const Route = createFileRoute("/api/public/payment-webhook")({
           return new Response("Storage error", { status: 500 });
         }
 
-        const { data: donation } = await db
+        const { data: donation, error: donationError } = await db
           .from("donations")
           .select("id, receipt_number, amount, currency, plan_total_amount, status")
           .eq("receipt_number", parsed.receipt_number)
           .maybeSingle();
+
+        if (donationError) {
+          console.error("[payment-webhook] donation lookup failed", donationError);
+          await db
+            .from("payment_webhook_events")
+            .update({ processed: false, error: "Donation lookup failed" })
+            .eq("provider", provider)
+            .eq("event_id", parsed.event_id);
+          return new Response("Storage error", { status: 500 });
+        }
 
         if (!donation) {
           await db
@@ -121,7 +131,7 @@ export const Route = createFileRoute("/api/public/payment-webhook")({
           return new Response("Unknown donation", { status: 404 });
         }
 
-        await db.from("donation_payments").insert({
+        const { error: paymentError } = await db.from("donation_payments").insert({
           donation_id: donation.id,
           receipt_number: donation.receipt_number,
           provider,
@@ -133,12 +143,30 @@ export const Route = createFileRoute("/api/public/payment-webhook")({
           failure_reason: status === "failed" ? parsed.failure_reason ?? null : null,
           occurred_at: occurredAt,
         });
+        if (paymentError) {
+          console.error("[payment-webhook] payment insert failed", paymentError);
+          await db
+            .from("payment_webhook_events")
+            .update({ processed: false, error: "Payment insert failed" })
+            .eq("provider", provider)
+            .eq("event_id", parsed.event_id);
+          return new Response("Storage error", { status: 500 });
+        }
 
         // Recompute realized total for this donation
-        const { data: pays } = await db
+        const { data: pays, error: paymentsError } = await db
           .from("donation_payments")
           .select("amount, currency, status")
           .eq("receipt_number", donation.receipt_number);
+        if (paymentsError) {
+          console.error("[payment-webhook] payment lookup failed", paymentsError);
+          await db
+            .from("payment_webhook_events")
+            .update({ processed: false, error: "Payment lookup failed" })
+            .eq("provider", provider)
+            .eq("event_id", parsed.event_id);
+          return new Response("Storage error", { status: 500 });
+        }
         // 100 EGP does not settle a pledge of 100 USD.
         const pledgeCurrency = currencyCode(donation.currency);
         const collected = (pays ?? [])
@@ -162,7 +190,19 @@ export const Route = createFileRoute("/api/public/payment-webhook")({
           update["failure_reason"] = "Refunded";
         }
 
-        await db.from("donations").update(update).eq("id", donation.id);
+        const { error: donationUpdateError } = await db
+          .from("donations")
+          .update(update)
+          .eq("id", donation.id);
+        if (donationUpdateError) {
+          console.error("[payment-webhook] donation update failed", donationUpdateError);
+          await db
+            .from("payment_webhook_events")
+            .update({ processed: false, error: "Donation update failed" })
+            .eq("provider", provider)
+            .eq("event_id", parsed.event_id);
+          return new Response("Storage error", { status: 500 });
+        }
 
         await db
           .from("payment_webhook_events")

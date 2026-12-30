@@ -3,6 +3,7 @@
 ## Requested Project monitoring fixes
 - [x] Tracking links: prefill the number and prompt for the saved email; verified both pages.
 - [x] No-email donations: restored notification management and logs; unit tests and isolated browser withdrawal checks passed.
+- [x] Donation payment ledger: added the missing plan/payment schema, checked webhook and report errors, and verified partial/full payments plus both public pages with isolated test data.
 
 ## Global visual identity
 - [ ] Apply Navy (#14213D) and Samarkand Turquoise (#2BA6B0) across the shared theme and identity.
