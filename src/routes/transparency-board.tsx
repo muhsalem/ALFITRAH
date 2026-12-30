@@ -157,7 +157,6 @@ function BoardPage() {
                 <table className="w-full text-sm">
                   <thead className="bg-card/60 text-muted-foreground text-xs">
                     <tr>
-                      <th className="p-3 text-start">رقم الإيصال</th>
                       <th className="p-3 text-start">الوجهة</th>
                       <th className="p-3 text-start">نوع الخطّة</th>
                       <th className="p-3 text-start">تعهّد</th>
@@ -169,14 +168,13 @@ function BoardPage() {
                   <tbody>
                     {board.plans.length === 0 && (
                       <tr>
-                        <td colSpan={7} className="p-6 text-center text-muted-foreground">
+                        <td colSpan={6} className="p-6 text-center text-muted-foreground">
                           لا توجد خطط مسجّلة بعد.
                         </td>
                       </tr>
                     )}
                     {board.plans.map((p, i) => (
                       <tr key={i} className="border-t border-border/60">
-                        <td className="p-3 font-mono text-xs">{p.receiptMasked}</td>
                         <td className="p-3">
                           {p.destination === "waqf" ? "وقف دائم" : "صدقة جارية"}
                         </td>
@@ -198,8 +196,8 @@ function BoardPage() {
                 <ShieldCheck className="w-5 h-5 text-gold shrink-0" />
                 <p>
                   تُسجَّل كلّ دفعة عبر إشعارٍ موقَّع (Webhook) من مزوّد الدفع، ويُتحقّق من توقيعه
-                  قبل تحديث الحالة، ثمّ يُحفظ في سجلٍّ للمراجعة. أرقام الإيصالات معروضة مختصرة
-                  حمايةً لخصوصيّة المتبرّعين.
+                  قبل تحديث الحالة، ثمّ يُحفظ في سجلٍّ للمراجعة. لا تُنشر أرقام الإيصالات ولا أيّ
+                  بياناتٍ شخصيّة للمتبرّعين؛ تُعرض المبالغ والإجماليات فقط.
                 </p>
               </div>
             </>

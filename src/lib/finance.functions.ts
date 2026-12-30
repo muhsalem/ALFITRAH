@@ -186,7 +186,6 @@ export const getTransparencyBoard = createServerFn({ method: "GET" }).handler(as
     .map((d) => {
       const cadence = d.plan_cadence ?? "one_time";
       return {
-        receiptMasked: maskReceipt(d.receipt_number),
         destination: (d.donation_type ?? "waqf") as string,
         cadence,
         installments: d.plan_installments ?? (cadence === "one_time" ? 1 : null),
@@ -229,8 +228,3 @@ export const getTransparencyBoard = createServerFn({ method: "GET" }).handler(as
     updatedAt: new Date().toISOString(),
   };
 });
-
-function maskReceipt(r: string) {
-  if (r.length <= 6) return r;
-  return `${r.slice(0, 12)}…${r.slice(-4)}`;
-}
