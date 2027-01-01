@@ -24,14 +24,14 @@ export const Route = createFileRoute("/donate")({
       { property: "og:description", content: "وقف دائم وصدقة جارية لدعم دعوة الإسلام حول العالم. إيصال فوريّ." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/donate" },
-      { property: "og:image", content: "/og-image-ar.jpg" },
+      { property: "og:image", content: "https://fitrahglobal.lovable.app/og-image-ar.jpg?v=fitrah-2027" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "الفطرة — تبرّع وقف وصدقة جارية" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "تبرّع — وقف وصدقة جارية | الفطرة" },
       { name: "twitter:description", content: "وقف دائم وصدقة جارية لدعم دعوة الإسلام. إيصال فوريّ." },
-      { name: "twitter:image", content: "/og-image-ar.jpg" },
+      { name: "twitter:image", content: "https://fitrahglobal.lovable.app/og-image-ar.jpg?v=fitrah-2027" },
     ],
     links: [{ rel: "canonical", href: "/donate" }],
     scripts: [
@@ -701,7 +701,7 @@ function OpenDonatePage() {
     const dateEn = new Date(r.date).toLocaleString("en", { dateStyle: "long", timeStyle: "short" });
     const amountFmt = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(r.amount);
     const amountStr = `${amountFmt} ${r.currency}`;
-    const gold = "#b8860b";
+    const gold = "#14213D";
     const rowStyle = "display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:10px 0;border-bottom:1px solid #eee;";
     const labelAr = "font-weight:600;color:#333;text-align:right;flex:1;";
     const labelEn = "font-weight:600;color:#333;text-align:left;flex:1;font-size:12px;color:#666;";
@@ -726,7 +726,7 @@ function OpenDonatePage() {
         ${row("التاريخ (بالعربية)", "Date (Arabic)", dateAr)}
         ${row("الحالة", "Status", "بانتظار الدفع · Awaiting payment")}
       </div>
-      <div style="margin-top:24px;padding:16px;background:#fff8e6;border:1px solid ${gold}33;border-radius:10px;">
+      <div style="margin-top:24px;padding:16px;background:#eef8f9;border:1px solid ${gold}33;border-radius:10px;">
         <div dir="rtl" style="font-size:13px;color:#333;line-height:1.9;text-align:right;">
           جزاك الله خيرًا على كرمك — نسأل الله أن يجعله في ميزان حسناتك وصدقةً جاريةً لا تنقطع.
         </div>
@@ -737,7 +737,7 @@ function OpenDonatePage() {
       <div style="margin-top:24px;text-align:center;font-size:11px;color:#888;line-height:1.7;">
         هذا الإيصال حجّة على استلام تبرّعك · This receipt confirms your donation pledge.<br/>
         بريد التأكيد سيصلك خلال دقائق · A confirmation email will arrive shortly.<br/>
-        <span style="color:${gold};font-weight:600;">bayyinah.org</span>
+        <span style="color:${gold};font-weight:600;">fitrahglobal.lovable.app</span>
       </div>
     `;
     function row(kAr: string, kEn: string, raw: string, mono = false) {

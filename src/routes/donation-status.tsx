@@ -720,7 +720,7 @@ function buildReceiptNode(
   const statusLabel = (isAr ? statusLabelAr : statusLabelEn)[d.status] ?? d.status;
 
   el.innerHTML = `
-    <div style="border-bottom:3px solid #c9a227;padding-bottom:16px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;">
+    <div style="border-bottom:3px solid #14213D;padding-bottom:16px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;">
       <div>
         <div style="font-size:24px;font-weight:800;color:#1a1a1a;">${isAr ? "منصة الفطرة" : "Al-Fitrah"}</div>
         <div style="font-size:12px;color:#666;margin-top:4px;">${isAr ? "إيصال تبرّع رسمي" : "Official donation receipt"}</div>
@@ -734,7 +734,7 @@ function buildReceiptNode(
     <table style="width:100%;border-collapse:collapse;font-size:13px;">
       <tbody>
         <tr><td style="padding:8px 0;color:#666;width:35%;">${t.donor}</td><td style="padding:8px 0;font-weight:700;">${escapeHtml(d.donor_name)}</td></tr>
-        <tr><td style="padding:8px 0;color:#666;">${isAr ? "المبلغ" : "Amount"}</td><td style="padding:8px 0;font-weight:800;color:#c9a227;font-size:16px;" dir="ltr">${amountStr}</td></tr>
+        <tr><td style="padding:8px 0;color:#666;">${isAr ? "المبلغ" : "Amount"}</td><td style="padding:8px 0;font-weight:800;color:#14213D;font-size:16px;" dir="ltr">${amountStr}</td></tr>
         <tr><td style="padding:8px 0;color:#666;">${t.type}</td><td style="padding:8px 0;font-weight:700;">${typeLabel}</td></tr>
         ${d.purpose ? `<tr><td style="padding:8px 0;color:#666;">${t.purpose}</td><td style="padding:8px 0;">${escapeHtml(d.purpose)}</td></tr>` : ""}
         <tr><td style="padding:8px 0;color:#666;">${t.date}</td><td style="padding:8px 0;" dir="ltr">${dateStr}</td></tr>
@@ -743,13 +743,13 @@ function buildReceiptNode(
       </tbody>
     </table>
 
-    <div style="margin-top:24px;padding:14px;background:#faf6ea;border:1px solid #e8d78a;border-radius:8px;font-size:12px;color:#4a3d10;line-height:1.7;">
+    <div style="margin-top:24px;padding:14px;background:#eef8f9;border:1px solid #2BA6B0;border-radius:8px;font-size:12px;color:#14213D;line-height:1.7;">
       ${isAr
         ? "جزاك الله خيرًا. يُصرف تبرّعك في أوجه الوقف والصدقة الجارية عبر منصة الفطرة، ويصلك تقرير الأثر عند تخصيصه لمشروع محدّد."
         : "May Allah reward you. Your donation supports Al-Fitrah's Waqf and Sadaqah Jariyah projects. You'll receive an impact report once it's allocated."}
     </div>
 
-    <div style="margin-top:20px;text-align:center;font-size:10px;color:#888;">Al-Fitrah — al-bayyinah.org</div>
+    <div style="margin-top:20px;text-align:center;font-size:10px;color:#888;">Al-Fitrah — fitrahglobal.lovable.app</div>
   `;
   return el;
 }

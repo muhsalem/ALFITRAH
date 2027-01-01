@@ -6,8 +6,10 @@
 - [x] Donation payment ledger: added the missing plan/payment schema, checked webhook and report errors, and verified partial/full payments plus both public pages with isolated test data.
 
 ## Global visual identity
-- [ ] Apply Navy (#14213D) and Samarkand Turquoise (#2BA6B0) across the shared theme and identity.
-- [ ] Replace the favicon with the supplied light-compass vector and verify navigation and appearance.
+- [x] Apply Navy (#14213D) and Samarkand Turquoise (#2BA6B0) across the shared theme and identity.
+- [x] Replace the favicon with the supplied light-compass vector and verify navigation and appearance.
+
+- [x] Unify visible brand names, app icons, share images, social materials, and downloadable guide without changing existing paths.
 
 ## Security and audit recommendations
 - [x] Update vulnerable production packages; recheck after updates.

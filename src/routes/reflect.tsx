@@ -23,7 +23,7 @@ export const Route = createFileRoute("/reflect")({
         content: "٦ جلسات تأمليّة قصيرة تفتح باب المعنى بلا ضغط ديني.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "/og-image-ar.jpg" },
+      { property: "og:image", content: "https://fitrahglobal.lovable.app/og-image-ar.jpg?v=fitrah-2027" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/reflect" }],

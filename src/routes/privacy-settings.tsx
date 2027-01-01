@@ -85,7 +85,7 @@ function PrivacySettingsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `bayyinah-my-data-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `al-fitrah-my-data-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     setDone("تم تنزيل نسخة من بياناتك المحفوظة على هذا الجهاز.");

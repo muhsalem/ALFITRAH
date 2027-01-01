@@ -27,7 +27,7 @@ export const Route = createFileRoute("/reflect/$id")({
         { name: "description", content: s.intro },
         { property: "og:title", content: s.title },
         { property: "og:description", content: s.intro },
-        { property: "og:image", content: "/og-image-ar.jpg" },
+        { property: "og:image", content: "https://fitrahglobal.lovable.app/og-image-ar.jpg?v=fitrah-2027" },
         { name: "twitter:card", content: "summary_large_image" },
       ],
     };

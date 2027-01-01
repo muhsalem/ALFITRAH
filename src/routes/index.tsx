@@ -30,6 +30,8 @@ export const Route = createFileRoute("/")({
       { title: "الفطرة — تعرّف على الإسلام | Al-Fitrah — Discover Islam" },
       { name: "description", content: "رحلة هادئة وصادقة لاكتشاف الإسلام: من هو الله؟ من هو محمد ﷺ؟ ولماذا الإسلام؟ A peaceful, honest invitation to discover Islam — without pressure." },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://fitrahglobal.lovable.app/og-image-ar.jpg?v=fitrah-2027" },
+      { name: "twitter:image", content: "https://fitrahglobal.lovable.app/og-image-ar.jpg?v=fitrah-2027" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:title", content: "الفطرة — Discover Islam" },
       { property: "og:description", content: "Who is Allah? Who is Muhammad ﷺ? Why Islam? A calm bilingual journey." },

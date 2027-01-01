@@ -222,7 +222,7 @@ function buildExportFilename(
   extra?: string,
 ): string {
   const extraPart = extra ? `_${slugify(extra)}` : "";
-  return `bayyinah-ab-${report}_${slugify(experimentKey)}_${fmtRangePart(from, to)}${extraPart}_gen-${fmtStampCompact()}.${ext}`;
+  return `al-fitrah-ab-${report}_${slugify(experimentKey)}_${fmtRangePart(from, to)}${extraPart}_gen-${fmtStampCompact()}.${ext}`;
 }
 
 
@@ -1963,7 +1963,7 @@ function AbStatsPage() {
                       value={exportFilenameOverride || (built?.filename ?? "")}
                       onChange={(e) => setExportFilenameOverride(e.target.value)}
                       className="flex-1 text-xs font-mono px-3 py-2 rounded-md bg-background border border-border/60 focus:outline-none focus:ring-2 focus:ring-primary/40"
-                      placeholder={built?.filename ?? "bayyinah-ab-summary_..."}
+                      placeholder={built?.filename ?? "al-fitrah-ab-summary_..."}
                       disabled={!built}
                     />
                     <Button
@@ -2105,7 +2105,7 @@ function AbStatsPage() {
                         onClick={() => {
                           try {
                             const payload = {
-                              app: "bayyinah",
+                              app: "al-fitrah",
                               kind: "filename-templates",
                               version: 1,
                               exportedAt: new Date().toISOString(),
@@ -2121,7 +2121,7 @@ function AbStatsPage() {
                             const url = URL.createObjectURL(blob);
                             const a = document.createElement("a");
                             a.href = url;
-                            a.download = `bayyinah-filename-templates-${fmtStampCompact()}.json`;
+                            a.download = `al-fitrah-filename-templates-${fmtStampCompact()}.json`;
                             document.body.appendChild(a);
                             a.click();
                             a.remove();
@@ -2308,7 +2308,7 @@ function AbStatsPage() {
                         </table>
                       </div>
                       <p className="text-[10.5px] text-muted-foreground mt-2 leading-relaxed">
-                        مثال قالب: <code>{"bayyinah_{experiment}_{range}_{stamp}"}</code> — يمكنك دمج أي عدد من الرموز مع نص ثابت.
+                        مثال قالب: <code>{"al-fitrah_{experiment}_{range}_{stamp}"}</code> — يمكنك دمج أي عدد من الرموز مع نص ثابت.
                       </p>
                     </div>
                   </details>
@@ -2431,7 +2431,7 @@ function AbStatsPage() {
                               const a = document.createElement("a");
                               const stamp = fmtStampCompact();
                               a.href = url;
-                              a.download = `bayyinah_templates-batch_${selectedTpls.length}tpls_${stamp}.csv`;
+                              a.download = `al-fitrah_templates-batch_${selectedTpls.length}tpls_${stamp}.csv`;
                               document.body.appendChild(a);
                               a.click();
                               document.body.removeChild(a);

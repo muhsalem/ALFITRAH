@@ -13,12 +13,16 @@ export const Route = createFileRoute("/auth")({
   component: AuthPage,
   head: () => ({
     meta: [
-      { title: "تسجيل الدخول — مزامنة تقدّمك | AL-FURQAN" },
+      { title: "تسجيل الدخول — مزامنة تقدّمك | الفطرة — Al-Fitrah" },
       {
         name: "description",
         content:
           "سجّل دخولك لتزامن تقدّم مسار قراءتك عبر جميع أجهزتك تلقائيًا.",
       },
+      { property: "og:title", content: "تسجيل الدخول | الفطرة — Al-Fitrah" },
+      { property: "og:description", content: "سجّل دخولك لمزامنة تقدّمك في الفطرة عبر أجهزتك." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex, nofollow" },
     ],
     links: [{ rel: "canonical", href: "/auth" }],

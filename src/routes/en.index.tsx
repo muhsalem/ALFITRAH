@@ -46,6 +46,8 @@ export const Route = createFileRoute("/en/")({
       { property: "og:title", content: "Al-Fitrah — Discover Islam" },
       { property: "og:description", content: "Who is Allah? Who is Muhammad ﷺ? Why Islam?" },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://fitrahglobal.lovable.app/social/og-image-en.jpg?v=fitrah-2027" },
+      { name: "twitter:image", content: "https://fitrahglobal.lovable.app/social/og-image-en.jpg?v=fitrah-2027" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:locale", content: "en_US" },
       { property: "og:url", content: "/en" },
